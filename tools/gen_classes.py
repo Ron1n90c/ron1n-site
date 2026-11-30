@@ -156,7 +156,7 @@ def class_page(c, style, theme_js):
     title = f'{name} GSE Macros · {worlds} · Ronin'
     desc = f'Free {name} GSE macros by Ronin for {worlds}. {tag}'
     retail = section('Retail (Midnight)', '--retail', ret, 'Mythic+, Raid, Delve, Beginner and Leveling versions. DPS: single target + AoE.')
-    forever = section('WoW: Forever', '--forever', fov, 'Level ranges 1-10, 10-40 and 40-60.')
+    forever = section('WoW: Forever', '--forever', fov, 'Single target + AoE (healers: Heal + Damage). Level ranges 1-10, 10-40 and 40-60, picked for your level.')
     keys = []
     if ret:
         keys.append('<tr><td><b>Retail</b></td><td><kbd>Shift</kbd> heal · <kbd>Alt</kbd> crowd control · interrupt on its own key</td></tr>')
