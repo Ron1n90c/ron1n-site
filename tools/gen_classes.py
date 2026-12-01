@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
-"""Ronin site: right-side menu (General + Classes) and one page per class.
-Run from the repo root: python3 tools/gen_classes.py
-- injects the menu (CSS, button, drawer, script) into public/index.html between markers
-- adds the class tiles to the Classes section of index.html
-- writes public/class/<slug>.html and updates public/sitemap.xml
-Emblems are original Ronin drawings (SVG) in the official class colours."""
-import json, re, os, datetime
+"""Ronin site generator (4.4.2 overhaul): builds EVERY page of ron1n.cc from this one file.
+Run from the repo root:  python3 tools/gen_classes.py
+Pages: / (home), /retail.html, /forever.html, /classes.html, /guide.html, /about.html, /tested.html (from
+tools/tested.json = SIM numbers only, never the recipe), /class/<slug>.html, sitemap.xml.
+Style = the Ronin add-on style: deep violet, warm gold, teal, Poppins (self-hosted, SIL OFL, assets/fonts/OFL.txt).
+Emblems are original Ronin drawings (SVG) in the class colours. No game art anywhere."""
+import json, os, datetime, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'public')
-INDEX = os.path.join(PUB, 'index.html')
 TODAY = datetime.date.today().isoformat()
+TJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tested.json')
+T_DATA = json.load(open(TJ)) if os.path.exists(TJ) else None
+
+# ---- release facts (update on every full release) ----
+VERSION = T_DATA['addon'] if T_DATA else '4.4.2'
+RET = T_DATA['ret'] if T_DATA else '7.3.8'
+FORE = T_DATA['fore'] if T_DATA else '4.2.1'
+UPDATED = T_DATA['date'] if T_DATA else '1 December 2026'
+N_SEQ = len(T_DATA['rows']) if T_DATA else 163
+N_VER = sum(len(r['v']) for r in T_DATA['rows']) if T_DATA else 717
+CF = 'https://www.curseforge.com/wow/addons/ronin'
+KOFI = 'https://ko-fi.com/ron1n90c'
+PATREON = 'https://www.patreon.com/RON1N90C'
 
 T, D, H = 'TANK', 'DPS', 'HEAL'
 # slug, name, colour, tagline, retail [(role, text)], forever [(role, text)]
@@ -23,7 +35,7 @@ CLASSES = [
      [(T, 'Guardian'), (D, 'Balance · Feral'), (H, 'Restoration')],
      [(T, 'Bear'), (D, 'Cat · Balance'), (H, 'Restoration')]),
     ('hunter', 'Hunter', '#AAD372', 'Your pet, your bow, one button.',
-     [(D, 'Beast Mastery · Marksmanship · Survival')], [(D, 'Hunter')]),
+     [(D, 'Beast Mastery · Marksmanship · Survival')], [(D, 'Beast Mastery · Marksmanship · Survival')]),
     ('mage', 'Mage', '#3FC7EB', 'Pure burst. Clean rotation.',
      [(D, 'Arcane · Fire · Frost')], [(D, 'Arcane · Fire · Frost')]),
     ('monk', 'Monk', '#00FF98', 'Tank, heal or strike, always in balance.',
@@ -33,6 +45,8 @@ CLASSES = [
      [(T, 'Protection'), (D, 'Retribution'), (H, 'Holy')]),
     ('priest', 'Priest', '#D9D9E6', 'Shadow and Light on WoW: Forever.',
      [], [(D, 'Shadow'), (H, 'Holy')]),
+    ('rogue', 'Rogue', '#FFF468', 'Combo points, poisons and perfect timing.',
+     [], [(D, 'Assassination · Combat · Subtlety')]),
     ('shaman', 'Shaman', '#0070DD', 'The elements on one key.',
      [(D, 'Elemental · Enhancement'), (H, 'Restoration')],
      [(D, 'Elemental · Enhancement'), (H, 'Restoration')]),
@@ -53,176 +67,461 @@ GLYPH = {
     'monk': f'<circle cx="32" cy="32" r="17" {S}/><path {S} d="M32 15a8.5 8.5 0 0 1 0 17 8.5 8.5 0 0 0 0 17"/><circle cx="32" cy="23.5" r="2.4" {F}/><circle cx="32" cy="40.5" r="2.4" {F}/>',
     'paladin': f'<path {S} d="M32 25v26"/><rect x="21" y="13" width="22" height="12" rx="2.5" {S}/>',
     'priest': f'<circle cx="32" cy="32" r="9" {S}/><path {S} d="M32 12v6M32 46v6M12 32h6M46 32h6M18 18l4 4M42 42l4 4M46 18l-4 4M22 42l-4 4"/>',
+    'rogue': f'<path {S} d="M20 46L40 16l3 3-20 30zM44 46L24 16l-3 3 20 30M17 49l6-3M47 49l-6-3"/>',
     'shaman': f'<path {F} d="M36 10L19 36h12l-4 18 18-28H33z"/>',
     'warlock': f'<path {F} d="M32 11c8 10 14 16 12 27-1 8-6 14-12 14s-11-6-11-13c0-7 5-11 7-17 2 6 4 8 6 8 0-6-1-12-2-19z"/>',
     'warrior': f'<path {S} d="M18 46L46 18M46 46L18 18M21 38l5 5M38 43l5-5"/>',
 }
 
+_eid = [0]
 def emblem(slug, colour, size=56):
-    gid = 'g-' + slug
+    _eid[0] += 1
+    gid = f'g{_eid[0]}-{slug}'
     return (f'<svg class="emb" width="{size}" height="{size}" viewBox="0 0 64 64" aria-hidden="true" style="color:{colour}">'
             f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{colour}" stop-opacity=".38"/>'
             f'<stop offset="1" stop-color="{colour}" stop-opacity=".08"/></linearGradient></defs>'
             f'<path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="url(#{gid})" stroke="{colour}" stroke-width="2"/>'
             f'{GLYPH[slug]}</svg>')
 
-MENU_CSS = '''
-/*MENU-CSS*/
-.menu-btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:1.15rem;line-height:1}
-.drawer-bg{position:fixed;inset:0;background:rgba(5,4,12,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(340px,88vw);background:var(--bg);border-left:1px solid var(--line);z-index:21;
-  transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;padding:18px 18px 40px;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+CSS = '''<style>
+@font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Medium.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{--bg:#0b0916;--panel:#161226;--panel2:#1d1832;--line:rgba(190,170,255,.16);--line2:rgba(190,170,255,.28);
+ --fg:#ece9f6;--mute:#a9a4c2;--gold:#f0bb5c;--teal:#00e5cc;--green:#62dc8c;--violet:#9a7cf6;--red:#ff7a6b;--retail:#62dc8c;--forever:#f0bb5c;--heal:#f06cc6}
+*{box-sizing:border-box}
+img{height:auto;max-width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 Poppins,system-ui,sans-serif;
+ background-image:radial-gradient(900px 520px at 12% -8%,rgba(154,124,246,.16),transparent 70%),radial-gradient(800px 520px at 100% 0%,rgba(240,187,92,.10),transparent 70%),radial-gradient(900px 600px at 90% 100%,rgba(0,229,204,.07),transparent 70%);background-attachment:fixed}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.6vw,3.5rem)}h2{font-size:clamp(1.45rem,3.2vw,2rem)}h3{font-size:1.1rem}
+p{margin:.4em 0 .9em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.gold{color:var(--gold)}.teal{color:var(--teal)}.mute{color:var(--mute)}.green{color:var(--green)}
+.glow{text-shadow:0 0 22px rgba(240,187,92,.35)}
+nav.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(11,9,22,.78);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--fg);letter-spacing:.08em}
+.logo:hover{text-decoration:none}.logo small{font-weight:500;font-size:.66rem;color:var(--mute);letter-spacing:.16em}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--mute);font-weight:500;font-size:.93rem;padding:8px 12px;border-radius:10px}
+.links a:hover,.links a.on{color:var(--fg);background:var(--panel2);text-decoration:none}
+.dl{padding:9px 16px!important;background:var(--gold);color:#0b0916!important;font-weight:700!important;border-radius:11px!important;box-shadow:0 0 22px rgba(240,187,92,.25)}
+.dl:hover{background:#ffd27e!important}
+.menu-btn{display:none;margin-left:auto;border:1px solid var(--line2);background:var(--panel);color:var(--fg);border-radius:10px;width:42px;height:42px;font-size:1.2rem;cursor:pointer}
+@media (max-width:900px){.links{display:none}.menu-btn{display:block}}
+.drawer-bg{position:fixed;inset:0;background:rgba(5,4,12,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(320px,86vw);background:var(--bg);border-left:1px solid var(--line);z-index:21;transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:16px 18px 40px}
 .menu-open .drawer{transform:none}.menu-open .drawer-bg{opacity:1;pointer-events:auto}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.drawer h4{font:600 .72rem "Chakra Petch";letter-spacing:.22em;color:var(--mute);margin:22px 0 4px;text-transform:uppercase}
-.drawer a.it{display:flex;align-items:center;gap:12px;padding:11px 6px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500}
-.drawer a.it:hover{color:var(--violet)}
-.drawer a.it .emb{flex:none}
-.drawer a.it small{margin-left:auto;color:var(--mute);font-size:.75rem;letter-spacing:.08em}
-.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 18px}
-.ctile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;font-weight:600}
-.ctile:hover{transform:translateY(-1px);border-color:var(--violet)}
-.chero{display:flex;align-items:center;gap:22px;padding:40px 0 10px}
-.chero p{margin:.2em 0 0;color:var(--mute);font-size:1.1rem}
+.drawer .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.drawer a.it{display:block;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--fg);font-weight:500}
+.drawer a.it:hover{color:var(--gold);text-decoration:none}
+section{padding:34px 0}
+.eyebrow{display:inline-block;font-weight:600;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.lede{font-size:1.12rem;color:var(--mute);max-width:38em}
+.panel{background:linear-gradient(180deg,rgba(29,24,50,.85),rgba(22,18,38,.85));border:1px solid var(--line);border-radius:20px;padding:24px}
+.grid2,.grid3,.grid4{display:grid;gap:16px}
+.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media (max-width:640px){.grid2,.grid4{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font-weight:600;font-size:1rem;cursor:pointer}
+.btn:hover{text-decoration:none;border-color:var(--teal);transform:translateY(-1px)}
+.btn.primary{background:var(--gold);border-color:transparent;color:#0b0916;font-weight:700;box-shadow:0 0 30px rgba(240,187,92,.28)}
+.btn.primary:hover{background:#ffd27e}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.ver{color:var(--mute);font-size:.88rem}
+.hero{padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.hero-art img{width:100%;max-width:340px;display:block;margin:auto;filter:drop-shadow(0 0 50px rgba(154,124,246,.35))}
+@media (max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art img{max-width:180px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1.2}
+.stat span{color:var(--mute);font-size:.86rem}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.cat{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--fg);transition:transform .15s,border-color .15s}
+.cat:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--line2)}
+.cat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;margin-bottom:6px}
+.cat h3{margin:0}.cat p{margin:0;color:var(--mute);font-size:.93rem}
+.cat .go{margin-top:auto;padding-top:10px;color:var(--teal);font-weight:600;font-size:.9rem}
+.feat h3{display:flex;align-items:center;gap:10px}.feat p{color:var(--mute);margin:0}
+.roles{margin:0;padding:0;list-style:none}
+.roles li{padding:11px 0;border-top:1px solid var(--line)}.roles li:first-child{border-top:0}
+.roles b{display:inline-block;min-width:62px;font-size:.8rem;letter-spacing:.12em}
+.roles .t{color:var(--retail)}.roles .d{color:var(--violet)}.roles .h{color:var(--heal)}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ctile{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-weight:600;font-size:.95rem}
+.ctile:hover{text-decoration:none;border-color:var(--gold)}
+.ctile small{display:block;font-weight:500;font-size:.72rem;color:var(--mute);letter-spacing:.06em}
+kbd{font:600 .82rem Poppins,sans-serif;background:#120f22;border:1px solid var(--line2);border-bottom-width:2px;border-radius:7px;padding:2px 8px;color:var(--fg)}
+code{font:500 .92em ui-monospace,Menlo,Consolas,monospace;color:var(--teal)}
+table.kv{width:100%;border-collapse:collapse}
+table.kv td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:top}table.kv tr:first-child td{border-top:0}
+table.kv td:first-child{white-space:nowrap;width:1%;padding-right:18px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0b0916;font-weight:700;margin-bottom:10px}
+.steps b{display:block}.steps span{color:var(--mute);font-size:.92rem}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 20px}
+details.faq summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none}
+details.faq summary::after{content:"+";float:right;color:var(--gold);font-weight:700}
+details.faq[open] summary::after{content:"–"}
+details.faq p{color:var(--mute);margin-top:0}
+.new{border:1px solid rgba(240,187,92,.35);background:linear-gradient(135deg,rgba(240,187,92,.10),rgba(154,124,246,.08))}
+.new ul{margin:.4em 0 0;padding-left:1.1em}.new li{margin:.35em 0}
+.about-grid{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:center}
+.portrait{width:100%;max-width:280px;border-radius:24px;border:1px solid var(--line2);box-shadow:0 0 0 6px rgba(154,124,246,.08),0 0 50px rgba(240,187,92,.18)}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}.portrait{max-width:220px}}
+.quote{font-size:1.2rem;line-height:1.55;border-left:3px solid var(--gold);padding-left:18px;margin:18px 0;color:var(--fg)}
+.copybox{background:#120f22;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:.93rem;margin:10px 0}
+.copybox button{float:right;margin:0 0 6px 10px;border:1px solid var(--line2);background:var(--panel2);color:var(--fg);border-radius:9px;padding:6px 12px;font:600 .85rem Poppins;cursor:pointer}
+.crumb{font-size:.86rem;margin-top:22px;color:var(--mute)}.crumb a{color:var(--mute)}
+.phead{padding:40px 0 6px}
+.chero{display:flex;align-items:center;gap:22px;padding:30px 0 6px}
+.chero p{margin:.2em 0 0;color:var(--mute);font-size:1.08rem}
 @media (max-width:560px){.chero{flex-direction:column;align-items:flex-start;gap:12px}}
-.crumb{font-size:.9rem;margin-top:18px}.crumb a{color:var(--mute);text-decoration:none}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .emb{filter:brightness(.7) saturate(1.5)}}
-:root[data-theme="light"] .emb{filter:brightness(.7) saturate(1.5)}
-/*/MENU-CSS*/
-'''
+.center{text-align:center}.center .cta{justify-content:center}.center .lede{margin:0 auto}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:34px 0 46px;color:var(--mute);font-size:.88rem}
+footer .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:var(--fg);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+footer a{color:var(--mute);display:block;padding:3px 0}footer a:hover{color:var(--fg)}
+@media (max-width:760px){footer .foot{grid-template-columns:1fr}}
+.tstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.tstat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tstat b{display:block;font-size:1.6rem;color:var(--gold)}.tstat span{font-size:.82rem;color:var(--mute)}
+details.tcls{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
+details.tcls summary{cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:10px;font-weight:600}
+details.tcls summary small{margin-left:auto;color:var(--mute);font-weight:500}
+.tscroll{overflow-x:auto;margin-bottom:12px}
+table.tt{border-collapse:collapse;width:100%;font-size:.8rem;min-width:560px}
+table.tt th,table.tt td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
+table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric:tabular-nums}
+.g{color:var(--green)}.y{color:var(--gold)}.r{color:var(--red)}
+</style>'''
 
-MENU_JS = '''<script>/*MENU-JS*/
+NAV = [('Retail', '/retail.html'), ('WoW: Forever', '/forever.html'), ('Classes', '/classes.html'),
+       ('Guide', '/guide.html'), ('Tested', '/tested.html'), ('About', '/about.html')]
+
+JS = '''<script>
 (function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
-if(!b||!d)return;function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');d.setAttribute('aria-hidden',o?'false':'true');if(o){c.focus();}}
-b.addEventListener('click',function(){set(!r.classList.contains('menu-open'));});c.addEventListener('click',function(){set(false);b.focus();});bg.addEventListener('click',function(){set(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains('menu-open')){set(false);b.focus();}});
-d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();
-/*/MENU-JS*/</script>'''
+function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');d.setAttribute('aria-hidden',o?'false':'true');}
+b.addEventListener('click',function(){set(true);c.focus();});c.addEventListener('click',function(){set(false);b.focus();});bg.addEventListener('click',function(){set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener('click',function(){
+ var box=document.getElementById(x.getAttribute('data-copy'));var t=box.textContent.replace(x.textContent,'').trim();
+ var done=function(){x.textContent='Copied';setTimeout(function(){x.textContent='Copy';},1500);};
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+});});})();
+</script>'''
 
-def role_count(c):
-    roles = sorted({r for r, _ in c[4] + c[5]}, key=[T, D, H].index)
-    return ' · '.join(roles)
 
-def drawer(prefix):
-    gen = [('Home', '#top'), ('What you get', '#what'), ('Always up to date', '#uptodate'), ('Classes', '#specs'),
-           ('Keys', '#keys'), ('How to start', '#start'), ('Questions', '#faq'), ('Feedback', '#join')]
-    g = ''.join(f'<a class="it" href="{prefix}{h}">{n}</a>' for n, h in gen)
-    g += '<a class="it" href="/tested.html">Tested: every macro</a>'
-    cl = ''.join(f'<a class="it" href="/class/{c[0]}.html">{emblem(c[0], c[2], 30)}{c[1]}<small>{role_count(c)}</small></a>' for c in CLASSES)
-    return ('<!--MENU-->\n<div class="drawer-bg" id="drawerBg"></div>\n'
-            '<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">'
-            '<div class="drawer-head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>'
-            '<button class="menu-btn" id="menuClose" type="button" aria-label="Close menu">✕</button></div>'
-            f'<h4>General</h4>{g}<h4>Classes</h4>{cl}'
-            '<a class="it" href="/downloads/Ronin.zip" download style="color:var(--retail);font-weight:700">⬇ Download Ronin</a></aside>\n<!--/MENU-->')
-
-def tiles():
-    t = ''.join(f'<a class="ctile" href="/class/{c[0]}.html">{emblem(c[0], c[2], 34)}{c[1]}</a>' for c in CLASSES)
-    return f'<!--TILES--><div class="ctiles">{t}</div><!--/TILES-->'
-
-def strip(s, a, b):
-    return re.sub(re.escape(a) + r'.*?' + re.escape(b), '', s, flags=re.S)
-
-def patch_index():
-    s = open(INDEX, encoding='utf-8').read()
-    s = strip(s, '/*MENU-CSS*/', '/*/MENU-CSS*/\n')
-    s = strip(s, '<script>/*MENU-JS*/', '/*/MENU-JS*/</script>')
-    s = strip(s, '<!--MENU-->', '<!--/MENU-->')
-    s = strip(s, '<!--TILES-->', '<!--/TILES-->')
-    s = s.replace('\n\n</style>', '\n</style>')
-    s = s.replace('</style>', MENU_CSS.lstrip('\n') + '</style>', 1)
-    if 'id="menuBtn"' not in s:
-        s = s.replace('<button class="theme" id="theme" type="button" aria-label="Switch light / dark">◐</button>',
-                      '<button class="theme" id="theme" type="button" aria-label="Switch light / dark">◐</button>'
-                      '<button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>', 1)
-    s = s.replace('<h2>GSE macros for every class and spec</h2>', '<h2>GSE macros for every class and spec</h2>\n  ' + tiles(), 1)
-    s = s.replace('</body>', drawer('/') + '\n' + MENU_JS + '\n</body>', 1)
-    s = s.replace('@media (max-width:720px){.links{display:none}.theme{margin-left:auto}}',
-                  '@media (max-width:720px){.links{display:none}.theme{margin-left:auto}}', 1)
-    open(INDEX, 'w', encoding='utf-8').write(s)
-    return s
-
-def section(title, colour, rows, note):
-    if not rows:
-        return ''
-    cls = {T: 't', D: 'd', H: 'h'}
-    li = ''.join(f'<li><b class="{cls[r]}">{r}</b> {txt}</li>' for r, txt in rows)
-    return (f'<div class="panel card"><h3><span class="dot" style="background:var({colour})"></span>{title}</h3>'
-            f'<ul class="roles">{li}</ul><p>{note}</p></div>')
-
-def class_page(c, style, theme_js):
-    slug, name, colour, tag, ret, fov = c
-    worlds = ' + '.join(w for w, x in (('Retail', ret), ('WoW: Forever', fov)) if x)
-    title = f'{name} GSE Macros · {worlds} · Ronin'
-    desc = f'Free {name} GSE macros by Ronin for {worlds}. {tag}'
-    retail = section('Retail (Midnight)', '--retail', ret, 'Mythic+, Raid, Delve, Beginner and Leveling versions. DPS: single target + AoE.')
-    forever = section('WoW: Forever', '--forever', fov, 'Single target + AoE (healers: Heal + Damage). Level ranges 1-10, 10-40 and 40-60, picked for your level.')
-    keys = []
-    if ret:
-        keys.append('<tr><td><b>Retail</b></td><td><kbd>Shift</kbd> heal · <kbd>Alt</kbd> crowd control · interrupt on its own key</td></tr>')
-    if fov:
-        keys.append('<tr><td><b>Forever</b></td><td><kbd>Shift</kbd> heal · <kbd>Ctrl</kbd> interrupt · <kbd>Alt</kbd> class extra</td></tr>')
-    open_in = ' or '.join(w for w, x in (('Retail', ret), ('Forever', fov)) if x)
+def page(path, title, desc, body, active='', extra_head=''):
+    url = 'https://ron1n.cc' + ('/' if path == 'index.html' else '/' + path)
+    links = ''.join(f'<a href="{h}"{" class=\"on\"" if n == active else ""}>{n}</a>' for n, h in NAV)
+    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="https://ron1n.cc/class/{slug}.html">
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}"><meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta property="og:title" content="{name} GSE Macros · Ronin"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
-<meta property="og:url" content="https://ron1n.cc/class/{slug}.html"><meta property="og:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#0e0c18">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-{style}
+<link rel="preload" href="/assets/fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website">
+<meta property="og:url" content="{url}"><meta property="og:site_name" content="Ronin - GSE SUITE"><meta property="og:image" content="https://ron1n.cc/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#0b0916">
+{extra_head}{CSS}
 </head>
 <body>
-<nav><div class="wrap">
+<nav class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="34" height="34">RONIN<small>GSE SUITE</small></a>
-  <div class="links"><a href="/#what">What you get</a><a href="/#specs">Classes</a><a href="/#keys">Keys</a><a href="/#start">Start</a></div>
-  <button class="theme" id="theme" type="button" aria-label="Switch light / dark">◐</button><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+  <div class="links">{links}<a class="dl" href="/downloads/Ronin.zip" download>Download</a></div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
 </div></nav>
-<main class="wrap" id="top">
-  <div class="crumb"><a href="/">Ronin</a> › <a href="/#specs">Classes</a> › {name}</div>
-  <header class="chero">{emblem(slug, colour, 104)}<div><h1 style="margin:0">{name}</h1><p>{tag}</p></div></header>
-  <section><div class="grid2">{retail}{forever}</div></section>
-  <section><div class="panel"><h3>Your keys</h3><table class="keys">{''.join(keys)}</table></div></section>
-  <section class="join"><div class="panel">
-    <h2>Get the {name} macros</h2>
-    <p class="ver">Install GSE and Ronin, type <kbd>/ronin</kbd>, pick {open_in} and your role. Free, always up to date.</p>
-    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>⬇ Download Ronin</a>
-    <a class="btn" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a></div>
-  </div></section>
-</main>
-<footer><div class="wrap">Ronin - GSE SUITE · <a href="/">ron1n.cc</a> · Made by Ron1n</div></footer>
-{drawer('/')}
-{theme_js}
-{MENU_JS}
+{body}
+<footer><div class="wrap foot">
+  <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
+    <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
+    <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
+  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
+</div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Poppins font: SIL Open Font License.</div></footer>
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div>{drawer}<a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V{VERSION}</a></aside>
+{JS}
 </body></html>
 '''
 
-# ---------- public test page: SIM numbers only (tools/tested.json is written by the build) ----------
+
+def roles_of(c):
+    roles = sorted({r for r, _ in c[4] + c[5]}, key=[T, D, H].index)
+    return ' · '.join(roles)
+
+
+def tiles(only=None):
+    out = ''
+    for c in CLASSES:
+        if only == 'retail' and not c[4]: continue
+        if only == 'forever' and not c[5]: continue
+        rs = c[4] if only == 'retail' else c[5] if only == 'forever' else c[4] + c[5]
+        roles = ' · '.join(sorted({r for r, _ in rs}, key=[T, D, H].index))
+        out += f'<a class="ctile" href="/class/{c[0]}.html">{emblem(c[0], c[2], 34)}<span>{c[1]}<small>{roles}</small></span></a>'
+    return f'<div class="ctiles">{out}</div>'
+
+
+def roles_list(rows):
+    cls = {T: 't', D: 'd', H: 'h'}
+    return '<ul class="roles">' + ''.join(f'<li><b class="{cls[r]}">{r}</b> {t}</li>' for r, t in rows) + '</ul>'
+
+
+GET = f'''<section><div class="panel center">
+  <span class="eyebrow">Free, always</span><h2>Ready in two minutes</h2>
+  <p class="lede">Install GSE and Ronin, type <kbd>/ronin</kbd>, pick your world and role, import. One click on Update keeps it current.</p>
+  <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download Ronin V{VERSION}</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
+</div></section>'''
+
+# ---------------- pages ----------------
+
+def home():
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "SoftwareApplication", "name": "Ronin - GSE SUITE", "alternateName": ["Ronin GSE macros", "Ronin WoW macros"],
+         "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "url": "https://ron1n.cc/",
+         "downloadUrl": CF, "softwareVersion": VERSION, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "description": "Free World of Warcraft GSE macros: Tank, DPS and Heal sequences for Retail (Midnight) and WoW: Forever, with Mythic+, Raid, Delve, Beginner and Leveling versions and a one-click installer.",
+         "author": {"@type": "Person", "name": "Ron1n", "url": "https://ron1n.cc/about.html"}},
+        {"@type": "WebSite", "name": "Ronin - GSE SUITE", "url": "https://ron1n.cc/"}]}
+    body = f'''<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Free WoW GSE macros</span>
+    <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
+    <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. Made by Ronin, tested every week, always free.</p>
+    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
+    <p class="ver">Add-on V{VERSION} · Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b></p>
+  </div>
+  <div class="hero-art"><img src="/assets/logo.webp" alt="Ronin - GSE SUITE logo" width="640" height="640" fetchpriority="high"></div>
+</div></header>
+<main class="wrap">
+<section style="padding-top:6px"><div class="stats">
+  <div class="stat"><b>{N_SEQ}</b><span>macros</span></div><div class="stat"><b>{N_VER}</b><span>versions tested</span></div>
+  <div class="stat"><b>12</b><span>classes</span></div><div class="stat"><b>Free</b><span>always</span></div>
+</div></section>
+<section><span class="eyebrow">Explore</span><h2>Find what you need</h2>
+<div class="grid4">
+  <a class="cat" href="/retail.html"><span class="ic" style="background:rgba(98,220,140,.14);color:var(--retail)">◆</span><h3>Retail</h3><p>Midnight. Mythic+, Raid, Delve, Beginner and Leveling, talents included.</p><span class="go">Open Retail →</span></a>
+  <a class="cat" href="/forever.html"><span class="ic" style="background:rgba(240,187,92,.14);color:var(--gold)">✦</span><h3>WoW: Forever</h3><p>Level 1 to 60, every class, single target and AoE.</p><span class="go">Open Forever →</span></a>
+  <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(0,229,204,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
+  <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(154,124,246,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
+</div></section>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Bigger than ever</h2>
+<ul>
+  <li><b>Hunter for WoW: Forever</b>, one macro set per talent tree: Beast Mastery, Marksmanship and Survival, each with AoE.</li>
+  <li><b>Rogue for WoW: Forever</b>: Assassination, Combat and Subtlety.</li>
+  <li><b>Ronin log</b>: <kbd>/ronin log</kbd> shows what the game refused while your macro ran, so you know what is missing. Stays on your PC.</li>
+  <li><b>A new look</b> in game: clean panels, Ronin colours and fonts.</li>
+</ul></div></section>
+<section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
+<div class="grid3">
+  <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever it picks your level range.</p></div>
+  <div class="panel feat"><h3><span class="teal">●</span>Talents in one click</h3><p>Every Retail macro has the talent string of the build it is made for. <kbd>/ronin check</kbd> tells you if your talents fit.</p></div>
+  <div class="panel feat"><h3><span class="green">●</span>Always up to date</h3><p>Every Thursday checked against Blizzard and Wowhead class changes. Press <b>Update</b>: your binds and your own edits stay.</p></div>
+</div></section>
+<section><div class="panel"><div class="about-grid">
+  <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
+  <div><span class="eyebrow">The person behind Ronin</span><h2>Hi, I'm Ron1n.</h2>
+  <p class="lede">A father and a working man who loves Azeroth. I build Ronin so every player, casual or hardcore, can learn their class and enjoy the game.</p>
+  <a class="btn" href="/about.html">Read my story</a></div>
+</div></div></section>
+{GET}
+<section><div class="panel center"><span class="eyebrow">Support</span><h2>Like the macros?</h2>
+<p class="lede">Everything stays free. If Ronin helps you, you can support the weekly updates.</p>
+<div class="cta"><a class="btn" href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a class="btn" href="{PATREON}" target="_blank" rel="noopener">Patreon</a></div></div></section>
+</main>'''
+    return page('index.html', 'Ronin - GSE SUITE · Free WoW GSE Macros',
+                'Free WoW GSE macros: Tank, DPS and Heal for Retail (Midnight) and WoW: Forever. One add-on, easy installer, tested every week.',
+                body, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+
+
+def retail():
+    body = f'''<main class="wrap">
+<header class="phead"><span class="eyebrow" style="color:var(--retail)">Retail · Midnight</span><h1>GSE macros for Retail</h1>
+<p class="lede">Every tank and healer of Midnight and DPS for ten classes. Each macro comes in five versions, for both hero trees, built on the build it was made for.</p></header>
+<section><div class="grid3">
+  <div class="panel"><h3 style="color:var(--retail)">Tank</h3><p class="mute">Blood Death Knight, Vengeance Demon Hunter, Guardian Druid, Brewmaster Monk, Protection Paladin, Protection Warrior.</p></div>
+  <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Death Knight, Demon Hunter (incl. Devourer), Druid, Hunter, Mage, Monk, Paladin, Shaman, Warlock, Warrior. Single target + a separate AoE macro.</p></div>
+  <div class="panel"><h3 style="color:var(--heal)">Heal</h3><p class="mute">Mistweaver, Holy Paladin, Restoration Druid, Restoration Shaman: Heal single target, Heal AoE and a Damage macro for solo and Delves.</p></div>
+</div></section>
+<section><h2>Five versions, one key</h2><div class="panel"><table class="kv">
+  <tr><td><b class="gold">Mythic+</b></td><td class="mute">Cooldowns from the second step, made for keys.</td></tr>
+  <tr><td><b class="gold">Raid</b></td><td class="mute">Cooldowns early, keeps your target.</td></tr>
+  <tr><td><b class="gold">Delve</b></td><td class="mute">Cooldowns early and one defensive, for solo play.</td></tr>
+  <tr><td><b class="gold">Beginner</b></td><td class="mute">A calmer rotation to learn the class.</td></tr>
+  <tr><td><b class="gold">Leveling</b></td><td class="mute">Uses spells as they unlock while you level.</td></tr>
+</table></div></section>
+<section><div class="grid2">
+  <div class="panel"><h3>Talents included</h3><p class="mute">Press <b>Talents</b> next to a macro in <kbd>/ronin</kbd>: Mythic+, Delve, Raid and Leveling strings for your hero tree, ready to copy and import. <kbd>/ronin check</kbd> tells you whether your talents fit.</p></div>
+  <div class="panel"><h3>Keys</h3><table class="kv"><tr><td><kbd>Shift</kbd></td><td class="mute">heal (healers: heal the friend under your mouse, otherwise you)</td></tr><tr><td><kbd>Alt</kbd></td><td class="mute">crowd control</td></tr><tr><td>Interrupt</td><td class="mute">on its own key</td></tr></table></div>
+</div></section>
+<section><h2>Classes on Retail</h2>{tiles('retail')}</section>
+{GET}
+</main>'''
+    return page('retail.html', 'Retail GSE Macros (Midnight) · Tank, DPS, Heal · Ronin',
+                'Free Retail (Midnight) GSE macros by Ronin: every tank and healer, DPS for ten classes, Mythic+, Raid, Delve, Beginner and Leveling versions, talents included.',
+                body, 'Retail')
+
+
+def forever():
+    body = f'''<main class="wrap">
+<header class="phead"><span class="eyebrow" style="color:var(--gold)">WoW: Forever</span><h1>GSE macros for WoW: Forever</h1>
+<p class="lede">Every class from level 1 to 60. Ronin picks the level range for your level when you import, and marks the macro for your talent tree.</p></header>
+<section><div class="grid3">
+  <div class="panel"><h3 style="color:var(--retail)">Tank</h3><p class="mute">Protection Paladin, Protection Warrior, Bear Druid.</p></div>
+  <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Retribution Paladin, Arms and Fury Warrior, Cat and Balance Druid, Beast Mastery, Marksmanship and Survival Hunter, Elemental and Enhancement Shaman, Affliction, Demonology and Destruction Warlock, Arcane, Fire and Frost Mage, Shadow Priest, Assassination, Combat and Subtlety Rogue.</p></div>
+  <div class="panel"><h3 style="color:var(--heal)">Heal</h3><p class="mute">Holy Paladin, Restoration Druid, Restoration Shaman, Holy Priest: a Heal macro for one friend and the group, plus a Damage macro.</p></div>
+</div></section>
+<section><div class="grid2">
+  <div class="panel"><h3>Level ranges</h3><table class="kv"><tr><td><b class="gold">1-10</b></td><td class="mute">your first spells</td></tr><tr><td><b class="gold">10-40</b></td><td class="mute">the core rotation</td></tr><tr><td><b class="gold">40-60</b></td><td class="mute">everything, including your big talents</td></tr></table>
+  <p class="ver">Tanks and DPS get a single target and an AoE macro (Shadow Priest and Rogue: one macro). Every spell is a WoW: Forever spell, so it works in every client language.</p></div>
+  <div class="panel"><h3>Keys</h3><table class="kv"><tr><td><kbd>Shift</kbd></td><td class="mute">heal</td></tr><tr><td><kbd>Ctrl</kbd></td><td class="mute">interrupt / stun</td></tr><tr><td><kbd>Alt</kbd></td><td class="mute">class extra</td></tr><tr><td>Rogue</td><td class="mute"><kbd>Shift</kbd> opener from Stealth · <kbd>Ctrl</kbd> Kick · <kbd>Alt</kbd> Evasion</td></tr><tr><td>Hunter</td><td class="mute"><kbd>Shift</kbd> Mend Pet · <kbd>Ctrl</kbd> Concussive Shot · <kbd>Alt</kbd> Freezing Trap</td></tr></table></div>
+</div></section>
+<section><h2>Classes on WoW: Forever</h2>{tiles('forever')}</section>
+{GET}
+</main>'''
+    return page('forever.html', 'WoW: Forever GSE Macros · Level 1-60 · Ronin',
+                'Free WoW: Forever GSE macros by Ronin: every class from level 1 to 60, tank, DPS and heal, single target and AoE, level range picked for you.',
+                body, 'WoW: Forever')
+
+
+def classes():
+    body = f'''<main class="wrap"><header class="phead"><span class="eyebrow">Classes</span><h1>Every class, every role</h1>
+<p class="lede">Pick your class to see what Ronin has for it on Retail and WoW: Forever.</p></header>
+<section>{tiles()}</section>{GET}</main>'''
+    return page('classes.html', 'GSE Macros for Every Class · Ronin',
+                'Ronin GSE macros for every World of Warcraft class: Death Knight, Demon Hunter, Druid, Hunter, Mage, Monk, Paladin, Priest, Rogue, Shaman, Warlock, Warrior.',
+                body, 'Classes')
+
+
+FAQ = [
+    ('What is a GSE macro?', 'GSE is a World of Warcraft add-on that plays a sequence of spells on one key, one spell per press. Ronin gives you ready sequences for your class: press one key and the rotation follows the priority.'),
+    ('Does it work in Midnight?', 'Yes. The Retail pack is made for Midnight (12.x) and checked every week against the current class guides and Blizzard changes.'),
+    ('And WoW: Forever?', 'Yes. Tank, DPS and Heal for every class from level 1 to 60, in the same add-on.'),
+    ('Which talents should I use?', 'Press Talents next to your macro in /ronin and copy the string for your content (Mythic+, Delve, Raid or Leveling). /ronin check tells you if your talents fit the macro.'),
+    ('My macro does nothing. Why?', 'Type /ronin log after a fight: it shows what the game refused, for example "Not enough rage", "Out of range" or "You can\'t do that yet" (a talent or level is missing). /ronin check shows which spells you still miss.'),
+    ('Will Update overwrite my own changes?', 'No. Update replaces only Ronin macros that changed. Your keybinds stay, and macros you edited yourself are marked "Edited by you" and left alone.'),
+    ('Is Ronin free?', 'Always. On CurseForge and here on ron1n.cc. Support on Ko-fi or Patreon is welcome but never required.'),
+]
+
+
+def guide():
+    faq = ''.join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    body = f'''<main class="wrap">
+<header class="phead"><span class="eyebrow">Guide</span><h1>Start in two minutes</h1><p class="lede">Everything you need: install, first import, commands and answers.</p></header>
+<section><ol class="steps">
+  <li><b>Install GSE, then Ronin</b><span>With the CurseForge app, or download the zip.</span></li>
+  <li><b>Type <kbd>/ronin</kbd></b><span>Choose Retail or WoW: Forever, then Tank, DPS or Heal, and import.</span></li>
+  <li><b>Look for "For you"</b><span>The gold mark shows the macro for your spec and hero tree.</span></li>
+  <li><b>Import the talents</b><span>Press Talents, copy the string, import it in your talent window.</span></li>
+  <li><b>Bind it in GSE</b><span>Put the macro on your bar and play.</span></li>
+  <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
+</ol></section>
+<section><h2>Commands</h2><div class="panel"><table class="kv">
+  <tr><td><code>/ronin</code></td><td class="mute">Opens the installer: import, Update, Talents.</td></tr>
+  <tr><td><code>/ronin check</code></td><td class="mute">Your spells and talents against your Ronin macro. Works in every game language.</td></tr>
+  <tr><td><code>/ronin talents</code></td><td class="mute">The talent strings for your macro, your hero tree first.</td></tr>
+  <tr><td><code>/ronin log</code></td><td class="mute">What the game refused while your macro ran. <code>/ronin log off</code> turns it off, <code>/ronin log reset</code> clears it.</td></tr>
+  <tr><td><code>/ronin report</code></td><td class="mute">One box with version, spec, talents, status and log, ready for a comment.</td></tr>
+  <tr><td><code>/ronin update</code></td><td class="mute">Updates every Ronin macro that has a new version.</td></tr>
+  <tr><td><code>/ronin help</code></td><td class="mute">All commands in game.</td></tr>
+</table></div></section>
+<section><h2>Beta and release</h2><div class="grid2">
+  <div class="panel"><h3 class="gold">Release, every Thursday</h3><p class="mute">The fully tested version for everyone, checked against the week's class changes.</p></div>
+  <div class="panel"><h3 class="teal">Beta, during the week</h3><p class="mute">New features and fixes arrive first as a Beta. Want them early? Set Ronin to Beta in the CurseForge app.</p></div>
+</div></section>
+<section><h2>Questions</h2>{faq}</section>
+<section><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and leave it in a comment on CurseForge. I read every one.</p>
+<div class="cta"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a></div>
+<h3 style="margin-top:18px">Share Ronin</h3>
+<div class="copybox" id="share-text"><button type="button" data-copy="share-text">Copy</button>Ronin - GSE SUITE: free Tank, DPS and Heal macros for GSE, for Retail and WoW: Forever. One add-on, easy installer (/ronin), tested every week.
+Download: https://ron1n.cc · CurseForge: {CF}</div></div></section>
+</main>'''
+    return page('guide.html', 'Guide & FAQ · How to use Ronin GSE Macros',
+                'How to install and use Ronin GSE macros: first import, talents, /ronin check, /ronin log, /ronin report and answers to common questions.',
+                body, 'Guide', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+
+
+def about():
+    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Ron1n",
+          "url": "https://ron1n.cc/about.html", "image": "https://ron1n.cc/assets/ron1n.webp", "description": "Creator of Ronin - GSE SUITE, free World of Warcraft GSE macros.",
+          "sameAs": [CF, KOFI, PATREON]}}
+    body = f'''<main class="wrap">
+<section style="padding-top:44px"><div class="about-grid">
+  <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640">
+  <div><span class="eyebrow">About me</span><h1>Hi, I'm <span class="gold glow">Ron1n</span>.</h1>
+  <p class="lede">A father, a working man and a World of Warcraft player. Ronin is my project: free GSE macros, made with care, for everyone who loves Azeroth.</p></div>
+</div></section>
+<section><div class="grid2">
+  <div class="panel"><h2>Why I made Ronin</h2>
+  <p>I know what it is like to have little time to play. After work and family, the hours in Azeroth are precious, and I wanted them to be fun, not a fight with a spreadsheet.</p>
+  <p>So I built Ronin: a way for every player, casual or hardcore, to learn the rotation of their class and enjoy the game. It is also for players for whom many keys are hard, because of time, age or a disability. One key should be enough to play well.</p>
+  <p class="quote">Ronin takes care of the rotation. Mechanics and positioning stay yours, and that is where you grow.</p></div>
+  <div class="panel"><h2>How Ronin is made</h2>
+  <p>Every sequence is written from scratch for Ronin and built on the talent build it is meant for. Before each release every macro runs in a simulation, every version on its own, and the numbers are public on the <a href="/tested.html">Tested</a> page.</p>
+  <p>Every Thursday I check the latest class changes from Blizzard and Wowhead, for Retail and WoW: Forever, and update what changed. Your feedback from the CurseForge comments and the Ronin log goes straight into the next update.</p>
+  <p>Ronin is and will stay free.</p></div>
+</div></section>
+<section><div class="grid3">
+  <div class="panel feat"><h3><span class="gold">●</span>For everyone</h3><p>From your first level to Mythic+ keys, Retail and WoW: Forever.</p></div>
+  <div class="panel feat"><h3><span class="teal">●</span>Honest</h3><p>Tested numbers are public, weak spots are named and fixed.</p></div>
+  <div class="panel feat"><h3><span class="green">●</span>Free</h3><p>No paywall, no locked macros. Support is a thank-you, never a must.</p></div>
+</div></section>
+<section><div class="panel center"><span class="eyebrow">Support</span><h2>Help Ronin grow</h2>
+<p class="lede">If Ronin saves you time, you can support the weekly updates. Every coffee keeps the macros up to date for everyone.</p>
+<div class="cta"><a class="btn primary" href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a class="btn" href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
+<p class="ver">Thank you for playing with Ronin. See you in Azeroth!</p></div></section>
+</main>'''
+    return page('about.html', 'About Ron1n · The creator of Ronin GSE Macros',
+                'Meet Ron1n, the father and working man behind Ronin - GSE SUITE: free, tested World of Warcraft GSE macros for every player.',
+                body, 'About', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+
+
+def class_page(c):
+    slug, name, colour, tag, ret, fov = c
+    worlds = ' + '.join(w for w, x in (('Retail', ret), ('WoW: Forever', fov)) if x)
+    cards = ''
+    if ret:
+        cards += f'<div class="panel"><h3 style="color:var(--retail)">Retail (Midnight)</h3>{roles_list(ret)}<p class="ver">Mythic+, Raid, Delve, Beginner and Leveling versions, talents included. DPS: single target + AoE.</p></div>'
+    if fov:
+        note = 'Level ranges 1-10, 10-40 and 40-60, picked for your level.'
+        if slug == 'rogue': note += ' One macro per talent tree (rogues have no AoE spell). Shift opener from Stealth, Ctrl Kick, Alt Evasion.'
+        elif slug == 'priest': note += ' Shadow: one macro. Holy: Heal + Damage.'
+        elif slug == 'hunter': note += ' Each talent tree: single target + AoE. Shift Mend Pet, Ctrl Concussive Shot, Alt Freezing Trap.'
+        else: note += ' Single target + AoE (healers: Heal + Damage).'
+        cards += f'<div class="panel"><h3 style="color:var(--forever)">WoW: Forever</h3>{roles_list(fov)}<p class="ver">{note}</p></div>'
+    keys = ''
+    if ret: keys += '<tr><td><b>Retail</b></td><td class="mute"><kbd>Shift</kbd> heal · <kbd>Alt</kbd> crowd control · interrupt on its own key</td></tr>'
+    if fov: keys += '<tr><td><b>Forever</b></td><td class="mute"><kbd>Shift</kbd> heal · <kbd>Ctrl</kbd> interrupt · <kbd>Alt</kbd> class extra</td></tr>'
+    body = f'''<main class="wrap">
+<div class="crumb"><a href="/">Ronin</a> › <a href="/classes.html">Classes</a> › {name}</div>
+<header class="chero">{emblem(slug, colour, 104)}<div><h1 style="margin:0">{name}</h1><p>{tag}</p></div></header>
+<section><div class="grid2">{cards}</div></section>
+<section><div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table></div></section>
+{GET}
+</main>'''
+    return page(f'class/{slug}.html', f'{name} GSE Macros · {worlds} · Ronin',
+                f'Free {name} GSE macros by Ronin for {worlds}. {tag}', body, 'Classes')
+
+
 VORDER = ['Mythic', 'Raid', 'Delve', 'Beginner', 'Leveling', 'Level 1-10', 'Level 10-40', 'Level 40-60']
-TESTED_CSS = """<style>
-.tstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.tstat div{background:var(--panel,rgba(255,255,255,.04));border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;padding:14px}
-.tstat b{display:block;font:700 26px 'Chakra Petch',sans-serif}
-.tstat span{font-size:13px;opacity:.75}
-details.tcls{border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;margin:10px 0;padding:0 14px}
-details.tcls summary{cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:10px;font-weight:600}
-details.tcls summary small{margin-left:auto;opacity:.75;font-weight:500}
-.tscroll{overflow-x:auto;margin-bottom:12px}
-table.tt{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
-table.tt th,table.tt td{padding:6px 8px;border-top:1px solid var(--line,rgba(255,255,255,.1));text-align:left;white-space:nowrap}
-table.tt td.n{font-variant-numeric:tabular-nums}
-.g{color:#3fb27f}.y{color:#d9a23a}.r{color:#e0605a}
-.tnote{font-size:13px;opacity:.8}
-</style>"""
+
 
 def _pc(x):
     a, b = x
     c = 'g' if min(a, b) >= 90 else ('y' if min(a, b) >= 80 else 'r')
     return f'<td class="n {c}">{a}% · {b}%</td>'
 
-def tested_page(t, style, theme_js):
+
+def tested(t):
     rows = t['rows']
     nver = sum(len(r['v']) for r in rows)
     ok = sum(1 for r in rows for x in r['v'].values() if min(x) >= 90)
@@ -232,96 +531,55 @@ def tested_page(t, style, theme_js):
     blocks = ''
     for slug, name, colour, *_ in CLASSES:
         rs = sorted([r for r in rows if r['c'] == name], key=lambda r: (r['w'] != 'Retail', ['Tank', 'DPS', 'Heal'].index(r['r']), r['n']))
-        if not rs:
-            continue
+        if not rs: continue
         body = ''
         for w in ('Retail', 'Forever'):
             ws = [r for r in rs if r['w'] == w]
-            if not ws:
-                continue
+            if not ws: continue
             vs = [v for v in VORDER if any(v in r['v'] for r in ws)]
             head = ''.join(f'<th>{v}</th>' for v in vs)
-            tr = ''
-            for r in ws:
-                nm = r['n'].replace('Ronin', '', 1).strip('_')
-                cells = ''.join(_pc(r['v'][v]) if v in r['v'] else '<td>-</td>' for v in vs)
-                tr += f'<tr><td>{nm}</td><td>{r["r"]}</td>{cells}</tr>'
+            tr = ''.join(f'<tr><td>{r["n"].replace("Ronin", "", 1).strip("_")}</td><td>{r["r"]}</td>' +
+                         ''.join(_pc(r['v'][v]) if v in r['v'] else '<td>-</td>' for v in vs) + '</tr>' for r in ws)
             body += (f'<h4>{"Retail (Midnight)" if w == "Retail" else "WoW: Forever"}</h4><div class="tscroll"><table class="tt">'
                      f'<tr><th>Sequence</th><th>Role</th>{head}</tr>{tr}</table></div>')
         cok = sum(1 for r in rs for x in r['v'].values() if min(x) >= 90)
         cn = sum(len(r['v']) for r in rs)
-        blocks += (f'<details class="tcls"><summary>{emblem(slug, colour, 30)}{name}<small>{len(rs)} sequences · {cok}/{cn} versions at 90%+</small></summary>{body}</details>')
+        blocks += f'<details class="tcls"><summary>{emblem(slug, colour, 30)}{name}<small>{len(rs)} sequences · {cok}/{cn} at 90%+</small></summary>{body}</details>'
     trow = ''
     for k in sorted(tk):
         n, v = k.split('|')
         trow += f'<tr><td>{n.replace("Ronin", "", 1).strip("_")}</td><td>{v}</td><td class="n">{tk[k][0]}%</td><td class="n">{tk[k][1]}%</td></tr>'
-    desc = f'Every Ronin GSE macro tested: {len(rows)} sequences, {nver} versions, GCD use per version. Version {t["addon"]}.'
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tested: every Ronin macro · Ronin</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="https://ron1n.cc/tested.html">
-<link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta property="og:title" content="Tested: every Ronin macro"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
-<meta property="og:url" content="https://ron1n.cc/tested.html"><meta property="og:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#0e0c18">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-{style}
-{TESTED_CSS}
-</head>
-<body>
-<nav><div class="wrap">
-  <a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="34" height="34">RONIN<small>GSE SUITE</small></a>
-  <div class="links"><a href="/#what">What you get</a><a href="/#specs">Classes</a><a href="/#keys">Keys</a><a href="/#start">Start</a></div>
-  <button class="theme" id="theme" type="button" aria-label="Switch light / dark">◐</button><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
-</div></nav>
-<main class="wrap" id="top">
-  <div class="crumb"><a href="/">Ronin</a> › Tested</div>
-  <h1>Tested: every macro</h1>
-  <p>Before every release each Ronin sequence is run in a simulation, every version on its own. The number is how much of
-  the global cooldown the macro keeps busy when you press the key 8 times per second and 4 times per second.
-  90% or more is our bar. Version {t["addon"]} (Retail pack {t["ret"]}, Forever pack {t["fore"]}), tested {t["date"]}.</p>
-  <div class="tstat"><div><b>{len(rows)}</b><span>sequences</span></div><div><b>{nver}</b><span>versions tested</span></div>
-  <div><b>{ok}</b><span>versions at 90%+</span></div><div><b>{avg}%</b><span>average GCD use</span></div>
-  <div><b>{t["strings"]}</b><span>talent strings checked</span></div></div>
-  <section><h2>By class</h2><p class="tnote">Green 90%+ · yellow 80-89% · red below 80%. First number: 8 presses per second, second: 4.
-  Low levels in WoW: Forever have few spells, so a few 1-10 versions sit lower.</p>{blocks}</section>
-  <section><h2>Tanks, tested with cooldowns</h2><p class="tnote">The tank test also tracks cooldowns, charges and resources.
-  "Dead presses" are presses where nothing could be cast. Average of 4 to 7 presses per second.</p>
-  <details class="tcls"><summary>All tank versions<small>average GCD use {tavg}%</small></summary><div class="tscroll"><table class="tt">
-  <tr><th>Sequence</th><th>Version</th><th>GCD use</th><th>Dead presses</th></tr>{trow}</table></div></details></section>
-  <section class="join"><div class="panel">
-    <h2>Get Ronin</h2>
-    <p class="ver">Install GSE and Ronin, type <kbd>/ronin</kbd>. In game, <kbd>/ronin check</kbd> tells you if your talents fit your macro.</p>
-    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>⬇ Download Ronin</a>
-    <a class="btn" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a></div>
-  </div></section>
-</main>
-<footer><div class="wrap">Ronin - GSE SUITE · <a href="/">ron1n.cc</a> · Made by Ron1n</div></footer>
-{drawer('/')}
-{theme_js}
-{MENU_JS}
-</body></html>
-'''
+    body = f'''<main class="wrap">
+<header class="phead"><span class="eyebrow">Tested</span><h1>Every macro, tested</h1>
+<p class="lede">Before every release each Ronin sequence runs in a simulation, every version on its own. The number is how much of the global cooldown the macro keeps busy at 8 and at 4 presses per second. 90% or more is our bar.</p>
+<p class="ver">Version {t["addon"]} (Retail pack {t["ret"]}, Forever pack {t["fore"]}), tested {t["date"]}.</p></header>
+<div class="tstat"><div><b>{len(rows)}</b><span>sequences</span></div><div><b>{nver}</b><span>versions tested</span></div>
+<div><b>{ok}</b><span>versions at 90%+</span></div><div><b>{avg}%</b><span>average GCD use</span></div><div><b>{t["strings"]}</b><span>talent strings checked</span></div></div>
+<section><h2>By class</h2><p class="ver">Green 90%+ · gold 80-89% · red below 80%. First number: 8 presses per second, second: 4. Low levels in WoW: Forever have few spells, so a few 1-10 versions sit lower.</p>{blocks}</section>
+<section><h2>Tanks, tested with cooldowns</h2><p class="ver">The tank test also tracks cooldowns, charges and resources. "Dead presses" are presses where nothing could be cast. Average of 4 to 7 presses per second.</p>
+<details class="tcls"><summary>All tank versions<small>average GCD use {tavg}%</small></summary><div class="tscroll"><table class="tt">
+<tr><th>Sequence</th><th>Version</th><th>GCD use</th><th>Dead presses</th></tr>{trow}</table></div></details></section>
+{GET}
+</main>'''
+    return page('tested.html', 'Tested: every Ronin macro · Ronin',
+                f'Every Ronin GSE macro tested: {len(rows)} sequences, {nver} versions, GCD use per version. Version {t["addon"]}.', body, 'Tested')
+
 
 def main():
-    s = patch_index()
-    style = re.search(r'<style>.*?</style>', s, re.S).group(0)
-    m = re.search(r'<script>\s*\(function\(\)\{\s*var root=document.documentElement, btn=document.getElementById\(\'theme\'\);.*?</script>', s, re.S)
-    theme_js = re.sub(r"\s*document\.querySelectorAll\('\[data-copy\]'\).*?\}\);\n  \}\);", '', m.group(0), flags=re.S)
+    out = {'index.html': home(), 'retail.html': retail(), 'forever.html': forever(), 'classes.html': classes(),
+           'guide.html': guide(), 'about.html': about()}
+    if T_DATA: out['tested.html'] = tested(T_DATA)
+    for c in CLASSES: out[f'class/{c[0]}.html'] = class_page(c)
     os.makedirs(os.path.join(PUB, 'class'), exist_ok=True)
-    for c in CLASSES:
-        open(os.path.join(PUB, 'class', c[0] + '.html'), 'w', encoding='utf-8').write(class_page(c, style, theme_js))
-    urls = ['https://ron1n.cc/'] + [f'https://ron1n.cc/class/{c[0]}.html' for c in CLASSES]
-    tj = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tested.json')
-    if os.path.exists(tj):
-        open(os.path.join(PUB, 'tested.html'), 'w', encoding='utf-8').write(tested_page(json.load(open(tj)), style, theme_js))
-        urls.append('https://ron1n.cc/tested.html')
+    for p, s in out.items():
+        open(os.path.join(PUB, p), 'w', encoding='utf-8').write(s)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for u in urls:
-        pr = '1.0' if u.endswith('/') else '0.8'
-        sm += f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{pr}</priority></url>\n'
+    for p in out:
+        u = 'https://ron1n.cc/' + ('' if p == 'index.html' else p)
+        sm += f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{"1.0" if p == "index.html" else "0.8"}</priority></url>\n'
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
-    print('index patched,', len(CLASSES), 'class pages')
+    print('site built:', len(out), 'pages, version', VERSION)
+
 
 if __name__ == '__main__':
     main()

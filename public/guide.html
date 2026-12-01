@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guide & FAQ · How to use Ronin GSE Macros</title>
+<meta name="description" content="How to install and use Ronin GSE macros: first import, talents, /ronin check, /ronin log, /ronin report and answers to common questions.">
+<link rel="canonical" href="https://ron1n.cc/guide.html"><meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Guide &amp; FAQ · How to use Ronin GSE Macros"><meta property="og:description" content="How to install and use Ronin GSE macros: first import, talents, /ronin check, /ronin log, /ronin report and answers to common questions."><meta property="og:type" content="website">
+<meta property="og:url" content="https://ron1n.cc/guide.html"><meta property="og:site_name" content="Ronin - GSE SUITE"><meta property="og:image" content="https://ron1n.cc/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#0b0916">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a GSE macro?", "acceptedAnswer": {"@type": "Answer", "text": "GSE is a World of Warcraft add-on that plays a sequence of spells on one key, one spell per press. Ronin gives you ready sequences for your class: press one key and the rotation follows the priority."}}, {"@type": "Question", "name": "Does it work in Midnight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Retail pack is made for Midnight (12.x) and checked every week against the current class guides and Blizzard changes."}}, {"@type": "Question", "name": "And WoW: Forever?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tank, DPS and Heal for every class from level 1 to 60, in the same add-on."}}, {"@type": "Question", "name": "Which talents should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Press Talents next to your macro in /ronin and copy the string for your content (Mythic+, Delve, Raid or Leveling). /ronin check tells you if your talents fit the macro."}}, {"@type": "Question", "name": "My macro does nothing. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Type /ronin log after a fight: it shows what the game refused, for example \"Not enough rage\", \"Out of range\" or \"You can't do that yet\" (a talent or level is missing). /ronin check shows which spells you still miss."}}, {"@type": "Question", "name": "Will Update overwrite my own changes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Update replaces only Ronin macros that changed. Your keybinds stay, and macros you edited yourself are marked \"Edited by you\" and left alone."}}, {"@type": "Question", "name": "Is Ronin free?", "acceptedAnswer": {"@type": "Answer", "text": "Always. On CurseForge and here on ron1n.cc. Support on Ko-fi or Patreon is welcome but never required."}}]}</script>
+<style>
+@font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Medium.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{--bg:#0b0916;--panel:#161226;--panel2:#1d1832;--line:rgba(190,170,255,.16);--line2:rgba(190,170,255,.28);
+ --fg:#ece9f6;--mute:#a9a4c2;--gold:#f0bb5c;--teal:#00e5cc;--green:#62dc8c;--violet:#9a7cf6;--red:#ff7a6b;--retail:#62dc8c;--forever:#f0bb5c;--heal:#f06cc6}
+*{box-sizing:border-box}
+img{height:auto;max-width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 Poppins,system-ui,sans-serif;
+ background-image:radial-gradient(900px 520px at 12% -8%,rgba(154,124,246,.16),transparent 70%),radial-gradient(800px 520px at 100% 0%,rgba(240,187,92,.10),transparent 70%),radial-gradient(900px 600px at 90% 100%,rgba(0,229,204,.07),transparent 70%);background-attachment:fixed}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.6vw,3.5rem)}h2{font-size:clamp(1.45rem,3.2vw,2rem)}h3{font-size:1.1rem}
+p{margin:.4em 0 .9em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.gold{color:var(--gold)}.teal{color:var(--teal)}.mute{color:var(--mute)}.green{color:var(--green)}
+.glow{text-shadow:0 0 22px rgba(240,187,92,.35)}
+nav.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(11,9,22,.78);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--fg);letter-spacing:.08em}
+.logo:hover{text-decoration:none}.logo small{font-weight:500;font-size:.66rem;color:var(--mute);letter-spacing:.16em}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--mute);font-weight:500;font-size:.93rem;padding:8px 12px;border-radius:10px}
+.links a:hover,.links a.on{color:var(--fg);background:var(--panel2);text-decoration:none}
+.dl{padding:9px 16px!important;background:var(--gold);color:#0b0916!important;font-weight:700!important;border-radius:11px!important;box-shadow:0 0 22px rgba(240,187,92,.25)}
+.dl:hover{background:#ffd27e!important}
+.menu-btn{display:none;margin-left:auto;border:1px solid var(--line2);background:var(--panel);color:var(--fg);border-radius:10px;width:42px;height:42px;font-size:1.2rem;cursor:pointer}
+@media (max-width:900px){.links{display:none}.menu-btn{display:block}}
+.drawer-bg{position:fixed;inset:0;background:rgba(5,4,12,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(320px,86vw);background:var(--bg);border-left:1px solid var(--line);z-index:21;transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:16px 18px 40px}
+.menu-open .drawer{transform:none}.menu-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.drawer a.it{display:block;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--fg);font-weight:500}
+.drawer a.it:hover{color:var(--gold);text-decoration:none}
+section{padding:34px 0}
+.eyebrow{display:inline-block;font-weight:600;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.lede{font-size:1.12rem;color:var(--mute);max-width:38em}
+.panel{background:linear-gradient(180deg,rgba(29,24,50,.85),rgba(22,18,38,.85));border:1px solid var(--line);border-radius:20px;padding:24px}
+.grid2,.grid3,.grid4{display:grid;gap:16px}
+.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media (max-width:640px){.grid2,.grid4{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font-weight:600;font-size:1rem;cursor:pointer}
+.btn:hover{text-decoration:none;border-color:var(--teal);transform:translateY(-1px)}
+.btn.primary{background:var(--gold);border-color:transparent;color:#0b0916;font-weight:700;box-shadow:0 0 30px rgba(240,187,92,.28)}
+.btn.primary:hover{background:#ffd27e}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.ver{color:var(--mute);font-size:.88rem}
+.hero{padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.hero-art img{width:100%;max-width:340px;display:block;margin:auto;filter:drop-shadow(0 0 50px rgba(154,124,246,.35))}
+@media (max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art img{max-width:180px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1.2}
+.stat span{color:var(--mute);font-size:.86rem}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.cat{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--fg);transition:transform .15s,border-color .15s}
+.cat:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--line2)}
+.cat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;margin-bottom:6px}
+.cat h3{margin:0}.cat p{margin:0;color:var(--mute);font-size:.93rem}
+.cat .go{margin-top:auto;padding-top:10px;color:var(--teal);font-weight:600;font-size:.9rem}
+.feat h3{display:flex;align-items:center;gap:10px}.feat p{color:var(--mute);margin:0}
+.roles{margin:0;padding:0;list-style:none}
+.roles li{padding:11px 0;border-top:1px solid var(--line)}.roles li:first-child{border-top:0}
+.roles b{display:inline-block;min-width:62px;font-size:.8rem;letter-spacing:.12em}
+.roles .t{color:var(--retail)}.roles .d{color:var(--violet)}.roles .h{color:var(--heal)}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ctile{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-weight:600;font-size:.95rem}
+.ctile:hover{text-decoration:none;border-color:var(--gold)}
+.ctile small{display:block;font-weight:500;font-size:.72rem;color:var(--mute);letter-spacing:.06em}
+kbd{font:600 .82rem Poppins,sans-serif;background:#120f22;border:1px solid var(--line2);border-bottom-width:2px;border-radius:7px;padding:2px 8px;color:var(--fg)}
+code{font:500 .92em ui-monospace,Menlo,Consolas,monospace;color:var(--teal)}
+table.kv{width:100%;border-collapse:collapse}
+table.kv td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:top}table.kv tr:first-child td{border-top:0}
+table.kv td:first-child{white-space:nowrap;width:1%;padding-right:18px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0b0916;font-weight:700;margin-bottom:10px}
+.steps b{display:block}.steps span{color:var(--mute);font-size:.92rem}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 20px}
+details.faq summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none}
+details.faq summary::after{content:"+";float:right;color:var(--gold);font-weight:700}
+details.faq[open] summary::after{content:"–"}
+details.faq p{color:var(--mute);margin-top:0}
+.new{border:1px solid rgba(240,187,92,.35);background:linear-gradient(135deg,rgba(240,187,92,.10),rgba(154,124,246,.08))}
+.new ul{margin:.4em 0 0;padding-left:1.1em}.new li{margin:.35em 0}
+.about-grid{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:center}
+.portrait{width:100%;max-width:280px;border-radius:24px;border:1px solid var(--line2);box-shadow:0 0 0 6px rgba(154,124,246,.08),0 0 50px rgba(240,187,92,.18)}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}.portrait{max-width:220px}}
+.quote{font-size:1.2rem;line-height:1.55;border-left:3px solid var(--gold);padding-left:18px;margin:18px 0;color:var(--fg)}
+.copybox{background:#120f22;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:.93rem;margin:10px 0}
+.copybox button{float:right;margin:0 0 6px 10px;border:1px solid var(--line2);background:var(--panel2);color:var(--fg);border-radius:9px;padding:6px 12px;font:600 .85rem Poppins;cursor:pointer}
+.crumb{font-size:.86rem;margin-top:22px;color:var(--mute)}.crumb a{color:var(--mute)}
+.phead{padding:40px 0 6px}
+.chero{display:flex;align-items:center;gap:22px;padding:30px 0 6px}
+.chero p{margin:.2em 0 0;color:var(--mute);font-size:1.08rem}
+@media (max-width:560px){.chero{flex-direction:column;align-items:flex-start;gap:12px}}
+.center{text-align:center}.center .cta{justify-content:center}.center .lede{margin:0 auto}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:34px 0 46px;color:var(--mute);font-size:.88rem}
+footer .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{color:var(--fg);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+footer a{color:var(--mute);display:block;padding:3px 0}footer a:hover{color:var(--fg)}
+@media (max-width:760px){footer .foot{grid-template-columns:1fr}}
+.tstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.tstat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tstat b{display:block;font-size:1.6rem;color:var(--gold)}.tstat span{font-size:.82rem;color:var(--mute)}
+details.tcls{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
+details.tcls summary{cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:10px;font-weight:600}
+details.tcls summary small{margin-left:auto;color:var(--mute);font-weight:500}
+.tscroll{overflow-x:auto;margin-bottom:12px}
+table.tt{border-collapse:collapse;width:100%;font-size:.8rem;min-width:560px}
+table.tt th,table.tt td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
+table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric:tabular-nums}
+.g{color:var(--green)}.y{color:var(--gold)}.r{color:var(--red)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="34" height="34">RONIN<small>GSE SUITE</small></a>
+  <div class="links"><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/guide.html" class="on">Guide</a><a href="/tested.html">Tested</a><a href="/about.html">About</a><a class="dl" href="/downloads/Ronin.zip" download>Download</a></div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+</div></nav>
+<main class="wrap">
+<header class="phead"><span class="eyebrow">Guide</span><h1>Start in two minutes</h1><p class="lede">Everything you need: install, first import, commands and answers.</p></header>
+<section><ol class="steps">
+  <li><b>Install GSE, then Ronin</b><span>With the CurseForge app, or download the zip.</span></li>
+  <li><b>Type <kbd>/ronin</kbd></b><span>Choose Retail or WoW: Forever, then Tank, DPS or Heal, and import.</span></li>
+  <li><b>Look for "For you"</b><span>The gold mark shows the macro for your spec and hero tree.</span></li>
+  <li><b>Import the talents</b><span>Press Talents, copy the string, import it in your talent window.</span></li>
+  <li><b>Bind it in GSE</b><span>Put the macro on your bar and play.</span></li>
+  <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
+</ol></section>
+<section><h2>Commands</h2><div class="panel"><table class="kv">
+  <tr><td><code>/ronin</code></td><td class="mute">Opens the installer: import, Update, Talents.</td></tr>
+  <tr><td><code>/ronin check</code></td><td class="mute">Your spells and talents against your Ronin macro. Works in every game language.</td></tr>
+  <tr><td><code>/ronin talents</code></td><td class="mute">The talent strings for your macro, your hero tree first.</td></tr>
+  <tr><td><code>/ronin log</code></td><td class="mute">What the game refused while your macro ran. <code>/ronin log off</code> turns it off, <code>/ronin log reset</code> clears it.</td></tr>
+  <tr><td><code>/ronin report</code></td><td class="mute">One box with version, spec, talents, status and log, ready for a comment.</td></tr>
+  <tr><td><code>/ronin update</code></td><td class="mute">Updates every Ronin macro that has a new version.</td></tr>
+  <tr><td><code>/ronin help</code></td><td class="mute">All commands in game.</td></tr>
+</table></div></section>
+<section><h2>Beta and release</h2><div class="grid2">
+  <div class="panel"><h3 class="gold">Release, every Thursday</h3><p class="mute">The fully tested version for everyone, checked against the week's class changes.</p></div>
+  <div class="panel"><h3 class="teal">Beta, during the week</h3><p class="mute">New features and fixes arrive first as a Beta. Want them early? Set Ronin to Beta in the CurseForge app.</p></div>
+</div></section>
+<section><h2>Questions</h2><details class="faq"><summary>What is a GSE macro?</summary><p>GSE is a World of Warcraft add-on that plays a sequence of spells on one key, one spell per press. Ronin gives you ready sequences for your class: press one key and the rotation follows the priority.</p></details><details class="faq"><summary>Does it work in Midnight?</summary><p>Yes. The Retail pack is made for Midnight (12.x) and checked every week against the current class guides and Blizzard changes.</p></details><details class="faq"><summary>And WoW: Forever?</summary><p>Yes. Tank, DPS and Heal for every class from level 1 to 60, in the same add-on.</p></details><details class="faq"><summary>Which talents should I use?</summary><p>Press Talents next to your macro in /ronin and copy the string for your content (Mythic+, Delve, Raid or Leveling). /ronin check tells you if your talents fit the macro.</p></details><details class="faq"><summary>My macro does nothing. Why?</summary><p>Type /ronin log after a fight: it shows what the game refused, for example "Not enough rage", "Out of range" or "You can't do that yet" (a talent or level is missing). /ronin check shows which spells you still miss.</p></details><details class="faq"><summary>Will Update overwrite my own changes?</summary><p>No. Update replaces only Ronin macros that changed. Your keybinds stay, and macros you edited yourself are marked "Edited by you" and left alone.</p></details><details class="faq"><summary>Is Ronin free?</summary><p>Always. On CurseForge and here on ron1n.cc. Support on Ko-fi or Patreon is welcome but never required.</p></details></section>
+<section><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and leave it in a comment on CurseForge. I read every one.</p>
+<div class="cta"><a class="btn primary" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">Comment on CurseForge</a></div>
+<h3 style="margin-top:18px">Share Ronin</h3>
+<div class="copybox" id="share-text"><button type="button" data-copy="share-text">Copy</button>Ronin - GSE SUITE: free Tank, DPS and Heal macros for GSE, for Retail and WoW: Forever. One add-on, easy installer (/ronin), tested every week.
+Download: https://ron1n.cc · CurseForge: https://www.curseforge.com/wow/addons/ronin</div></div></section>
+</main>
+<footer><div class="wrap foot">
+  <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
+    <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
+    <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
+  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Links</h4><a href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a><a href="https://ko-fi.com/ron1n90c" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.patreon.com/RON1N90C" target="_blank" rel="noopener">Patreon</a><a href="/downloads/Ronin.zip" download>Download V4.4.2</a></div>
+</div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Poppins font: SIL Open Font License.</div></footer>
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div><a class="it" href="/">Home</a><a class="it" href="/retail.html">Retail</a><a class="it" href="/forever.html">WoW: Forever</a><a class="it" href="/classes.html">Classes</a><a class="it" href="/guide.html">Guide</a><a class="it" href="/tested.html">Tested</a><a class="it" href="/about.html">About</a><a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V4.4.2</a></aside>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
+function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');d.setAttribute('aria-hidden',o?'false':'true');}
+b.addEventListener('click',function(){set(true);c.focus();});c.addEventListener('click',function(){set(false);b.focus();});bg.addEventListener('click',function(){set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener('click',function(){
+ var box=document.getElementById(x.getAttribute('data-copy'));var t=box.textContent.replace(x.textContent,'').trim();
+ var done=function(){x.textContent='Copied';setTimeout(function(){x.textContent='Copy';},1500);};
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+});});})();
+</script>
+</body></html>
