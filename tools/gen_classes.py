@@ -23,6 +23,11 @@ N_VER = sum(len(r['v']) for r in T_DATA['rows']) if T_DATA else 717
 CF = 'https://www.curseforge.com/wow/addons/ronin'
 KOFI = 'https://ko-fi.com/ron1n90c'
 PATREON = 'https://www.patreon.com/RON1N90C'
+GSEU = 'https://gseunited.com/u/ron1n'
+BADGE = ('<a class="badge" href="' + GSEU + '" target="_blank" rel="noopener" title="Ron1n on GSE United">'
+         '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6z" fill="rgba(240,187,92,.18)" stroke="#f0bb5c" stroke-width="1.6"/>'
+         '<path d="M8 12.2l2.7 2.7L16.2 9.4" fill="none" stroke="#f0bb5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+         '<span>GSE United <b>Creator Team</b></span></a>')
 
 T, D, H = 'TANK', 'DPS', 'HEAL'
 # slug, name, colour, tagline, retail [(role, text)], forever [(role, text)]
@@ -176,6 +181,8 @@ details.faq p{color:var(--mute);margin-top:0}
 @media (max-width:760px){.about-grid{grid-template-columns:1fr}.portrait{max-width:220px}}
 .quote{font-size:1.2rem;line-height:1.55;border-left:3px solid var(--gold);padding-left:18px;margin:18px 0;color:var(--fg)}
 .ai{border-color:rgba(69,177,255,.35);background:linear-gradient(135deg,rgba(69,177,255,.08),rgba(240,187,92,.06))}
+.badge{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:8px 14px 8px 11px;border-radius:12px;border:1px solid rgba(240,187,92,.45);background:linear-gradient(135deg,rgba(240,187,92,.12),rgba(69,177,255,.06));color:var(--fg);font-size:.86rem;font-weight:500;box-shadow:0 0 22px rgba(240,187,92,.14)}
+.badge:hover{text-decoration:none;border-color:var(--gold)}.badge b{color:var(--gold);font-weight:700}
 .copybox{background:#0a1226;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:.93rem;margin:10px 0}
 .copybox button{float:right;margin:0 0 6px 10px;border:1px solid var(--line2);background:var(--panel2);color:var(--fg);border-radius:9px;padding:6px 12px;font:600 .85rem Poppins;cursor:pointer}
 .crumb{font-size:.86rem;margin-top:22px;color:var(--mute)}.crumb a{color:var(--mute)}
@@ -245,7 +252,7 @@ def page(path, title, desc, body, active='', extra_head=''):
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
   <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
-  <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
+  <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div>{drawer}<a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V{VERSION}</a></aside>
@@ -298,6 +305,7 @@ def home():
     <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. Made by Ronin, tested every week, always free.</p>
     <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
     <p class="ver">Add-on V{VERSION} · Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b></p>
+    {BADGE}
   </div>
   <div class="hero-art"><img src="/assets/logo.webp" alt="Ronin - GSE SUITE logo" width="640" height="640" fetchpriority="high"></div>
 </div></header>
@@ -454,12 +462,13 @@ Download: https://ron1n.cc · CurseForge: {CF}</div></div></section>
 def about():
     ld = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Ron1n",
           "url": "https://ron1n.cc/about.html", "image": "https://ron1n.cc/assets/ron1n.webp", "description": "Creator of Ronin - GSE SUITE, free World of Warcraft GSE macros.",
-          "sameAs": [CF, KOFI, PATREON]}}
+          "sameAs": [CF, KOFI, PATREON, GSEU]}}
     body = f'''<main class="wrap">
 <section style="padding-top:44px"><div class="about-grid">
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640">
   <div><span class="eyebrow">About me</span><h1>Hi, I'm <span class="gold glow">Ron1n</span>.</h1>
-  <p class="lede">A father, a working man and a World of Warcraft player. Ronin is my project: free GSE macros, made with care, for everyone who loves Azeroth.</p></div>
+  <p class="lede">A father, a working man and a World of Warcraft player. Ronin is my project: free GSE macros, made with care, for everyone who loves Azeroth.</p>
+  <p class="mute">Since December 2026 I am part of the GSE United Creator Team.</p>{BADGE}</div>
 </div></section>
 <section><div class="grid2">
   <div class="panel"><h2>Why I made Ronin</h2>
