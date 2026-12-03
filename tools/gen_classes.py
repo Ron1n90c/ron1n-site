@@ -321,16 +321,16 @@ def home():
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Bigger than ever</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">One macro for every level</h2>
 <ul>
-  <li><b>Hunter for WoW: Forever</b>, one macro set per talent tree: Beast Mastery, Marksmanship and Survival, each with AoE.</li>
-  <li><b>Rogue for WoW: Forever</b>: Assassination, Combat and Subtlety.</li>
-  <li><b>Ronin log</b>: <kbd>/ronin log</kbd> shows what the game refused while your macro ran, so you know what is missing. Stays on your PC.</li>
-  <li><b>A new look</b> in game: clean panels, Ronin colours and fonts.</li>
+  <li><b>All levels (auto)</b> for every WoW: Forever macro: GSE switches to the steps of your level by itself (1-10, 10-40, 40-60), out of combat. No more Update at level 10 and 40.</li>
+  <li><b>Stances and forms</b> decide too: Warrior tank steps once you have Defensive Stance, Druid Bear and Cat steps once you have the form.</li>
+  <li><b>Tested with GSE's own code</b>: every one of the 776 versions compiles with 0 errors and passes GSE's own sequence checker.</li>
+  <li><b>Clean install recommended</b> for this update: see the changelog on CurseForge.</li>
 </ul></div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
 <div class="grid3">
-  <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever it picks your level range.</p></div>
+  <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever one macro plays every level by itself.</p></div>
   <div class="panel feat"><h3><span class="teal">●</span>Talents in one click</h3><p>Every Retail macro has the talent string of the build it is made for. <kbd>/ronin check</kbd> tells you if your talents fit.</p></div>
   <div class="panel feat"><h3><span class="green">●</span>Always up to date</h3><p>Every Thursday checked against Blizzard and Wowhead class changes. Press <b>Update</b>: your binds and your own edits stay.</p></div>
 </div></section>
@@ -381,7 +381,7 @@ def retail():
 def forever():
     body = f'''<main class="wrap">
 <header class="phead"><span class="eyebrow" style="color:var(--gold)">WoW: Forever</span><h1>GSE macros for WoW: Forever</h1>
-<p class="lede">Every class from level 1 to 60. Ronin picks the level range for your level when you import, and marks the macro for your talent tree.</p></header>
+<p class="lede">Every class from level 1 to 60. One macro for every level: GSE switches to the steps of your level by itself, and Ronin marks the macro for your talent tree.</p></header>
 <section><div class="grid3">
   <div class="panel"><h3 style="color:var(--retail)">Tank</h3><p class="mute">Protection Paladin, Protection Warrior, Bear Druid.</p></div>
   <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Retribution Paladin, Arms and Fury Warrior, Cat and Balance Druid, Beast Mastery, Marksmanship and Survival Hunter, Elemental and Enhancement Shaman, Affliction, Demonology and Destruction Warlock, Arcane, Fire and Frost Mage, Shadow Priest, Assassination, Combat and Subtlety Rogue.</p></div>
@@ -396,7 +396,7 @@ def forever():
 {GET}
 </main>'''
     return page('forever.html', 'WoW: Forever GSE Macros · Level 1-60 · Ronin',
-                'Free WoW: Forever GSE macros by Ronin: every class from level 1 to 60, tank, DPS and heal, single target and AoE, level range picked for you.',
+                'Free WoW: Forever GSE macros by Ronin: every class from level 1 to 60, tank, DPS and heal, single target and AoE, one macro for every level.',
                 body, 'WoW: Forever')
 
 
@@ -505,7 +505,7 @@ def class_page(c):
     if ret:
         cards += f'<div class="panel"><h3 style="color:var(--retail)">Retail (Midnight)</h3>{roles_list(ret)}<p class="ver">Mythic+, Raid, Delve, Beginner and Leveling versions, talents included. DPS: single target + AoE.</p></div>'
     if fov:
-        note = 'Level ranges 1-10, 10-40 and 40-60, picked for your level.'
+        note = 'All levels (auto): one version that switches to 1-10, 10-40 and 40-60 by itself.'
         if slug == 'rogue': note += ' One macro per talent tree (rogues have no AoE spell). Shift opener from Stealth, Ctrl Kick, Alt Evasion.'
         elif slug == 'priest': note += ' Shadow: one macro. Holy: Heal + Damage.'
         elif slug == 'hunter': note += ' Each talent tree: single target + AoE. Shift Mend Pet, Ctrl Concussive Shot, Alt Freezing Trap.'
