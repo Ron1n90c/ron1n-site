@@ -321,12 +321,12 @@ def home():
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">One macro for every level</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Every language, every level</h2>
 <ul>
-  <li><b>All levels (auto)</b> for every WoW: Forever macro: GSE switches to the steps of your level by itself (1-10, 10-40, 40-60), out of combat. No more Update at level 10 and 40.</li>
-  <li><b>Stances and forms</b> decide too: Warrior tank steps once you have Defensive Stance, Druid Bear and Cat steps once you have the form.</li>
-  <li><b>Tested with GSE's own code</b>: every one of the 776 versions compiles with 0 errors and passes GSE's own sequence checker.</li>
-  <li><b>Clean install recommended</b> for this update: see the changelog on CurseForge.</li>
+  <li><b>Retail in every client language</b>: Chinese, German, French, Russian, Spanish and more. Every spell goes to GSE as its spell ID and shows in your language.</li>
+  <li><b>All levels (auto)</b> for every WoW: Forever macro: GSE switches to the steps of your level by itself (1-10, 10-40, 40-60), out of combat.</li>
+  <li><b>/ronin report</b> has a Copy button: one click selects the whole report, then Ctrl+C.</li>
+  <li><b>Clean install needed</b> for this update: see the changelog on CurseForge.</li>
 </ul></div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
 <div class="grid3">
