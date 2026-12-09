@@ -150,7 +150,7 @@ section{padding:34px 0}
 .cat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;margin-bottom:6px}
 .cat h3{margin:0}.cat p{margin:0;color:var(--mute);font-size:.93rem}
 .cat .go{margin-top:auto;padding-top:10px;color:var(--teal);font-weight:600;font-size:.9rem}
-.feat h3{display:flex;align-items:center;gap:10px}.feat p{color:var(--mute);margin:0}
+.feat h3{display:flex;align-items:center;gap:10px}.feat h3 kbd{font-size:1rem;padding:2px 8px}.feat p{color:var(--mute);margin:0}
 .roles{margin:0;padding:0;list-style:none}
 .roles li{padding:11px 0;border-top:1px solid var(--line)}.roles li:first-child{border-top:0}
 .roles b{display:inline-block;min-width:62px;font-size:.8rem;letter-spacing:.12em}
@@ -334,6 +334,14 @@ def home():
   <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever one macro plays every level by itself.</p></div>
   <div class="panel feat"><h3><span class="teal">●</span>Talents in one click</h3><p>Every Retail macro has the talent string of the build it is made for. <kbd>/ronin check</kbd> tells you if your talents fit.</p></div>
   <div class="panel feat"><h3><span class="green">●</span>Always up to date</h3><p>Every Thursday checked against Blizzard and Wowhead class changes. Press <b>Update</b>: your binds and your own edits stay.</p></div>
+</div></section>
+<section><span class="eyebrow">More than macros</span><h2>Not just sequences you import and forget</h2>
+<p class="lede">Ronin is a full package. When a fight does not feel right, Ronin shows you why, right in the game and in your language.</p>
+<div class="grid2">
+  <div class="panel feat"><h3><span class="gold">●</span><kbd>/ronin check</kbd></h3><p>Are your spells and talents the ones the macro is made for? Green and red, line by line, at every level.</p></div>
+  <div class="panel feat"><h3><span class="teal">●</span><kbd>/ronin log</kbd></h3><p>What the game refused in combat (no rage, out of range, not learned yet) and which key spells were ready but waited.</p></div>
+  <div class="panel feat"><h3><span class="green">●</span><kbd>/ronin report</kbd></h3><p>Your version, spec, talents and log in one box. Paste it in a CurseForge comment and the fix comes faster.</p></div>
+  <div class="panel feat"><h3><span class="gold">●</span>Update in place</h3><p>One button keeps every macro current. Your binds and your own edits stay, and nothing is ever sent anywhere.</p></div>
 </div></section>
 <section><div class="panel"><div class="about-grid">
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
