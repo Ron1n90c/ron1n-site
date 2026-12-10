@@ -7,7 +7,7 @@
 <meta property="og:title" content="Ronin - GSE SUITE · Free WoW GSE Macros"><meta property="og:description" content="Free WoW GSE macros: Tank, DPS and Heal for Retail (Midnight) and WoW: Forever. One add-on, easy installer, tested every week."><meta property="og:type" content="website">
 <meta property="og:url" content="https://ron1n.cc/"><meta property="og:site_name" content="Ronin - GSE SUITE"><meta property="og:image" content="https://ron1n.cc/assets/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#070b18">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ronin - GSE SUITE", "alternateName": ["Ronin GSE macros", "Ronin WoW macros"], "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "url": "https://ron1n.cc/", "downloadUrl": "https://www.curseforge.com/wow/addons/ronin", "softwareVersion": "4.6.1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free World of Warcraft GSE macros: Tank, DPS and Heal sequences for Retail (Midnight) and WoW: Forever, with Mythic+, Raid, Delve, Beginner and Leveling versions and a one-click installer.", "author": {"@type": "Person", "name": "Ron1n", "url": "https://ron1n.cc/about.html"}}, {"@type": "WebSite", "name": "Ronin - GSE SUITE", "url": "https://ron1n.cc/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ronin - GSE SUITE", "alternateName": ["Ronin GSE macros", "Ronin WoW macros"], "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "url": "https://ron1n.cc/", "downloadUrl": "https://www.curseforge.com/wow/addons/ronin", "softwareVersion": "4.7.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free World of Warcraft GSE macros: Tank, DPS and Heal sequences for Retail (Midnight) and WoW: Forever, with Mythic+, Raid, Delve, Beginner and Leveling versions and a one-click installer.", "author": {"@type": "Person", "name": "Ron1n", "url": "https://ron1n.cc/about.html"}}, {"@type": "WebSite", "name": "Ronin - GSE SUITE", "url": "https://ron1n.cc/"}]}</script>
 <style>
 @font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Medium.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
@@ -87,6 +87,21 @@ table.kv td:first-child{white-space:nowrap;width:1%;padding-right:18px}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#070b18;font-weight:700;margin-bottom:10px}
+.sim{position:relative;overflow:hidden;border-color:rgba(69,177,255,.35)}
+.sim::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(69,177,255,.16),transparent 65%);pointer-events:none}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+.flow div{background:rgba(7,11,24,.55);border:1px solid var(--line);border-radius:14px;padding:14px}
+.flow b{display:block;color:var(--gold);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.flow p{margin:0;color:var(--mute);font-size:.92rem}
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;font-size:.92rem}
+.bar .tr{height:12px;border-radius:8px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.bar .old{position:absolute;inset:0 auto 0 0;background:#4a5672;border-right:2px solid #eaf0fb;border-radius:8px 0 0 8px;z-index:1}
+.bar .new{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:8px;box-shadow:0 0 14px rgba(240,187,92,.35)}
+.bar em{font-style:normal;color:var(--gold);font-weight:700;text-align:right}
+.legend{display:flex;gap:18px;color:var(--mute);font-size:.85rem;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+@media (max-width:640px){.flow{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr 54px}.bar .tr{grid-column:1/-1;order:3}}
 .steps b{display:block}.steps span{color:var(--mute);font-size:.92rem}
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
 details.faq{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 20px}
@@ -140,8 +155,8 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
     <span class="eyebrow">Free WoW GSE macros</span>
     <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
     <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. Made by Ronin, tested every week, always free.</p>
-    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V4.6.1</a><a class="btn" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a></div>
-    <p class="ver">Add-on V4.6.1 · Retail pack 7.7.0 · Forever pack 4.4.1 · updated 10 December 2026 · needs <b>GSE</b></p>
+    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V4.7.0</a><a class="btn" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a></div>
+    <p class="ver">Add-on V4.7.0 · Retail pack 7.8.0 · Forever pack 4.4.2 · updated 10 December 2026 · needs <b>GSE</b></p>
     <a class="badge" href="https://gseunited.com/u/ron1n" target="_blank" rel="noopener" title="Ron1n on GSE United"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6z" fill="rgba(240,187,92,.18)" stroke="#f0bb5c" stroke-width="1.6"/><path d="M8 12.2l2.7 2.7L16.2 9.4" fill="none" stroke="#f0bb5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>GSE United <b>Creator Team</b></span></a>
   </div>
   <div class="hero-art"><img src="/assets/logo.webp" alt="Ronin - GSE SUITE logo" width="640" height="640" fetchpriority="high"></div>
@@ -158,14 +173,34 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in 4.6.1</span><h2 style="margin-bottom:.3em">Rogue on Retail, smoother tanks</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in 4.7.0</span><h2 style="margin-bottom:.3em">The Simulation update</h2>
 <ul>
-  <li><b>Rogue for Retail</b>: Assassination, Outlaw and Subtlety, single target + AoE, all five versions, talents included.</li>
-  <li><b>Vengeance reworked</b>: Aldrachi Reaver uses Metamorphosis, Annihilator always has something to press.</li>
-  <li><b>WoW: Forever Warlock Wand macros</b> for Affliction and Demonology: DoTs, demon, wand. Saves mana while leveling.</li>
-  <li><b>Feral Cat (WoW: Forever)</b>: Rip and Ferocious Bite now land in every fight.</li>
-  <li><b>Smarter log</b>: charge spells count only when full, <kbd>/ronin log hide</kbd> keeps your chat clean.</li>
+  <li><b>Ronin Simulation</b>: two new simulators built from real combat logs, one for Retail and one for WoW: Forever.</li>
+  <li><b>Every press counts</b>: the logs showed how a key press really works in game, and every step is now built for it.</li>
+  <li><b>Brewmaster, Vengeance, Protection Warrior</b>: spells that never came (Blackout Kick, Fracture, Thunder Clap) now lead their steps.</li>
+  <li><b>Restoration Druid Damage</b> stays in caster form: your action bar and the GSE button stay where you put them.</li>
+  <li><b>WoW: Forever Retribution</b> always has a seal, with or without the Seal of Command talent.</li>
 </ul></div></section>
+<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation</span><h2>Built from real fights, not from guesses</h2>
+<p class="lede">Most macro packs are written and hoped for. Ronin plays every macro in a combat simulator first, and since 4.7.0 that simulator is checked against real combat logs: same talents, same level, same targets, same fight length.</p>
+<div class="flow">
+  <div><b>1 · Log</b><p>A real fight with a Ronin macro, recorded with <kbd>/combatlog</kbd>, plus <kbd>/ronin report</kbd>.</p></div>
+  <div><b>2 · Replay</b><p>The simulator plays the same macro with the same talents, level, targets and fight length.</p></div>
+  <div><b>3 · Calibrate</b><p>Gear, reaction time and regeneration are fitted until the simulator matches what really happened.</p></div>
+  <div><b>4 · Improve</b><p>Every new step order must win in the simulator before it ships. No sequence may get worse.</p></div>
+</div>
+<p class="lede" style="margin-top:14px">The big finding: a key press stops at the <b>first spell with a global cooldown</b> you know, cast or not. So the spell that leads a step matters most. Damage in the simulator, old macro vs new:</p>
+<div class="bars">
+  <div class="bar"><span>Brewmaster (Harmony)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:48%"></span></div><em>2x</em></div>
+  <div class="bar"><span>Vengeance (Annihilator)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:47%"></span></div><em>2.1x</em></div>
+  <div class="bar"><span>Vengeance (Aldrachi)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:29%"></span></div><em>3.4x</em></div>
+  <div class="bar"><span>Prot Warrior (Colossus)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:70%"></span></div><em>+43%</em></div>
+  <div class="bar"><span>Prot Warrior (Thane)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:79%"></span></div><em>+26%</em></div>
+</div>
+<div class="legend"><span><i style="background:#4a5672"></i>before</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>4.7.0</span></div>
+<p class="mute" style="margin:16px 0 0">Help it get better: play a fight, send your combat log and <kbd>/ronin report</kbd> in the CurseForge comments. Every log makes the next release sharper.</p>
+<div class="cta" style="margin-top:14px"><a class="btn primary" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">Give feedback</a><a class="btn" href="/tested.html">See every macro tested</a></div>
+</div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
 <div class="grid3">
   <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever one macro plays every level by itself.</p></div>
@@ -189,7 +224,7 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
 <section><div class="panel center">
   <span class="eyebrow">Free, always</span><h2>Ready in two minutes</h2>
   <p class="lede">Install GSE and Ronin, type <kbd>/ronin</kbd>, pick your world and role, import. One click on Update keeps it current.</p>
-  <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download Ronin V4.6.1</a><a class="btn" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a></div>
+  <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download Ronin V4.7.0</a><a class="btn" href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a></div>
 </div></section>
 <section><div class="panel center"><span class="eyebrow">Support</span><h2>Like the macros?</h2>
 <p class="lede">Everything stays free. If Ronin helps you, you can support the weekly updates.</p>
@@ -200,10 +235,10 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
   <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
-  <div><h4>Links</h4><a href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a><a href="https://ko-fi.com/ron1n90c" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.patreon.com/RON1N90C" target="_blank" rel="noopener">Patreon</a><a href="https://gseunited.com/u/ron1n" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V4.6.1</a></div>
+  <div><h4>Links</h4><a href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a><a href="https://ko-fi.com/ron1n90c" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.patreon.com/RON1N90C" target="_blank" rel="noopener">Patreon</a><a href="https://gseunited.com/u/ron1n" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V4.7.0</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div><a class="it" href="/">Home</a><a class="it" href="/retail.html">Retail</a><a class="it" href="/forever.html">WoW: Forever</a><a class="it" href="/classes.html">Classes</a><a class="it" href="/guide.html">Guide</a><a class="it" href="/tested.html">Tested</a><a class="it" href="/about.html">About</a><a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V4.6.1</a></aside>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div><a class="it" href="/">Home</a><a class="it" href="/retail.html">Retail</a><a class="it" href="/forever.html">WoW: Forever</a><a class="it" href="/classes.html">Classes</a><a class="it" href="/guide.html">Guide</a><a class="it" href="/tested.html">Tested</a><a class="it" href="/about.html">About</a><a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V4.7.0</a></aside>
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
 function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');d.setAttribute('aria-hidden',o?'false':'true');}

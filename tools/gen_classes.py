@@ -167,6 +167,21 @@ table.kv td:first-child{white-space:nowrap;width:1%;padding-right:18px}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#070b18;font-weight:700;margin-bottom:10px}
+.sim{position:relative;overflow:hidden;border-color:rgba(69,177,255,.35)}
+.sim::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(69,177,255,.16),transparent 65%);pointer-events:none}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+.flow div{background:rgba(7,11,24,.55);border:1px solid var(--line);border-radius:14px;padding:14px}
+.flow b{display:block;color:var(--gold);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.flow p{margin:0;color:var(--mute);font-size:.92rem}
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;font-size:.92rem}
+.bar .tr{height:12px;border-radius:8px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.bar .old{position:absolute;inset:0 auto 0 0;background:#4a5672;border-right:2px solid #eaf0fb;border-radius:8px 0 0 8px;z-index:1}
+.bar .new{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:8px;box-shadow:0 0 14px rgba(240,187,92,.35)}
+.bar em{font-style:normal;color:var(--gold);font-weight:700;text-align:right}
+.legend{display:flex;gap:18px;color:var(--mute);font-size:.85rem;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+@media (max-width:640px){.flow{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr 54px}.bar .tr{grid-column:1/-1;order:3}}
 .steps b{display:block}.steps span{color:var(--mute);font-size:.92rem}
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
 details.faq{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 20px}
@@ -321,14 +336,34 @@ def home():
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Rogue on Retail, smoother tanks</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">The Simulation update</h2>
 <ul>
-  <li><b>Rogue for Retail</b>: Assassination, Outlaw and Subtlety, single target + AoE, all five versions, talents included.</li>
-  <li><b>Vengeance reworked</b>: Aldrachi Reaver uses Metamorphosis, Annihilator always has something to press.</li>
-  <li><b>WoW: Forever Warlock Wand macros</b> for Affliction and Demonology: DoTs, demon, wand. Saves mana while leveling.</li>
-  <li><b>Feral Cat (WoW: Forever)</b>: Rip and Ferocious Bite now land in every fight.</li>
-  <li><b>Smarter log</b>: charge spells count only when full, <kbd>/ronin log hide</kbd> keeps your chat clean.</li>
+  <li><b>Ronin Simulation</b>: two new simulators built from real combat logs, one for Retail and one for WoW: Forever.</li>
+  <li><b>Every press counts</b>: the logs showed how a key press really works in game, and every step is now built for it.</li>
+  <li><b>Brewmaster, Vengeance, Protection Warrior</b>: spells that never came (Blackout Kick, Fracture, Thunder Clap) now lead their steps.</li>
+  <li><b>Restoration Druid Damage</b> stays in caster form: your action bar and the GSE button stay where you put them.</li>
+  <li><b>WoW: Forever Retribution</b> always has a seal, with or without the Seal of Command talent.</li>
 </ul></div></section>
+<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation</span><h2>Built from real fights, not from guesses</h2>
+<p class="lede">Most macro packs are written and hoped for. Ronin plays every macro in a combat simulator first, and since {VERSION} that simulator is checked against real combat logs: same talents, same level, same targets, same fight length.</p>
+<div class="flow">
+  <div><b>1 · Log</b><p>A real fight with a Ronin macro, recorded with <kbd>/combatlog</kbd>, plus <kbd>/ronin report</kbd>.</p></div>
+  <div><b>2 · Replay</b><p>The simulator plays the same macro with the same talents, level, targets and fight length.</p></div>
+  <div><b>3 · Calibrate</b><p>Gear, reaction time and regeneration are fitted until the simulator matches what really happened.</p></div>
+  <div><b>4 · Improve</b><p>Every new step order must win in the simulator before it ships. No sequence may get worse.</p></div>
+</div>
+<p class="lede" style="margin-top:14px">The big finding: a key press stops at the <b>first spell with a global cooldown</b> you know, cast or not. So the spell that leads a step matters most. Damage in the simulator, old macro vs new:</p>
+<div class="bars">
+  <div class="bar"><span>Brewmaster (Harmony)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:48%"></span></div><em>2x</em></div>
+  <div class="bar"><span>Vengeance (Annihilator)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:47%"></span></div><em>2.1x</em></div>
+  <div class="bar"><span>Vengeance (Aldrachi)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:29%"></span></div><em>3.4x</em></div>
+  <div class="bar"><span>Prot Warrior (Colossus)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:70%"></span></div><em>+43%</em></div>
+  <div class="bar"><span>Prot Warrior (Thane)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:79%"></span></div><em>+26%</em></div>
+</div>
+<div class="legend"><span><i style="background:#4a5672"></i>before</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>{VERSION}</span></div>
+<p class="mute" style="margin:16px 0 0">Help it get better: play a fight, send your combat log and <kbd>/ronin report</kbd> in the CurseForge comments. Every log makes the next release sharper.</p>
+<div class="cta" style="margin-top:14px"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Give feedback</a><a class="btn" href="/tested.html">See every macro tested</a></div>
+</div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
 <div class="grid3">
   <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever one macro plays every level by itself.</p></div>
