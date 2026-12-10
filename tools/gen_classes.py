@@ -51,7 +51,7 @@ CLASSES = [
     ('priest', 'Priest', '#D9D9E6', 'Shadow and Light on WoW: Forever.',
      [], [(D, 'Shadow'), (H, 'Holy')]),
     ('rogue', 'Rogue', '#FFF468', 'Combo points, poisons and perfect timing.',
-     [], [(D, 'Assassination · Combat · Subtlety')]),
+     [(D, 'Assassination · Outlaw · Subtlety')], [(D, 'Assassination · Combat · Subtlety')]),
     ('shaman', 'Shaman', '#0070DD', 'The elements on one key.',
      [(D, 'Elemental · Enhancement'), (H, 'Restoration')],
      [(D, 'Elemental · Enhancement'), (H, 'Restoration')]),
@@ -321,19 +321,19 @@ def home():
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Big improvements on both worlds</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Rogue on Retail, smoother tanks</h2>
 <ul>
-  <li><b>Update without a clean install</b>: Update replaces your Ronin macro in GSE directly. Your binds stay, no macros twice.</li>
-  <li><b>Healers</b>: every heal macro heals the friend under your mouse, otherwise your friendly target, otherwise you.</li>
-  <li><b>Tested in a combat simulator</b>: Fury AoE, Windwalker, Destruction and Havoc got stronger orders.</li>
-  <li><b>WoW: Forever checked level by level</b>, 1 to 60: every macro casts something at every level.</li>
-  <li><b>New tools</b>: first-run guide, ready-but-not-pressed in /ronin log, /ronin lang for your client language.</li>
-</ul></ul></div></section>
+  <li><b>Rogue for Retail</b>: Assassination, Outlaw and Subtlety, single target + AoE, all five versions, talents included.</li>
+  <li><b>Vengeance reworked</b>: Aldrachi Reaver uses Metamorphosis, Annihilator always has something to press.</li>
+  <li><b>WoW: Forever Warlock Wand macros</b> for Affliction and Demonology: DoTs, demon, wand. Saves mana while leveling.</li>
+  <li><b>Feral Cat (WoW: Forever)</b>: Rip and Ferocious Bite now land in every fight.</li>
+  <li><b>Smarter log</b>: charge spells count only when full, <kbd>/ronin log hide</kbd> keeps your chat clean.</li>
+</ul></div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
 <div class="grid3">
   <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever one macro plays every level by itself.</p></div>
   <div class="panel feat"><h3><span class="teal">●</span>Talents in one click</h3><p>Every Retail macro has the talent string of the build it is made for. <kbd>/ronin check</kbd> tells you if your talents fit.</p></div>
-  <div class="panel feat"><h3><span class="green">●</span>Always up to date</h3><p>Every Thursday checked against Blizzard and Wowhead class changes. Press <b>Update</b>: your binds and your own edits stay.</p></div>
+  <div class="panel feat"><h3><span class="green">●</span>Always up to date</h3><p>Every week checked against Blizzard and Wowhead class changes. Press <b>Update</b>: your binds and your own edits stay.</p></div>
 </div></section>
 <section><span class="eyebrow">More than macros</span><h2>Not just sequences you import and forget</h2>
 <p class="lede">Ronin is a full package. When a fight does not feel right, Ronin shows you why, right in the game and in your language.</p>
@@ -362,10 +362,10 @@ def home():
 def retail():
     body = f'''<main class="wrap">
 <header class="phead"><span class="eyebrow" style="color:var(--retail)">Retail · Midnight</span><h1>GSE macros for Retail</h1>
-<p class="lede">Every tank and healer of Midnight and DPS for ten classes. Each macro comes in five versions, for both hero trees, built on the build it was made for.</p></header>
+<p class="lede">Every tank and healer of Midnight and DPS for eleven classes. Each macro comes in five versions, for both hero trees, built on the build it was made for.</p></header>
 <section><div class="grid3">
   <div class="panel"><h3 style="color:var(--retail)">Tank</h3><p class="mute">Blood Death Knight, Vengeance Demon Hunter, Guardian Druid, Brewmaster Monk, Protection Paladin, Protection Warrior.</p></div>
-  <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Death Knight, Demon Hunter (incl. Devourer), Druid, Hunter, Mage, Monk, Paladin, Shaman, Warlock, Warrior. Single target + a separate AoE macro.</p></div>
+  <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Death Knight, Demon Hunter (incl. Devourer), Druid, Hunter, Mage, Monk, Paladin, Rogue, Shaman, Warlock, Warrior. Single target + a separate AoE macro.</p></div>
   <div class="panel"><h3 style="color:var(--heal)">Heal</h3><p class="mute">Mistweaver, Holy Paladin, Restoration Druid, Restoration Shaman: Heal single target, Heal AoE and a Damage macro for solo and Delves.</p></div>
 </div></section>
 <section><h2>Five versions, one key</h2><div class="panel"><table class="kv">
@@ -383,7 +383,7 @@ def retail():
 {GET}
 </main>'''
     return page('retail.html', 'Retail GSE Macros (Midnight) · Tank, DPS, Heal · Ronin',
-                'Free Retail (Midnight) GSE macros by Ronin: every tank and healer, DPS for ten classes, Mythic+, Raid, Delve, Beginner and Leveling versions, talents included.',
+                'Free Retail (Midnight) GSE macros by Ronin: every tank and healer, DPS for eleven classes, Mythic+, Raid, Delve, Beginner and Leveling versions, talents included.',
                 body, 'Retail')
 
 
@@ -453,7 +453,7 @@ def guide():
   <tr><td><code>/ronin help</code></td><td class="mute">All commands in game.</td></tr>
 </table></div></section>
 <section><h2>Beta and release</h2><div class="grid2">
-  <div class="panel"><h3 class="gold">Release, every Thursday</h3><p class="mute">The fully tested version for everyone, checked against the week's class changes.</p></div>
+  <div class="panel"><h3 class="gold">Release, every week (Wednesday)</h3><p class="mute">The fully tested version for everyone, checked against the week's class changes.</p></div>
   <div class="panel"><h3 class="teal">Beta, during the week</h3><p class="mute">New features and fixes arrive first as a Beta. Want them early? Set Ronin to Beta in the CurseForge app.</p></div>
 </div></section>
 <section><h2>Questions</h2>{faq}</section>
@@ -486,7 +486,7 @@ def about():
   <p class="quote">Ronin takes care of the rotation. Mechanics and positioning stay yours, and that is where you grow.</p></div>
   <div class="panel"><h2>How Ronin is made</h2>
   <p>Every sequence is written from scratch for Ronin and built on the talent build it is meant for. Before each release every macro runs in a simulation, every version on its own, and the numbers are public on the <a href="/tested.html">Tested</a> page.</p>
-  <p>Every Thursday I check the latest class changes from Blizzard and Wowhead, for Retail and WoW: Forever, and update what changed. Your feedback from the CurseForge comments and the Ronin log goes straight into the next update.</p>
+  <p>Every week (Wednesday morning, after the weekly maintenance) I check the latest class changes from Blizzard and Wowhead, for Retail and WoW: Forever, and update what changed. Your feedback from the CurseForge comments and the Ronin log goes straight into the next update.</p>
   <p>Ronin is and will stay free.</p></div>
 </div></section>
 <section id="ai"><div class="panel ai"><span class="eyebrow">AI usage</span><h2>Made with AI, openly</h2>
