@@ -379,7 +379,7 @@ def home():
   <div class="bar"><span>Vengeance tank (Annihilator)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:83%"></span></div><em>+20%</em></div>
 </div>
 <div class="legend"><span><i style="background:#4a5672"></i>4.7.0</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>{VERSION}</span></div>
-<p class="mute" style="margin:16px 0 0">Tanks only change when their mitigation stays up, and healers keep Priority (the simulator cannot judge healing yet). Help it adapt even better: play a fight, send your combat log and <kbd>/ronin report</kbd> in the CurseForge comments.</p>
+<p class="mute" style="margin:16px 0 0">Tanks only change when their mitigation stays up. Healers have their own model (cooldowns, charges, cast times) so fewer presses go to waste. Help it adapt even better: play a fight and send your combat log and <kbd>/ronin report</kbd> (the Help Ronin button in game shows how).</p>
 <div class="cta" style="margin-top:14px"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Give feedback</a><a class="btn" href="/tested.html">See every macro tested</a></div>
 </div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
