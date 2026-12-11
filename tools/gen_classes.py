@@ -167,6 +167,15 @@ table.kv td:first-child{white-space:nowrap;width:1%;padding-right:18px}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#070b18;font-weight:700;margin-bottom:10px}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px;position:relative}
+.blocks>div{background:rgba(7,11,24,.55);border:1px solid rgba(69,177,255,.22);border-radius:14px;padding:14px}
+.blocks b{display:block;font-size:1.02rem;margin-bottom:6px}
+.blocks code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--teal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.blocks code i{font-style:normal;color:var(--gold)}
+.blocks p{margin:0;font-size:.9rem;color:var(--mute)}
+.blocks .win{border-color:rgba(240,187,92,.6);box-shadow:0 0 22px rgba(240,187,92,.18);background:linear-gradient(135deg,rgba(240,187,92,.10),rgba(7,11,24,.6))}
+@media (max-width:860px){.blocks{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.blocks{grid-template-columns:1fr}}
 .sim{position:relative;overflow:hidden;border-color:rgba(69,177,255,.35)}
 .sim::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(69,177,255,.16),transparent 65%);pointer-events:none}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
@@ -336,32 +345,40 @@ def home():
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">The Simulation update</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">The Ultimate Simulator is here</h2>
 <ul>
-  <li><b>Ronin Simulation</b>: two new simulators built from real combat logs, one for Retail and one for WoW: Forever.</li>
-  <li><b>Every press counts</b>: the logs showed how a key press really works in game, and every step is now built for it.</li>
-  <li><b>Brewmaster, Vengeance, Protection Warrior</b>: spells that never came (Blackout Kick, Fracture, Thunder Clap) now lead their steps.</li>
-  <li><b>Restoration Druid Damage</b> stays in caster form: your action bar and the GSE button stay where you put them.</li>
-  <li><b>WoW: Forever Retribution</b> always has a seal, with or without the Seal of Command talent.</li>
+  <li><b>It adapts</b>: Ronin Simulation now knows every GSE block (Priority, Sequential, Reverse Priority, Repeat) and picks the best one for each macro and version.</li>
+  <li><b>52 Retail macros stronger</b>: median +9% in the simulator. Feral up to +49%, Arms +38%, Frost and Arcane Mage +30%.</li>
+  <li><b>Checked one by one</b>: each version (Mythic+, Raid, Delve, Beginner, Leveling) changes only if it wins. Nothing got worse.</li>
+  <li><b>WoW: Forever too</b>: 13 level versions. Core spells wait less; DoTs, seals, AoE spells and defensives are never cast less.</li>
+  <li><b>Same steps, same keys</b>: press Update in <kbd>/ronin</kbd>. No clean install.</li>
 </ul></div></section>
-<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation</span><h2>Built from real fights, not from guesses</h2>
-<p class="lede">Most macro packs are written and hoped for. Ronin plays every macro in a combat simulator first, and since {VERSION} that simulator is checked against real combat logs: same talents, same level, same targets, same fight length.</p>
+<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation · The Ultimate Simulator</span><h2>It knows everything, and it adapts</h2>
+<p class="lede">Most macro packs pick one way to play and hope. Ronin plays every macro in a combat simulator calibrated on real combat logs, and since {VERSION} it tries <b>every GSE structure</b>, in the exact click order GSE itself makes. If Priority is not the best, Ronin plays it differently. The winner ships, version by version.</p>
+<div class="blocks">
+  <div><b>Priority</b><code>1 · 1 2 · 1 2 3 · …</code><p>The classic ladder: the first steps come most often.</p></div>
+  <div><b>Sequential</b><code>1 2 3 4 5 · 1 2 …</code><p>Every step in turn, the same number of times.</p></div>
+  <div><b>Reverse Priority</b><code>1 · 2 1 · 3 2 1 · …</code><p>The ladder from the other side.</p></div>
+  <div class="win"><b>Repeat</b><code><i>★</i> 1 <i>★</i> 1 2 <i>★</i> …</code><p>The step that matters most every 2-4 presses, the rest as Priority. The most common winner.</p></div>
+</div>
 <div class="flow">
   <div><b>1 · Log</b><p>A real fight with a Ronin macro, recorded with <kbd>/combatlog</kbd>, plus <kbd>/ronin report</kbd>.</p></div>
-  <div><b>2 · Replay</b><p>The simulator plays the same macro with the same talents, level, targets and fight length.</p></div>
-  <div><b>3 · Calibrate</b><p>Gear, reaction time and regeneration are fitted until the simulator matches what really happened.</p></div>
-  <div><b>4 · Improve</b><p>Every new step order must win in the simulator before it ships. No sequence may get worse.</p></div>
+  <div><b>2 · Calibrate</b><p>Same talents, level, targets and fight length; gear, reaction time and regeneration fitted to the log.</p></div>
+  <div><b>3 · Adapt</b><p>Every structure is played through GSE's own compiler, for every macro and every version.</p></div>
+  <div><b>4 · Ship the best</b><p>A version changes only if it wins under every press model. No sequence may get worse.</p></div>
 </div>
-<p class="lede" style="margin-top:14px">The big finding: a key press stops at the <b>first spell with a global cooldown</b> you know, cast or not. So the spell that leads a step matters most. Damage in the simulator, old macro vs new:</p>
+<p class="lede" style="margin-top:14px">Damage in the simulator, {VERSION} vs 4.7.0 (same steps, smarter structure):</p>
 <div class="bars">
-  <div class="bar"><span>Brewmaster (Harmony)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:48%"></span></div><em>2x</em></div>
-  <div class="bar"><span>Vengeance (Annihilator)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:47%"></span></div><em>2.1x</em></div>
-  <div class="bar"><span>Vengeance (Aldrachi)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:29%"></span></div><em>3.4x</em></div>
-  <div class="bar"><span>Prot Warrior (Colossus)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:70%"></span></div><em>+43%</em></div>
-  <div class="bar"><span>Prot Warrior (Thane)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:79%"></span></div><em>+26%</em></div>
+  <div class="bar"><span>Feral (Wildstalker)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:67%"></span></div><em>+49%</em></div>
+  <div class="bar"><span>Arms (Slayer)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:72%"></span></div><em>+38%</em></div>
+  <div class="bar"><span>Frost Mage AoE (Spellslinger)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:75%"></span></div><em>+33%</em></div>
+  <div class="bar"><span>Arcane (Sunfury)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:77%"></span></div><em>+30%</em></div>
+  <div class="bar"><span>Arms (Colossus)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:79%"></span></div><em>+27%</em></div>
+  <div class="bar"><span>Demonology AoE (Soul Harvester)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:83%"></span></div><em>+21%</em></div>
+  <div class="bar"><span>Affliction (Soul Harvester)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:83%"></span></div><em>+20%</em></div>
 </div>
-<div class="legend"><span><i style="background:#4a5672"></i>before</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>{VERSION}</span></div>
-<p class="mute" style="margin:16px 0 0">Help it get better: play a fight, send your combat log and <kbd>/ronin report</kbd> in the CurseForge comments. Every log makes the next release sharper.</p>
+<div class="legend"><span><i style="background:#4a5672"></i>4.7.0</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>{VERSION}</span></div>
+<p class="mute" style="margin:16px 0 0">Tanks keep Priority (no structure won without losing mitigation) and healers keep Priority (the simulator cannot judge healing yet). Help it adapt even better: play a fight, send your combat log and <kbd>/ronin report</kbd> in the CurseForge comments.</p>
 <div class="cta" style="margin-top:14px"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Give feedback</a><a class="btn" href="/tested.html">See every macro tested</a></div>
 </div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
