@@ -345,40 +345,41 @@ def home():
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">The Ultimate Simulator is here</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Ronin Simulation v2: it plays the best it can find</h2>
 <ul>
-  <li><b>It adapts</b>: Ronin Simulation now knows every GSE block (Priority, Sequential, Reverse Priority, Repeat) and picks the best one for each macro and version.</li>
-  <li><b>52 Retail macros stronger</b>: median +9% in the simulator. Feral up to +49%, Arms +38%, Frost and Arcane Mage +30%.</li>
-  <li><b>Checked one by one</b>: each version (Mythic+, Raid, Delve, Beginner, Leveling) changes only if it wins. Nothing got worse.</li>
-  <li><b>WoW: Forever too</b>: 13 level versions. Core spells wait less; DoTs, seals, AoE spells and defensives are never cast less.</li>
-  <li><b>Same steps, same keys</b>: press Update in <kbd>/ronin</kbd>. No clean install.</li>
+  <li><b>Smarter than ever</b>: the simulator now also changes the order of the steps and can use two Repeat blocks at once. It keeps what wins and tries again, like a player who keeps improving.</li>
+  <li><b>90 Retail macros smarter</b> than in 4.7.0: Arms Slayer AoE about 2x, Arms +48%, Feral +33%, Frost Mage AoE +32%, Outlaw and Unholy +26%.</li>
+  <li><b>No lucky numbers</b>: every choice is the median of several simulations, so a lucky run can never fool it.</li>
+  <li><b>Every version its own</b>: Mythic+, Raid, Delve, Beginner and Leveling each get the best play found. WoW: Forever: 16 level versions.</li>
+  <li><b>Same keys</b>: press Update in <kbd>/ronin</kbd>. No clean install.</li>
 </ul></div></section>
-<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation · The Ultimate Simulator</span><h2>It knows everything, and it adapts</h2>
-<p class="lede">Most macro packs pick one way to play and hope. Ronin plays every macro in a combat simulator calibrated on real combat logs, and since {VERSION} it tries <b>every GSE structure</b>, in the exact click order GSE itself makes. If Priority is not the best, Ronin plays it differently. The winner ships, version by version.</p>
+<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation v2 · The Ultimate Simulator</span><h2>It knows everything, and it adapts</h2>
+<p class="lede">Most macro packs pick one way to play and hope. Ronin plays every macro in a combat simulator calibrated on real combat logs. It tries <b>every GSE structure, every step order and up to two Repeat blocks</b>, in the exact click order GSE itself makes, keeps what wins and tries again from there. The best play ships, version by version.</p>
 <div class="blocks">
   <div><b>Priority</b><code>1 · 1 2 · 1 2 3 · …</code><p>The classic ladder: the first steps come most often.</p></div>
   <div><b>Sequential</b><code>1 2 3 4 5 · 1 2 …</code><p>Every step in turn, the same number of times.</p></div>
   <div><b>Reverse Priority</b><code>1 · 2 1 · 3 2 1 · …</code><p>The ladder from the other side.</p></div>
-  <div class="win"><b>Repeat</b><code><i>★</i> 1 <i>★</i> 1 2 <i>★</i> …</code><p>The step that matters most every 2-4 presses, the rest as Priority. The most common winner.</p></div>
+  <div class="win"><b>Repeat ×2 + new order</b><code><i>★</i> 3 <i>◆</i> 3 1 <i>★</i> …</code><p>The two steps that matter most, each at its own pace, the rest in the best order. The most common winner.</p></div>
 </div>
 <div class="flow">
   <div><b>1 · Log</b><p>A real fight with a Ronin macro, recorded with <kbd>/combatlog</kbd>, plus <kbd>/ronin report</kbd>.</p></div>
   <div><b>2 · Calibrate</b><p>Same talents, level, targets and fight length; gear, reaction time and regeneration fitted to the log.</p></div>
-  <div><b>3 · Adapt</b><p>Every structure is played through GSE's own compiler, for every macro and every version.</p></div>
-  <div><b>4 · Ship the best</b><p>A version changes only if it wins under every press model. No sequence may get worse.</p></div>
+  <div><b>3 · Adapt</b><p>Structure, step order and Repeat blocks, played through GSE's own compiler for every macro and version.</p></div>
+  <div><b>4 · Ship the best</b><p>Every choice is the median of several simulations. A version only changes when it clearly wins.</p></div>
 </div>
-<p class="lede" style="margin-top:14px">Damage in the simulator, {VERSION} vs 4.7.0 (same steps, smarter structure):</p>
+<p class="lede" style="margin-top:14px">Damage in the simulator, {VERSION} vs 4.7.0 (same spells, smarter play):</p>
 <div class="bars">
-  <div class="bar"><span>Feral (Wildstalker)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:67%"></span></div><em>+49%</em></div>
-  <div class="bar"><span>Arms (Slayer)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:72%"></span></div><em>+38%</em></div>
-  <div class="bar"><span>Frost Mage AoE (Spellslinger)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:75%"></span></div><em>+33%</em></div>
-  <div class="bar"><span>Arcane (Sunfury)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:77%"></span></div><em>+30%</em></div>
+  <div class="bar"><span>Arms AoE (Slayer)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:52%"></span></div><em>1.9x</em></div>
+  <div class="bar"><span>Arms (Slayer)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:68%"></span></div><em>+48%</em></div>
+  <div class="bar"><span>Feral (Wildstalker)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:75%"></span></div><em>+33%</em></div>
+  <div class="bar"><span>Frost Mage AoE (Spellslinger)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:76%"></span></div><em>+32%</em></div>
   <div class="bar"><span>Arms (Colossus)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:79%"></span></div><em>+27%</em></div>
-  <div class="bar"><span>Demonology AoE (Soul Harvester)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:83%"></span></div><em>+21%</em></div>
-  <div class="bar"><span>Affliction (Soul Harvester)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:83%"></span></div><em>+20%</em></div>
+  <div class="bar"><span>Unholy AoE (San'layn)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:79%"></span></div><em>+26%</em></div>
+  <div class="bar"><span>Outlaw (Trickster)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:79%"></span></div><em>+26%</em></div>
+  <div class="bar"><span>Arcane (Sunfury)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:81%"></span></div><em>+24%</em></div>
 </div>
 <div class="legend"><span><i style="background:#4a5672"></i>4.7.0</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>{VERSION}</span></div>
-<p class="mute" style="margin:16px 0 0">Tanks keep Priority (no structure won without losing mitigation) and healers keep Priority (the simulator cannot judge healing yet). Help it adapt even better: play a fight, send your combat log and <kbd>/ronin report</kbd> in the CurseForge comments.</p>
+<p class="mute" style="margin:16px 0 0">Tanks only change when their mitigation stays up, and healers keep Priority (the simulator cannot judge healing yet). Help it adapt even better: play a fight, send your combat log and <kbd>/ronin report</kbd> in the CurseForge comments.</p>
 <div class="cta" style="margin-top:14px"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Give feedback</a><a class="btn" href="/tested.html">See every macro tested</a></div>
 </div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
