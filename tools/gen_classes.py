@@ -24,6 +24,8 @@ CF = 'https://www.curseforge.com/wow/addons/ronin'
 KOFI = 'https://ko-fi.com/ron1n90c'
 PATREON = 'https://www.patreon.com/RON1N90C'
 GSEU = 'https://gseunited.com/u/ron1n'
+# 4.7.8: own chat icon in the Discord colour (no third-party logo), next to Ron1n's Discord name
+DCHAT = '<svg class="dchat" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5865F2"/><path d="M6 7.5h12a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-7l-3.5 3v-3H6A1.5 1.5 0 0 1 4.5 14V9A1.5 1.5 0 0 1 6 7.5z" fill="#fff"/><circle cx="9" cy="11.5" r="1.1" fill="#5865F2"/><circle cx="12" cy="11.5" r="1.1" fill="#5865F2"/><circle cx="15" cy="11.5" r="1.1" fill="#5865F2"/></svg>'
 BADGE = ('<a class="badge" href="' + GSEU + '" target="_blank" rel="noopener" title="Ron1n on GSE United">'
          '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6z" fill="rgba(240,187,92,.18)" stroke="#f0bb5c" stroke-width="1.6"/>'
          '<path d="M8 12.2l2.7 2.7L16.2 9.4" fill="none" stroke="#f0bb5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -203,6 +205,7 @@ details.faq p{color:var(--mute);margin-top:0}
 .about-grid{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:center}
 .portrait{width:100%;max-width:280px;border-radius:24px;border:1px solid var(--line2);box-shadow:0 0 0 6px rgba(40,110,255,.08),0 0 50px rgba(240,187,92,.18)}
 @media (max-width:760px){.about-grid{grid-template-columns:1fr}.portrait{max-width:220px}}
+.dchat{vertical-align:-5px;margin-right:4px}.dname{display:inline-flex;align-items:center;gap:6px;color:var(--fg);font-size:.95rem}
 .quote{font-size:1.2rem;line-height:1.55;border-left:3px solid var(--gold);padding-left:18px;margin:18px 0;color:var(--fg)}
 .ai{border-color:rgba(69,177,255,.35);background:linear-gradient(135deg,rgba(69,177,255,.08),rgba(240,187,92,.06))}
 .badge{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:8px 14px 8px 11px;border-radius:12px;border:1px solid rgba(240,187,92,.45);background:linear-gradient(135deg,rgba(240,187,92,.12),rgba(69,177,255,.06));color:var(--fg);font-size:.86rem;font-weight:500;box-shadow:0 0 22px rgba(240,187,92,.14)}
@@ -399,8 +402,10 @@ def home():
 <section><div class="panel"><div class="about-grid">
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
   <div><span class="eyebrow">The person behind Ronin</span><h2>Hi, I'm Ron1n.</h2>
-  <p class="lede">A father and a working man who loves Azeroth. I build Ronin so every player, casual or hardcore, can learn their class and enjoy the game.</p>
-  <a class="btn" href="/about.html">Read my story</a></div>
+  <p class="lede">Ronin started as my own project: as a tank I wanted to give my best in every fight. Then I thought: why keep it to myself? Step by step it grew, first tanks, then DPS, then healers, from one simple wish: to help.</p>
+  <p class="mute">Ronin was never meant to be just some sequences you import and forget. It has a simulator that plays as close as possible to the real game and to how a real player presses, so the macros feel smooth, strong and natural.</p>
+  <p class="mute"><b class="gold">P.S.</b> In real life I work as a nurse in a hospital operating room. Helping people is simply part of who I am.</p>
+  <div class="cta" style="justify-content:flex-start"><a class="btn" href="/about.html">Read my story</a><span class="dname">{DCHAT} Discord: <b>ron1nsoul</b></span></div></div>
 </div></div></section>
 {GET}
 <section><div class="panel center"><span class="eyebrow">Support</span><h2>Like the macros?</h2>
@@ -542,6 +547,14 @@ def about():
   <p>Every week (Wednesday morning, after the weekly maintenance) I check the latest class changes from Blizzard and Wowhead, for Retail and WoW: Forever, and update what changed. Your feedback from the CurseForge comments and the Ronin log goes straight into the next update.</p>
   <p>Ronin is and will stay free.</p></div>
 </div></section>
+<section id="story"><div class="panel"><span class="eyebrow">My story</span><h2>From one tank to everyone</h2>
+<p>Ronin started as a personal project. As a tank player I always wanted to give my absolute best in every fight. At some point I thought: why keep this to myself? So I decided to share what I was building with everyone.</p>
+<p>Step by step it grew. First tanks, then DPS, then healers. It all came from one simple wish: to help.</p>
+<p>But Ronin was never meant to be just some sequences you import and you are done. I wanted something more: a simulator that gets as close as possible to how the game really works and how a real player actually presses buttons. Only then can the macros make you feel like you are truly performing at your best: smooth, strong and natural.</p>
+<p class="quote"><b>P.S.</b> In real life I work as a nurse in a hospital operating room. Helping people is simply part of who I am.</p></div></section>
+<section id="contact"><div class="panel center"><span class="eyebrow">Talk to me</span><h2>{DCHAT} Discord: <span class="gold">ron1nsoul</span></h2>
+<p class="lede">Send me your combat log and your <kbd>/ronin report</kbd> (the Help Ronin button in <kbd>/ronin</kbd> shows how). Every real fight makes the simulator sharper, for your class and for everyone.</p>
+<p class="mute">Ronin is made by one person in his free time. Kind words and honest feedback help a lot, so please keep it friendly. You can also find me on the GSE Discord. Thank you!</p></div></section>
 <section id="ai"><div class="panel ai"><span class="eyebrow">AI usage</span><h2>Made with AI, openly</h2>
 <p class="lede" style="max-width:none">I'm one person, a father with a full-time job, and I want to give the community something big for free. That is only possible with AI. I use it as my team: it writes and reviews the code, builds the sequences from the current class guides and runs every macro through simulations. I decide how Ronin works, set the rules every macro must follow, test in game and read your feedback. I've been open about this from the start, and I always will be.</p>
 </div></section>
