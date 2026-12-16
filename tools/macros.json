@@ -1,5 +1,5 @@
 {
- "version": "4.8.5",
+ "version": "4.8.7",
  "date": "16 December 2026",
  "groups": [
   {
@@ -5379,10 +5379,47 @@
    "role": "DPS",
    "class": "Paladin",
    "name": "Shockadin Paladin",
-   "sub": "All In | Level 1-10 | 10-40 | 40-60",
+   "sub": "All In | Level 1-10 | 10-40 | 40-60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Paladin_Shock",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Consecration"
+      ]
+     },
+     "core": [
+      "Divine Favor",
+      "Exorcism",
+      "Hammer of Wrath",
+      "Holy Shock",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Paladin_Shock_AoE",
      "versions": [
       "Level 1-10",
       "Level 10-40",
@@ -5415,7 +5452,7 @@
       96,
       96
      ],
-     "aoe": false,
+     "aoe": true,
      "damage": false,
      "wand": false
     }
