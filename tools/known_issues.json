@@ -1,0 +1,11 @@
+{
+ "date": "16 December 2026",
+ "items": [
+  {"title": "WoW: Forever Arms Warrior (40-60): Slam", "status": "under review, 23 Dec", "text": "Slam does not lead a step of its own yet: without Improved Slam it resets your swing. We are checking in game whether it should."},
+  {"title": "WoW: Forever Destruction Warlock: Shadowburn", "status": "under review, 23 Dec", "text": "Shadowburn costs a Soul Shard, so it sits behind other spells for now. We are checking how often it should come."},
+  {"title": "WoW: Forever Destruction Warlock AoE (levels 20-29): Immolate", "status": "being checked", "text": "Immolate comes about once per target in the AoE macro before Hellfire (level 30). The older layout cast it more often but was weaker from level 30 on, so it stays as it is for now."},
+  {"title": "Retail Mistweaver Monk Damage: Touch of Death", "status": "being checked", "text": "Touch of Death leads one step. It only works on low targets, so on other targets that press may do nothing. Our simulator cannot play healers; an in-game test decides."},
+  {"title": "Retail: a few secondary spells are rarely or never cast", "status": "under review, 23 Dec", "text": "A key press plays only the first spell with a global cooldown your character knows. Our check found some spells that never come first in any step (for example Vengeance Fel Devastation and Spirit Bomb, Fury Thane Execute, Unholy Outbreak in some versions). Earlier tests moved them forward and the macros got weaker, so they stay as they are until a better design passes the simulator."},
+  {"title": "WoW: Forever talent warning", "status": "new, being checked", "text": "The new talent warning reads your talent tree on WoW: Forever. If it says something odd, please send /ronin report."}
+ ]
+}

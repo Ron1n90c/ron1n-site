@@ -1,0 +1,6490 @@
+{
+ "version": "4.8.5",
+ "date": "16 December 2026",
+ "groups": [
+  {
+   "world": "retail",
+   "role": "Tank",
+   "class": "Warrior",
+   "name": "Protection Warrior",
+   "sub": "Mountain Thane | Colossus",
+   "seqs": [
+    {
+     "key": "RoninWarrior_Thane",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Shockwave"
+      ]
+     },
+     "core": [
+      "Demoralizing Shout",
+      "Execute",
+      "Revenge",
+      "Shield Charge",
+      "Shield Slam",
+      "Thunder Blast",
+      "Thunder Clap"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninWarrior_Colossus",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Shockwave"
+      ]
+     },
+     "core": [
+      "Demolish",
+      "Demoralizing Shout",
+      "Execute",
+      "Revenge",
+      "Shield Charge",
+      "Shield Slam",
+      "Thunder Clap"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Tank",
+   "class": "Paladin",
+   "name": "Protection Paladin",
+   "sub": "Lightsmith | Templar",
+   "seqs": [
+    {
+     "key": "RoninPaladin_Lightsmith",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Word of Glory"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [
+      "Avenger's Shield",
+      "Blessed Hammer",
+      "Consecration",
+      "Divine Toll",
+      "Hammer of Wrath",
+      "Holy Bulwark",
+      "Judgment",
+      "Sacred Weapon"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninPaladin_Templar",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Word of Glory"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [
+      "Avenger's Shield",
+      "Blessed Hammer",
+      "Consecration",
+      "Divine Toll",
+      "Hammer of Light",
+      "Hammer of Wrath",
+      "Judgment"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Tank",
+   "class": "Druid",
+   "name": "Guardian Druid",
+   "sub": "Elune's Chosen | Druid of the Claw",
+   "seqs": [
+    {
+     "key": "RoninDruid_Elune",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Frenzied Regeneration"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Lunar Beam",
+      "Mangle",
+      "Maul",
+      "Moonfire",
+      "Thrash"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDruid_Claw",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Frenzied Regeneration"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Lunar Beam",
+      "Mangle",
+      "Thrash"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Tank",
+   "class": "Monk",
+   "name": "Brewmaster Monk",
+   "sub": "Master of Harmony | Shado-Pan",
+   "seqs": [
+    {
+     "key": "RoninBrewmaster_Harmony",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [
+      "Blackout Kick",
+      "Breath of Fire",
+      "Keg Smash",
+      "Spinning Crane Kick",
+      "Tiger Palm"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninBrewmaster_ShadoPan",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [
+      "Blackout Kick",
+      "Breath of Fire",
+      "Keg Smash",
+      "Spinning Crane Kick",
+      "Tiger Palm",
+      "Touch of Death"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Tank",
+   "class": "Demon Hunter",
+   "name": "Vengeance Demon Hunter",
+   "sub": "Aldrachi Reaver | Annihilator",
+   "seqs": [
+    {
+     "key": "RoninDH_Vengeance_Aldrachi",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Soul Cleave"
+      ],
+      "Alt": [
+       "Chaos Nova"
+      ]
+     },
+     "core": [
+      "Fel Devastation",
+      "Fiery Brand",
+      "Fracture",
+      "Immolation Aura",
+      "Reaver's Glaive",
+      "Sigil of Flame",
+      "Sigil of Spite",
+      "Soul Cleave",
+      "Spirit Bomb"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDH_Vengeance_Annihil",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Soul Cleave"
+      ],
+      "Alt": [
+       "Chaos Nova"
+      ]
+     },
+     "core": [
+      "Fel Devastation",
+      "Fiery Brand",
+      "Fracture",
+      "Immolation Aura",
+      "Sigil of Flame",
+      "Sigil of Spite",
+      "Soul Carver",
+      "Soul Cleave",
+      "Spirit Bomb"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Tank",
+   "class": "Death Knight",
+   "name": "Blood Death Knight",
+   "sub": "Deathbringer | San'layn",
+   "seqs": [
+    {
+     "key": "RoninDK_Blood_Deathbringer",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Blood Boil",
+      "Dancing Rune Weapon",
+      "Death Strike",
+      "Death and Decay",
+      "Heart Strike",
+      "Marrowrend",
+      "Reaper's Mark"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDK_Blood_Sanlayn",
+     "versions": [
+      "Mythic",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Blood Boil",
+      "Dancing Rune Weapon",
+      "Death Strike",
+      "Death and Decay",
+      "Heart  Strike",
+      "Heart Strike",
+      "Marrowrend"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "Tank",
+   "class": "Warrior",
+   "name": "Protection Warrior",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninForever_Warrior",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Shield Bash"
+      ],
+      "Alt": [
+       "Concussion Blow"
+      ]
+     },
+     "core": [
+      "Battle Shout",
+      "Defensive Stance",
+      "Heroic Strike",
+      "Revenge",
+      "Shield Slam",
+      "Sunder Armor",
+      "Thunder Clap"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninForever_Warrior_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Shield Bash"
+      ],
+      "Alt": [
+       "Concussion Blow"
+      ]
+     },
+     "core": [
+      "Battle Shout",
+      "Defensive Stance",
+      "Heroic Strike",
+      "Revenge",
+      "Shield Slam",
+      "Sunder Armor",
+      "Thunder Clap"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "Tank",
+   "class": "Paladin",
+   "name": "Protection Paladin",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninForever_Paladin",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Consecration"
+      ]
+     },
+     "core": [
+      "Holy Shield",
+      "Holy Shock",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Fury",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninForever_Paladin_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Consecration"
+      ]
+     },
+     "core": [
+      "Consecration",
+      "Holy Shield",
+      "Holy Shock",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Fury",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "Tank",
+   "class": "Druid",
+   "name": "Feral Druid (Bear)",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninForever_Druid",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch",
+       "Frenzied Regeneration"
+      ],
+      "Ctrl": [
+       "Bash"
+      ],
+      "Alt": [
+       "Entangling Roots",
+       "Swipe"
+      ]
+     },
+     "core": [
+      "Demoralizing Roar",
+      "Faerie Fire",
+      "Lacerate",
+      "Maul",
+      "Primal Bite"
+     ],
+     "checked": true,
+     "sim": [
+      93,
+      92
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninForever_Druid_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch",
+       "Frenzied Regeneration"
+      ],
+      "Ctrl": [
+       "Bash"
+      ],
+      "Alt": [
+       "Entangling Roots",
+       "Swipe"
+      ]
+     },
+     "core": [
+      "Demoralizing Roar",
+      "Faerie Fire",
+      "Lacerate",
+      "Maul",
+      "Primal Bite",
+      "Swipe"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Death Knight",
+   "name": "Unholy Death Knight",
+   "sub": "Rider | San'layn (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_DK_Unholy_Rider",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Army of the Dead",
+      "Dark Transformation",
+      "Death Coil",
+      "Festering Scythe",
+      "Festering Strike",
+      "Outbreak",
+      "Putrefy",
+      "Scourge Strike",
+      "Soul Reaper"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DK_Unh_Rider_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Army of the Dead",
+      "Dark Transformation",
+      "Death and Decay",
+      "Epidemic",
+      "Festering Strike",
+      "Outbreak",
+      "Putrefy",
+      "Scourge Strike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DK_Unholy_Sanlayn",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Army of the Dead",
+      "Dark Transformation",
+      "Death Coil",
+      "Festering Scythe",
+      "Festering Strike",
+      "Outbreak",
+      "Putrefy",
+      "Scourge Strike",
+      "Soul Reaper"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DK_Unh_Sanlayn_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Army of the Dead",
+      "Dark Transformation",
+      "Death and Decay",
+      "Epidemic",
+      "Festering Strike",
+      "Outbreak",
+      "Putrefy",
+      "Scourge Strike",
+      "Soul Reaper"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Death Knight",
+   "name": "Frost Death Knight",
+   "sub": "Deathbringer | Rider (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_DK_Frost_Deathbr",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Frost Strike",
+      "Frostwyrm's Fury",
+      "Howling Blast",
+      "Obliterate",
+      "Reaper's Mark"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DK_Frost_Dbr_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Empower Rune Weapon",
+      "Frostscythe",
+      "Frostwyrm's Fury",
+      "Glacial Advance",
+      "Howling Blast",
+      "Obliterate",
+      "Reaper's Mark"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DK_Frost_Rider",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Empower Rune Weapon",
+      "Frost Strike",
+      "Frostwyrm's Fury",
+      "Howling Blast",
+      "Obliterate"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DK_Frost_Rider_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Death Strike"
+      ],
+      "Alt": [
+       "Asphyxiate"
+      ]
+     },
+     "core": [
+      "Empower Rune Weapon",
+      "Frostscythe",
+      "Frostwyrm's Fury",
+      "Glacial Advance",
+      "Howling Blast",
+      "Obliterate"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Demon Hunter",
+   "name": "Havoc Demon Hunter",
+   "sub": "Aldrachi Reaver | Fel-Scarred (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_DH_Havoc_Aldrachi",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Chaos Nova"
+      ]
+     },
+     "core": [
+      "Chaos Strike",
+      "Eye Beam",
+      "Felblade",
+      "Immolation Aura",
+      "The Hunt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DH_Hav_Aldr_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Chaos Nova"
+      ]
+     },
+     "core": [
+      "Blade Dance",
+      "Chaos Strike",
+      "Immolation Aura",
+      "The Hunt",
+      "Throw Glaive"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DH_Havoc_FelScarred",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Chaos Nova"
+      ]
+     },
+     "core": [
+      "Blade Dance",
+      "Chaos Strike",
+      "Eye Beam",
+      "Felblade",
+      "Immolation Aura",
+      "The Hunt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DH_Hav_Fel_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Chaos Nova"
+      ]
+     },
+     "core": [
+      "Blade Dance",
+      "Chaos Strike",
+      "Eye Beam",
+      "Immolation Aura",
+      "Throw Glaive"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Demon Hunter",
+   "name": "Devourer Demon Hunter",
+   "sub": "Annihilator | Void-Scarred (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_DH_Devourer_Annih",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Sigil of Misery"
+      ]
+     },
+     "core": [
+      "Consume",
+      "Reap",
+      "Soul Immolation",
+      "Void Ray",
+      "Voidblade"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DH_Dev_Annih_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Sigil of Misery"
+      ]
+     },
+     "core": [
+      "Consume",
+      "Reap",
+      "Soul Immolation",
+      "Void Ray",
+      "Voidblade"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DH_Dev_VoidScar",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Sigil of Misery"
+      ]
+     },
+     "core": [
+      "Consume",
+      "Hungering Slash",
+      "Reap",
+      "Soul Immolation",
+      "Void Ray",
+      "Voidblade"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_DH_Dev_VScar_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Disrupt"
+      ],
+      "Alt": [
+       "Sigil of Misery"
+      ]
+     },
+     "core": [
+      "Eradicate",
+      "Hungering Slash",
+      "Reap",
+      "Soul Immolation",
+      "Void Ray",
+      "Voidblade"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Druid",
+   "name": "Feral Druid",
+   "sub": "Druid of the Claw | Wildstalker (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Feral_Claw",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Feral Frenzy",
+      "Ferocious Bite",
+      "Rake",
+      "Shred"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Feral_Claw_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Ferocious Bite",
+      "Rake"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Feral_Wildstalker",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Feral Frenzy",
+      "Ferocious Bite",
+      "Rake",
+      "Shred"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Feral_Wild_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Ferocious Bite",
+      "Primal Wrath",
+      "Rake"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Druid",
+   "name": "Balance Druid",
+   "sub": "Keeper of the Grove | Elune's Chosen (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Balance_Keeper",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Force of Nature",
+      "Moonfire",
+      "Starsurge",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Bal_Keeper_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Force of Nature",
+      "Moonfire",
+      "Starfall",
+      "Starfire",
+      "Sunfire",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Balance_Elune",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Fury of Elune",
+      "Moonfire",
+      "Starfire",
+      "Starsurge",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Bal_Elune_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Fury of Elune",
+      "Moonfire",
+      "Starfall",
+      "Starfire",
+      "Sunfire"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Hunter",
+   "name": "Beast Mastery Hunter",
+   "sub": "Pack Leader | Dark Ranger (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_BM_PackLeader",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Barbed Shot",
+      "Bestial Wrath",
+      "Cobra Shot",
+      "Kill Command"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_BM_PackLeader_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Barbed Shot",
+      "Bestial Wrath",
+      "Cobra Shot",
+      "Kill Command",
+      "Wild Thrash"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_BM_DarkRanger",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Barbed Shot",
+      "Bestial Wrath",
+      "Black Arrow",
+      "Cobra Shot",
+      "Kill Command"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_BM_DarkRanger_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Barbed Shot",
+      "Bestial Wrath",
+      "Black Arrow",
+      "Kill Command",
+      "Wailing Arrow",
+      "Wild Thrash"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Hunter",
+   "name": "Marksmanship Hunter",
+   "sub": "Dark Ranger | Sentinel (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_MM_DarkRanger",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Binding Shot"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Arcane Shot",
+      "Black Arrow",
+      "Rapid Fire",
+      "Steady Shot",
+      "Volley",
+      "Wailing Arrow"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_MM_DarkRanger_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Binding Shot"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Explosive Shot",
+      "Steady Shot",
+      "Volley",
+      "Wailing Arrow"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_MM_Sentinel",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Binding Shot"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Arcane Shot",
+      "Explosive Shot",
+      "Kill Shot",
+      "Moonlight Chakram",
+      "Rapid Fire",
+      "Steady Shot",
+      "Volley"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_MM_Sentinel_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Binding Shot"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Explosive Shot",
+      "Rapid Fire",
+      "Steady Shot",
+      "Volley"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Hunter",
+   "name": "Survival Hunter",
+   "sub": "Pack Leader | Sentinel (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_SV_PackLeader",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Boomstick",
+      "Kill Command",
+      "Raptor Strike",
+      "Takedown",
+      "Wildfire Bomb"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_SV_PackLeader_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Boomstick",
+      "Kill Command",
+      "Raptor Strike",
+      "Takedown",
+      "Wildfire Bomb"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_SV_Sentinel",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Boomstick",
+      "Kill Command",
+      "Raptor Strike",
+      "Takedown",
+      "Wildfire Bomb"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_SV_Sentinel_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Exhilaration"
+      ],
+      "Alt": [
+       "Intimidation"
+      ]
+     },
+     "core": [
+      "Boomstick",
+      "Kill Command",
+      "Raptor Strike",
+      "Takedown",
+      "Wildfire Bomb"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Mage",
+   "name": "Arcane Mage",
+   "sub": "Spellslinger | Sunfury (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Arc_Spellslinger",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Prismatic Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Barrage",
+      "Arcane Blast",
+      "Arcane Missiles",
+      "Arcane Orb",
+      "Arcane Surge"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Arc_Spell_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Prismatic Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Barrage",
+      "Arcane Blast",
+      "Arcane Missiles",
+      "Arcane Orb",
+      "Arcane Surge"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Arc_Sunfury",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Prismatic Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Barrage",
+      "Arcane Blast",
+      "Arcane Missiles",
+      "Arcane Orb",
+      "Arcane Surge"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Arc_Sun_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Prismatic Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Barrage",
+      "Arcane Blast",
+      "Arcane Missiles",
+      "Arcane Orb",
+      "Arcane Surge",
+      "Prismatic Bolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Mage",
+   "name": "Fire Mage",
+   "sub": "Frostfire | Sunfury (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Fire_Frostfire",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Blazing Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Fireball",
+      "Pyroblast",
+      "Scorch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Fire_FF_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Blazing Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Fireball",
+      "Flamestrike",
+      "Scorch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Fire_Sunfury",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Blazing Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Fireball",
+      "Pyroblast"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Fire_Sun_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Blazing Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Fireball",
+      "Flamestrike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Mage",
+   "name": "Frost Mage",
+   "sub": "Spellslinger | Frostfire (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Frost_Spellslinger",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Ice Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Flurry",
+      "Frostbolt",
+      "Frostfire Bolt",
+      "Glacial Spike",
+      "Ice Lance",
+      "Ray of Frost"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Frost_Spell_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Ice Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Blizzard",
+      "Frostbolt",
+      "Frostfire Bolt",
+      "Frozen Orb",
+      "Glacial Spike",
+      "Ice Lance",
+      "Ray of Frost"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Frost_Frostfire",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Ice Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Comet Storm",
+      "Flurry",
+      "Frostfire Bolt",
+      "Glacial Spike",
+      "Ice Lance",
+      "Ray of Frost"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Frost_FF_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Ice Barrier"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Blizzard",
+      "Flurry",
+      "Frostfire Bolt",
+      "Frozen Orb",
+      "Glacial Spike",
+      "Ice Lance"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Monk",
+   "name": "Windwalker Monk",
+   "sub": "Shado-Pan | Conduit (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Monk_WW_ShadoPan",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [
+      "Fists of Fury",
+      "Rising Sun Kick",
+      "Tiger Palm",
+      "Whirling Dragon Punch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Monk_WW_SPan_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [
+      "Blackout Kick",
+      "Fists of Fury",
+      "Rising Sun Kick",
+      "Rushing Wind Kick",
+      "Spinning Crane Kick",
+      "Tiger Palm",
+      "Whirling Dragon Punch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Monk_WW_Conduit",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [
+      "Blackout Kick",
+      "Fists of Fury",
+      "Rising Sun Kick",
+      "Tiger Palm",
+      "Whirling Dragon Punch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Monk_WW_Cond_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [
+      "Blackout Kick",
+      "Fists of Fury",
+      "Rising Sun Kick",
+      "Spinning Crane Kick",
+      "Tiger Palm",
+      "Whirling Dragon Punch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Paladin",
+   "name": "Retribution Paladin",
+   "sub": "Herald of the Sun | Templar (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Paladin_Ret_Herald",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Word of Glory"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [
+      "Blade of Justice",
+      "Divine Toll",
+      "Execution Sentence",
+      "Hammer of Wrath",
+      "Judgment",
+      "Wake of Ashes"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Pal_Ret_Herald_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Word of Glory"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [
+      "Blade of Justice",
+      "Divine Storm",
+      "Divine Toll",
+      "Execution Sentence",
+      "Hammer of Wrath",
+      "Judgment",
+      "Wake of Ashes"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Paladin_Ret_Templar",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Word of Glory"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [
+      "Blade of Justice",
+      "Divine Toll",
+      "Execution Sentence",
+      "Hammer of Light",
+      "Hammer of Wrath",
+      "Judgment",
+      "Wake of Ashes"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Pal_Ret_Templar_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Word of Glory"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [
+      "Blade of Justice",
+      "Divine Storm",
+      "Execution Sentence",
+      "Hammer of Light",
+      "Hammer of Wrath",
+      "Judgment",
+      "Wake of Ashes"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Rogue",
+   "name": "Assassination Rogue",
+   "sub": "Fatebound (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Rogue_Assa_Fateb",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Deathmark",
+      "Envenom",
+      "Garrote",
+      "Mutilate",
+      "Rupture"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Rogue_Assa_FB_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Envenom",
+      "Fan of Knives",
+      "Garrote",
+      "Rupture"
+     ],
+     "checked": true,
+     "sim": [
+      81,
+      71
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Rogue",
+   "name": "Outlaw Rogue",
+   "sub": "Trickster (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Rogue_Out_Trickst",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Between the Eyes",
+      "Blade Rush",
+      "Dispatch",
+      "Killing Spree",
+      "Pistol Shot",
+      "Roll the Bones",
+      "Sinister Strike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Rogue_Out_Trick_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Between the Eyes",
+      "Blade Flurry",
+      "Dispatch",
+      "Pistol Shot",
+      "Sinister Strike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Rogue",
+   "name": "Subtlety Rogue",
+   "sub": "Trickster | Deathstalker (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Rogue_Sub_Trickst",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Backstab",
+      "Eviscerate",
+      "Goremaw's Bite",
+      "Secret Technique",
+      "Shadowstrike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Rogue_Sub_Trick_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Black Powder",
+      "Secret Technique",
+      "Shadowstrike",
+      "Shuriken Storm"
+     ],
+     "checked": true,
+     "sim": [
+      81,
+      70
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Rogue_Sub_Deathst",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Backstab",
+      "Eviscerate",
+      "Goremaw's Bite",
+      "Secret Technique",
+      "Shadowstrike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Rogue_Sub_DS_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Crimson Vial"
+      ],
+      "Alt": [
+       "Kidney Shot"
+      ]
+     },
+     "core": [
+      "Black Powder",
+      "Secret Technique",
+      "Shadowstrike",
+      "Shuriken Storm"
+     ],
+     "checked": true,
+     "sim": [
+      80,
+      71
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Shaman",
+   "name": "Elemental Shaman",
+   "sub": "Farseer | Stormbringer (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Ele_Farseer",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Ascendance",
+      "Earth Shock",
+      "Elemental Blast",
+      "Lava Burst",
+      "Lightning Bolt",
+      "Stormkeeper",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Ele_Farseer_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Ascendance",
+      "Chain Lightning",
+      "Earthquake",
+      "Elemental Blast",
+      "Lava Burst",
+      "Stormkeeper",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Ele_Stormbringer",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Ascendance",
+      "Earth Shock",
+      "Lava Burst",
+      "Lightning Bolt",
+      "Stormkeeper",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Ele_Storm_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Ascendance",
+      "Chain Lightning",
+      "Earthquake",
+      "Elemental Blast",
+      "Lava Burst",
+      "Stormkeeper",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Shaman",
+   "name": "Enhancement Shaman",
+   "sub": "Stormbringer | Totemic (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Enh_Stormbringer",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Ascendance",
+      "Crash Lightning",
+      "Lava Lash",
+      "Lightning Bolt",
+      "Stormstrike",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Enh_Storm_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Ascendance",
+      "Chain Lightning",
+      "Crash Lightning",
+      "Stormstrike",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Enh_Totemic",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Crash Lightning",
+      "Lava Lash",
+      "Lightning Bolt",
+      "Stormstrike",
+      "Sundering",
+      "Surging Totem",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Enh_Totemic_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Surge"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Chain Lightning",
+      "Crash Lightning",
+      "Lava Lash",
+      "Stormstrike",
+      "Sundering",
+      "Surging Totem",
+      "Voltaic Blaze"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Warlock",
+   "name": "Affliction Warlock",
+   "sub": "Hellcaller | Soul Harvester (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Aff_Hellcaller",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Agony",
+      "Haunt",
+      "Shadow Bolt",
+      "Summon Darkglare",
+      "Unstable Affliction"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Aff_Hellcaller_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Agony",
+      "Haunt",
+      "Seed of Corruption",
+      "Shadow Bolt",
+      "Summon Darkglare"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Aff_SoulHarvester",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Agony",
+      "Dark Harvest",
+      "Drain Soul",
+      "Haunt",
+      "Summon Darkglare",
+      "Unstable Affliction"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Aff_SoulHarv_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Agony",
+      "Drain Soul",
+      "Haunt",
+      "Seed of Corruption",
+      "Summon Darkglare"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Warlock",
+   "name": "Demonology Warlock",
+   "sub": "Diabolist | Soul Harvester (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Demo_Diabolist",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Shadowfury"
+      ]
+     },
+     "core": [
+      "Call Dreadstalkers",
+      "Demonbolt",
+      "Hand of Gul'dan",
+      "Summon Demonic Tyrant"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Demo_Diab_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Shadowfury"
+      ]
+     },
+     "core": [
+      "Call Dreadstalkers",
+      "Hand of Gul'dan",
+      "Implosion",
+      "Shadow Bolt",
+      "Summon Demonic Tyrant"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Demo_SoulHarvester",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Shadowfury"
+      ]
+     },
+     "core": [
+      "Call Dreadstalkers",
+      "Hand of Gul'dan",
+      "Shadow Bolt",
+      "Summon Demonic Tyrant"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Demo_SoulH_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Shadowfury"
+      ]
+     },
+     "core": [
+      "Call Dreadstalkers",
+      "Hand of Gul'dan",
+      "Implosion",
+      "Shadow Bolt",
+      "Summon Demonic Tyrant"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Warlock",
+   "name": "Destruction Warlock",
+   "sub": "Hellcaller | Diabolist (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Destro_Hellcaller",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Chaos Bolt",
+      "Conflagrate",
+      "Incinerate",
+      "Shadowburn",
+      "Summon Infernal"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Destro_Hell_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Incinerate",
+      "Rain of Fire",
+      "Shadowburn",
+      "Summon Infernal"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Destro_Diabolist",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Chaos Bolt",
+      "Conflagrate",
+      "Incinerate",
+      "Shadowburn",
+      "Summon Infernal"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Destro_Diab_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Alt": [
+       "Mortal Coil"
+      ]
+     },
+     "core": [
+      "Chaos Bolt",
+      "Incinerate",
+      "Rain of Fire",
+      "Shadowburn",
+      "Summon Infernal"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Warrior",
+   "name": "Fury Warrior",
+   "sub": "Slayer | Mountain Thane (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Fury_Slayer",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Bladestorm",
+      "Bloodthirst",
+      "Execute",
+      "Raging Blow",
+      "Rampage"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Fury_Slayer_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Bladestorm",
+      "Bloodthirst",
+      "Execute",
+      "Raging Blow",
+      "Rampage",
+      "Thunder Clap",
+      "Whirlwind"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Fury_Thane",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Bloodthirst",
+      "Execute",
+      "Raging Blow",
+      "Rampage",
+      "Thunder Blast"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Fury_Thane_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Bladestorm",
+      "Bloodthirst",
+      "Raging Blow",
+      "Rampage",
+      "Thunder Blast",
+      "Thunder Clap",
+      "Whirlwind"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "DPS",
+   "class": "Warrior",
+   "name": "Arms Warrior",
+   "sub": "Slayer | Colossus (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninDPS_Arms_Slayer",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Bladestorm",
+      "Colossus Smash",
+      "Execute",
+      "Mortal Strike",
+      "Overpower",
+      "Rend",
+      "Slam"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Arms_Slayer_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Bladestorm",
+      "Cleave",
+      "Colossus Smash",
+      "Execute",
+      "Mortal Strike",
+      "Overpower",
+      "Rend",
+      "Slam",
+      "Sweeping Strikes"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Arms_Colossus",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Colossus Smash",
+      "Demolish",
+      "Execute",
+      "Mortal Strike",
+      "Overpower",
+      "Rend",
+      "Slam"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Arms_Colossus_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Cleave",
+      "Colossus Smash",
+      "Demolish",
+      "Execute",
+      "Mortal Strike",
+      "Overpower",
+      "Rend",
+      "Slam",
+      "Sweeping Strikes",
+      "Whirlwind"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Heal",
+   "class": "Druid",
+   "name": "Restoration Druid",
+   "sub": "Keeper of the Grove | Wildstalker (+ AoE, + Damage)",
+   "seqs": [
+    {
+     "key": "RoninHeal_Resto_Keeper",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Lifebloom",
+      "Moonfire",
+      "Regrowth",
+      "Rejuvenation",
+      "Sunfire",
+      "Swiftmend",
+      "Wild Growth",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Resto_Keeper_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Efflorescence",
+      "Lifebloom",
+      "Moonfire",
+      "Regrowth",
+      "Rejuvenation",
+      "Sunfire",
+      "Swiftmend",
+      "Wild Growth"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Resto_Wildstalk",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Lifebloom",
+      "Moonfire",
+      "Regrowth",
+      "Rejuvenation",
+      "Sunfire",
+      "Swiftmend",
+      "Wild Growth",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Resto_Wild_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Efflorescence",
+      "Lifebloom",
+      "Moonfire",
+      "Regrowth",
+      "Rejuvenation",
+      "Sunfire",
+      "Swiftmend",
+      "Wild Growth",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Resto_Damage",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Alt": [
+       "Mighty Bash"
+      ]
+     },
+     "core": [
+      "Moonfire",
+      "Sunfire",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Heal",
+   "class": "Monk",
+   "name": "Mistweaver Monk",
+   "sub": "Conduit | Harmony (+ AoE, + Damage)",
+   "seqs": [
+    {
+     "key": "RoninHeal_Mist_Conduit",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Mist_Cond_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Mist_Harmony",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Mist_Harm_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Mist_Damage",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Vivify"
+      ],
+      "Alt": [
+       "Leg Sweep"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Heal",
+   "class": "Paladin",
+   "name": "Holy Paladin",
+   "sub": "Herald of the Sun | Lightsmith (+ AoE, + Damage)",
+   "seqs": [
+    {
+     "key": "RoninHeal_Holy_Herald",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Flash of Light"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Holy_Herald_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Flash of Light"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Holy_Lightsmith",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Flash of Light"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Holy_Light_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Flash of Light"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_Holy_Damage",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Flash of Light"
+      ],
+      "Alt": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "retail",
+   "role": "Heal",
+   "class": "Shaman",
+   "name": "Restoration Shaman",
+   "sub": "Farseer | Totemic (+ AoE, + Damage)",
+   "seqs": [
+    {
+     "key": "RoninHeal_RShaman_Farseer",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Flame Shock",
+      "Healing Stream Totem",
+      "Healing Wave",
+      "Lava Burst",
+      "Riptide",
+      "Unleash Life"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_RSham_Far_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Chain Heal",
+      "Healing Rain",
+      "Healing Stream Totem",
+      "Riptide",
+      "Unleash Life"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_RShaman_Totemic",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Healing Stream Totem",
+      "Healing Wave",
+      "Lava Burst",
+      "Riptide",
+      "Surging Totem"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_RSham_Tot_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [
+      "Chain Heal",
+      "Healing Rain",
+      "Healing Stream Totem",
+      "Riptide",
+      "Surging Totem"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninHeal_RShaman_Damage",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve",
+      "Beginner",
+      "Leveling"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Alt": [
+       "Capacitor Totem"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Druid",
+   "name": "Feral Druid (Cat)",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE in Bear)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Druid_Cat",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch"
+      ],
+      "Ctrl": [
+       "Feral Charge"
+      ],
+      "Alt": [
+       "Entangling Roots"
+      ]
+     },
+     "core": [
+      "Claw",
+      "Faerie Fire",
+      "Ferocious Bite",
+      "Rake",
+      "Rip",
+      "Shifting Power"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninForever_Druid_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch",
+       "Frenzied Regeneration"
+      ],
+      "Ctrl": [
+       "Bash"
+      ],
+      "Alt": [
+       "Entangling Roots",
+       "Swipe"
+      ]
+     },
+     "core": [
+      "Faerie Fire"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Druid",
+   "name": "Balance Druid",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Druid_Balance",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch",
+       "Regrowth"
+      ],
+      "Ctrl": [
+       "Entangling Roots"
+      ],
+      "Alt": [
+       "Faerie Fire",
+       "Hurricane"
+      ]
+     },
+     "core": [
+      "Insect Swarm",
+      "Moonfire",
+      "Starfire",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Druid_Balance_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch",
+       "Regrowth"
+      ],
+      "Ctrl": [
+       "Entangling Roots"
+      ],
+      "Alt": [
+       "Faerie Fire"
+      ]
+     },
+     "core": [
+      "Hurricane",
+      "Insect Swarm",
+      "Moonfire",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Hunter",
+   "name": "Beast Mastery Hunter",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Hunter",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Arcane Shot",
+      "Auto Shot",
+      "Bestial Wrath",
+      "Hunter's Mark",
+      "Rapid Fire",
+      "Raptor Strike",
+      "Serpent Sting"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Hunter_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Arcane Shot",
+      "Auto Shot",
+      "Bestial Wrath",
+      "Hunter's Mark",
+      "Mongoose Bite",
+      "Multi-Shot",
+      "Raptor Strike",
+      "Serpent Sting"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Hunter",
+   "name": "Marksmanship Hunter",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Hunter_MM",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Arcane Shot",
+      "Auto Shot",
+      "Hunter's Mark",
+      "Rapid Fire",
+      "Raptor Strike",
+      "Serpent Sting",
+      "Sniper Shot"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Hunter_MM_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Arcane Shot",
+      "Auto Shot",
+      "Hunter's Mark",
+      "Multi-Shot",
+      "Rapid Fire",
+      "Raptor Strike",
+      "Serpent Sting"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Hunter",
+   "name": "Survival Hunter",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Hunter_Surv",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Arcane Shot",
+      "Auto Shot",
+      "Hunter's Mark",
+      "Mongoose Bite",
+      "Rapid Fire",
+      "Raptor Strike",
+      "Serpent Sting",
+      "Strider Kick"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Hunter_Surv_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Arcane Shot",
+      "Auto Shot",
+      "Hunter's Mark",
+      "Mongoose Bite",
+      "Rapid Fire",
+      "Raptor Strike",
+      "Serpent Sting",
+      "Strider Kick"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Mage",
+   "name": "Arcane Mage",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Mage_Arcane",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Evocation"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Blast",
+      "Arcane Missiles",
+      "Arcane Power",
+      "Arcane Wrath",
+      "Fire Blast",
+      "Frostbolt",
+      "Pyroblast"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Mage_Arcane_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Evocation"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Explosion",
+      "Arcane Power",
+      "Frostbolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Mage",
+   "name": "Fire Mage",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Mage_Fire",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Evocation"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Combustion",
+      "Fire Blast",
+      "Fireball",
+      "Frostfire Bolt",
+      "Pyroblast",
+      "Scorch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Mage_Fire_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Evocation"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Explosion",
+      "Blast Wave",
+      "Combustion",
+      "Fire Blast",
+      "Fireball",
+      "Flamestrike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Mage",
+   "name": "Frost Mage",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Mage_Frost",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Evocation"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Frostbolt",
+      "Ice Barrier"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Mage_Frost_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Evocation"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Blizzard",
+      "Cone of Cold",
+      "Frostbolt",
+      "Ice Barrier"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Paladin",
+   "name": "Retribution Paladin",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Paladin_Ret",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Consecration"
+      ]
+     },
+     "core": [
+      "Exorcism",
+      "Hammer of Wrath",
+      "Holy Shock",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Command",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Paladin_Ret_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Consecration"
+      ]
+     },
+     "core": [
+      "Consecration",
+      "Exorcism",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Command",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Paladin",
+   "name": "Shockadin Paladin",
+   "sub": "All In | Level 1-10 | 10-40 | 40-60",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Paladin_Shock",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Consecration"
+      ]
+     },
+     "core": [
+      "Consecration",
+      "Divine Favor",
+      "Exorcism",
+      "Hammer of Wrath",
+      "Holy Shock",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Priest",
+   "name": "Priest (Damage)",
+   "sub": "Level 1-10 | 10-40 | 40-60",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Priest",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Lesser Heal",
+       "Flash Heal"
+      ],
+      "Ctrl": [
+       "Psychic Scream"
+      ],
+      "Alt": [
+       "Power Word: Shield"
+      ]
+     },
+     "core": [
+      "Devouring Plague",
+      "Holy Fire",
+      "Mind Blast",
+      "Mind Flay",
+      "Shadow Word: Pain",
+      "Smite",
+      "Vampiric Embrace"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Rogue",
+   "name": "Assassination Rogue",
+   "sub": "Level 1-10 | 10-40 | 40-60",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Rogue_Assassin",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Backstab",
+       "Garrote"
+      ],
+      "Ctrl": [
+       "Gouge",
+       "Kick"
+      ],
+      "Alt": [
+       "Evasion"
+      ]
+     },
+     "core": [
+      "Eviscerate",
+      "Mutilate",
+      "Shank",
+      "Sinister Strike",
+      "Slice and Dice"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Rogue",
+   "name": "Combat Rogue",
+   "sub": "Level 1-10 | 10-40 | 40-60",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Rogue_Combat",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Backstab",
+       "Garrote"
+      ],
+      "Ctrl": [
+       "Gouge",
+       "Kick"
+      ],
+      "Alt": [
+       "Evasion"
+      ]
+     },
+     "core": [
+      "Blade Flurry",
+      "Eviscerate",
+      "Shank",
+      "Sinister Strike",
+      "Slice and Dice"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Rogue",
+   "name": "Subtlety Rogue",
+   "sub": "Level 1-10 | 10-40 | 40-60",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Rogue_Subtlety",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Backstab",
+       "Garrote",
+       "Ambush"
+      ],
+      "Ctrl": [
+       "Gouge",
+       "Kick"
+      ],
+      "Alt": [
+       "Evasion"
+      ]
+     },
+     "core": [
+      "Death Mark",
+      "Eviscerate",
+      "Ghostly Strike",
+      "Hemorrhage",
+      "Rupture",
+      "Shank",
+      "Slice and Dice"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Shaman",
+   "name": "Enhancement Shaman",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Shaman_Enh",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Stoneskin Totem",
+       "Strength of Earth Totem"
+      ]
+     },
+     "core": [
+      "Earth Shock",
+      "Flame Shock",
+      "Lightning Bolt",
+      "Stormstrike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Shaman_Enh_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Stoneskin Totem",
+       "Strength of Earth Totem",
+       "Windfury Totem"
+      ]
+     },
+     "core": [
+      "Earth Shock",
+      "Fire Nova",
+      "Flame Shock",
+      "Lightning Bolt",
+      "Stormstrike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Shaman",
+   "name": "Elemental Shaman",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Shaman_Ele",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Stoneskin Totem",
+       "Strength of Earth Totem"
+      ]
+     },
+     "core": [
+      "Chain Lightning",
+      "Flame Shock",
+      "Lightning Bolt",
+      "Lightning Mastery"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Shaman_Ele_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Stoneskin Totem",
+       "Strength of Earth Totem"
+      ]
+     },
+     "core": [
+      "Chain Lightning",
+      "Fire Nova",
+      "Flame Shock",
+      "Lightning Bolt",
+      "Lightning Mastery",
+      "Magma Totem"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Warlock",
+   "name": "Affliction Warlock",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE, + Wand)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Warlock_Aff",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ],
+      "Alt": [
+       "Rain of Fire"
+      ]
+     },
+     "core": [
+      "Bane of Agony",
+      "Corruption",
+      "Immolate",
+      "Shadow Bolt",
+      "Siphon Life",
+      "Wrack"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Warlock_Aff_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ],
+      "Alt": [
+       "Rain of Fire"
+      ]
+     },
+     "core": [
+      "Bane of Agony",
+      "Corruption",
+      "Immolate",
+      "Shadow Bolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Warlock_Aff_Wand",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ]
+     },
+     "core": [
+      "Bane of Agony",
+      "Corruption",
+      "Immolate",
+      "Siphon Life"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": true
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Warlock",
+   "name": "Demonology Warlock",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE, + Wand)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Warlock_Demo",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ],
+      "Alt": [
+       "Rain of Fire"
+      ]
+     },
+     "core": [
+      "Corruption",
+      "Immolate",
+      "Searing Pain",
+      "Shadow Bolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Warlock_Demo_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ],
+      "Alt": [
+       "Rain of Fire"
+      ]
+     },
+     "core": [
+      "Corruption",
+      "Immolate",
+      "Shadow Bolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Warlock_Demo_Wand",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ]
+     },
+     "core": [
+      "Corruption",
+      "Immolate"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": true
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Warlock",
+   "name": "Destruction Warlock",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Warlock_Destro",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ],
+      "Alt": [
+       "Rain of Fire"
+      ]
+     },
+     "core": [
+      "Bane of Agony",
+      "Conflagrate",
+      "Corruption",
+      "Immolate",
+      "Incinerate",
+      "Searing Pain",
+      "Shadow Bolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Warlock_Destro_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Death Coil"
+      ],
+      "Alt": [
+       "Rain of Fire"
+      ]
+     },
+     "core": [
+      "Corruption",
+      "Hellfire",
+      "Immolate",
+      "Shadow Bolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Warrior",
+   "name": "Arms Warrior",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Warrior",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Pummel"
+      ],
+      "Alt": [
+       "Intimidating Shout"
+      ]
+     },
+     "core": [
+      "Battle Shout",
+      "Battle Stance",
+      "Heroic Strike",
+      "Mortal Strike",
+      "Overpower",
+      "Rend"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Warrior_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Pummel"
+      ],
+      "Alt": [
+       "Intimidating Shout"
+      ]
+     },
+     "core": [
+      "Battle Shout",
+      "Battle Stance",
+      "Heroic Strike",
+      "Mortal Strike",
+      "Overpower",
+      "Rend"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Warrior",
+   "name": "Fury Warrior",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Warrior_Fury",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Pummel"
+      ],
+      "Alt": [
+       "Intimidating Shout"
+      ]
+     },
+     "core": [
+      "Battle Shout",
+      "Bloodthirst",
+      "Execute",
+      "Heroic Strike",
+      "Overpower",
+      "Whirlwind"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFDPS_Warrior_Fury_AoE",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Pummel"
+      ],
+      "Alt": [
+       "Intimidating Shout"
+      ]
+     },
+     "core": [
+      "Battle Shout",
+      "Bloodthirst",
+      "Execute",
+      "Heroic Strike",
+      "Whirlwind"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": true,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "Heal",
+   "class": "Druid",
+   "name": "Restoration Druid",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "seqs": [
+    {
+     "key": "RoninFHeal_Druid",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch",
+       "Regrowth"
+      ],
+      "Alt": [
+       "Remove Curse"
+      ]
+     },
+     "core": [
+      "Healing Touch",
+      "Regrowth",
+      "Rejuvenation",
+      "Swiftmend",
+      "Wild Growth"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFHeal_Druid_Damage",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch",
+       "Regrowth"
+      ],
+      "Ctrl": [
+       "Entangling Roots"
+      ]
+     },
+     "core": [
+      "Faerie Fire",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "Heal",
+   "class": "Paladin",
+   "name": "Holy Paladin",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "seqs": [
+    {
+     "key": "RoninFHeal_Paladin",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Alt": [
+       "Purify",
+       "Cleanse"
+      ]
+     },
+     "core": [
+      "Flash of Light",
+      "Holy Light"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFHeal_Paladin_Damage",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Holy Light",
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ]
+     },
+     "core": [
+      "Holy Shock"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "Heal",
+   "class": "Priest",
+   "name": "Holy Priest",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "seqs": [
+    {
+     "key": "RoninFHeal_Priest",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Lesser Heal",
+       "Flash Heal"
+      ],
+      "Alt": [
+       "Dispel Magic"
+      ]
+     },
+     "core": [
+      "Greater Heal",
+      "Heal",
+      "Power Word: Shield",
+      "Prayer of Healing",
+      "Prayer of Mending",
+      "Renew"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFHeal_Priest_Damage",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Lesser Heal",
+       "Flash Heal"
+      ],
+      "Ctrl": [
+       "Psychic Scream"
+      ],
+      "Alt": [
+       "Power Word: Shield"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "Heal",
+   "class": "Shaman",
+   "name": "Restoration Shaman",
+   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "seqs": [
+    {
+     "key": "RoninFHeal_Shaman",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave",
+       "Lesser Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Healing Stream Totem"
+      ]
+     },
+     "core": [
+      "Chain Heal",
+      "Healing Wave",
+      "Riptide"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninFHeal_Shaman_Damage",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave",
+       "Lesser Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Healing Stream Totem"
+      ]
+     },
+     "core": [],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": true,
+     "wand": false
+    }
+   ]
+  }
+ ]
+}

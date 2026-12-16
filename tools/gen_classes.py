@@ -5,7 +5,7 @@ Pages: / (home), /retail.html, /forever.html, /classes.html, /guide.html, /about
 tools/tested.json = SIM numbers only, never the recipe), /class/<slug>.html, sitemap.xml.
 Style = the Ronin add-on style: deep violet, warm gold, teal, Poppins (self-hosted, SIL OFL, assets/fonts/OFL.txt).
 Emblems are original Ronin drawings (SVG) in the class colours. No game art anywhere."""
-import json, os, datetime, html
+import json, os, datetime, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'public')
@@ -20,6 +20,13 @@ FORE = T_DATA['fore'] if T_DATA else '4.2.1'
 UPDATED = T_DATA['date'] if T_DATA else '1 December 2026'
 N_SEQ = len(T_DATA['rows']) if T_DATA else 163
 N_VER = sum(len(r['v']) for r in T_DATA['rows']) if T_DATA else 717
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 4.8.6: picker + quality cards (tools/macros.json = ronin-source lab/site_macros.json: row + macro names, version
+# labels, modifier keys, Class Book core spells that lead a step), class changes (tools/changelog.txt = the package
+# CHANGELOG), known issues (tools/known_issues.json). Never macro text or talent strings.
+MAC = json.load(open(os.path.join(HERE, 'macros.json'))) if os.path.exists(os.path.join(HERE, 'macros.json')) else None
+CHG = open(os.path.join(HERE, 'changelog.txt'), encoding='utf-8').read() if os.path.exists(os.path.join(HERE, 'changelog.txt')) else ''
+KI = json.load(open(os.path.join(HERE, 'known_issues.json'))) if os.path.exists(os.path.join(HERE, 'known_issues.json')) else None
 CF = 'https://www.curseforge.com/wow/addons/ronin'
 KOFI = 'https://ko-fi.com/ron1n90c'
 PATREON = 'https://www.patreon.com/RON1N90C'
@@ -117,7 +124,7 @@ nav.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
 .dl{padding:9px 16px!important;background:var(--gold);color:#070b18!important;font-weight:700!important;border-radius:11px!important;box-shadow:0 0 22px rgba(240,187,92,.25)}
 .dl:hover{background:#ffd27e!important}
 .menu-btn{display:none;margin-left:auto;border:1px solid var(--line2);background:var(--panel);color:var(--fg);border-radius:10px;width:42px;height:42px;font-size:1.2rem;cursor:pointer}
-@media (max-width:900px){.links{display:none}.menu-btn{display:block}}
+@media (max-width:1000px){.links{display:none}.menu-btn{display:block}}
 .drawer-bg{position:fixed;inset:0;background:rgba(3,5,12,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .drawer{position:fixed;top:0;right:0;height:100%;width:min(320px,86vw);background:var(--bg);border-left:1px solid var(--line);z-index:21;transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:16px 18px 40px}
 .menu-open .drawer{transform:none}.menu-open .drawer-bg{opacity:1;pointer-events:auto}
@@ -234,9 +241,52 @@ table.tt{border-collapse:collapse;width:100%;font-size:.8rem;min-width:560px}
 table.tt th,table.tt td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
 table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric:tabular-nums}
 .g{color:var(--green)}.y{color:var(--gold)}.r{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chip{border:1px solid var(--line2);background:var(--panel);color:var(--fg);border-radius:12px;padding:10px 16px;font:600 .95rem Poppins,sans-serif;cursor:pointer;min-height:44px}
+.chip:hover{border-color:var(--teal)}.chip[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(135deg,rgba(240,187,92,.18),rgba(15,23,48,.9));color:var(--gold)}
+.pstep{margin:22px 0 4px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.pstep b{color:var(--gold)}
+.mcard{background:linear-gradient(180deg,rgba(21,33,66,.85),rgba(15,23,48,.85));border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:12px 0}
+.mcard h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}.mcard h3 code{font-size:.95rem;color:var(--fg);background:#0a1226;border:1px solid var(--line2);border-radius:8px;padding:3px 9px;word-break:break-all}
+.mcard .tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.mcard table.kv td{padding:8px 6px}
+@media (max-width:560px){table.kv td:first-child{white-space:normal}table.kv code{overflow-wrap:anywhere}}
+.copybox{overflow-wrap:anywhere}
+.qcard{border-color:rgba(98,220,140,.32)}
+.qcard ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.qcard li{font-size:.92rem}.qcard li::before{content:"✓";color:var(--green);font-weight:700;margin-right:6px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.qhead small{color:var(--mute)}
+.lvl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lvl input{width:min(360px,100%);accent-color:#f0bb5c}.lvl output{font-weight:700;color:var(--gold);min-width:2.5em}
+.chg{border-left:3px solid var(--line2);padding:2px 0 2px 16px;margin:16px 0}
+.chg h3{font-size:1rem;margin:0 0 4px}.chg h3 small{color:var(--mute);font-weight:500}
+.chg ul{margin:.2em 0;padding-left:1.1em}.chg li{margin:.3em 0;color:var(--fg)}
+.chg li .ct{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+.issue{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:14px 0}
+.issue h3{font-size:1rem;margin:0 0 4px}.issue p{margin:0;color:var(--mute)}
+.issue .st{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-left:8px}
+.quick{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.quick{grid-template-columns:1fr 1fr}}@media (max-width:520px){.quick{grid-template-columns:1fr}}
+.quick li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;animation:qpulse 12s infinite}
+.quick li:nth-child(2){animation-delay:2s}.quick li:nth-child(3){animation-delay:4s}.quick li:nth-child(4){animation-delay:6s}.quick li:nth-child(5){animation-delay:8s}.quick li:nth-child(6){animation-delay:10s}
+@keyframes qpulse{0%,14%{border-color:rgba(240,187,92,.9);box-shadow:0 0 26px rgba(240,187,92,.25)}18%,100%{border-color:var(--line);box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.quick li,.mock .caret{animation:none}}
+.quick .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#070b18;font-weight:700;font-size:.9rem;margin-right:8px}
+.quick b{font-size:1rem}.quick p{margin:.5em 0 0;color:var(--mute);font-size:.9rem}
+.mock{margin-top:12px;border-radius:12px;background:#0a1226;border:1px solid var(--line2);padding:10px;font-size:.78rem;min-height:92px;overflow:hidden}
+.mock .mbar{display:block;height:8px;border-radius:5px;background:rgba(110,160,255,.25);margin:6px 0}
+.mock .row{display:flex;align-items:center;gap:8px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;margin:5px 0;color:var(--fg)}
+.mock .row.fy{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.mock .bt{display:inline-block;padding:4px 10px;border-radius:7px;background:var(--gold);color:#070b18;font-weight:700}
+.mock .chat{color:var(--fg)}.mock .chat i{font-style:normal;color:var(--teal)}
+.mock .caret{display:inline-block;width:7px;height:1em;background:var(--fg);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mock .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}.mock .slots span{aspect-ratio:1;border-radius:7px;border:1px solid var(--line2);background:#0f1730}
+.mock .slots span.on{border-color:var(--gold);background:radial-gradient(circle,rgba(240,187,92,.5),rgba(15,23,48,.9));box-shadow:0 0 12px rgba(240,187,92,.4)}
+.mock .key{display:inline-block;border:1px solid var(--line2);border-bottom-width:3px;border-radius:7px;padding:4px 10px;font-weight:700;margin-right:6px}
 </style>'''
 
-NAV = [('Retail', '/retail.html'), ('WoW: Forever', '/forever.html'), ('Classes', '/classes.html'),
+NAV = [('My macro', '/pick.html'), ('Retail', '/retail.html'), ('WoW: Forever', '/forever.html'), ('Classes', '/classes.html'),
        ('Guide', '/guide.html'), ('Tested', '/tested.html'), ('About', '/about.html')]
 
 JS = '''<script>
@@ -278,7 +328,7 @@ def page(path, title, desc, body, active='', extra_head=''):
   <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
-  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
   <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
@@ -330,7 +380,7 @@ def home():
     <span class="eyebrow">Free WoW GSE macros</span>
     <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
     <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. Made by Ronin, tested every week, always free.</p>
-    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
+    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
     <p class="ver">Add-on V{VERSION} · Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b></p>
     {BADGE}
   </div>
@@ -348,13 +398,13 @@ def home():
   <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
   <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
 </div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Steps that really play</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Easier to use, checked spell by spell</h2>
 <ul>
-  <li><b>Tested in game</b>: a key press plays only the first spell with a global cooldown your character knows. If it is not ready, the press is lost. Every Ronin step is now built for that.</li>
-  <li><b>101 Retail macros stronger</b> than in 4.7.0: Subtlety and Survival AoE about 2x, Unholy up to +68%, Fury +43%, Arms +39-48%. Tanks up to +20% damage with the same mitigation.</li>
-  <li><b>Healers</b> waste far fewer presses, and <b>77 WoW: Forever</b> level versions play their core spells more often.</li>
-  <li><b>Help Ronin</b>: a new button on the welcome screen (<kbd>/ronin send</kbd>) shows how to send your combat log and <kbd>/ronin report</kbd>.</li>
-  <li><b>Same keys</b>: press Update in <kbd>/ronin</kbd>. No clean install.</li>
+  <li><b>Hover a macro</b> in <kbd>/ronin</kbd>: a tooltip shows its <kbd>Shift</kbd> / <kbd>Ctrl</kbd> / <kbd>Alt</kbd> keys, read from the macro itself.</li>
+  <li><b>Fight summary</b> (opt-in): <kbd>/ronin log summary on</kbd> gives one line after each fight: presses, how many went through, the most common error.</li>
+  <li><b>Talent warning</b>: change spec or talents and Ronin tells you once when your macro was made for other talents.</li>
+  <li><b>Every macro checked again</b>, Retail and WoW: Forever, every version, spell by spell against the last good version.</li>
+  <li>New here: <a href="/pick.html">Which macro is for me?</a> · <a href="/changes.html">What changed for my class</a> · <a href="/known-issues.html">Known issues</a></li>
 </ul></div></section>
 <section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation · The Ultimate Simulator</span><h2>It knows everything, and it adapts</h2>
 <p class="lede">Most macro packs pick one way to play and hope. Ronin plays every macro in a combat simulator calibrated on real combat logs. We tested in game how a key press really plays, and built the simulator on it. It sorts <b>the lines inside every step</b>, splits steps, and tries <b>every GSE structure, step order and Repeat block</b>, in the exact click order GSE itself makes. It keeps what wins and tries again from there. The best play ships, version by version.</p>
@@ -501,11 +551,30 @@ def guide():
   <li><b>Bind it in GSE</b><span>Put the macro on your bar and play.</span></li>
   <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
 </ol></section>
+<section id="quick"><h2>30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
+<ol class="quick">
+  <li><span class="n">1</span><b>Install GSE + Ronin</b><p>CurseForge app or the zip, then log in.</p><div class="mock"><div class="row">GSE <span style="margin-left:auto" class="green">✓ enabled</span></div><div class="row">Ronin - GSE SUITE <span style="margin-left:auto" class="green">✓ enabled</span></div></div></li>
+  <li><span class="n">2</span><b>Type /ronin</b><p>In the chat box.</p><div class="mock"><div class="chat"><i>[Say]:</i> /ronin<span class="caret"></span></div><span class="mbar" style="width:70%"></span><span class="mbar" style="width:45%"></span></div></li>
+  <li><span class="n">3</span><b>Choose your role</b><p>Retail or WoW: Forever, then Tank, DPS or Heal.</p><div class="mock"><div class="row" style="justify-content:space-around"><span>Tank</span><span class="gold">DPS</span><span>Heal</span></div><div class="row fy">Your class <span style="margin-left:auto" class="gold">For you</span></div></div></li>
+  <li><span class="n">4</span><b>Import</b><p>Tick the row with the gold "For you" mark, press Import.</p><div class="mock"><div class="row fy">☑ Your spec</div><div style="text-align:right;margin-top:8px"><span class="bt">Import Selected</span></div></div></li>
+  <li><span class="n">5</span><b>Bind the key in GSE</b><p>Open GSE (<kbd>/gse</kbd>), put the Ronin macro on a key or your action bar.</p><div class="mock"><span class="key">1</span><span class="key">2</span><span class="key" style="border-color:var(--gold);color:var(--gold)">3</span><div class="slots"><span></span><span></span><span class="on"></span><span></span><span></span><span></span></div></div></li>
+  <li><span class="n">6</span><b>Play</b><p>Press the key again and again. Hold <kbd>Shift</kbd> / <kbd>Alt</kbd> / <kbd>Ctrl</kbd> for the extras.</p><div class="mock"><div class="slots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div><span class="mbar" style="width:88%;background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></span></div></li>
+</ol>
+<p class="ver">Not sure which row? <a href="/pick.html">Which macro is for me?</a></p></section>
+<section id="problems"><h2>Common problems</h2>
+<details class="faq"><summary>"/ronin" says GSE is missing</summary><p>Ronin needs the GSE add-on. Install GSE, enable both add-ons in the add-on list and log in again.</p></details>
+<details class="faq"><summary>My heal macro does not heal me</summary><p>Ronin heals the friend under your mouse, then your friendly target, then you. The last part needs the game option <b>Auto Self Cast</b> (Options, Combat). Ronin tells you once if it is off.</p></details>
+<details class="faq"><summary>Which modifier key does what?</summary><p>Hover the macro row in <kbd>/ronin</kbd>: the tooltip lists its <kbd>Shift</kbd>, <kbd>Ctrl</kbd> and <kbd>Alt</kbd> keys. Hold the key while you press the macro.</p></details>
+<details class="faq"><summary>"You can't do that yet"</summary><p>The spell is not learned yet: a talent, a trainer rank or a higher level. Below max level some lines wait for you. <kbd>/ronin check</kbd> lists what you still miss.</p></details>
+<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Copy and paste it in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
+</section>
 <section><h2>Commands</h2><div class="panel"><table class="kv">
   <tr><td><code>/ronin</code></td><td class="mute">Opens the installer: import, Update, Talents.</td></tr>
   <tr><td><code>/ronin check</code></td><td class="mute">Your spells and talents against your Ronin macro. Works in every game language.</td></tr>
   <tr><td><code>/ronin talents</code></td><td class="mute">The talent strings for your macro, your hero tree first.</td></tr>
   <tr><td><code>/ronin log</code></td><td class="mute">What the game refused while your macro ran. <code>/ronin log off</code> turns it off, <code>/ronin log reset</code> clears it.</td></tr>
+  <tr><td><code>/ronin log summary on</code></td><td class="mute">One chat line after each fight of 20 s or more: presses, how many went through, the most common error. Off by default.</td></tr>
+  <tr><td><code>/ronin talents warn off</code></td><td class="mute">Turns off the line that tells you when your talents differ from your Ronin macro after a spec or talent change.</td></tr>
   <tr><td><code>/ronin report</code></td><td class="mute">One box with version, spec, talents, status and log, ready for a comment.</td></tr>
   <tr><td><code>/ronin update</code></td><td class="mute">Updates every Ronin macro that has a new version.</td></tr>
   <tr><td><code>/ronin help</code></td><td class="mute">All commands in game.</td></tr>
@@ -593,7 +662,9 @@ def class_page(c):
 <div class="crumb"><a href="/">Ronin</a> › <a href="/classes.html">Classes</a> › {name}</div>
 <header class="chero">{emblem(slug, colour, 104)}<div><h1 style="margin:0">{name}</h1><p>{tag}</p></div></header>
 <section><div class="grid2">{cards}</div></section>
-<section><div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table></div></section>
+<section><div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table><p class="ver">Hover a macro in <kbd>/ronin</kbd> to see its exact keys. <a href="/pick.html">Which macro is for me?</a></p></div></section>
+{quality_section(name)}
+{class_changes(name)}
 {GET}
 </main>'''
     return page(f'class/{slug}.html', f'{name} GSE Macros · {worlds} · Ronin',
@@ -601,6 +672,184 @@ def class_page(c):
 
 
 VORDER = ['Mythic', 'Raid', 'Delve', 'Beginner', 'Leveling', 'Level 1-10', 'Level 10-40', 'Level 40-60']
+CHECKED = (MAC or {}).get('date') or UPDATED
+
+
+def esc(x):
+    return html.escape(str(x))
+
+
+def kind(m):
+    if m.get('damage'): return 'Damage'
+    if m.get('wand'): return 'DoT + wand'
+    if m.get('aoe'): return 'AoE'
+    return 'Single target'
+
+
+def qcard(g, m):
+    """quality card of one macro: only what the release check really verified"""
+    core = m.get('core') or []
+    sim = m.get('sim')
+    simt = f'Simulator: {sim[0]}% · {sim[1]}% of the global cooldown kept busy (<a href="/tested.html">how</a>)' if sim else 'Simulator: healer model by hand'
+    li = ''.join(f'<li>{esc(c)}</li>' for c in core)
+    lead = (f'<p class="ver" style="margin:.6em 0 0">Core spells (Ronin Class Book) that lead a step of this macro:</p><ul>{li}</ul>' if core
+            else '<p class="ver" style="margin:.6em 0 0">Core spells: checked by hand.</p>')
+    return (f'<div class="mcard qcard"><div class="qhead"><h3 style="margin:0"><code>{esc(m["key"])}</code><span class="tag">{kind(m)}</span></h3>'
+            f'<small>last checked: {esc(CHECKED)}</small></div>{lead}<p class="ver" style="margin:.7em 0 0">{simt}</p></div>')
+
+
+def quality_section(name):
+    if not MAC: return ''
+    gs = [g for g in MAC['groups'] if g['class'] == name]
+    if not gs: return ''
+    out = ''
+    for w, title in (('retail', 'Retail (Midnight)'), ('forever', 'WoW: Forever')):
+        ws = [g for g in gs if g['world'] == w]
+        if not ws: continue
+        out += f'<h3 style="margin-top:18px;color:var({"--retail" if w == "retail" else "--forever"})">{title}</h3>'
+        for g in ws:
+            out += (f'<details class="tcls"><summary>{esc(g["name"])}<small>{esc(g["role"])} · {len(g["seqs"])} macro{"s" if len(g["seqs"]) > 1 else ""}</small></summary>'
+                    + ''.join(qcard(g, m) for m in g['seqs']) + '</details>')
+    return (f'<section><h2>Quality check</h2><p class="ver">Every release checks each macro spell by spell against the last good version. '
+            f'A key press plays only the first spell with a global cooldown your character knows, so every core spell must lead a step. Last check: {esc(CHECKED)}.</p>{out}</section>')
+
+
+# ---- what changed per class (from the package CHANGELOG) ----
+SPECWORDS = [
+    ('Death Knight', ['Death Knight', 'Blood ', 'Unholy', 'Frost Death', 'Deathbringer', "San'layn", 'Rider', 'Marrowrend', 'Bone Shield']),
+    ('Demon Hunter', ['Demon Hunter', 'Vengeance', 'Havoc', 'Devourer', 'Aldrachi', 'Annihilator', 'Fel-Scarred', 'Void-Scarred']),
+    ('Druid', ['Druid', 'Bear', 'Feral', 'Guardian', 'Balance', 'Cat ']),
+    ('Hunter', ['Hunter', 'Beast Mastery', 'Marksmanship', 'Survival']),
+    ('Mage', ['Mage', 'Arcane', 'Fire Blast', 'Flamestrike', 'Frostfire', 'Spellslinger', 'Sunfury']),
+    ('Monk', ['Monk', 'Brewmaster', 'Windwalker', 'Mistweaver', 'Shado-Pan']),
+    ('Paladin', ['Paladin', 'Retribution', 'Shockadin', 'Herald', 'Templar', 'Lightsmith', 'Seal of']),
+    ('Priest', ['Priest']),
+    ('Rogue', ['Rogue', 'Assassination', 'Outlaw', 'Subtlety']),
+    ('Shaman', ['Shaman', 'Enhancement', 'Elemental', 'Farseer', 'Stormbringer', 'Totemic']),
+    ('Warlock', ['Warlock', 'Affliction', 'Demonology', 'Destruction', 'Hellcaller', 'Diabolist']),
+    ('Warrior', ['Warrior', 'Arms', 'Fury', 'Colossus', 'Mountain Thane', 'Slayer']),
+]
+
+
+def changes_data(limit=10):
+    rel = []
+    for block in re.split(r'\n(?=RONIN - GSE SUITE )', CHG.strip()):
+        lines = block.split('\n')
+        m = re.match(r'RONIN - GSE SUITE (\S+) - (\S+)', lines[0])
+        if not m: continue
+        items, cur, intro = [], None, []
+        for ln in lines[1:]:
+            if re.match(r'\s*[-*] ', ln):
+                if cur: items.append(cur)
+                cur = re.sub(r'^\s*[-*]\s+', '', ln).strip()
+            elif cur is not None and ln.startswith('  ') and ln.strip():
+                cur += ' ' + ln.strip()
+            else:
+                if cur: items.append(cur); cur = None
+                if ln.strip() and not items: intro.append(ln.strip())
+        if cur: items.append(cur)
+        if not items and intro: items = [' '.join(intro)]
+        tagged = []
+        for it in items:
+            t = it.replace('Seal of Fury', 'Seal of F.')   # a Paladin seal, not the Fury Warrior
+            cl = [c for c, words in SPECWORDS if any(re.search(r'(?<![A-Za-z])' + re.escape(w.strip()) + r'(?![a-z])', t) for w in words)]
+            tagged.append((it, cl))
+        rel.append({'v': m.group(1), 'date': m.group(2), 'items': tagged})
+        if len(rel) >= limit: break
+    return rel
+
+
+def class_changes(name):
+    if not CHG: return ''
+    slug = next(c[0] for c in CLASSES if c[1] == name)
+    out = ''
+    for r in changes_data(10):
+        its = [it for it, cl in r['items'] if name in cl]
+        if its: out += f'<div class="chg"><h3>{esc(r["v"])} <small>{esc(r["date"])}</small></h3><ul>' + ''.join(f'<li>{esc(i)}</li>' for i in its) + '</ul></div>'
+    if not out: out = '<p class="mute">No class-specific change in the last releases. General changes: <a href="/changes.html">What changed</a>.</p>'
+    return f'<section id="changes"><h2>What changed for {esc(name)}</h2>{out}<p class="ver"><a href="/changes.html#{slug}">All changes, filtered by class</a></p></section>'
+
+
+CHG_JS = """<script>(function(){var cs=document.querySelectorAll('.chip[data-f]');function f(k){cs.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===k?'true':'false');});
+document.querySelectorAll('li[data-c]').forEach(function(l){var s=l.dataset.c.split(' ');l.hidden=!(k==='all'||s.indexOf(k)>=0||s.indexOf('general')>=0);});
+document.querySelectorAll('[data-rel]').forEach(function(r){r.hidden=!r.querySelector('li:not([hidden])');});}
+cs.forEach(function(c){c.addEventListener('click',function(){f(c.dataset.f);history.replaceState(null,'',c.dataset.f==='all'?location.pathname:'#'+c.dataset.f);});});
+var h=location.hash.slice(1);if(h&&document.querySelector('.chip[data-f="'+h+'"]'))f(h);})();</script>"""
+
+
+def changes():
+    rel = changes_data(12)
+    chips = '<button class="chip" type="button" data-f="all" aria-pressed="true">All</button>' + ''.join(
+        f'<button class="chip" type="button" data-f="{c[0]}" aria-pressed="false">{esc(c[1])}</button>' for c in CLASSES)
+    body = ''
+    for r in rel:
+        lis = ''
+        for it, cl in r['items']:
+            slugs = ' '.join(c[0] for c in CLASSES if c[1] in cl) or 'general'
+            tag = ', '.join(cl) if cl else 'All classes'
+            lis += f'<li data-c="{slugs}"><span class="ct">{esc(tag)}</span>{esc(it)}</li>'
+        body += f'<div class="chg" data-rel><h3>{esc(r["v"])} <small>{esc(r["date"])}</small></h3><ul>{lis}</ul></div>'
+    page_body = (f'<main class="wrap">\n<header class="phead"><span class="eyebrow">Changes</span><h1>What changed for my class</h1>\n'
+                 f'<p class="lede">The last releases, filtered by class. Changes for every class (installer, tools, checks) always show.</p></header>\n'
+                 f'<section style="padding-top:8px"><div class="chips" role="group" aria-label="Class filter">{chips}</div>{body}</section>\n{GET}\n</main>{CHG_JS}')
+    return page('changes.html', 'What changed · Ronin GSE macros', 'What changed in Ronin, release by release, filtered by class.', page_body, '')
+
+
+def known_issues():
+    items = (KI or {}).get('items', [])
+    lis = ''.join(f'<div class="issue"><h3>{esc(i["title"])}<span class="st">{esc(i.get("status", "being checked"))}</span></h3><p>{esc(i["text"])}</p></div>' for i in items)
+    if not lis: lis = '<p class="mute">Nothing open right now.</p>'
+    body = (f'<main class="wrap">\n<header class="phead"><span class="eyebrow">Honest list</span><h1>Known issues</h1>\n'
+            f'<p class="lede">What is open or being checked right now. Updated with every release (last: {esc((KI or {}).get("date", UPDATED))}).</p></header>\n'
+            f'<section style="padding-top:8px"><div class="panel">{lis}</div></section>\n'
+            f'<section><div class="panel"><h2>Found something?</h2><p class="mute">Type <kbd>/ronin report</kbd> in game, press Copy and paste it in a comment on CurseForge with one line about what happened. <kbd>/ronin log</kbd> shows what the game refused while your macro ran.</p>\n'
+            f'<div class="cta"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a><a class="btn" href="/guide.html#problems">Common problems</a></div></div></section>\n</main>')
+    return page('known-issues.html', 'Known issues · Ronin GSE macros', 'Open and checked issues of Ronin GSE macros, and how to report a problem with /ronin report.', body, '')
+
+
+PICK_JS = r"""<script>(function(){var D=JSON.parse(document.getElementById('pickdata').textContent);var st={w:null,c:null,g:null,l:60};
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function chips(el,list,cur,on){el.innerHTML=list.map(function(x){return '<button class="chip" type="button" aria-pressed="'+(x[0]===cur)+'" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>';}).join('');
+ el.querySelectorAll('button').forEach(function(b){b.onclick=function(){on(b.dataset.v);};});}
+function range(l){return l<10?'Level 1-10':(l<40?'Level 10-40':'Level 40-60');}
+function draw(){chips($('pw'),[['retail','Retail (Midnight)'],['forever','WoW: Forever']],st.w,function(v){st.w=v;st.c=null;st.g=null;draw();});
+ var gs=D.groups.filter(function(g){return g.w===st.w;});var cl=[];gs.forEach(function(g){if(cl.indexOf(g.c)<0)cl.push(g.c);});cl.sort();
+ $('sc').hidden=!st.w;chips($('pc'),cl.map(function(c){return[c,c];}),st.c,function(v){st.c=v;st.g=null;draw();});
+ var sp=gs.filter(function(g){return g.c===st.c;});$('ss').hidden=!st.c;
+ chips($('ps'),sp.map(function(g){return[g.n+'|'+g.r,g.n+' · '+g.r];}),st.g,function(v){st.g=v;draw();});
+ $('sl').hidden=!(st.g&&st.w==='forever');var g=sp.filter(function(x){return x.n+'|'+x.r===st.g;})[0];var out='';
+ if(g){g.m.forEach(function(m){var mods=Object.keys(m.mods).map(function(k){return '<tr><td><kbd>'+k+'</kbd></td><td class="mute">'+esc(m.mods[k].join(' / '))+'</td></tr>';}).join('')||'<tr><td colspan="2" class="mute">No modifier keys.</td></tr>';
+  var ver=st.w==='retail'?'GSE switches by itself: <b>Mythic</b> in Mythic+ keys and dungeons, <b>Raid</b> in raids, <b>Delve</b> in Delves. <b>Beginner</b> and <b>Leveling</b> can be picked in GSE. Versions: '+esc(m.v.join(', '))
+   :'<b>All levels (auto)</b>: GSE switches by itself. At level '+st.l+' it plays <b>'+range(st.l)+'</b>.';
+  var tal=st.w==='retail'?'Open <kbd>/ronin</kbd> → <b>Talents</b> next to the row and copy the string for your content (Mythic+, Delve, Raid, Leveling).':'Your talent tree picks the macro: the row gets the gold <b>For you</b> mark. <kbd>/ronin check</kbd> shows spells still to learn.';
+  var core=m.core.length?'<ul>'+m.core.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="ver">Core spells: checked by hand.</p>';
+  var sim=m.sim?'Simulator: '+m.sim[0]+'% · '+m.sim[1]+'% of the global cooldown kept busy':'Simulator: healer model by hand';
+  out+='<div class="mcard"><h3><code>'+esc(m.k)+'</code><span class="tag">'+esc(m.t)+'</span></h3><table class="kv"><tr><td><b>Plays</b></td><td class="mute">'+ver+'</td></tr><tr><td><b>Keys</b></td><td><table class="kv">'+mods+'</table></td></tr><tr><td><b>Talents</b></td><td class="mute">'+tal+'</td></tr></table>'
+   +'<div class="mcard qcard" style="margin-bottom:0"><div class="qhead"><b>Quality check</b><small>last checked: '+esc(D.checked)+'</small></div><p class="ver" style="margin:.5em 0 0">Core spells that lead a step:</p>'+core+'<p class="ver" style="margin:.6em 0 0">'+sim+'</p></div></div>';});
+  out='<p class="pstep"><b>4</b> · Your macro'+(g.m.length>1?'s':'')+' in /ronin ('+esc(g.s)+')</p>'+out+'<p class="ver">Install: <kbd>/ronin</kbd> → '+(st.w==='retail'?'Retail':'WoW: Forever')+' → '+esc(g.r)+' → tick the row → Import, then bind the macro in GSE. <a href="/guide.html#quick">30-second guide</a></p>';}
+ $('pr').innerHTML=out;}
+$('plv').oninput=function(){st.l=+this.value;$('plo').value=this.value;draw();};draw();})();</script>"""
+
+
+def pick():
+    data = {'checked': CHECKED, 'groups': []}
+    for g in (MAC or {}).get('groups', []):
+        data['groups'].append({'w': g['world'], 'r': g['role'], 'c': g['class'], 'n': g['name'], 's': g['sub'],
+                               'm': [{'k': m['key'], 't': kind(m), 'v': m['versions'], 'mods': m['mods'], 'core': m['core'], 'sim': m['sim']} for m in g['seqs']]})
+    dj = json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
+    body = (f'<main class="wrap">\n<header class="phead"><span class="eyebrow">Picker</span><h1>Which macro is for me?</h1>\n'
+            f'<p class="lede">Four clicks: your world, class and spec (WoW: Forever: your level). You get the macro name exactly as in <kbd>/ronin</kbd>, which version plays where, its keys and its quality check.</p></header>\n'
+            f'<section style="padding-top:6px"><div class="panel">\n'
+            f'<p class="pstep"><b>1</b> · World</p><div class="chips" id="pw" role="group" aria-label="World"></div>\n'
+            f'<div id="sc" hidden><p class="pstep"><b>2</b> · Class</p><div class="chips" id="pc" role="group" aria-label="Class"></div></div>\n'
+            f'<div id="ss" hidden><p class="pstep"><b>3</b> · Spec</p><div class="chips" id="ps" role="group" aria-label="Spec"></div></div>\n'
+            f'<div id="sl" hidden><p class="pstep">Your level</p><div class="lvl"><input id="plv" type="range" min="1" max="60" value="60" aria-label="Level"><output id="plo">60</output></div></div>\n'
+            f'<div id="pr" aria-live="polite"></div>\n</div></section>\n{GET}\n</main>\n'
+            f'<script type="application/json" id="pickdata">{dj}</script>{PICK_JS}')
+    return page('pick.html', 'Which macro is for me? · Ronin GSE macros',
+                'Find your Ronin GSE macro in four clicks: world, class, spec, level. Name as in /ronin, versions, modifier keys and quality check.', body, 'My macro')
+
 
 
 def _pc(x):
@@ -657,6 +906,9 @@ def main():
     out = {'index.html': home(), 'retail.html': retail(), 'forever.html': forever(), 'classes.html': classes(),
            'guide.html': guide(), 'about.html': about()}
     if T_DATA: out['tested.html'] = tested(T_DATA)
+    if MAC: out['pick.html'] = pick()
+    if CHG: out['changes.html'] = changes()
+    out['known-issues.html'] = known_issues()
     for c in CLASSES: out[f'class/{c[0]}.html'] = class_page(c)
     os.makedirs(os.path.join(PUB, 'class'), exist_ok=True)
     for p, s in out.items():
