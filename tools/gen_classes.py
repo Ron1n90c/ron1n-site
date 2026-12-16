@@ -267,6 +267,7 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
 .issue .st{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-left:8px}
 .quick{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media (max-width:860px){.quick{grid-template-columns:1fr 1fr}}@media (max-width:520px){.quick{grid-template-columns:1fr}}
+.intro{display:block;width:100%;max-width:880px;height:auto;margin:16px 0 22px;border-radius:18px;border:1px solid var(--line);background:#070b18}
 .quick li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;animation:qpulse 12s infinite}
 .quick li:nth-child(2){animation-delay:2s}.quick li:nth-child(3){animation-delay:4s}.quick li:nth-child(4){animation-delay:6s}.quick li:nth-child(5){animation-delay:8s}.quick li:nth-child(6){animation-delay:10s}
 @keyframes qpulse{0%,14%{border-color:rgba(240,187,92,.9);box-shadow:0 0 26px rgba(240,187,92,.25)}18%,100%{border-color:var(--line);box-shadow:none}}
@@ -380,7 +381,7 @@ def home():
     <span class="eyebrow">Free WoW GSE macros</span>
     <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
     <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. Made by Ronin, tested every week, always free.</p>
-    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
+    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
     <p class="ver">Add-on V{VERSION} · Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b></p>
     {BADGE}
   </div>
@@ -552,6 +553,7 @@ def guide():
   <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
 </ol></section>
 <section id="quick"><h2>30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
+<video class="intro" src="/assets/ronin-install.mp4" poster="/assets/ronin-install.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="Ronin in 30 seconds: install, import, play"></video>
 <ol class="quick">
   <li><span class="n">1</span><b>Install GSE + Ronin</b><p>CurseForge app or the zip, then log in.</p><div class="mock"><div class="row">GSE <span style="margin-left:auto" class="green">✓ enabled</span></div><div class="row">Ronin - GSE SUITE <span style="margin-left:auto" class="green">✓ enabled</span></div></div></li>
   <li><span class="n">2</span><b>Type /ronin</b><p>In the chat box.</p><div class="mock"><div class="chat"><i>[Say]:</i> /ronin<span class="caret"></span></div><span class="mbar" style="width:70%"></span><span class="mbar" style="width:45%"></span></div></li>
