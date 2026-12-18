@@ -394,6 +394,8 @@ def home():
   <div class="stat"><b>{N_SEQ}</b><span>macros</span></div><div class="stat"><b>{N_VER}</b><span>versions tested</span></div>
   <div class="stat"><b>12</b><span>classes</span></div><div class="stat"><b>Free</b><span>always</span></div>
 </div></section>
+<section><a class="panel" href="/report.html" style="display:block;padding:0;overflow:hidden;border-color:var(--gold)" aria-label="Help make Ronin better: send your report"><img src="/assets/report-call.webp" alt="Help make Ronin better: type /ronin report, copy, paste on ron1n.cc/report. Anonymous." width="1600" height="900" loading="lazy" style="display:block;width:100%;height:auto"></a>
+<p class="ver" style="text-align:center;margin-top:10px">10,000+ downloads, thank you! Help the next fix: <a href="/report.html">send your report</a> (anonymous) · <a href="/learned.html">what we learned</a></p></section>
 <section><span class="eyebrow">Explore</span><h2>Find what you need</h2>
 <div class="grid4">
   <a class="cat" href="/retail.html"><span class="ic" style="background:rgba(98,220,140,.14);color:var(--retail)">◆</span><h3>Retail</h3><p>Midnight. Mythic+, Raid, Delve, Beginner and Leveling, talents included.</p><span class="go">Open Retail →</span></a>
@@ -887,7 +889,7 @@ def report_page():
             '<li>Every report is read and played through <a href="/tested.html">Ronin Simulation</a>. When it leads to a fix, your code shows the version it is in.</li>'
             '<li>Everything we learn is public: <a href="/learned.html">What we learned from your reports</a> · <a href="/known-issues.html">Known issues</a> · <a href="/changes.html">What changed</a>.</li>'
             '</ul><p class="ver">Strings only (no add-on)? <kbd>/ronin report</kbd> and the Ronin log exist only in the free <a href="' + CF + '" target="_blank" rel="noopener">Ronin add-on</a>.</p></div></section>\n</main>' + REPORT_JS)
-    return page('report.html', 'Send your report · Ronin GSE macros', 'Paste your /ronin report: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code.', body, 'Report', RCSS)
+    return page('report.html', 'Send your report · Ronin GSE macros', 'Paste your /ronin report: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code.', body, 'Report', RCSS).replace('https://ron1n.cc/assets/og.png', 'https://ron1n.cc/assets/og-report.png')
 
 
 def status_page():
