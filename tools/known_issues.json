@@ -2,6 +2,11 @@
  "date": "18 December 2026",
  "items": [
   {
+   "title": "WoW: Forever Shockadin: running out of mana in long fights",
+   "status": "improved in 4.8.10",
+   "text": "Shockadin uses a lot of mana. 4.8.10 puts the seal on a little less often when you press fast and, in the AoE macro, casts Consecration about every 10 seconds instead of on every cooldown, so more mana is left for Holy Shock and Judgement. A macro cannot read your mana, so Blessing of Wisdom and a short drink between pulls still help. Tell us how it plays with /ronin report."
+  },
+  {
    "title": "WoW: Forever Paladin: seal not coming back in long fights",
    "status": "fixed in 4.8.9",
    "text": "In long fights the seal could run out and the macro brought it back only once per round of steps, so Judgement stopped and the macro seemed to hang. Fixed in 4.8.9 (emergency fix) for every Paladin macro: the seal step now comes a few presses in a row and often enough at any pace. Found thanks to your /ronin report. Update with /ronin and /reload."
@@ -40,6 +45,11 @@
    "title": "WoW: Forever talent warning",
    "status": "new, being checked",
    "text": "The new talent warning reads your talent tree on WoW: Forever. If it says something odd, please send /ronin report."
+  },
+  {
+   "title": "WoW: Forever Holy Shock cooldown",
+   "status": "being checked",
+   "text": "Guides do not agree on Holy Shock's cooldown in WoW: Forever (10 or 30 seconds). The Shockadin macros were checked for both. A /ronin report from a Shockadin player helps us confirm it."
   }
  ]
 }
