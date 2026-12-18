@@ -2,6 +2,11 @@
  "date": "18 December 2026",
  "items": [
   {
+   "title": "WoW: Forever Paladin: the seal recast every few seconds",
+   "status": "fixed in 4.9.0",
+   "text": "GSE starts a macro again at the first step after every fight; together with the seal line before the pull this gave two seals per mob. 4.9.0 puts the seal on once per round: on the first press of a fight, then about every 25-30 seconds in long fights (Shockadin, Retribution, Protection and the Holy Damage macro, levels 1-40; 40-60 already had one seal per fight)."
+  },
+  {
    "title": "WoW: Forever Shockadin: running out of mana in long fights",
    "status": "improved in 4.8.10",
    "text": "Shockadin uses a lot of mana. 4.8.10 puts the seal on a little less often when you press fast and, in the AoE macro, casts Consecration about every 10 seconds instead of on every cooldown, so more mana is left for Holy Shock and Judgement. A macro cannot read your mana, so Blessing of Wisdom and a short drink between pulls still help. Tell us how it plays with /ronin report."
