@@ -1,0 +1,188 @@
+{
+ "Forever/DPS/Affliction_Warlock.txt": {
+  "date": "2026-12-10"
+ },
+ "Forever/DPS/Arcane_Mage.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Arms_Warrior.txt": {
+  "date": "2026-12-17"
+ },
+ "Forever/DPS/Assassination_Rogue.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Balance_Druid.txt": {
+  "date": "2026-12-13"
+ },
+ "Forever/DPS/Beast_Mastery_Hunter.txt": {
+  "date": "2026-12-13"
+ },
+ "Forever/DPS/Combat_Rogue.txt": {
+  "date": "2026-12-11"
+ },
+ "Forever/DPS/Demonology_Warlock.txt": {
+  "date": "2026-12-11"
+ },
+ "Forever/DPS/Destruction_Warlock.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Elemental_Shaman.txt": {
+  "date": "2026-12-13"
+ },
+ "Forever/DPS/Enhancement_Shaman.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Feral_Druid_Cat.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Fire_Mage.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Frost_Mage.txt": {
+  "date": "2026-12-13"
+ },
+ "Forever/DPS/Fury_Warrior.txt": {
+  "date": "2026-12-17"
+ },
+ "Forever/DPS/Marksmanship_Hunter.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Priest_Damage.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Retribution_Paladin.txt": {
+  "date": "2026-12-18"
+ },
+ "Forever/DPS/Shockadin_Paladin.txt": {
+  "date": "2026-12-18"
+ },
+ "Forever/DPS/Subtlety_Rogue.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/DPS/Survival_Hunter.txt": {
+  "date": "2026-12-13"
+ },
+ "Forever/Heal/Holy_Discipline_Priest.txt": {
+  "date": "2026-12-18"
+ },
+ "Forever/Heal/Holy_Paladin.txt": {
+  "date": "2026-12-18"
+ },
+ "Forever/Heal/Restoration_Druid.txt": {
+  "date": "2026-12-06"
+ },
+ "Forever/Heal/Restoration_Shaman.txt": {
+  "date": "2026-12-06"
+ },
+ "Forever/Tank/Feral_Druid_Bear.txt": {
+  "date": "2026-12-15"
+ },
+ "Forever/Tank/Protection_Paladin.txt": {
+  "date": "2026-12-18"
+ },
+ "Forever/Tank/Protection_Warrior.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Affliction_Warlock.txt": {
+  "date": "2026-12-13"
+ },
+ "Retail/DPS/Arcane_Mage.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Arms_Warrior.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Assassination_Rogue.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Balance_Druid.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Beast_Mastery_Hunter.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Demonology_Warlock.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Destruction_Warlock.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Devourer_Demon_Hunter.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Elemental_Shaman.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Enhancement_Shaman.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Feral_Druid.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Fire_Mage.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Frost_Death_Knight.txt": {
+  "date": "2026-12-13"
+ },
+ "Retail/DPS/Frost_Mage.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Fury_Warrior.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Havoc_Demon_Hunter.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Marksmanship_Hunter.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Outlaw_Rogue.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Retribution_Paladin.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Subtlety_Rogue.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Survival_Hunter.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/DPS/Unholy_Death_Knight.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/DPS/Windwalker_Monk.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/Heal/Holy_Paladin.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/Heal/Mistweaver_Monk.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/Heal/Restoration_Druid.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/Heal/Restoration_Shaman.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/Tank/Blood_Death_Knight.txt": {
+  "date": "2026-12-15"
+ },
+ "Retail/Tank/Brewmaster_Monk.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/Tank/Guardian_Druid.txt": {
+  "date": "2026-12-13"
+ },
+ "Retail/Tank/Protection_Paladin.txt": {
+  "date": "2026-12-11"
+ },
+ "Retail/Tank/Protection_Warrior.txt": {
+  "date": "2026-12-13"
+ },
+ "Retail/Tank/Vengeance_Demon_Hunter.txt": {
+  "date": "2026-12-13"
+ }
+}

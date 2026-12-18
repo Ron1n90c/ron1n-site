@@ -26,6 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # CHANGELOG), known issues (tools/known_issues.json). Never macro text or talent strings.
 MAC = json.load(open(os.path.join(HERE, 'macros.json'))) if os.path.exists(os.path.join(HERE, 'macros.json')) else None
 CHG = open(os.path.join(HERE, 'changelog.txt'), encoding='utf-8').read() if os.path.exists(os.path.join(HERE, 'changelog.txt')) else ''
+PD = json.load(open(os.path.join(HERE, 'post_dates.json'))) if os.path.exists(os.path.join(HERE, 'post_dates.json')) else {}
+LEARN = json.load(open(os.path.join(HERE, 'learned.json'))) if os.path.exists(os.path.join(HERE, 'learned.json')) else {'fixed': []}
 KI = json.load(open(os.path.join(HERE, 'known_issues.json'))) if os.path.exists(os.path.join(HERE, 'known_issues.json')) else None
 CF = 'https://www.curseforge.com/wow/addons/ronin'
 KOFI = 'https://ko-fi.com/ron1n90c'
@@ -288,7 +290,7 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
 </style>'''
 
 NAV = [('My macro', '/pick.html'), ('Retail', '/retail.html'), ('WoW: Forever', '/forever.html'), ('Classes', '/classes.html'),
-       ('Guide', '/guide.html'), ('Tested', '/tested.html'), ('About', '/about.html')]
+       ('Guide', '/guide.html'), ('Tested', '/tested.html'), ('Report', '/report.html'), ('About', '/about.html')]
 
 JS = '''<script>
 (function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
@@ -329,7 +331,7 @@ def page(path, title, desc, body, active='', extra_head=''):
   <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
-  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
   <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
@@ -405,7 +407,7 @@ def home():
   <li><b>Fight summary</b> (opt-in): <kbd>/ronin log summary on</kbd> gives one line after each fight: presses, how many went through, the most common error.</li>
   <li><b>Talent warning</b>: change spec or talents and Ronin tells you once when your macro was made for other talents.</li>
   <li><b>Every macro checked again</b>, Retail and WoW: Forever, every version, spell by spell against the last good version.</li>
-  <li>New here: <a href="/pick.html">Which macro is for me?</a> · <a href="/changes.html">What changed for my class</a> · <a href="/known-issues.html">Known issues</a></li>
+  <li>New here: <a href="/pick.html">Which macro is for me?</a> · <a href="/changes.html">What changed for my class</a> · <a href="/known-issues.html">Known issues</a> · <a href="/report.html">Send a report</a> · <a href="/learned.html">What we learned from your reports</a></li>
 </ul></div></section>
 <section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation · The Ultimate Simulator</span><h2>It knows everything, and it adapts</h2>
 <p class="lede">Most macro packs pick one way to play and hope. Ronin plays every macro in a combat simulator calibrated on real combat logs. We tested in game how a key press really plays, and built the simulator on it. It sorts <b>the lines inside every step</b>, splits steps, and tries <b>every GSE structure, step order and Repeat block</b>, in the exact click order GSE itself makes. It keeps what wins and tries again from there. The best play ships, version by version.</p>
@@ -568,7 +570,7 @@ def guide():
 <details class="faq"><summary>My heal macro does not heal me</summary><p>Ronin heals the friend under your mouse, then your friendly target, then you. The last part needs the game option <b>Auto Self Cast</b> (Options, Combat). Ronin tells you once if it is off.</p></details>
 <details class="faq"><summary>Which modifier key does what?</summary><p>Hover the macro row in <kbd>/ronin</kbd>: the tooltip lists its <kbd>Shift</kbd>, <kbd>Ctrl</kbd> and <kbd>Alt</kbd> keys. Hold the key while you press the macro.</p></details>
 <details class="faq"><summary>"You can't do that yet"</summary><p>The spell is not learned yet: a talent, a trainer rank or a higher level. Below max level some lines wait for you. <kbd>/ronin check</kbd> lists what you still miss.</p></details>
-<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Copy and paste it in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
+<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Copy and paste it on the <a href="/report.html">report page</a> (anonymous) or in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
 </section>
 <section><h2>Commands</h2><div class="panel"><table class="kv">
   <tr><td><code>/ronin</code></td><td class="mute">Opens the installer: import, Update, Talents.</td></tr>
@@ -644,6 +646,23 @@ def about():
                 body, 'About', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
 
 
+def class_updated(name):
+    # 18 Dec 2026: the date this class's macros last changed, per world (from the LazyMacros post dates = string changes)
+    key = name.replace(' ', '_')
+    out = []
+    for w, lab in (('Retail', 'Retail'), ('Forever', 'WoW: Forever')):
+        ds = []
+        for fn, v in PD.items():
+            if not fn.startswith(w + '/'): continue
+            stem = fn.rsplit('/', 1)[-1][:-4]
+            if key == 'Hunter' and 'Demon_Hunter' in stem: continue
+            if key in stem or (key == 'Priest' and 'Priest' in stem): ds.append(v['date'])
+        if ds:
+            d = datetime.date.fromisoformat(max(ds))
+            out.append(f'{lab}: <b>{d.day} {d.strftime("%b %Y")}</b>')
+    return f'<p class="ver" style="margin:.4em 0 0">Last updated · {" · ".join(out)}</p>' if out else ''
+
+
 def class_page(c):
     slug, name, colour, tag, ret, fov = c
     worlds = ' + '.join(w for w, x in (('Retail', ret), ('WoW: Forever', fov)) if x)
@@ -662,9 +681,9 @@ def class_page(c):
     if fov: keys += '<tr><td><b>Forever</b></td><td class="mute"><kbd>Shift</kbd> heal · <kbd>Ctrl</kbd> interrupt · <kbd>Alt</kbd> class extra</td></tr>'
     body = f'''<main class="wrap">
 <div class="crumb"><a href="/">Ronin</a> › <a href="/classes.html">Classes</a> › {name}</div>
-<header class="chero">{emblem(slug, colour, 104)}<div><h1 style="margin:0">{name}</h1><p>{tag}</p></div></header>
+<header class="chero">{emblem(slug, colour, 104)}<div><h1 style="margin:0">{name}</h1><p>{tag}</p>{class_updated(name)}</div></header>
 <section><div class="grid2">{cards}</div></section>
-<section><div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table><p class="ver">Hover a macro in <kbd>/ronin</kbd> to see its exact keys. <a href="/pick.html">Which macro is for me?</a></p></div></section>
+<section><div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table><p class="ver">Each macro's exact keys: <a href="/pick.html">Which macro is for me?</a></p></div></section>
 {quality_section(name)}
 {class_changes(name)}
 {GET}
@@ -804,9 +823,93 @@ def known_issues():
     body = (f'<main class="wrap">\n<header class="phead"><span class="eyebrow">Honest list</span><h1>Known issues</h1>\n'
             f'<p class="lede">What is open or being checked right now. Updated with every release (last: {esc((KI or {}).get("date", UPDATED))}).</p></header>\n'
             f'<section style="padding-top:8px"><div class="panel">{lis}</div></section>\n'
-            f'<section><div class="panel"><h2>Found something?</h2><p class="mute">Type <kbd>/ronin report</kbd> in game, press Copy and paste it in a comment on CurseForge with one line about what happened. <kbd>/ronin log</kbd> shows what the game refused while your macro ran.</p>\n'
-            f'<div class="cta"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a><a class="btn" href="/guide.html#problems">Common problems</a></div></div></section>\n</main>')
+            f'<section><div class="panel"><h2>Found something?</h2><p class="mute">Type <kbd>/ronin report</kbd> in game, press Copy and paste it on our <a href="/report.html">report page</a> with one line about what happened: anonymous, and you can follow what happens with it. <kbd>/ronin log</kbd> shows what the game refused while your macro ran.</p>\n'
+            f'<div class="cta"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a><a class="btn" href="/guide.html#problems">Common problems</a></div></div></section>\n</main>')
     return page('known-issues.html', 'Known issues · Ronin GSE macros', 'Open and checked issues of Ronin GSE macros, and how to report a problem with /ronin report.', body, '')
+
+
+REPORT_JS = r"""<script>(function(){var f=document.getElementById('rf'),o=document.getElementById('ro'),b=document.getElementById('rb');
+f.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('rt').value.trim();
+ if(t.length<40){o.innerHTML='<p class="err">Paste the whole text from <kbd>/ronin report</kbd> first.</p>';return;}
+ b.disabled=true;b.textContent='Sending…';
+ fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t,what:document.getElementById('rw').value,website:document.getElementById('rh').value})})
+ .then(function(r){return r.json().then(function(j){return [r.ok,j];});}).then(function(x){b.disabled=false;b.textContent='Send report';
+  if(!x[0]){o.innerHTML='<p class="err">'+(x[1].error||'Something went wrong, please try again.')+'</p>';return;}
+  var id=x[1].id;o.innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This report was already sent: same code.':'Your report is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Keep it to follow what happens: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p></div>';f.reset();})
+ .catch(function(){b.disabled=false;b.textContent='Send report';o.innerHTML='<p class="err">No connection. Please try again.</p>';});});})();</script>"""
+
+STATUS_JS = r"""<script>(function(){var f=document.getElementById('sf'),i=document.getElementById('si'),o=document.getElementById('so');
+var S={received:['Received','Your report is in the queue.'],checking:['Being checked','We are looking at it in Ronin Simulation.'],fixed:['Fixed','The fix is out.'],answered:['Answered','No macro change needed: see the note.']};
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function show(id){id=id.trim().toUpperCase();if(!/^R-[A-Z0-9]{8}$/.test(id)){o.innerHTML='<p class="err">A code looks like R-AB12CD34.</p>';return;}
+ o.innerHTML='<p class="mute">Looking…</p>';
+ fetch('/api/report/'+id).then(function(r){return r.json();}).then(function(j){if(j.error){o.innerHTML='<p class="err">'+esc(j.error)+'</p>';return;}
+  var order=['received','checking','fixed'],st=j.status||'received',k=order.indexOf(st);
+  var steps=order.map(function(s,n){return '<li class="'+(n<=k||(st==='answered'&&n===0)?'on':'')+'">'+S[s][0]+'</li>';}).join('');
+  o.innerHTML='<div class="okbox"><p><code class="big">'+esc(j.id)+'</code> · '+esc(j.world==='forever'?'WoW: Forever':'Retail')+(j.class?' · '+esc(j.class)+' '+esc(j.spec||''):'')+' · Ronin '+esc(j.version||'?')+' · sent '+esc((j.created||'').slice(0,10))+'</p>'
+   +'<ol class="track">'+steps+'</ol><p><b>'+esc((S[st]||S.received)[0])+'</b>: '+esc((S[st]||S.received)[1])+(j.fixed_in?' Fixed in Ronin <b>'+esc(j.fixed_in)+'</b>: update with <kbd>/ronin</kbd>.':'')+'</p>'+(j.note?'<p class="ver">Note: '+esc(j.note)+'</p>':'')+'</div>';})
+ .catch(function(){o.innerHTML='<p class="err">No connection. Please try again.</p>';});}
+f.addEventListener('submit',function(e){e.preventDefault();history.replaceState(null,'','?id='+encodeURIComponent(i.value.trim()));show(i.value);});
+var q=new URLSearchParams(location.search).get('id');if(q){i.value=q;show(q);}})();</script>"""
+
+LEARN_JS = r"""<script>(function(){fetch('/api/stats').then(function(r){return r.json();}).then(function(j){
+ var n=function(id,v){var e=document.getElementById(id);if(e)e.textContent=Number(v||0).toLocaleString('en');};
+ n('lr',j.reports);n('lw',j.week);n('lf',j.fights);n('lp',j.presses);var fx=0;(j.status||[]).forEach(function(s){if(s.status==='fixed')fx=s.n;});n('lx',fx);
+}).catch(function(){});})();</script>"""
+
+RCSS = '''<style>
+.rform textarea{width:100%;min-height:220px;background:#0a1024;color:var(--fg);border:1px solid var(--line2);border-radius:12px;padding:14px;font:500 .85rem ui-monospace,Consolas,monospace;resize:vertical}
+.rform input[type=text]{width:100%;background:#0a1024;color:var(--fg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font:500 .95rem Poppins,sans-serif;min-height:44px}
+.rform label{display:block;font-weight:700;margin:14px 0 6px}.rform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#ff8a8a}.okbox{border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin-top:16px;background:rgba(240,187,92,.06)}
+code.big{font-size:1.15rem;color:var(--gold);letter-spacing:.06em}
+.track{display:flex;gap:8px;list-style:none;padding:0;margin:12px 0;flex-wrap:wrap}.track li{flex:1;min-width:90px;text-align:center;border:1px solid var(--line2);border-radius:10px;padding:8px;color:var(--mute);font-weight:600;font-size:.85rem}
+.track li.on{border-color:var(--gold);color:var(--gold);background:rgba(240,187,92,.08)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.nums div{border:1px solid var(--line2);border-radius:14px;padding:14px;text-align:center}
+.nums b{display:block;font-size:1.7rem;color:var(--gold)}.nums span{color:var(--mute);font-size:.85rem}
+</style>'''
+
+
+def report_page():
+    body = ('<main class="wrap">\n<header class="phead"><span class="eyebrow">Make Ronin better</span><h1>Send your report</h1>\n'
+            '<p class="lede">Your fights make every macro better, for everyone. Paste your <kbd>/ronin report</kbd> here: it takes ten seconds, it is anonymous, and you can follow what happens with it.</p></header>\n'
+            '<section style="padding-top:6px"><div class="panel">\n'
+            '<p class="pstep"><b>1</b> · In game, after a few fights: type <kbd>/ronin report</kbd> and press <b>Copy</b> (then Ctrl+C)</p>\n'
+            '<p class="pstep"><b>2</b> · Paste it here, add one line about what happened, press Send</p>\n'
+            '<form id="rf" class="rform" autocomplete="off"><label for="rt">Your /ronin report</label><textarea id="rt" required placeholder="Ronin 4.8.10 (Retail 7.14.0, Forever 4.9.8) | GSE ... "></textarea>'
+            '<label for="rw">What happened? (optional, one line)</label><input type="text" id="rw" maxlength="600" placeholder="For example: runs out of mana at bosses">'
+            '<div class="hp" aria-hidden="true"><label for="rh">Leave empty</label><input type="text" id="rh" tabindex="-1"></div>'
+            '<div class="cta"><button class="btn primary" id="rb" type="submit">Send report</button><a class="btn" href="/status.html">Check a code</a></div></form>\n'
+            '<div id="ro" aria-live="polite"></div>\n</div></section>\n'
+            '<section><div class="panel"><h2>Anonymous, and what happens next</h2><ul class="mute">'
+            '<li>The report has no character name, no realm and no account: only your class, spec, level, talents, Ronin version and what the game refused while the macro ran.</li>'
+            '<li>We do not store your IP address or use cookies. Please do not type names in the note.</li>'
+            '<li>Every report is read and played through <a href="/tested.html">Ronin Simulation</a>. When it leads to a fix, your code shows the version it is in.</li>'
+            '<li>Everything we learn is public: <a href="/learned.html">What we learned from your reports</a> · <a href="/known-issues.html">Known issues</a> · <a href="/changes.html">What changed</a>.</li>'
+            '</ul><p class="ver">Strings only (no add-on)? <kbd>/ronin report</kbd> and the Ronin log exist only in the free <a href="' + CF + '" target="_blank" rel="noopener">Ronin add-on</a>.</p></div></section>\n</main>' + REPORT_JS)
+    return page('report.html', 'Send your report · Ronin GSE macros', 'Paste your /ronin report: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code.', body, 'Report', RCSS)
+
+
+def status_page():
+    body = ('<main class="wrap">\n<header class="phead"><span class="eyebrow">Your report</span><h1>Report status</h1>\n'
+            '<p class="lede">Type the code you got when you sent your report.</p></header>\n'
+            '<section style="padding-top:6px"><div class="panel"><form id="sf" class="rform"><label for="si">Your code</label><input type="text" id="si" placeholder="R-AB12CD34" maxlength="12">'
+            '<div class="cta"><button class="btn primary" type="submit">Show status</button><a class="btn" href="/report.html">Send a report</a></div></form><div id="so" aria-live="polite"></div></div></section>\n</main>' + STATUS_JS)
+    return page('status.html', 'Report status · Ronin GSE macros', 'Follow your Ronin report: received, being checked, fixed.', body, 'Report', RCSS)
+
+
+def learned_page():
+    fx = ''.join(f'<div class="issue"><h3>{esc(f["what"])}<span class="st">fixed in {esc(f["version"])} · {esc(f["date"])}</span></h3><p>{esc(f["world"])}: {esc(f["how"])}</p></div>' for f in LEARN.get('fixed', []))
+    body = ('<main class="wrap">\n<header class="phead"><span class="eyebrow">Open about how we work</span><h1>What we learned from your reports</h1>\n'
+            '<p class="lede">Every fix below started with a player report or a combat log. This is how Ronin gets better: your fights, Ronin Simulation, a check spell by spell, then a release.</p></header>\n'
+            '<section style="padding-top:6px"><div class="panel"><h2>Live numbers</h2><div class="nums">'
+            '<div><b id="lr">–</b><span>reports sent</span></div><div><b id="lw">–</b><span>this week</span></div><div><b id="lf">–</b><span>fights in them</span></div>'
+            '<div><b id="lp">–</b><span>key presses</span></div><div><b id="lx">–</b><span>reports fixed</span></div></div>'
+            '<p class="ver">Counted from the reports sent on this site (anonymous). Before the report page: CurseForge comments and logs, listed below.</p></div></section>\n'
+            f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n'
+            '<section><div class="panel center"><h2>Help the next fix</h2><p class="mute">Play a few fights with the Ronin add-on, then <kbd>/ronin report</kbd>.</p>'
+            '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS)
+    return page('learned.html', 'What we learned from your reports · Ronin GSE macros', 'Every Ronin fix that started with a player report, and live numbers of the reports sent.', body, '', RCSS)
 
 
 PICK_JS = r"""<script>(function(){var D=JSON.parse(document.getElementById('pickdata').textContent);var st={w:null,c:null,g:null,l:60};
@@ -911,6 +1014,7 @@ def main():
     if MAC: out['pick.html'] = pick()
     if CHG: out['changes.html'] = changes()
     out['known-issues.html'] = known_issues()
+    out['report.html'] = report_page(); out['status.html'] = status_page(); out['learned.html'] = learned_page()
     for c in CLASSES: out[f'class/{c[0]}.html'] = class_page(c)
     os.makedirs(os.path.join(PUB, 'class'), exist_ok=True)
     for p, s in out.items():
