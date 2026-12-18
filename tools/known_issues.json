@@ -1,6 +1,11 @@
 {
- "date": "17 December 2026",
+ "date": "18 December 2026",
  "items": [
+  {
+   "title": "WoW: Forever Paladin: seal not coming back in long fights",
+   "status": "fixed in 4.8.9",
+   "text": "In long fights the seal could run out and the macro brought it back only once per round of steps, so Judgement stopped and the macro seemed to hang. Fixed in 4.8.9 (emergency fix) for every Paladin macro: the seal step now comes a few presses in a row and often enough at any pace. Found thanks to your /ronin report. Update with /ronin and /reload."
+  },
   {
    "title": "WoW: Forever Fury and Arms Warrior: \"Not enough rage\"",
    "status": "fixed in 4.8.8",

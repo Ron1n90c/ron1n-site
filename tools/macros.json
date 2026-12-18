@@ -1,6 +1,6 @@
 {
- "version": "4.8.8",
- "date": "17 Dec 2026",
+ "version": "4.8.9",
+ "date": "18 Dec 2026",
  "groups": [
   {
    "world": "retail",
@@ -6385,7 +6385,7 @@
    "world": "forever",
    "role": "Heal",
    "class": "Priest",
-   "name": "Holy Priest",
+   "name": "Holy / Discipline Priest",
    "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
    "seqs": [
     {
@@ -6404,15 +6404,8 @@
        "Dispel Magic"
       ]
      },
-     "core": [
-      "Greater Heal",
-      "Heal",
-      "Power Word: Shield",
-      "Prayer of Healing",
-      "Prayer of Mending",
-      "Renew"
-     ],
-     "checked": true,
+     "core": [],
+     "checked": false,
      "sim": [
       96,
       96
@@ -6441,7 +6434,7 @@
       ]
      },
      "core": [],
-     "checked": true,
+     "checked": false,
      "sim": [
       96,
       96
