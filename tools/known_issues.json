@@ -2,6 +2,11 @@
  "date": "19 December 2026",
  "items": [
   {
+   "title": "WoW: Forever Subtlety Rogue: Ghostly Strike rarely cast",
+   "status": "fixed in 5.0.1",
+   "text": "When you press fast, Hemorrhage took the energy first. 5.0.1 brings Ghostly Strike back to about 3 a minute; Hemorrhage and Death Mark come a little less often because that energy now goes to Ghostly Strike."
+  },
+  {
    "title": "WoW: Forever Combat Rogue: Adrenaline Rush / Blade Flurry not cast",
    "status": "fixed in 5.0.0",
    "text": "Both spells are on the global cooldown; behind Sinister Strike they never came (Blade Flurry 10-40, Adrenaline Rush 40-60). 5.0.0 gives each its own step again. Update with /ronin and /reload."

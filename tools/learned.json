@@ -1,6 +1,13 @@
 {
  "fixed": [
   {
+   "version": "5.0.1",
+   "date": "19 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Subtlety Rogue 40-60: Ghostly Strike almost never came when pressing fast",
+   "how": "Ronin Simulation now fills energy like the game; the Ghostly Strike step comes again right after itself: about 3 a minute at any pace."
+  },
+  {
    "version": "5.0.0",
    "date": "19 Dec 2026",
    "world": "WoW: Forever",
