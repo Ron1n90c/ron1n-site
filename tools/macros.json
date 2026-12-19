@@ -1,6 +1,6 @@
 {
- "version": "4.9.0",
- "date": "18 Dec 2026",
+ "version": "5.0.0",
+ "date": "19 Dec 2026",
  "groups": [
   {
    "world": "retail",
@@ -5577,6 +5577,7 @@
       ]
      },
      "core": [
+      "Adrenaline Rush",
       "Blade Flurry",
       "Eviscerate",
       "Shank",

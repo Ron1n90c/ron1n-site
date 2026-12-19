@@ -1,6 +1,21 @@
 {
- "date": "18 December 2026",
+ "date": "19 December 2026",
  "items": [
+  {
+   "title": "WoW: Forever Combat Rogue: Adrenaline Rush / Blade Flurry not cast",
+   "status": "fixed in 5.0.0",
+   "text": "Both spells are on the global cooldown; behind Sinister Strike they never came (Blade Flurry 10-40, Adrenaline Rush 40-60). 5.0.0 gives each its own step again. Update with /ronin and /reload."
+  },
+  {
+   "title": "WoW: Forever Warrior: the macro icon cycles while nothing is cast",
+   "status": "how GSE works",
+   "text": "Every press moves a GSE macro one step forward, also when that step has nothing to cast yet. A warrior has no rage or a cooldown on most presses, so the icon keeps moving while the macro waits. Keep pressing at a steady pace; Bloodthirst, Whirlwind, Execute and Heroic Strike come as soon as the rage is there."
+  },
+  {
+   "title": "WoW: Forever Shadow Priest and Holy Damage (40-60)",
+   "status": "improved in 5.0.0",
+   "text": "Shadow Priest casts Mind Blast more often. The Holy Paladin Damage macro puts the seal on once per round and casts Holy Shock again."
+  },
   {
    "title": "WoW: Forever Paladin: the seal recast every few seconds",
    "status": "fixed in 4.9.0",

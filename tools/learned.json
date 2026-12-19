@@ -1,6 +1,34 @@
 {
  "fixed": [
   {
+   "version": "5.0.0",
+   "date": "19 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Combat Rogue: Adrenaline Rush and Blade Flurry never came",
+   "how": "Both are on the global cooldown, so behind Sinister Strike they were never cast. They lead their own step again; checked against the game's own spell data."
+  },
+  {
+   "version": "5.0.0",
+   "date": "19 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Shadow Priest 40-60: Mind Blast was ready but not pressed",
+   "how": "Mind Blast before Mind Flay in two steps."
+  },
+  {
+   "version": "5.0.0",
+   "date": "19 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Holy Paladin Damage 40-60: seal spam, Holy Shock never cast",
+   "how": "The seal once per round like every other Paladin macro, Holy Shock leads a step again."
+  },
+  {
+   "version": "5.0.0",
+   "date": "19 Dec 2026",
+   "world": "Both",
+   "what": "Players asked how to help without Discord",
+   "how": "Report button in /ronin and an anonymous report page: ron1n.cc/report."
+  },
+  {
    "version": "4.9.0",
    "date": "18 Dec 2026",
    "world": "WoW: Forever",

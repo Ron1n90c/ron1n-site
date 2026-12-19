@@ -405,7 +405,7 @@ def home():
 </div></section>
 <section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Easier to use, checked spell by spell</h2>
 <ul>
-  <li><b>Hover a macro</b> in <kbd>/ronin</kbd>: a tooltip shows its <kbd>Shift</kbd> / <kbd>Ctrl</kbd> / <kbd>Alt</kbd> keys, read from the macro itself.</li>
+  <li><b>Report button</b> in <kbd>/ronin</kbd>: an anonymous report in three steps, pasted on <a href="/report.html">ron1n.cc/report</a>.</li>
   <li><b>Fight summary</b> (opt-in): <kbd>/ronin log summary on</kbd> gives one line after each fight: presses, how many went through, the most common error.</li>
   <li><b>Talent warning</b>: change spec or talents and Ronin tells you once when your macro was made for other talents.</li>
   <li><b>Every macro checked again</b>, Retail and WoW: Forever, every version, spell by spell against the last good version.</li>
@@ -437,7 +437,7 @@ def home():
   <div class="bar"><span>Vengeance tank (Annihilator)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:83%"></span></div><em>+20%</em></div>
 </div>
 <div class="legend"><span><i style="background:#4a5672"></i>4.7.0</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>{VERSION}</span></div>
-<p class="mute" style="margin:16px 0 0">Tanks only change when their mitigation stays up. Healers have their own model (cooldowns, charges, cast times) so fewer presses go to waste. Help it adapt even better: play a fight and send your combat log and <kbd>/ronin report</kbd> (the Help Ronin button in game shows how).</p>
+<p class="mute" style="margin:16px 0 0">Tanks only change when their mitigation stays up. Healers have their own model (cooldowns, charges, cast times) so fewer presses go to waste. Help it adapt even better: play a fight and send your combat log and <kbd>/ronin report</kbd> (the Report button in game shows how).</p>
 <div class="cta" style="margin-top:14px"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Give feedback</a><a class="btn" href="/tested.html">See every macro tested</a></div>
 </div></section>
 <section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
@@ -451,7 +451,7 @@ def home():
 <div class="grid2">
   <div class="panel feat"><h3><span class="gold">●</span><kbd>/ronin check</kbd></h3><p>Are your spells and talents the ones the macro is made for? Green and red, line by line, at every level.</p></div>
   <div class="panel feat"><h3><span class="teal">●</span><kbd>/ronin log</kbd></h3><p>What the game refused in combat (no rage, out of range, not learned yet) and which key spells were ready but waited.</p></div>
-  <div class="panel feat"><h3><span class="green">●</span><kbd>/ronin report</kbd></h3><p>Your version, spec, talents and log in one box. Paste it in a CurseForge comment and the fix comes faster.</p></div>
+  <div class="panel feat"><h3><span class="green">●</span><kbd>/ronin report</kbd></h3><p>Your version, spec, talents and log in one box, no character name. Paste it on <a href="/report.html">ron1n.cc/report</a> (anonymous) and the fix comes faster.</p></div>
   <div class="panel feat"><h3><span class="gold">●</span>Update in place</h3><p>One button keeps every macro current. Your binds and your own edits stay, and nothing is ever sent anywhere.</p></div>
 </div></section>
 <section><div class="panel"><div class="about-grid">
@@ -570,9 +570,9 @@ def guide():
 <section id="problems"><h2>Common problems</h2>
 <details class="faq"><summary>"/ronin" says GSE is missing</summary><p>Ronin needs the GSE add-on. Install GSE, enable both add-ons in the add-on list and log in again.</p></details>
 <details class="faq"><summary>My heal macro does not heal me</summary><p>Ronin heals the friend under your mouse, then your friendly target, then you. The last part needs the game option <b>Auto Self Cast</b> (Options, Combat). Ronin tells you once if it is off.</p></details>
-<details class="faq"><summary>Which modifier key does what?</summary><p>Hover the macro row in <kbd>/ronin</kbd>: the tooltip lists its <kbd>Shift</kbd>, <kbd>Ctrl</kbd> and <kbd>Alt</kbd> keys. Hold the key while you press the macro.</p></details>
+<details class="faq"><summary>Which modifier key does what?</summary><p>The keys are in the macro description (GSE Notes) and on your class page here. Hold the key while you press the macro.</p></details>
 <details class="faq"><summary>"You can't do that yet"</summary><p>The spell is not learned yet: a talent, a trainer rank or a higher level. Below max level some lines wait for you. <kbd>/ronin check</kbd> lists what you still miss.</p></details>
-<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Copy and paste it on the <a href="/report.html">report page</a> (anonymous) or in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
+<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Open my report, copy and paste it on the <a href="/report.html">report page</a> (anonymous) or in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
 </section>
 <section><h2>Commands</h2><div class="panel"><table class="kv">
   <tr><td><code>/ronin</code></td><td class="mute">Opens the installer: import, Update, Talents.</td></tr>
@@ -581,7 +581,7 @@ def guide():
   <tr><td><code>/ronin log</code></td><td class="mute">What the game refused while your macro ran. <code>/ronin log off</code> turns it off, <code>/ronin log reset</code> clears it.</td></tr>
   <tr><td><code>/ronin log summary on</code></td><td class="mute">One chat line after each fight of 20 s or more: presses, how many went through, the most common error. Off by default.</td></tr>
   <tr><td><code>/ronin talents warn off</code></td><td class="mute">Turns off the line that tells you when your talents differ from your Ronin macro after a spec or talent change.</td></tr>
-  <tr><td><code>/ronin report</code></td><td class="mute">One box with version, spec, talents, status and log, ready for a comment.</td></tr>
+  <tr><td><code>/ronin report</code></td><td class="mute">The Report panel: anonymous report for ron1n.cc/report (report off / on: the weekly chat line).</td></tr>
   <tr><td><code>/ronin update</code></td><td class="mute">Updates every Ronin macro that has a new version.</td></tr>
   <tr><td><code>/ronin help</code></td><td class="mute">All commands in game.</td></tr>
 </table></div></section>
@@ -590,7 +590,7 @@ def guide():
   <div class="panel"><h3 class="teal">Beta, during the week</h3><p class="mute">New features and fixes arrive first as a Beta. Want them early? Set Ronin to Beta in the CurseForge app.</p></div>
 </div></section>
 <section><h2>Questions</h2>{faq}</section>
-<section><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and leave it in a comment on CurseForge. I read every one.</p>
+<section><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and paste it on the <a href="/report.html">report page</a> (anonymous). I read every one.</p>
 <div class="cta"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a></div>
 <h3 style="margin-top:18px">Share Ronin</h3>
 <div class="copybox" id="share-text"><button type="button" data-copy="share-text">Copy</button>Ronin - GSE SUITE: free Tank, DPS and Heal macros for GSE, for Retail and WoW: Forever. One add-on, easy installer (/ronin), tested every week.
