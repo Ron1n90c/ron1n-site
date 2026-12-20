@@ -1,6 +1,34 @@
 {
  "fixed": [
   {
+   "version": "5.2.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Ronin Simulation did not know a caster's real mana",
+   "how": "Real mana per level (pool, regeneration, the cost of your spell rank) from an open WoW: Forever combat engine and a level 1 combat log; every caster macro checked with it."
+  },
+  {
+   "version": "5.2.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Arcane Mage: Fire Blast out of range blocked presses",
+   "how": "Fire Blast (20 yards) is tried every few presses in the 1-10 macro, so from range the presses keep casting."
+  },
+  {
+   "version": "5.2.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Feral Cat in Bear Form: Claw failed",
+   "how": "The macro shifts from Bear Form into Cat Form."
+  },
+  {
+   "version": "5.2.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Bear before the Bear Form quest: Maul failed",
+   "how": "The macro casts Wrath until you have Bear Form."
+  },
+  {
    "version": "5.1.0",
    "date": "20 Dec 2026",
    "world": "WoW: Forever",

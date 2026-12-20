@@ -2,6 +2,21 @@
  "date": "20 December 2026",
  "items": [
   {
+   "title": "WoW: Forever Arcane Mage: \"Fire Blast: Out of range\"",
+   "status": "fixed in 5.2.0",
+   "text": "Fire Blast reaches only 20 yards. In the 1-10 macro it is now tried every few presses instead of starting a main step, so from range your presses keep casting Frostbolt."
+  },
+  {
+   "title": "WoW: Forever Feral Cat: \"Claw: Must be in Cat Form\"",
+   "status": "fixed in 5.2.0",
+   "text": "When you are in Bear Form, the Cat macro now shifts you into Cat Form."
+  },
+  {
+   "title": "WoW: Forever Bear: \"Maul: Must be in Bear Form\" before the Bear Form quest",
+   "status": "fixed in 5.2.0",
+   "text": "Maul is learned at 10, Bear Form comes from the class quest. Until then the macro casts Wrath. In Bear Form nothing changes."
+  },
+  {
    "title": "WoW: Forever Paladin: seal ran out in long fights / came twice on pulls",
    "status": "fixed in 5.1.0",
    "text": "The seal now comes on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds). Update with /ronin and /reload."

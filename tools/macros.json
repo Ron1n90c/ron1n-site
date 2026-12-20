@@ -1,5 +1,5 @@
 {
- "version": "5.1.0",
+ "version": "5.2.0",
  "date": "20 Dec 2026",
  "groups": [
   {
@@ -27,13 +27,14 @@
       ]
      },
      "core": [
-      "Demoralizing Shout",
+      "Avatar",
       "Execute",
-      "Revenge",
+      "Ignore Pain",
+      "Shield Block",
       "Shield Charge",
       "Shield Slam",
-      "Thunder Blast",
-      "Thunder Clap"
+      "Shield Wall",
+      "Thunder Blast"
      ],
      "checked": true,
      "sim": [
@@ -62,12 +63,14 @@
       ]
      },
      "core": [
+      "Avatar",
       "Demolish",
-      "Demoralizing Shout",
       "Execute",
-      "Revenge",
+      "Ignore Pain",
+      "Shield Block",
       "Shield Charge",
       "Shield Slam",
+      "Shield Wall",
       "Thunder Clap"
      ],
      "checked": true,
@@ -106,13 +109,12 @@
       ]
      },
      "core": [
+      "Ardent Defender",
       "Avenger's Shield",
-      "Blessed Hammer",
+      "Avenging Wrath",
       "Consecration",
-      "Divine Toll",
       "Hammer of Wrath",
       "Holy Bulwark",
-      "Judgment",
       "Sacred Weapon"
      ],
      "checked": true,
@@ -142,13 +144,12 @@
       ]
      },
      "core": [
+      "Ardent Defender",
       "Avenger's Shield",
-      "Blessed Hammer",
+      "Avenging Wrath",
       "Consecration",
-      "Divine Toll",
       "Hammer of Light",
-      "Hammer of Wrath",
-      "Judgment"
+      "Hammer of Wrath"
      ],
      "checked": true,
      "sim": [
@@ -4226,7 +4227,14 @@
        "Leg Sweep"
       ]
      },
-     "core": [],
+     "core": [
+      "Enveloping Mist",
+      "Fortifying Brew",
+      "Renewing Mist",
+      "Rising Sun Kick",
+      "Rushing Wind Kick",
+      "Vivify"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4253,7 +4261,13 @@
        "Leg Sweep"
       ]
      },
-     "core": [],
+     "core": [
+      "Enveloping Mist",
+      "Fortifying Brew",
+      "Renewing Mist",
+      "Rushing Wind Kick",
+      "Tiger Palm"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4280,7 +4294,14 @@
        "Leg Sweep"
       ]
      },
-     "core": [],
+     "core": [
+      "Enveloping Mist",
+      "Fortifying Brew",
+      "Renewing Mist",
+      "Rising Sun Kick",
+      "Rushing Wind Kick",
+      "Vivify"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4307,7 +4328,13 @@
        "Leg Sweep"
       ]
      },
-     "core": [],
+     "core": [
+      "Enveloping Mist",
+      "Fortifying Brew",
+      "Renewing Mist",
+      "Rushing Wind Kick",
+      "Tiger Palm"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4334,7 +4361,15 @@
        "Leg Sweep"
       ]
      },
-     "core": [],
+     "core": [
+      "Blackout Kick",
+      "Fortifying Brew",
+      "Renewing Mist",
+      "Rising Sun Kick",
+      "Spinning Crane Kick",
+      "Thunder Focus Tea",
+      "Tiger Palm"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4370,7 +4405,14 @@
        "Hammer of Justice"
       ]
      },
-     "core": [],
+     "core": [
+      "Avenging Wrath",
+      "Divine Toll",
+      "Eternal Flame",
+      "Flash of Light",
+      "Holy Shock",
+      "Judgment"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4397,7 +4439,14 @@
        "Hammer of Justice"
       ]
      },
-     "core": [],
+     "core": [
+      "Avenging Wrath",
+      "Divine Toll",
+      "Flash of Light",
+      "Holy Shock",
+      "Judgment",
+      "Light of Dawn"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4424,7 +4473,15 @@
        "Hammer of Justice"
       ]
      },
-     "core": [],
+     "core": [
+      "Avenging Wrath",
+      "Divine Toll",
+      "Eternal Flame",
+      "Flash of Light",
+      "Holy Shock",
+      "Judgment",
+      "Word of Glory"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4451,7 +4508,14 @@
        "Hammer of Justice"
       ]
      },
-     "core": [],
+     "core": [
+      "Avenging Wrath",
+      "Divine Toll",
+      "Flash of Light",
+      "Holy Shock",
+      "Judgment",
+      "Light of Dawn"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4478,7 +4542,13 @@
        "Hammer of Justice"
       ]
      },
-     "core": [],
+     "core": [
+      "Avenging Wrath",
+      "Crusader Strike",
+      "Holy Shock",
+      "Judgment",
+      "Shield of the Righteous"
+     ],
      "checked": true,
      "sim": [
       96,
@@ -4647,7 +4717,12 @@
        "Capacitor Totem"
       ]
      },
-     "core": [],
+     "core": [
+      "Chain Lightning",
+      "Flame Shock",
+      "Healing Rain",
+      "Lava Burst"
+     ],
      "checked": true,
      "sim": [
       96,
