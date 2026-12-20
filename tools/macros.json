@@ -1,6 +1,6 @@
 {
- "version": "5.0.1",
- "date": "19 Dec 2026",
+ "version": "5.1.0",
+ "date": "20 Dec 2026",
  "groups": [
   {
    "world": "retail",
@@ -581,7 +581,6 @@
      },
      "core": [
       "Holy Shield",
-      "Holy Shock",
       "Holy Strike",
       "Judgement",
       "Seal of Fury",
@@ -618,7 +617,6 @@
      "core": [
       "Consecration",
       "Holy Shield",
-      "Holy Shock",
       "Holy Strike",
       "Judgement",
       "Seal of Fury",
@@ -5321,7 +5319,6 @@
      "core": [
       "Exorcism",
       "Hammer of Wrath",
-      "Holy Shock",
       "Holy Strike",
       "Judgement",
       "Seal of Command",
@@ -5358,6 +5355,7 @@
      "core": [
       "Consecration",
       "Exorcism",
+      "Hammer of Wrath",
       "Holy Strike",
       "Judgement",
       "Seal of Command",
@@ -6119,7 +6117,8 @@
       "Heroic Strike",
       "Mortal Strike",
       "Overpower",
-      "Rend"
+      "Rend",
+      "Slam"
      ],
      "checked": true,
      "sim": [

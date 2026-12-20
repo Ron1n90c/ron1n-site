@@ -1,6 +1,26 @@
 {
- "date": "19 December 2026",
+ "date": "20 December 2026",
  "items": [
+  {
+   "title": "WoW: Forever Paladin: seal ran out in long fights / came twice on pulls",
+   "status": "fixed in 5.1.0",
+   "text": "The seal now comes on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds). Update with /ronin and /reload."
+  },
+  {
+   "title": "WoW: Forever: \"Invalid target\" from Exorcism, Hammer of Wrath, Execute",
+   "status": "fixed in 5.1.0",
+   "text": "These spells only work on some targets or below 20 % health. They are now tried every few presses instead of starting a main step, so they no longer block the rest."
+  },
+  {
+   "title": "WoW: Forever Enhancement Shaman: no auto attacks between shocks",
+   "status": "fixed in 5.1.0",
+   "text": "The macro starts your melee swing by itself (also Warrior and Paladin)."
+  },
+  {
+   "title": "WoW: Forever Fury / Arms: Battle Shout too often while leveling",
+   "status": "fixed in 5.1.0",
+   "text": "Battle Shout now only comes back in long fights."
+  },
   {
    "title": "WoW: Forever Subtlety Rogue: Ghostly Strike rarely cast",
    "status": "fixed in 5.0.1",
@@ -60,21 +80,6 @@
    "title": "Retail Mistweaver Monk Damage: Touch of Death",
    "status": "being checked",
    "text": "Touch of Death leads one step. It only works on low targets, so on other targets that press may do nothing. Our simulator cannot play healers; an in-game test decides."
-  },
-  {
-   "title": "Retail: a few secondary spells are rarely or never cast",
-   "status": "under review, 23 Dec",
-   "text": "A key press plays only the first spell with a global cooldown your character knows. Our check found some spells that never come first in any step (for example Vengeance Fel Devastation and Spirit Bomb, Fury Thane Execute, Unholy Outbreak in some versions). Earlier tests moved them forward and the macros got weaker, so they stay as they are until a better design passes the simulator."
-  },
-  {
-   "title": "WoW: Forever talent warning",
-   "status": "new, being checked",
-   "text": "The new talent warning reads your talent tree on WoW: Forever. If it says something odd, please send /ronin report."
-  },
-  {
-   "title": "WoW: Forever Holy Shock cooldown",
-   "status": "being checked",
-   "text": "Guides do not agree on Holy Shock's cooldown in WoW: Forever (10 or 30 seconds). The Shockadin macros were checked for both. A /ronin report from a Shockadin player helps us confirm it."
   }
  ]
 }

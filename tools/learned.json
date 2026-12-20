@@ -1,6 +1,34 @@
 {
  "fixed": [
   {
+   "version": "5.1.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Paladin seals ran out in long fights and trains, or came twice on short pulls",
+   "how": "The seal is now timed by Holy Strike: on the first press of every fight, then again after every third Holy Strike, at any press speed."
+  },
+  {
+   "version": "5.1.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Presses blocked by Exorcism, Hammer of Wrath, Execute or Overpower",
+   "how": "Spells that only work now and then are tried every few presses instead of starting a main step."
+  },
+  {
+   "version": "5.1.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Enhancement Shaman stood still between shocks",
+   "how": "The macro starts your melee swing by itself (/startattack), Warrior and Paladin too."
+  },
+  {
+   "version": "5.1.0",
+   "date": "20 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Fury Warrior: too much Battle Shout while leveling",
+   "how": "Battle Shout only in long fights; the first rage of every mob goes into damage."
+  },
+  {
    "version": "5.0.1",
    "date": "19 Dec 2026",
    "world": "WoW: Forever",
