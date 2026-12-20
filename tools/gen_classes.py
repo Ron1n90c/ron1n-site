@@ -537,6 +537,7 @@ FAQ = [
     ('And WoW: Forever?', 'Yes. Tank, DPS and Heal for every class from level 1 to 60, in the same add-on.'),
     ('Which talents should I use?', 'Press Talents next to your macro in /ronin and copy the string for your content (Mythic+, Delve, Raid or Leveling). /ronin check tells you if your talents fit the macro.'),
     ('My macro does nothing. Why?', 'Type /ronin log after a fight: it shows what the game refused, for example "Not enough rage", "Out of range" or "You can\'t do that yet" (a talent or level is missing). /ronin check shows which spells you still miss.'),
+    ('WoW: Forever Feral Druid: how do I switch between Bear and Cat?', 'Put the Bear macro (RoninForever_Druid) and the Cat macro (RoninFDPS_Druid_Cat) on two buttons. You need no extra shapeshift key: press the button of the role you want and the macro puts you in that form by itself, Cat for damage, Bear for tanking or many mobs. Pressing the same button again never cancels your form.'),
     ('Will Update overwrite my own changes?', 'No. Update replaces only Ronin macros that changed. Your keybinds stay, and macros you edited yourself are marked "Edited by you" and left alone.'),
     ('Is Ronin free?', 'Always. On CurseForge and here on ron1n.cc. Support on Ko-fi or Patreon is welcome but never required.'),
 ]
@@ -676,6 +677,7 @@ def class_page(c):
         if slug == 'rogue': note += ' One macro per talent tree (rogues have no AoE spell). Shift opener from Stealth, Ctrl Kick, Alt Evasion.'
         elif slug == 'priest': note += ' Shadow: one macro. Holy: Heal + Damage.'
         elif slug == 'hunter': note += ' Each talent tree: single target + AoE. Shift Mend Pet, Ctrl Concussive Shot, Alt Freezing Trap.'
+        elif slug == 'druid': note += ' Single target + AoE (healers: Heal + Damage). Feral: put the Bear macro (RoninForever_Druid) and the Cat macro (RoninFDPS_Druid_Cat) on two buttons. Each one shifts you into its form by itself and never cancels it: Cat for damage, Bear when you take the hits or pull many mobs. Before level 20 the Cat macro casts Moonfire and Wrath; before the Bear Form quest (level 10) the Bear macro casts Wrath. "Not enough rage" or "Not enough energy" in the Ronin log is normal: the macro goes on by itself.'
         else: note += ' Single target + AoE (healers: Heal + Damage).'
         cards += f'<div class="panel"><h3 style="color:var(--forever)">WoW: Forever</h3>{roles_list(fov)}<p class="ver">{note}</p></div>'
     keys = ''
