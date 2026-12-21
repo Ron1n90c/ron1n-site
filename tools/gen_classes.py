@@ -33,7 +33,7 @@ CF = 'https://www.curseforge.com/wow/addons/ronin'
 KOFI = 'https://ko-fi.com/ron1n90c'
 PATREON = 'https://www.patreon.com/RON1N90C'
 GSEU = 'https://gseunited.com/u/ron1n'
-# 4.7.8: own chat icon in the Discord colour (no third-party logo), next to Ron1n's Discord name
+# 4.7.8: own chat icon in the Discord colour (no third-party logo); 21 Dec 2026 (Ron1n): no Discord name on the site, only Ronin
 DCHAT = '<svg class="dchat" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5865F2"/><path d="M6 7.5h12a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-7l-3.5 3v-3H6A1.5 1.5 0 0 1 4.5 14V9A1.5 1.5 0 0 1 6 7.5z" fill="#fff"/><circle cx="9" cy="11.5" r="1.1" fill="#5865F2"/><circle cx="12" cy="11.5" r="1.1" fill="#5865F2"/><circle cx="15" cy="11.5" r="1.1" fill="#5865F2"/></svg>'
 BADGE = ('<a class="badge" href="' + GSEU + '" target="_blank" rel="noopener" title="Ron1n on GSE United">'
          '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6z" fill="rgba(240,187,92,.18)" stroke="#f0bb5c" stroke-width="1.6"/>'
@@ -487,7 +487,7 @@ def home():
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
   <div><span class="eyebrow">The person behind Ronin</span><h2>Hi, I'm Ron1n.</h2>
   <p class="lede">A father, a nurse in an operating room and a tank at heart. Ronin started as my own project and grew from one simple wish: to help every player enjoy Azeroth.</p>
-  <div class="cta" style="justify-content:flex-start"><a class="btn" href="/about.html">Read my story</a><span class="dname">{DCHAT} Discord: <b>ron1nsoul</b></span></div></div>
+  <div class="cta" style="justify-content:flex-start"><a class="btn" href="/about.html">Read my story</a></div></div>
 </div></div></section>
 <section><div class="panel center"><span class="eyebrow">Support</span><h2>Like the macros?</h2>
 <p class="lede">Everything stays free. If Ronin helps you, you can support the updates.</p>
@@ -662,9 +662,10 @@ def about():
 <p>Step by step it grew. First tanks, then DPS, then healers. It all came from one simple wish: to help.</p>
 <p>But Ronin was never meant to be just some sequences you import and you are done. I wanted something more: a simulator that gets as close as possible to how the game really works and how a real player actually presses buttons. Only then can the macros make you feel like you are truly performing at your best: smooth, strong and natural.</p>
 <p class="quote"><b>P.S.</b> In real life I work as a nurse in a hospital operating room. Helping people is simply part of who I am.</p></div></section>
-<section id="contact"><div class="panel center"><span class="eyebrow">Talk to me</span><h2>{DCHAT} Discord: <span class="gold">ron1nsoul</span></h2>
-<p class="lede">Send me your combat log and your <kbd>/ronin report</kbd> (the Help Ronin button in <kbd>/ronin</kbd> shows how). Every real fight makes the simulator sharper, for your class and for everyone.</p>
-<p class="mute">Ronin is made by one person in his free time. Kind words and honest feedback help a lot, so please keep it friendly. You can also find me on the GSE Discord. Thank you!</p></div></section>
+<section id="contact"><div class="panel center"><span class="eyebrow">Talk to Ronin</span><h2>Send your report</h2>
+<p class="lede">Send your <kbd>/ronin report</kbd> and your combat log on the <a href="/report.html">Report page</a>, anonymous. Every real fight makes the simulator sharper, for your class and for everyone.</p>
+<p class="mute">Ronin is made by one person in his free time. Kind words and honest feedback help a lot, so please keep it friendly. Thank you!</p>
+<div class="cta"><a class="btn rep" href="/report.html">Report</a></div></div></section>
 <section id="ai"><div class="panel ai"><span class="eyebrow">AI usage</span><h2>Made with AI, openly</h2>
 <p class="lede" style="max-width:none">I'm one person, a father with a full-time job, and I want to give the community something big for free. That is only possible with AI. I use it as my team: it writes and reviews the code, builds the sequences from the current class guides and runs every macro through simulations. I decide how Ronin works, set the rules every macro must follow, test in game and read your feedback. I've been open about this from the start, and I always will be.</p>
 </div></section>
