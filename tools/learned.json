@@ -1,6 +1,27 @@
 {
  "fixed": [
   {
+   "version": "5.3.0",
+   "date": "21 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Paladin level 2: no auto attack",
+   "how": "Every level 1-10 melee step starts the swing (/startattack); a Ronin check keeps it that way."
+  },
+  {
+   "version": "5.3.0",
+   "date": "21 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Feral Druid: Cat and Bear on one button",
+   "how": "Two buttons explained in the guide; /ronin check understands druid forms."
+  },
+  {
+   "version": "5.3.0",
+   "date": "21 Dec 2026",
+   "world": "Both",
+   "what": "Old errors mixed into a new report",
+   "how": "New Clear my log button (/ronin log reset) and a combat log upload on ron1n.cc/report."
+  },
+  {
    "version": "5.2.0",
    "date": "20 Dec 2026",
    "world": "WoW: Forever",

@@ -3,10 +3,10 @@
   "date": "2026-12-10"
  },
  "Forever/DPS/Arcane_Mage.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-20"
  },
  "Forever/DPS/Arms_Warrior.txt": {
-  "date": "2026-12-20"
+  "date": "2026-12-21"
  },
  "Forever/DPS/Assassination_Rogue.txt": {
   "date": "2026-12-15"
@@ -33,7 +33,7 @@
   "date": "2026-12-20"
  },
  "Forever/DPS/Feral_Druid_Cat.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-21"
  },
  "Forever/DPS/Fire_Mage.txt": {
   "date": "2026-12-15"
@@ -42,7 +42,7 @@
   "date": "2026-12-13"
  },
  "Forever/DPS/Fury_Warrior.txt": {
-  "date": "2026-12-20"
+  "date": "2026-12-21"
  },
  "Forever/DPS/Marksmanship_Hunter.txt": {
   "date": "2026-12-20"
@@ -51,10 +51,10 @@
   "date": "2026-12-19"
  },
  "Forever/DPS/Retribution_Paladin.txt": {
-  "date": "2026-12-20"
+  "date": "2026-12-21"
  },
  "Forever/DPS/Shockadin_Paladin.txt": {
-  "date": "2026-12-20"
+  "date": "2026-12-21"
  },
  "Forever/DPS/Subtlety_Rogue.txt": {
   "date": "2026-12-19"
@@ -75,13 +75,13 @@
   "date": "2026-12-06"
  },
  "Forever/Tank/Feral_Druid_Bear.txt": {
-  "date": "2026-12-15"
- },
- "Forever/Tank/Protection_Paladin.txt": {
   "date": "2026-12-20"
  },
+ "Forever/Tank/Protection_Paladin.txt": {
+  "date": "2026-12-21"
+ },
  "Forever/Tank/Protection_Warrior.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-21"
  },
  "Retail/DPS/Affliction_Warlock.txt": {
   "date": "2026-12-13"

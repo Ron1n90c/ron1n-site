@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Send your report · Ronin GSE macros</title>
-<meta name="description" content="Paste your /ronin report: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code.">
+<title>Send your report or combat log · Ronin GSE macros</title>
+<meta name="description" content="Paste your /ronin report or send your combat log: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code.">
 <link rel="canonical" href="https://ron1n.cc/report.html"><meta name="robots" content="index,follow">
 <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:title" content="Send your report · Ronin GSE macros"><meta property="og:description" content="Paste your /ronin report: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code."><meta property="og:type" content="website">
+<meta property="og:title" content="Send your report or combat log · Ronin GSE macros"><meta property="og:description" content="Paste your /ronin report or send your combat log: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code."><meta property="og:type" content="website">
 <meta property="og:url" content="https://ron1n.cc/report.html"><meta property="og:site_name" content="Ronin - GSE SUITE"><meta property="og:image" content="https://ron1n.cc/assets/og-report.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og-report.png"><meta name="theme-color" content="#070b18">
 <style>
@@ -68,7 +68,7 @@ section{padding:34px 0}
 .hero{padding:64px 0 30px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
 .hero-art img{width:100%;max-width:340px;display:block;margin:auto;filter:drop-shadow(0 0 50px rgba(40,110,255,.35))}
-@media (max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art img{max-width:180px}}
+@media (max-width:800px){.hero{padding:26px 0 18px}.hero-grid{grid-template-columns:1fr;gap:10px}.hero-art{order:-1}.hero-art img{max-width:96px;margin:0}.hero .cta .btn{flex:1 1 100%;justify-content:center}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .stat b{display:block;font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1.2}
@@ -205,24 +205,65 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
 .mock .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}.mock .slots span{aspect-ratio:1;border-radius:7px;border:1px solid var(--line2);background:#0f1730}
 .mock .slots span.on{border-color:var(--gold);background:radial-gradient(circle,rgba(240,187,92,.5),rgba(15,23,48,.9));box-shadow:0 0 12px rgba(240,187,92,.4)}
 .mock .key{display:inline-block;border:1px solid var(--line2);border-bottom-width:3px;border-radius:7px;padding:4px 10px;font-weight:700;margin-right:6px}
+/* 5.3.0 revamp: two glowing calls, tabs, trust certificate, player quotes */
+.btn.big{padding:16px 30px;font-size:1.08rem;border-radius:15px}
+.btn.dlg{background:linear-gradient(135deg,#ffd27e,#f0bb5c 55%,#e0a23c);border-color:transparent;color:#070b18;font-weight:700;animation:gpulse 3.2s ease-in-out infinite}
+.btn.dlg:hover{background:#ffd27e}
+@keyframes gpulse{0%,100%{box-shadow:0 0 22px rgba(240,187,92,.30)}50%{box-shadow:0 0 44px rgba(240,187,92,.60)}}
+.btn.rep{position:relative;color:#fff;font-weight:700;border:0;background:linear-gradient(120deg,#2c6bff,#45b1ff 45%,#9a7cf6);background-size:200% 200%;animation:rshift 6s ease infinite,rpulse 2.6s ease-in-out infinite}
+.btn.rep:hover{filter:brightness(1.1)}
+.btn.rep .dot{width:9px;height:9px;border-radius:50%;background:#62dc8c;box-shadow:0 0 0 0 rgba(98,220,140,.7);animation:rdot 1.8s infinite}
+@keyframes rshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes rpulse{0%,100%{box-shadow:0 0 22px rgba(69,177,255,.35)}50%{box-shadow:0 0 46px rgba(154,124,246,.65)}}
+@keyframes rdot{0%{box-shadow:0 0 0 0 rgba(98,220,140,.7)}70%{box-shadow:0 0 0 10px rgba(98,220,140,0)}100%{box-shadow:0 0 0 0 rgba(98,220,140,0)}}
+@media (prefers-reduced-motion:reduce){.btn.dlg,.btn.rep,.btn.rep .dot{animation:none}}
+.links a.rp{color:#fff;background:linear-gradient(120deg,#2c6bff,#9a7cf6);box-shadow:0 0 18px rgba(69,177,255,.35)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:10px 0 18px}
+.tabs button{border:0;background:none;color:var(--mute);font:600 .98rem Poppins,sans-serif;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--gold)}
+.tabs button:hover{color:var(--fg)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.cert{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;border-color:rgba(240,187,92,.45);background:linear-gradient(135deg,rgba(240,187,92,.10),rgba(15,23,48,.9) 55%)}
+.cert svg{width:150px;height:150px;filter:drop-shadow(0 0 24px rgba(240,187,92,.35))}
+@media (max-width:640px){.cert{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media (max-width:860px){.quotes{grid-template-columns:1fr}}
+.quotes blockquote{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.quotes blockquote p{margin:0 0 10px;color:var(--fg)}.quotes cite{font-style:normal;color:var(--mute);font-size:.85rem}
+.quotes blockquote::before{content:"“";display:block;font-size:2.2rem;line-height:1;color:var(--gold)}
+.howto{list-style:none;counter-reset:h;margin:0;padding:0}
+.howto li{counter-increment:h;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}.howto li:first-child{border-top:0}
+.howto li::before{content:counter(h);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#070b18;font-weight:700}
+.howto li>b{display:block}.howto li>span{color:var(--mute);font-size:.94rem}
+.tip{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin:12px 0;color:var(--fg)}
+.rfile{display:block;border:2px dashed var(--line2);border-radius:16px;padding:22px;text-align:center;cursor:pointer;color:var(--mute)}
+.rfile:hover{border-color:var(--teal)}.rfile input{display:block;margin:10px auto 0;color:var(--fg)}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="34" height="34">RONIN<small>GSE SUITE</small></a>
-  <div class="links"><a href="/pick.html">My macro</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/guide.html">Guide</a><a href="/tested.html">Tested</a><a href="/report.html" class="on">Report</a><a href="/about.html">About</a><a class="dl" href="/downloads/Ronin.zip" download>Download</a></div>
+  <div class="links"><a href="/classes.html" class="">Classes</a><a href="/guide.html" class="">Guide</a><a href="/report.html" class="rp on">Report</a><a href="/about.html" class="">About</a><a class="dl" href="/downloads/Ronin.zip" download>Download</a></div>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
 </div></nav>
 <main class="wrap">
 <header class="phead"><span class="eyebrow">Make Ronin better</span><h1>Send your report</h1>
-<p class="lede">Your fights make every macro better, for everyone. Paste your <kbd>/ronin report</kbd> here: it takes ten seconds, it is anonymous, and you can follow what happens with it.</p></header>
-<section style="padding-top:6px"><div class="panel">
-<p class="pstep"><b>1</b> · In game, after a few fights: type <kbd>/ronin report</kbd> and press <b>Copy</b> (then Ctrl+C)</p>
-<p class="pstep"><b>2</b> · Paste it here, add one line about what happened, press Send</p>
-<form id="rf" class="rform" autocomplete="off"><label for="rt">Your /ronin report</label><textarea id="rt" required placeholder="Ronin 4.8.10 (Retail 7.14.0, Forever 4.9.8) | GSE ... "></textarea><label for="rw">What happened? (optional, one line)</label><input type="text" id="rw" maxlength="600" placeholder="For example: runs out of mana at bosses"><div class="hp" aria-hidden="true"><label for="rh">Leave empty</label><input type="text" id="rh" tabindex="-1"></div><div class="cta"><button class="btn primary" id="rb" type="submit">Send report</button><a class="btn" href="/status.html">Check a code</a></div></form>
-<div id="ro" aria-live="polite"></div>
-</div></section>
-<section><div class="panel"><h2>Anonymous, and what happens next</h2><ul class="mute"><li>The report has no character name, no realm and no account: only your class, spec, level, talents, Ronin version and what the game refused while the macro ran.</li><li>We do not store your IP address or use cookies. Please do not type names in the note.</li><li>Every report is read and played through <a href="/tested.html">Ronin Simulation</a>. When it leads to a fix, your code shows the version it is in.</li><li>Everything we learn is public: <a href="/learned.html">What we learned from your reports</a> · <a href="/known-issues.html">Known issues</a> · <a href="/changes.html">What changed</a>.</li></ul><p class="ver">Strings only (no add-on)? <kbd>/ronin report</kbd> and the Ronin log exist only in the free <a href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">Ronin add-on</a>.</p></div></section>
+<p class="lede">Your fights make every macro better, for everyone, just like a good group in a dungeon. A report takes ten seconds, a combat log a minute. Both are anonymous, and you can follow what happens with them.</p></header>
+<section style="padding-top:6px"><div class="tabs" role="tablist" aria-label="rep"><button type="button" role="tab" id="t-rep-report" data-h="report" aria-controls="p-rep-report" aria-selected="false">Report</button><button type="button" role="tab" id="t-rep-log" data-h="log" aria-controls="p-rep-log" aria-selected="false">Combat log</button><button type="button" role="tab" id="t-rep-how" data-h="how" aria-controls="p-rep-how" aria-selected="false">How it works</button></div><div role="tabpanel" id="p-rep-report" aria-labelledby="t-rep-report" hidden><div class="panel"><p class="pstep"><b>1</b> · In game: <kbd>/ronin log reset</kbd>, play a few fights, then <kbd>/ronin report</kbd> and press <b>Copy</b> (then Ctrl+C)</p><p class="pstep"><b>2</b> · Paste it here, add one line about what happened, press Send</p><form id="rf" class="rform" autocomplete="off"><label for="rt">Your /ronin report</label><textarea id="rt" required placeholder="Ronin 5.3.0 (Retail 7.14.0, Forever 5.3.0) | GSE ... "></textarea><label for="rw">What happened? (optional, one line)</label><input type="text" id="rw" maxlength="600" placeholder="For example: runs out of mana at bosses"><div class="hp" aria-hidden="true"><label for="rh">Leave empty</label><input type="text" id="rh" tabindex="-1"></div><div class="cta"><button class="btn rep" id="rb" type="submit"><span class="dot"></span>Send report</button><a class="btn" href="/status.html">Check a code</a></div></form><div id="ro" aria-live="polite"></div></div></div><div role="tabpanel" id="p-rep-log" aria-labelledby="t-rep-log" hidden><div class="panel"><p class="mute">The best way to make your macro better: a real fight, exactly as you played it. Your browser does all the work: it keeps only <b>your</b> lines, turns every player name into P1, P2..., packs the file, and only then sends it.</p><label class="rfile" for="lf"><b>Choose your WoWCombatLog file</b><br><span class="ver">Logs folder of your game · type /combatlog in game before you play</span><input type="file" id="lf" accept=".txt,text/plain"></label><div id="lst" hidden><p class="ver"><span id="lmsg"></span> <span id="lp"></span></p></div><div id="lpick" hidden><div class="chips" id="lwho" role="group" aria-label="Your character"></div><label class="rform" style="display:block"><b style="display:block;margin:14px 0 6px">What did you play? (optional, one line)</b><input type="text" id="ln" maxlength="600" placeholder="For example: Paladin level 22, Protection, dungeon" style="width:100%;background:#0a1024;color:var(--fg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font:500 .95rem Poppins,sans-serif;min-height:44px"></label><div class="cta"><button class="btn rep" id="ls" type="button"><span class="dot"></span>Hide names, pack and send</button></div></div><div id="lo" aria-live="polite"></div><p class="ver">Max 10 MB after packing (about 100 MB of log). Works on a computer; a phone cannot open the game folder.</p></div></div><div role="tabpanel" id="p-rep-how" aria-labelledby="t-rep-how" hidden><div class="grid2"><div class="panel"><h3>1 · Your report (10 seconds)</h3><ol class="howto">
+<li><b>Update Ronin, then clear the log</b><span>Type <kbd>/ronin log reset</kbd>. The Ronin log counts until you clear it, so old errors from older versions go away and we see only what your macro does now.</span></li>
+<li><b>Play a few fights</b><span>10 or more fights with your Ronin macro. Dungeons, quests, bosses: all count.</span></li>
+<li><b>Type /ronin report</b><span>Press <b>Copy</b> (then Ctrl+C) and paste it in the <a href="#report">Report</a> tab with one line about what happened.</span></li></ol></div>
+<div class="panel"><h3>2 · Your combat log (the best help)</h3><ol class="howto">
+<li><b>Turn logging on</b><span>Type <kbd>/combatlog</kbd> in game before you play. The chat says "Combat being logged". On Retail also tick <b>Advanced Combat Logging</b> (Options, Network).</span></li>
+<li><b>Play</b><span>10-20 fights with your Ronin macro. Type <kbd>/combatlog</kbd> again to stop.</span></li>
+<li><b>Find the file</b><span>In your game folder: <code>World of Warcraft\_retail_\Logs</code> (WoW: Forever: its own game folder, also <code>Logs</code>), file <code>WoWCombatLog-....txt</code>.</span></li>
+<li><b>Send it</b><span>Choose it in the <a href="#log">Combat log</a> tab. Your browser keeps only your own fights and hides every name before anything is sent.</span></li></ol></div></div>
+<div class="panel" style="margin-top:16px"><h3>Anonymous, and what happens next</h3><ul class="mute">
+<li>A report has no character name, no realm and no account. A combat log keeps only your own fights; every player name becomes P1, P2... in your browser, before you press Send.</li>
+<li>We do not store your IP address or use cookies. Please do not type names in the note.</li>
+<li>Every report and log is read and played through <a href="/tested.html">Ronin Simulation</a>. When it leads to a fix, your code shows the version it is in. Logs are deleted after they are read.</li>
+<li>Everything we learn is public: <a href="/learned.html">What we learned</a> · <a href="/known-issues.html">Known issues</a> · <a href="/changes.html">What changed</a>.</li></ul></div></div></section>
+<p class="ver">Strings only (no add-on)? <kbd>/ronin report</kbd> and the Ronin log exist only in the free <a href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">Ronin add-on</a>.</p>
 </main><script>(function(){var f=document.getElementById('rf'),o=document.getElementById('ro'),b=document.getElementById('rb');
 f.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('rt').value.trim();
  if(t.length<40){o.innerHTML='<p class="err">Paste the whole text from <kbd>/ronin report</kbd> first.</p>';return;}
@@ -231,16 +272,57 @@ f.addEventListener('submit',function(e){e.preventDefault();var t=document.getEle
  .then(function(r){return r.json().then(function(j){return [r.ok,j];});}).then(function(x){b.disabled=false;b.textContent='Send report';
   if(!x[0]){o.innerHTML='<p class="err">'+(x[1].error||'Something went wrong, please try again.')+'</p>';return;}
   var id=x[1].id;o.innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This report was already sent: same code.':'Your report is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Keep it to follow what happens: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p></div>';f.reset();})
- .catch(function(){b.disabled=false;b.textContent='Send report';o.innerHTML='<p class="err">No connection. Please try again.</p>';});});})();</script>
+ .catch(function(){b.disabled=false;b.textContent='Send report';o.innerHTML='<p class="err">No connection. Please try again.</p>';});});})();</script><script>(function(){
+// 5.3.0: combat log upload. Everything happens in YOUR browser first: only your own lines are kept, every player name and
+// player id becomes P1, P2..., then it is packed (gzip). Nothing leaves your computer before you press Send.
+var $=function(i){return document.getElementById(i)};var file=null,me=null,players={};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function lines(f,cb,done){var dec=new TextDecoder(),rd=f.stream().getReader(),rest='',seen=0;
+ function pump(){rd.read().then(function(r){if(r.done){if(rest)cb(rest);done();return;}seen+=r.value.length;
+  var t=rest+dec.decode(r.value,{stream:true}),a=t.split('\n');rest=a.pop();for(var i=0;i<a.length;i++)cb(a[i]);
+  $('lp').textContent=Math.round(seen*100/f.size)+'%';pump();});}pump();}
+var GR=/(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+),"([^"]*)"/g;
+$('lf').addEventListener('change',function(){file=this.files[0];players={};me=null;$('lpick').hidden=true;$('lo').innerHTML='';
+ if(!file)return;$('lst').hidden=false;$('lmsg').textContent='Reading your log…';
+ lines(file,function(l){if(l.indexOf('SPELL_CAST_SUCCESS')<0)return;var m=l.match(/SPELL_CAST_SUCCESS,(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+),"([^"]*)"/);
+  if(m){var p=players[m[1]]||(players[m[1]]={n:m[2],c:0});p.c++;}},function(){
+  var list=Object.keys(players).sort(function(a,b){return players[b].c-players[a].c;});
+  if(!list.length){$('lmsg').textContent='No fights found. Is this a WoWCombatLog file? Turn logging on with /combatlog before you play.';return;}
+  $('lmsg').textContent='Found '+list.length+' player'+(list.length>1?'s':'')+'. Pick YOUR character (the name stays on your computer):';
+  $('lwho').innerHTML=list.slice(0,12).map(function(g,i){return '<button class="chip" type="button" data-g="'+g+'" aria-pressed="'+(i===0)+'">'+esc(players[g].n)+' <small class="mute">'+players[g].c+' casts</small></button>';}).join('');
+  me=list[0];$('lpick').hidden=false;
+  $('lwho').querySelectorAll('button').forEach(function(b){b.onclick=function(){me=b.dataset.g;$('lwho').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});};});});});
+$('ls').addEventListener('click',function(){if(!file||!me)return;var btn=this;btn.disabled=true;$('lmsg').textContent='Keeping only your fights and hiding every name…';
+ var map={},n=1,keep=[],fights=0,world='retail',raw=0;map[me]='Player-0-1';var mine={};mine[me]=1;
+ function tok(g){if(!map[g]){n++;map[g]='Player-0-'+n;}return map[g];}
+ lines(file,function(l){raw+=l.length+1;
+  if(l.indexOf('COMBAT_LOG_VERSION')>=0){if(/BUILD_VERSION,1\./.test(l))world='forever';keep.push(l);return;}
+  var hit=false;for(var g in mine){if(l.indexOf(g)>=0){hit=true;break;}}
+  if(!hit&&!/ENCOUNTER_(START|END)|ZONE_CHANGE|MAP_CHANGE/.test(l))return;
+  if(l.indexOf('SPELL_SUMMON')>=0&&l.indexOf(me)>=0){var s=l.split(',');if(s[5])mine[s[5]]=1;}
+  if(l.indexOf('PARTY_KILL')>=0&&l.indexOf(me)>=0)fights++;
+  l=l.replace(/(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+)(,"[^"]*")?/g,function(_,g,nm){var t=tok(g);return t+(nm?',"P'+t.split('-')[2]+'"':'');});
+  keep.push(l);},function(){
+  var txt=keep.join('\n');$('lmsg').textContent='Packing '+keep.length.toLocaleString('en')+' lines…';
+  new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function(gz){
+   if(gz.byteLength>10*1024*1024){btn.disabled=false;$('lmsg').textContent='';$('lo').innerHTML='<p class="err">Still '+Math.round(gz.byteLength/1048576)+' MB after packing (max 10). Please send a shorter log: delete the old file, play 10-20 fights, send again.</p>';return;}
+   $('lmsg').textContent='Sending '+(gz.byteLength/1048576).toFixed(1)+' MB…';
+   fetch('/api/log',{method:'POST',body:gz,headers:{'content-type':'application/gzip','x-ronin-raw':String(raw),'x-ronin-lines':String(keep.length),'x-ronin-fights':String(fights),'x-ronin-world':world,'x-ronin-note':encodeURIComponent($('ln').value.slice(0,600))}})
+   .then(function(r){return r.json().then(function(j){return[r.ok,j];});}).then(function(x){btn.disabled=false;$('lmsg').textContent='';
+    if(!x[0]){$('lo').innerHTML='<p class="err">'+esc(x[1].error||'Something went wrong, please try again.')+'</p>';return;}
+    var id=x[1].id;$('lo').innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This log was already sent: same code.':'Your combat log is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Follow it: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p></div>';})
+   .catch(function(){btn.disabled=false;$('lo').innerHTML='<p class="err">No connection. Please try again.</p>';});});});});
+})();</script>
+
 <footer><div class="wrap foot">
   <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
-  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
-  <div><h4>Links</h4><a href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a><a href="https://ko-fi.com/ron1n90c" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.patreon.com/RON1N90C" target="_blank" rel="noopener">Patreon</a><a href="https://gseunited.com/u/ron1n" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V5.2.0</a></div>
+  <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report or combat log</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Links</h4><a href="https://www.curseforge.com/wow/addons/ronin" target="_blank" rel="noopener">CurseForge</a><a href="https://ko-fi.com/ron1n90c" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.patreon.com/RON1N90C" target="_blank" rel="noopener">Patreon</a><a href="https://gseunited.com/u/ron1n" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V5.3.0</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div><a class="it" href="/">Home</a><a class="it" href="/pick.html">My macro</a><a class="it" href="/retail.html">Retail</a><a class="it" href="/forever.html">WoW: Forever</a><a class="it" href="/classes.html">Classes</a><a class="it" href="/guide.html">Guide</a><a class="it" href="/tested.html">Tested</a><a class="it" href="/report.html">Report</a><a class="it" href="/about.html">About</a><a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V5.2.0</a></aside>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div><a class="it" href="/">Home</a><a class="it" href="/classes.html">Classes</a><a class="it" href="/guide.html">Guide</a><a class="it" href="/report.html">Report</a><a class="it" href="/about.html">About</a><a class="it" href="/pick.html">Which macro is for me?</a><a class="it" href="/changes.html">What changed</a><a class="it" href="/tested.html">Tested</a><a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V5.3.0</a></aside>
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
 function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');d.setAttribute('aria-hidden',o?'false':'true');}
@@ -250,6 +332,14 @@ document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener(
  var box=document.getElementById(x.getAttribute('data-copy'));var t=box.textContent.replace(x.textContent,'').trim();
  var done=function(){x.textContent='Copied';setTimeout(function(){x.textContent='Copy';},1500);};
  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
-});});})();
+});});
+// 5.3.0 tabs: <div class="tabs" role="tablist"> buttons with aria-controls; #hash opens a tab
+document.querySelectorAll('.tabs[role=tablist]').forEach(function(tl){var bs=tl.querySelectorAll('button[role=tab]');
+ function open(b,push){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(push)history.replaceState(null,'','#'+b.dataset.h);}
+ bs.forEach(function(b,i){b.addEventListener('click',function(){open(b,true);});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=bs[(i+k+bs.length)%bs.length];n.focus();open(n,true);}});});
+ var h=location.hash.slice(1),hit=null;bs.forEach(function(b){if(b.dataset.h===h)hit=b;});
+ if(!hit&&h){var el=document.getElementById(h),pn=el&&el.closest('[role=tabpanel]');if(pn)bs.forEach(function(b){if(b.getAttribute('aria-controls')===pn.id)hit=b;});}
+ open(hit||bs[0],false);if(hit&&!hit.dataset.h!==h){var e2=document.getElementById(h);if(e2&&e2.getAttribute('role')!=='tabpanel')setTimeout(function(){e2.scrollIntoView();},0);}});
+})();
 </script>
 </body></html>

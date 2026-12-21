@@ -1,6 +1,21 @@
 {
- "date": "20 December 2026",
+ "date": "21 December 2026",
  "items": [
+  {
+   "title": "WoW: Forever melee at level 1-10: no auto attack (Paladin, Warrior)",
+   "status": "fixed in 5.3.0",
+   "text": "At low level a seal or shout could start a press without starting your swing. Every level 1-10 melee step now starts the auto attack."
+  },
+  {
+   "title": "WoW: Forever Feral Druid: Cat macro pulled me out of Bear Form",
+   "status": "fixed in 5.3.0",
+   "text": "Feral uses two buttons: the Cat macro for damage, the Bear macro for tanking. Each macro shifts you into its own form. /ronin check no longer reports form spells as missing while you are in the other form."
+  },
+  {
+   "title": "WoW: Forever: a press can start with a spell that fails",
+   "status": "fixed in 5.3.0",
+   "text": "A new Ronin check reads every step: no step may start with a spell that only works sometimes (wrong range, wrong form, wrong stance, low health targets). Those spells are tried every few presses instead."
+  },
   {
    "title": "WoW: Forever Arcane Mage: \"Fire Blast: Out of range\"",
    "status": "fixed in 5.2.0",

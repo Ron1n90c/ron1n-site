@@ -2,6 +2,9 @@
 // POST /api/report  {text, website(honeypot)} -> {id}      GET /api/report/<id> -> status (never the text)
 // GET  /api/stats   -> public numbers for /learned.html
 // Privacy: no IP, no cookies, no names stored. /ronin report text has no character or realm name.
+// 21 Dec 2026 (5.3.0): POST /api/log  gzip body (made in the player's browser: only the player's own lines, every player
+// name and player id replaced by P1, P2...) -> {id: L-XXXXXXXX}; stored in D1 in 900 KB chunks (tables logs + log_chunks),
+// GET /api/report/<L-id> = status. Max 10 MB compressed. Ron1n reads them with tools/get_logs.py; old logs are deleted.
 const MAX = 12000;
 const json = (o, s = 200, cache = 'no-store') => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 
@@ -9,9 +12,14 @@ async function sha(t) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-function newId() {
+function newId(p = 'R') {
   const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(8));
-  return 'R-' + [...r].map(x => a[x % a.length]).join('');
+  return p + '-' + [...r].map(x => a[x % a.length]).join('');
+}
+const LOG_MAX = 10 * 1024 * 1024, CHUNK = 900 * 1024;
+async function shaBytes(b) {
+  const d = await crypto.subtle.digest('SHA-256', b);
+  return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 function parse(t) {
   const m = (re) => { const x = t.match(re); return x ? x[1] : null; };
@@ -41,6 +49,30 @@ export default {
         .bind(id, p.version, p.world, p.cls, p.spec, p.level, p.fights, p.presses, text, h).run();
       return json({ id });
     }
+    if (url.pathname === '/api/log' && req.method === 'POST') {
+      if (req.headers.get('x-ronin-hp')) return json({ id: newId('L') });          // honeypot
+      const len = +(req.headers.get('content-length') || 0);
+      if (len > LOG_MAX) return json({ error: 'The log is too big after packing (max 10 MB). Send a shorter log: a few fights are enough.' }, 413);
+      const buf = new Uint8Array(await req.arrayBuffer());
+      if (buf.length < 200 || buf.length > LOG_MAX) return json({ error: 'The log is empty or too big (max 10 MB packed).' }, 400);
+      if (buf[0] !== 0x1f || buf[1] !== 0x8b) return json({ error: 'Please use the button on this page: it packs and anonymizes the log for you.' }, 400);
+      const h = await shaBytes(buf);
+      const dup = await env.DB.prepare("SELECT id FROM logs WHERE hash = ?").bind(h).first();
+      if (dup) return json({ id: dup.id, again: true });
+      const id = newId('L'), n = Math.ceil(buf.length / CHUNK);
+      const meta = (k) => { const v = req.headers.get(k); return v == null ? null : String(v).slice(0, 300); };
+      for (let i = 0; i < n; i++)
+        await env.DB.prepare('INSERT INTO log_chunks (id, n, data) VALUES (?, ?, ?)').bind(id, i, buf.slice(i * CHUNK, (i + 1) * CHUNK)).run();
+      await env.DB.prepare("INSERT INTO logs (id, created, bytes, raw_bytes, lines, fights, chunks, world, note, hash) VALUES (?, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(id, buf.length, +(meta('x-ronin-raw') || 0), +(meta('x-ronin-lines') || 0), +(meta('x-ronin-fights') || 0), n,
+              meta('x-ronin-world'), decodeURIComponent(meta('x-ronin-note') || '').slice(0, 600), h).run();
+      return json({ id });
+    }
+    const lm = url.pathname.match(/^\/api\/report\/(L-[A-Z0-9]{8})$/);
+    if (lm && req.method === 'GET') {
+      const r = await env.DB.prepare('SELECT id, created, world, status, fixed_in, reply AS note FROM logs WHERE id = ?').bind(lm[1]).first();
+      return r ? json(Object.assign({ log: true }, r)) : json({ error: 'No combat log with this code.' }, 404);
+    }
     const sm = url.pathname.match(/^\/api\/report\/(R-[A-Z0-9]{8})$/);
     if (sm && req.method === 'GET') {
       const r = await env.DB.prepare('SELECT id, created, version, world, class, spec, status, fixed_in, note FROM reports WHERE id = ?').bind(sm[1]).first();
@@ -50,8 +82,9 @@ export default {
       const t = await env.DB.prepare("SELECT COUNT(*) n, COALESCE(SUM(fights),0) f, COALESCE(SUM(presses),0) p, SUM(created > datetime('now','-7 day')) w FROM reports").first();
       const st = (await env.DB.prepare('SELECT status, COUNT(*) n FROM reports GROUP BY status').all()).results;
       const wd = (await env.DB.prepare('SELECT world, COUNT(*) n FROM reports GROUP BY world').all()).results;
+      const lg = await env.DB.prepare('SELECT COUNT(*) n FROM logs').first();
       const fx = (await env.DB.prepare("SELECT world, class, spec, fixed_in, note, created FROM reports WHERE status = 'fixed' ORDER BY created DESC LIMIT 20").all()).results;
-      return json({ reports: t.n, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx }, 200, 'public, max-age=300');
+      return json({ logs: lg ? lg.n : 0, reports: t.n, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx }, 200, 'public, max-age=300');
     }
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
     return env.ASSETS.fetch(req);

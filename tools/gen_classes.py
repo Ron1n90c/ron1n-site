@@ -150,7 +150,7 @@ section{padding:34px 0}
 .hero{padding:64px 0 30px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
 .hero-art img{width:100%;max-width:340px;display:block;margin:auto;filter:drop-shadow(0 0 50px rgba(40,110,255,.35))}
-@media (max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art img{max-width:180px}}
+@media (max-width:800px){.hero{padding:26px 0 18px}.hero-grid{grid-template-columns:1fr;gap:10px}.hero-art{order:-1}.hero-art img{max-width:96px;margin:0}.hero .cta .btn{flex:1 1 100%;justify-content:center}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .stat b{display:block;font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1.2}
@@ -287,10 +287,43 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
 .mock .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}.mock .slots span{aspect-ratio:1;border-radius:7px;border:1px solid var(--line2);background:#0f1730}
 .mock .slots span.on{border-color:var(--gold);background:radial-gradient(circle,rgba(240,187,92,.5),rgba(15,23,48,.9));box-shadow:0 0 12px rgba(240,187,92,.4)}
 .mock .key{display:inline-block;border:1px solid var(--line2);border-bottom-width:3px;border-radius:7px;padding:4px 10px;font-weight:700;margin-right:6px}
+/* 5.3.0 revamp: two glowing calls, tabs, trust certificate, player quotes */
+.btn.big{padding:16px 30px;font-size:1.08rem;border-radius:15px}
+.btn.dlg{background:linear-gradient(135deg,#ffd27e,#f0bb5c 55%,#e0a23c);border-color:transparent;color:#070b18;font-weight:700;animation:gpulse 3.2s ease-in-out infinite}
+.btn.dlg:hover{background:#ffd27e}
+@keyframes gpulse{0%,100%{box-shadow:0 0 22px rgba(240,187,92,.30)}50%{box-shadow:0 0 44px rgba(240,187,92,.60)}}
+.btn.rep{position:relative;color:#fff;font-weight:700;border:0;background:linear-gradient(120deg,#2c6bff,#45b1ff 45%,#9a7cf6);background-size:200% 200%;animation:rshift 6s ease infinite,rpulse 2.6s ease-in-out infinite}
+.btn.rep:hover{filter:brightness(1.1)}
+.btn.rep .dot{width:9px;height:9px;border-radius:50%;background:#62dc8c;box-shadow:0 0 0 0 rgba(98,220,140,.7);animation:rdot 1.8s infinite}
+@keyframes rshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes rpulse{0%,100%{box-shadow:0 0 22px rgba(69,177,255,.35)}50%{box-shadow:0 0 46px rgba(154,124,246,.65)}}
+@keyframes rdot{0%{box-shadow:0 0 0 0 rgba(98,220,140,.7)}70%{box-shadow:0 0 0 10px rgba(98,220,140,0)}100%{box-shadow:0 0 0 0 rgba(98,220,140,0)}}
+@media (prefers-reduced-motion:reduce){.btn.dlg,.btn.rep,.btn.rep .dot{animation:none}}
+.links a.rp{color:#fff;background:linear-gradient(120deg,#2c6bff,#9a7cf6);box-shadow:0 0 18px rgba(69,177,255,.35)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:10px 0 18px}
+.tabs button{border:0;background:none;color:var(--mute);font:600 .98rem Poppins,sans-serif;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--gold)}
+.tabs button:hover{color:var(--fg)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.cert{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;border-color:rgba(240,187,92,.45);background:linear-gradient(135deg,rgba(240,187,92,.10),rgba(15,23,48,.9) 55%)}
+.cert svg{width:150px;height:150px;filter:drop-shadow(0 0 24px rgba(240,187,92,.35))}
+@media (max-width:640px){.cert{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media (max-width:860px){.quotes{grid-template-columns:1fr}}
+.quotes blockquote{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.quotes blockquote p{margin:0 0 10px;color:var(--fg)}.quotes cite{font-style:normal;color:var(--mute);font-size:.85rem}
+.quotes blockquote::before{content:"“";display:block;font-size:2.2rem;line-height:1;color:var(--gold)}
+.howto{list-style:none;counter-reset:h;margin:0;padding:0}
+.howto li{counter-increment:h;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}.howto li:first-child{border-top:0}
+.howto li::before{content:counter(h);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#070b18;font-weight:700}
+.howto li>b{display:block}.howto li>span{color:var(--mute);font-size:.94rem}
+.tip{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin:12px 0;color:var(--fg)}
+.rfile{display:block;border:2px dashed var(--line2);border-radius:16px;padding:22px;text-align:center;cursor:pointer;color:var(--mute)}
+.rfile:hover{border-color:var(--teal)}.rfile input{display:block;margin:10px auto 0;color:var(--fg)}
 </style>'''
 
-NAV = [('My macro', '/pick.html'), ('Retail', '/retail.html'), ('WoW: Forever', '/forever.html'), ('Classes', '/classes.html'),
-       ('Guide', '/guide.html'), ('Tested', '/tested.html'), ('Report', '/report.html'), ('About', '/about.html')]
+# 5.3.0 (Ron1n, 21 Dec 2026: "much cleaner"): four links + Download; Report has its own glow
+NAV = [('Classes', '/classes.html'), ('Guide', '/guide.html'), ('Report', '/report.html'), ('About', '/about.html')]
 
 JS = '''<script>
 (function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
@@ -301,14 +334,22 @@ document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener(
  var box=document.getElementById(x.getAttribute('data-copy'));var t=box.textContent.replace(x.textContent,'').trim();
  var done=function(){x.textContent='Copied';setTimeout(function(){x.textContent='Copy';},1500);};
  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
-});});})();
+});});
+// 5.3.0 tabs: <div class="tabs" role="tablist"> buttons with aria-controls; #hash opens a tab
+document.querySelectorAll('.tabs[role=tablist]').forEach(function(tl){var bs=tl.querySelectorAll('button[role=tab]');
+ function open(b,push){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(push)history.replaceState(null,'','#'+b.dataset.h);}
+ bs.forEach(function(b,i){b.addEventListener('click',function(){open(b,true);});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=bs[(i+k+bs.length)%bs.length];n.focus();open(n,true);}});});
+ var h=location.hash.slice(1),hit=null;bs.forEach(function(b){if(b.dataset.h===h)hit=b;});
+ if(!hit&&h){var el=document.getElementById(h),pn=el&&el.closest('[role=tabpanel]');if(pn)bs.forEach(function(b){if(b.getAttribute('aria-controls')===pn.id)hit=b;});}
+ open(hit||bs[0],false);if(hit&&!hit.dataset.h!==h){var e2=document.getElementById(h);if(e2&&e2.getAttribute('role')!=='tabpanel')setTimeout(function(){e2.scrollIntoView();},0);}});
+})();
 </script>'''
 
 
 def page(path, title, desc, body, active='', extra_head=''):
     url = 'https://ron1n.cc' + ('/' if path == 'index.html' else '/' + path)
-    links = ''.join(f'<a href="{h}"{" class=\"on\"" if n == active else ""}>{n}</a>' for n, h in NAV)
-    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV)
+    links = ''.join(f'<a href="{h}" class="{"rp " if n == "Report" else ""}{"on" if n == active else ""}">{n}</a>' for n, h in NAV)
+    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV + [('Which macro is for me?', '/pick.html'), ('What changed', '/changes.html'), ('Tested', '/tested.html')])
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
@@ -331,7 +372,7 @@ def page(path, title, desc, body, active='', extra_head=''):
   <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
-  <div><h4>Ronin</h4><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/classes.html">Classes</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report or combat log</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
   <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
@@ -368,6 +409,35 @@ GET = f'''<section><div class="panel center">
   <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download Ronin V{VERSION}</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
 </div></section>'''
 
+
+def tabs(name, items):
+    """5.3.0: accessible tabs. items = [(hash, label, html)]"""
+    bt = ''.join(f'<button type="button" role="tab" id="t-{name}-{h}" data-h="{h}" aria-controls="p-{name}-{h}" aria-selected="false">{lab}</button>' for h, lab, _ in items)
+    ps = ''.join(f'<div role="tabpanel" id="p-{name}-{h}" aria-labelledby="t-{name}-{h}" hidden>{body}</div>' for h, _, body in items)
+    return f'<div class="tabs" role="tablist" aria-label="{name}">{bt}</div>{ps}'
+
+
+CERT_SVG = ('<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27e"/><stop offset="1" stop-color="#c98a2b"/></linearGradient></defs>'
+            '<path d="M60 6l12 9 15-2 6 14 14 6-2 15 9 12-9 12 2 15-14 6-6 14-15-2-12 9-12-9-15 2-6-14-14-6 2-15-9-12 9-12-2-15 14-6 6-14 15 2z" fill="url(#cg)"/>'
+            '<circle cx="60" cy="60" r="34" fill="#0f1730" stroke="#f0bb5c" stroke-width="2"/>'
+            '<path d="M45 61l10 10 21-22" fill="none" stroke="#f0bb5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<text x="60" y="88" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="8" fill="#f0bb5c" letter-spacing="1.5">RONIN</text></svg>')
+# 5.3.0 (Ron1n, 21 Dec 2026): kind words players wrote about Ronin. No player names (anonymous, as they posted them).
+QUOTES = [
+    ('Tested it out today and it\'s working as intended, I haven\'t seen any seal hangs or any input lags. The add-on is great for controller users like myself. Keep up the good work!', 'Paladin player on a controller · CurseForge'),
+    ('Still working amazing.', 'Feral Druid player, level 39 · WoW: Forever community forum'),
+    ('Really big improvements on both worlds.', 'Tester of the 4.6 betas · Retail + WoW: Forever'),
+]
+
+
+def trust():
+    q = ''.join(f'<blockquote><p>{esc(t)}</p><cite>{esc(w)}</cite></blockquote>' for t, w in QUOTES)
+    return (f'<section id="trusted"><div class="panel cert">{CERT_SVG}<div><span class="eyebrow" style="color:var(--gold)">Trusted by players</span>'
+            f'<h2>Checked spell by spell, every release</h2><p class="mute">10,000+ downloads. Every Ronin macro is played in Ronin Simulation and checked step by step, '
+            f'at every level range, against the last good version before it ships. Real player reports and combat logs decide what changes next.</p>'
+            f'<p class="ver">{N_SEQ} macros · {N_VER} versions tested · release {VERSION} ({UPDATED})</p></div></div><div class="quotes">{q}</div></section>')
+
+
 # ---------------- pages ----------------
 
 def home():
@@ -378,13 +448,14 @@ def home():
          "description": "Free World of Warcraft GSE macros: Tank, DPS and Heal sequences for Retail (Midnight) and WoW: Forever, with Mythic+, Raid, Delve, Beginner and Leveling versions and a one-click installer.",
          "author": {"@type": "Person", "name": "Ron1n", "url": "https://ron1n.cc/about.html"}},
         {"@type": "WebSite", "name": "Ronin - GSE SUITE", "url": "https://ron1n.cc/"}]}
+    # 5.3.0 (Ron1n, 21 Dec 2026): a cleaner home: two calls (Download + Report), then only what a player needs
     body = f'''<header class="hero"><div class="wrap hero-grid">
   <div>
     <span class="eyebrow">Free WoW GSE macros</span>
     <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
-    <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. Made by Ronin, tested every week, always free.</p>
-    <div class="cta"><a class="btn primary" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a><a class="btn" href="{CF}" target="_blank" rel="noopener">CurseForge</a></div>
-    <p class="ver">Add-on V{VERSION} · Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b></p>
+    <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. One key, every class, tested every release, always free.</p>
+    <div class="cta"><a class="btn big dlg" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn big rep" href="/report.html"><span class="dot"></span>Send a report</a></div>
+    <p class="ver">Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b> · also on <a href="{CF}" target="_blank" rel="noopener">CurseForge</a></p>
     {BADGE}
   </div>
   <div class="hero-art"><img src="/assets/logo.webp" alt="Ronin - GSE SUITE logo" width="640" height="640" fetchpriority="high"></div>
@@ -394,81 +465,36 @@ def home():
   <div class="stat"><b>{N_SEQ}</b><span>macros</span></div><div class="stat"><b>{N_VER}</b><span>versions tested</span></div>
   <div class="stat"><b>12</b><span>classes</span></div><div class="stat"><b>Free</b><span>always</span></div>
 </div></section>
-<section><a class="panel" href="/report.html" style="display:block;padding:0;overflow:hidden;border-color:var(--gold)" aria-label="Help make Ronin better: send your report"><img src="/assets/report-call.webp" alt="Help make Ronin better: type /ronin report, copy, paste on ron1n.cc/report. Anonymous." width="1600" height="900" loading="lazy" style="display:block;width:100%;height:auto"></a>
-<p class="ver" style="text-align:center;margin-top:10px">10,000+ downloads, thank you! Help the next fix: <a href="/report.html">send your report</a> (anonymous) · <a href="/learned.html">what we learned</a></p></section>
-<section><span class="eyebrow">Explore</span><h2>Find what you need</h2>
-<div class="grid4">
-  <a class="cat" href="/retail.html"><span class="ic" style="background:rgba(98,220,140,.14);color:var(--retail)">◆</span><h3>Retail</h3><p>Midnight. Mythic+, Raid, Delve, Beginner and Leveling, talents included.</p><span class="go">Open Retail →</span></a>
-  <a class="cat" href="/forever.html"><span class="ic" style="background:rgba(240,187,92,.14);color:var(--gold)">✦</span><h3>WoW: Forever</h3><p>Level 1 to 60, every class, single target and AoE.</p><span class="go">Open Forever →</span></a>
-  <a class="cat" href="/guide.html"><span class="ic" style="background:rgba(69,177,255,.12);color:var(--teal)">▶</span><h3>Guide</h3><p>Install, keys, commands and answers to common questions.</p><span class="go">Get started →</span></a>
-  <a class="cat" href="/tested.html"><span class="ic" style="background:rgba(40,110,255,.16);color:var(--violet)">✓</span><h3>Tested</h3><p>Every macro, every version, simulated before each release.</p><span class="go">See the numbers →</span></a>
-</div></section>
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Easier to use, checked spell by spell</h2>
-<ul>
-  <li><b>Report button</b> in <kbd>/ronin</kbd>: an anonymous report in three steps, pasted on <a href="/report.html">ron1n.cc/report</a>.</li>
-  <li><b>Fight summary</b> (opt-in): <kbd>/ronin log summary on</kbd> gives one line after each fight: presses, how many went through, the most common error.</li>
-  <li><b>Talent warning</b>: change spec or talents and Ronin tells you once when your macro was made for other talents.</li>
-  <li><b>Every macro checked again</b>, Retail and WoW: Forever, every version, spell by spell against the last good version.</li>
-  <li>New here: <a href="/pick.html">Which macro is for me?</a> · <a href="/changes.html">What changed for my class</a> · <a href="/known-issues.html">Known issues</a> · <a href="/report.html">Send a report</a> · <a href="/learned.html">What we learned from your reports</a></li>
-</ul></div></section>
-<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation · The Ultimate Simulator</span><h2>It knows everything, and it adapts</h2>
-<p class="lede">Most macro packs pick one way to play and hope. Ronin plays every macro in a combat simulator calibrated on real combat logs. We tested in game how a key press really plays, and built the simulator on it. It sorts <b>the lines inside every step</b>, splits steps, and tries <b>every GSE structure, step order and Repeat block</b>, in the exact click order GSE itself makes. It keeps what wins and tries again from there. The best play ships, version by version.</p>
-<div class="blocks">
-  <div><b>Priority</b><code>1 · 1 2 · 1 2 3 · …</code><p>The classic ladder: the first steps come most often.</p></div>
-  <div><b>Sequential</b><code>1 2 3 4 5 · 1 2 …</code><p>Every step in turn, the same number of times.</p></div>
-  <div><b>Reverse Priority</b><code>1 · 2 1 · 3 2 1 · …</code><p>The ladder from the other side.</p></div>
-  <div class="win"><b>Repeat ×2 + new order</b><code><i>★</i> 3 <i>◆</i> 3 1 <i>★</i> …</code><p>The two steps that matter most, each at its own pace, the rest in the best order. The most common winner.</p></div>
-</div>
-<div class="flow">
-  <div><b>1 · Log</b><p>A real fight with a Ronin macro, recorded with <kbd>/combatlog</kbd>, plus <kbd>/ronin report</kbd>.</p></div>
-  <div><b>2 · Calibrate</b><p>Same talents, level, targets and fight length; gear, reaction time and regeneration fitted to the log.</p></div>
-  <div><b>3 · Adapt</b><p>Line order, split steps, structure, step order and Repeat blocks, for every macro and version.</p></div>
-  <div><b>4 · Ship the best</b><p>Every choice is the median of several simulations. A version only changes when it clearly wins.</p></div>
-</div>
-<p class="lede" style="margin-top:14px">Damage in the simulator, {VERSION} vs 4.7.0 (same spells, smarter play):</p>
-<div class="bars">
-  <div class="bar"><span>Subtlety (Deathstalker)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:43%"></span></div><em>2.3x</em></div>
-  <div class="bar"><span>Survival AoE (Sentinel)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:51%"></span></div><em>2.0x</em></div>
-  <div class="bar"><span>Unholy (San'layn)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:60%"></span></div><em>+68%</em></div>
-  <div class="bar"><span>Arms AoE (Slayer)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:68%"></span></div><em>+48%</em></div>
-  <div class="bar"><span>Fury (Thane)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:70%"></span></div><em>+43%</em></div>
-  <div class="bar"><span>Arms (Colossus)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:72%"></span></div><em>+39%</em></div>
-  <div class="bar"><span>Enhancement (Stormbringer)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:75%"></span></div><em>+34%</em></div>
-  <div class="bar"><span>Vengeance tank (Annihilator)</span><div class="tr"><span class="new" style="width:100%"></span><span class="old" style="width:83%"></span></div><em>+20%</em></div>
-</div>
-<div class="legend"><span><i style="background:#4a5672"></i>4.7.0</span><span><i style="background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></i>{VERSION}</span></div>
-<p class="mute" style="margin:16px 0 0">Tanks only change when their mitigation stays up. Healers have their own model (cooldowns, charges, cast times) so fewer presses go to waste. Help it adapt even better: play a fight and send your combat log and <kbd>/ronin report</kbd> (the Report button in game shows how).</p>
-<div class="cta" style="margin-top:14px"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Give feedback</a><a class="btn" href="/tested.html">See every macro tested</a></div>
-</div></section>
-<section><span class="eyebrow">Why players use Ronin</span><h2>Made for you, not for a spreadsheet</h2>
+<section><span class="eyebrow">How it works</span><h2>Three steps, then just play</h2>
 <div class="grid3">
-  <div class="panel feat"><h3><span class="gold">●</span>Made for you</h3><p>Ronin reads your spec and hero tree and marks the macro that fits you with a gold <b>For you</b>. In WoW: Forever one macro plays every level by itself.</p></div>
-  <div class="panel feat"><h3><span class="teal">●</span>Talents in one click</h3><p>Every Retail macro has the talent string of the build it is made for. <kbd>/ronin check</kbd> tells you if your talents fit.</p></div>
-  <div class="panel feat"><h3><span class="green">●</span>Always up to date</h3><p>Every week checked against Blizzard and Wowhead class changes. Press <b>Update</b>: your binds and your own edits stay.</p></div>
-</div></section>
-<section><span class="eyebrow">More than macros</span><h2>Not just sequences you import and forget</h2>
-<p class="lede">Ronin is a full package. When a fight does not feel right, Ronin shows you why, right in the game and in your language.</p>
-<div class="grid2">
-  <div class="panel feat"><h3><span class="gold">●</span><kbd>/ronin check</kbd></h3><p>Are your spells and talents the ones the macro is made for? Green and red, line by line, at every level.</p></div>
-  <div class="panel feat"><h3><span class="teal">●</span><kbd>/ronin log</kbd></h3><p>What the game refused in combat (no rage, out of range, not learned yet) and which key spells were ready but waited.</p></div>
-  <div class="panel feat"><h3><span class="green">●</span><kbd>/ronin report</kbd></h3><p>Your version, spec, talents and log in one box, no character name. Paste it on <a href="/report.html">ron1n.cc/report</a> (anonymous) and the fix comes faster.</p></div>
-  <div class="panel feat"><h3><span class="gold">●</span>Update in place</h3><p>One button keeps every macro current. Your binds and your own edits stay, and nothing is ever sent anywhere.</p></div>
-</div></section>
+  <div class="panel feat"><h3><span class="gold">1</span> Install</h3><p>GSE and Ronin, then type <kbd>/ronin</kbd>. The macro for your spec has a gold <b>For you</b> mark.</p></div>
+  <div class="panel feat"><h3><span class="teal">2</span> Import and bind</h3><p>One click imports it, one key plays it. Talents for Retail are one click away.</p></div>
+  <div class="panel feat"><h3><span class="green">3</span> Play, then tell us</h3><p><kbd>/ronin report</kbd> after a few fights, pasted on <a href="/report.html">ron1n.cc/report</a>. Anonymous.</p></div>
+</div>
+<div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
+{trust()}
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Every press does something</h2>
+<ul>
+  <li><b>Ronin Simulation sees your mana</b>: real mana, level by level, for every WoW: Forever caster.</li>
+  <li><b>No press is lost</b> on a spell that fails now and then (out of range, wrong form, only below 20 %): checked automatically before every release.</li>
+  <li><b>Low levels attack by themselves</b>: Paladin and Warrior macros start the melee swing from level 1.</li>
+  <li><b>Send your combat log</b> here, anonymized in your browser: <a href="/report.html#log">how</a>.</li>
+</ul><p class="ver"><a href="/changes.html">Everything that changed, by class</a> · <a href="/known-issues.html">Known issues</a> · <a href="/learned.html">What we learned from your reports</a></p></div></section>
+<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation</span><h2>Played before you play it</h2>
+<p class="lede">Every macro runs in a combat simulator calibrated on real combat logs: how a key press really plays in game, cooldowns, rage, energy and now mana. It tries every GSE structure and step order and keeps only what plays better, spell by spell, at every level.</p>
+<div class="cta" style="margin-top:6px"><a class="btn" href="/tested.html">See every macro tested</a></div></div></section>
 <section><div class="panel"><div class="about-grid">
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
   <div><span class="eyebrow">The person behind Ronin</span><h2>Hi, I'm Ron1n.</h2>
-  <p class="lede">Ronin started as my own project: as a tank I wanted to give my best in every fight. Then I thought: why keep it to myself? Step by step it grew, first tanks, then DPS, then healers, from one simple wish: to help.</p>
-  <p class="mute">Ronin was never meant to be just some sequences you import and forget. It has a simulator that plays as close as possible to the real game and to how a real player presses, so the macros feel smooth, strong and natural.</p>
-  <p class="mute"><b class="gold">P.S.</b> In real life I work as a nurse in a hospital operating room. Helping people is simply part of who I am.</p>
+  <p class="lede">A father, a nurse in an operating room and a tank at heart. Ronin started as my own project and grew from one simple wish: to help every player enjoy Azeroth.</p>
   <div class="cta" style="justify-content:flex-start"><a class="btn" href="/about.html">Read my story</a><span class="dname">{DCHAT} Discord: <b>ron1nsoul</b></span></div></div>
 </div></div></section>
-{GET}
 <section><div class="panel center"><span class="eyebrow">Support</span><h2>Like the macros?</h2>
-<p class="lede">Everything stays free. If Ronin helps you, you can support the weekly updates.</p>
+<p class="lede">Everything stays free. If Ronin helps you, you can support the updates.</p>
 <div class="cta"><a class="btn" href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a class="btn" href="{PATREON}" target="_blank" rel="noopener">Patreon</a></div></div></section>
 </main>'''
     return page('index.html', 'Ronin - GSE SUITE · Free WoW GSE Macros',
-                'Free WoW GSE macros: Tank, DPS and Heal for Retail (Midnight) and WoW: Forever. One add-on, easy installer, tested every week.',
+                'Free WoW GSE macros: Tank, DPS and Heal for Retail (Midnight) and WoW: Forever. One add-on, easy installer, tested every release.',
                 body, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
 
 
@@ -523,9 +549,11 @@ def forever():
 
 
 def classes():
+    # 5.3.0: world tabs; a class tile opens that class's guide, changes and quality check
     body = f'''<main class="wrap"><header class="phead"><span class="eyebrow">Classes</span><h1>Every class, every role</h1>
-<p class="lede">Pick your class to see what Ronin has for it on Retail and WoW: Forever.</p></header>
-<section>{tiles()}</section>{GET}</main>'''
+<p class="lede">Pick your class: its guide, what changed and the quality check of every macro open on one page.</p></header>
+<section style="padding-top:6px">{tabs("world", [("all", "All classes", tiles()), ("retail", "Retail (Midnight)", tiles("retail")), ("forever", "WoW: Forever", tiles("forever"))])}
+<p class="ver">Not sure which macro? <a href="/pick.html">Which macro is for me?</a> · <a href="/retail.html">About Retail</a> · <a href="/forever.html">About WoW: Forever</a></p></section>{GET}</main>'''
     return page('classes.html', 'GSE Macros for Every Class · Ronin',
                 'Ronin GSE macros for every World of Warcraft class: Death Knight, Demon Hunter, Druid, Hunter, Mage, Monk, Paladin, Priest, Rogue, Shaman, Warlock, Warrior.',
                 body, 'Classes')
@@ -547,17 +575,15 @@ def guide():
     faq = ''.join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
-    body = f'''<main class="wrap">
-<header class="phead"><span class="eyebrow">Guide</span><h1>Start in two minutes</h1><p class="lede">Everything you need: install, first import, commands and answers.</p></header>
-<section><ol class="steps">
+    g_start = f'''<div><ol class="steps">
   <li><b>Install GSE, then Ronin</b><span>With the CurseForge app, or download the zip.</span></li>
   <li><b>Type <kbd>/ronin</kbd></b><span>Choose Retail or WoW: Forever, then Tank, DPS or Heal, and import.</span></li>
   <li><b>Look for "For you"</b><span>The gold mark shows the macro for your spec and hero tree.</span></li>
   <li><b>Import the talents</b><span>Press Talents, copy the string, import it in your talent window.</span></li>
   <li><b>Bind it in GSE</b><span>Put the macro on your bar and play.</span></li>
   <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
-</ol></section>
-<section id="quick"><h2>30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
+</ol></div>
+<div id="quick"><h2>30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
 <video class="intro" src="/assets/ronin-install.mp4" poster="/assets/ronin-install.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="Ronin in 30 seconds: install, import, play"></video>
 <ol class="quick">
   <li><span class="n">1</span><b>Install GSE + Ronin</b><p>CurseForge app or the zip, then log in.</p><div class="mock"><div class="row">GSE <span style="margin-left:auto" class="green">✓ enabled</span></div><div class="row">Ronin - GSE SUITE <span style="margin-left:auto" class="green">✓ enabled</span></div></div></li>
@@ -567,35 +593,43 @@ def guide():
   <li><span class="n">5</span><b>Bind the key in GSE</b><p>Open GSE (<kbd>/gse</kbd>), put the Ronin macro on a key or your action bar.</p><div class="mock"><span class="key">1</span><span class="key">2</span><span class="key" style="border-color:var(--gold);color:var(--gold)">3</span><div class="slots"><span></span><span></span><span class="on"></span><span></span><span></span><span></span></div></div></li>
   <li><span class="n">6</span><b>Play</b><p>Press the key again and again. Hold <kbd>Shift</kbd> / <kbd>Alt</kbd> / <kbd>Ctrl</kbd> for the extras.</p><div class="mock"><div class="slots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div><span class="mbar" style="width:88%;background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></span></div></li>
 </ol>
-<p class="ver">Not sure which row? <a href="/pick.html">Which macro is for me?</a></p></section>
-<section id="problems"><h2>Common problems</h2>
-<details class="faq"><summary>"/ronin" says GSE is missing</summary><p>Ronin needs the GSE add-on. Install GSE, enable both add-ons in the add-on list and log in again.</p></details>
-<details class="faq"><summary>My heal macro does not heal me</summary><p>Ronin heals the friend under your mouse, then your friendly target, then you. The last part needs the game option <b>Auto Self Cast</b> (Options, Combat). Ronin tells you once if it is off.</p></details>
-<details class="faq"><summary>Which modifier key does what?</summary><p>The keys are in the macro description (GSE Notes) and on your class page here. Hold the key while you press the macro.</p></details>
-<details class="faq"><summary>"You can't do that yet"</summary><p>The spell is not learned yet: a talent, a trainer rank or a higher level. Below max level some lines wait for you. <kbd>/ronin check</kbd> lists what you still miss.</p></details>
-<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Open my report, copy and paste it on the <a href="/report.html">report page</a> (anonymous) or in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
-</section>
-<section><h2>Commands</h2><div class="panel"><table class="kv">
+<p class="ver">Not sure which row? <a href="/pick.html">Which macro is for me?</a></p></div>
+'''
+    g_cmds = f'''<div><h2>Commands</h2><div class="panel"><table class="kv">
   <tr><td><code>/ronin</code></td><td class="mute">Opens the installer: import, Update, Talents.</td></tr>
   <tr><td><code>/ronin check</code></td><td class="mute">Your spells and talents against your Ronin macro. Works in every game language.</td></tr>
   <tr><td><code>/ronin talents</code></td><td class="mute">The talent strings for your macro, your hero tree first.</td></tr>
-  <tr><td><code>/ronin log</code></td><td class="mute">What the game refused while your macro ran. <code>/ronin log off</code> turns it off, <code>/ronin log reset</code> clears it.</td></tr>
+  <tr><td><code>/ronin log</code></td><td class="mute">What the game refused while your macro ran. <code>/ronin log off</code> turns it off.</td></tr>
+  <tr><td><code>/ronin log reset</code></td><td class="mute"><b>Clears the log.</b> Use it after every update and before you send a report: the log counts until you clear it, so old errors from older versions disappear.</td></tr>
+  <tr><td><code>/combatlog</code></td><td class="mute">The game's own combat log (on / off). Send the file on the <a href="/report.html#log">report page</a>: the best help for the simulator.</td></tr>
   <tr><td><code>/ronin log summary on</code></td><td class="mute">One chat line after each fight of 20 s or more: presses, how many went through, the most common error. Off by default.</td></tr>
   <tr><td><code>/ronin talents warn off</code></td><td class="mute">Turns off the line that tells you when your talents differ from your Ronin macro after a spec or talent change.</td></tr>
   <tr><td><code>/ronin report</code></td><td class="mute">The Report panel: anonymous report for ron1n.cc/report (report off / on: the weekly chat line).</td></tr>
   <tr><td><code>/ronin update</code></td><td class="mute">Updates every Ronin macro that has a new version.</td></tr>
   <tr><td><code>/ronin help</code></td><td class="mute">All commands in game.</td></tr>
-</table></div></section>
-<section><h2>Beta and release</h2><div class="grid2">
+</table></div></div>
+'''
+    g_help = f'''<div id="problems"><h2>Common problems</h2>
+<details class="faq"><summary>"/ronin" says GSE is missing</summary><p>Ronin needs the GSE add-on. Install GSE, enable both add-ons in the add-on list and log in again.</p></details>
+<details class="faq"><summary>My heal macro does not heal me</summary><p>Ronin heals the friend under your mouse, then your friendly target, then you. The last part needs the game option <b>Auto Self Cast</b> (Options, Combat). Ronin tells you once if it is off.</p></details>
+<details class="faq"><summary>Which modifier key does what?</summary><p>The keys are in the macro description (GSE Notes) and on your class page here. Hold the key while you press the macro.</p></details>
+<details class="faq"><summary>"You can't do that yet"</summary><p>The spell is not learned yet: a talent, a trainer rank or a higher level. Below max level some lines wait for you. <kbd>/ronin check</kbd> lists what you still miss.</p></details>
+<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Open my report, copy and paste it on the <a href="/report.html">report page</a> (anonymous) or in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
+</div>
+<div><h2>Questions</h2>{faq}</div>
+'''
+    g_more = f'''<div><h2>Beta and release</h2><div class="grid2">
   <div class="panel"><h3 class="gold">Release, every week (Wednesday)</h3><p class="mute">The fully tested version for everyone, checked against the week's class changes.</p></div>
   <div class="panel"><h3 class="teal">Beta, during the week</h3><p class="mute">New features and fixes arrive first as a Beta. Want them early? Set Ronin to Beta in the CurseForge app.</p></div>
-</div></section>
-<section><h2>Questions</h2>{faq}</section>
-<section><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and paste it on the <a href="/report.html">report page</a> (anonymous). I read every one.</p>
+</div></div>
+<div><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and paste it on the <a href="/report.html">report page</a> (anonymous). I read every one.</p>
 <div class="cta"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a></div>
 <h3 style="margin-top:18px">Share Ronin</h3>
 <div class="copybox" id="share-text"><button type="button" data-copy="share-text">Copy</button>Ronin - GSE SUITE: free Tank, DPS and Heal macros for GSE, for Retail and WoW: Forever. One add-on, easy installer (/ronin), tested every week.
-Download: https://ron1n.cc · CurseForge: {CF}</div></div></section>
+Download: https://ron1n.cc · CurseForge: {CF}</div></div></div>
+'''
+    body = f'''<main class="wrap"><header class="phead"><span class="eyebrow">Guide</span><h1>Start in two minutes</h1><p class="lede">Everything you need: install, first import, commands and answers.</p></header>
+<section style="padding-top:6px">{tabs('guide', [('start', 'Start', g_start), ('commands', 'Commands', g_cmds), ('reports', 'Reports and combat logs', HOW), ('help', 'Problems and FAQ', g_help), ('more', 'Beta and sharing', g_more)])}</section>
 </main>'''
     return page('guide.html', 'Guide & FAQ · How to use Ronin GSE Macros',
                 'How to install and use Ronin GSE macros: first import, talents, /ronin check, /ronin log, /ronin report and answers to common questions.',
@@ -649,6 +683,29 @@ def about():
                 body, 'About', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
 
 
+# 5.3.0 (Ron1n, 21 Dec 2026: "when I open a class I want its guide and what changed"): short class tips, per world
+CLASS_TIPS = {
+    'death-knight': [('Retail', 'Blood: the tank macro keeps Bone Shield up and spends runic power on Death Strike. Use the AoE macro of your DPS spec for 3 or more targets.')],
+    'demon-hunter': [('Retail', 'Vengeance and Havoc / Devourer: one key for the rotation; the AoE macro for packs. Movement (Fel Rush, Infernal Strike) stays yours.')],
+    'druid': [('WoW: Forever', 'Feral: put the Bear macro (RoninForever_Druid) and the Cat macro (RoninFDPS_Druid_Cat) on two buttons. Each one shifts you into its form by itself and never cancels it: Cat for damage, Bear when you take the hits or pull many mobs.'),
+              ('WoW: Forever', 'Before level 20 the Cat macro casts Moonfire and Wrath; before the Bear Form quest (level 10) the Bear macro casts Wrath. "Not enough energy" or "Not enough rage" in the Ronin log is normal: the macro waits and goes on.'),
+              ('Both', 'Restoration: the heal macro heals the friend under your mouse, then your friendly target, then you (game option Auto Self Cast).')],
+    'hunter': [('WoW: Forever', 'Call your pet by hand before the pull. Shift Mend Pet, Ctrl Concussive Shot, Alt Freezing Trap. Melee shots (Raptor Strike, Mongoose Bite) are tried every few presses, so a press is never lost at range.'),
+               ('WoW: Forever', 'Survival is a melee spec: stay close to your target.')],
+    'mage': [('WoW: Forever', 'Fire Blast reaches only 20 yards. Ronin plays it where it does not block your Frostbolt or Fireball. Drink between pulls: Ronin Simulation now checks your mana at every level.')],
+    'monk': [('Retail', 'Brewmaster keeps Keg Smash and the brews rolling; Windwalker has its own AoE macro. Mistweaver: heal the friend under your mouse.')],
+    'paladin': [('WoW: Forever', 'Seals come by themselves: on the first press of a fight and again after every third Holy Strike. Judgement is in every step. Consecration stays on Alt.'),
+                ('WoW: Forever', 'From level 1 the macro starts your melee swing by itself.'),
+                ('Retail', 'Holy: heal the friend under your mouse, then your target, then you.')],
+    'priest': [('WoW: Forever', 'Shadow: Mind Flay reaches 20 yards, so fight within 20 yards. Holy: the Heal macro heals the friend under your mouse; the Damage macro is for solo play.')],
+    'rogue': [('Both', 'Shift = opener from Stealth. Poisons and Stealth stay yours. "Not enough energy" in the Ronin log is normal: the macro waits for energy.')],
+    'shaman': [('WoW: Forever', 'Enhancement fights in melee and starts the swing by itself. Elemental: Flame Shock reaches 20 yards. Restoration: heal the friend under your mouse.')],
+    'warlock': [('WoW: Forever', 'Summon your pet by hand. Life Tap stays yours (a macro cannot see your mana). Long fights: the Wand macros save mana.')],
+    'warrior': [('WoW: Forever', 'Battle Shout comes by itself and again in long fights. Execute and Overpower are tried every few presses, so a press never waits on them. From level 1 the macro starts your melee swing.'),
+                ('WoW: Forever', 'Protection keeps you in Defensive Stance.')],
+}
+
+
 def class_updated(name):
     # 18 Dec 2026: the date this class's macros last changed, per world (from the LazyMacros post dates = string changes)
     key = name.replace(' ', '_')
@@ -674,26 +731,35 @@ def class_page(c):
         cards += f'<div class="panel"><h3 style="color:var(--retail)">Retail (Midnight)</h3>{roles_list(ret)}<p class="ver">Mythic+, Raid, Delve, Beginner and Leveling versions, talents included. DPS: single target + AoE.</p></div>'
     if fov:
         note = 'All levels (auto): one version that switches to 1-10, 10-40 and 40-60 by itself.'
-        if slug == 'rogue': note += ' One macro per talent tree (rogues have no AoE spell). Shift opener from Stealth, Ctrl Kick, Alt Evasion.'
+        if slug == 'rogue': note += ' One macro per talent tree (rogues have no AoE spell).'
         elif slug == 'priest': note += ' Shadow: one macro. Holy: Heal + Damage.'
-        elif slug == 'hunter': note += ' Each talent tree: single target + AoE. Shift Mend Pet, Ctrl Concussive Shot, Alt Freezing Trap.'
-        elif slug == 'druid': note += ' Single target + AoE (healers: Heal + Damage). Feral: put the Bear macro (RoninForever_Druid) and the Cat macro (RoninFDPS_Druid_Cat) on two buttons. Each one shifts you into its form by itself and never cancels it: Cat for damage, Bear when you take the hits or pull many mobs. Before level 20 the Cat macro casts Moonfire and Wrath; before the Bear Form quest (level 10) the Bear macro casts Wrath. "Not enough rage" or "Not enough energy" in the Ronin log is normal: the macro goes on by itself.'
         else: note += ' Single target + AoE (healers: Heal + Damage).'
         cards += f'<div class="panel"><h3 style="color:var(--forever)">WoW: Forever</h3>{roles_list(fov)}<p class="ver">{note}</p></div>'
     keys = ''
     if ret: keys += '<tr><td><b>Retail</b></td><td class="mute"><kbd>Shift</kbd> heal · <kbd>Alt</kbd> crowd control · interrupt on its own key</td></tr>'
     if fov: keys += '<tr><td><b>Forever</b></td><td class="mute"><kbd>Shift</kbd> heal · <kbd>Ctrl</kbd> interrupt · <kbd>Alt</kbd> class extra</td></tr>'
+    if slug == 'rogue' and fov: keys += '<tr><td><b>Rogue</b></td><td class="mute"><kbd>Shift</kbd> opener from Stealth · <kbd>Ctrl</kbd> Kick · <kbd>Alt</kbd> Evasion</td></tr>'
+    if slug == 'hunter' and fov: keys += '<tr><td><b>Hunter</b></td><td class="mute"><kbd>Shift</kbd> Mend Pet · <kbd>Ctrl</kbd> Concussive Shot · <kbd>Alt</kbd> Freezing Trap</td></tr>'
+    tip = ''.join(f'<p class="tip"><b class="{"gold" if w == "WoW: Forever" else "green" if w == "Retail" else "teal"}">{w}</b> · {esc(t)}</p>'
+                  for w, t in CLASS_TIPS.get(slug, []) if (w != 'Retail' or ret) and (w != 'WoW: Forever' or fov))
+    guide_t = f'''<div class="grid2">{cards}</div>
+<div class="grid2" style="margin-top:16px"><div class="panel"><h3>Play {esc(name)} with Ronin</h3><ol class="howto">
+<li><b>Import</b><span><kbd>/ronin</kbd> → your world → your role → tick the row with the gold <b>For you</b> mark → Import.</span></li>
+<li><b>Bind and press</b><span>Put the macro on a key in GSE and press it again and again. Single target for one enemy, AoE for 3 or more.</span></li>
+<li><b>Check</b><span><kbd>/ronin check</kbd> shows spells and talents you still miss.</span></li>
+<li><b>Tell us</b><span><kbd>/ronin log reset</kbd>, play a few fights, then <kbd>/ronin report</kbd> → <a href="/report.html">ron1n.cc/report</a>.</span></li></ol></div>
+<div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table><p class="ver">Each macro's exact keys: <a href="/pick.html">Which macro is for me?</a></p></div></div>
+{('<div class="panel" style="margin-top:16px"><h3>Tips for ' + esc(name) + '</h3>' + tip + '</div>') if tip else ''}'''
+    unwrap = lambda h: h.replace('<section', '<div').replace('</section>', '</div>')
+    chg = unwrap(class_changes(name)); q = unwrap(quality_section(name)) or '<p class="mute">Checked by hand.</p>'
     body = f'''<main class="wrap">
 <div class="crumb"><a href="/">Ronin</a> › <a href="/classes.html">Classes</a> › {name}</div>
 <header class="chero">{emblem(slug, colour, 104)}<div><h1 style="margin:0">{name}</h1><p>{tag}</p>{class_updated(name)}</div></header>
-<section><div class="grid2">{cards}</div></section>
-<section><div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table><p class="ver">Each macro's exact keys: <a href="/pick.html">Which macro is for me?</a></p></div></section>
-{quality_section(name)}
-{class_changes(name)}
+<section style="padding-top:10px">{tabs("cls", [("guide", "Guide", guide_t), ("changes", "What changed", chg), ("quality", "Quality check", q)])}</section>
 {GET}
 </main>'''
     return page(f'class/{slug}.html', f'{name} GSE Macros · {worlds} · Ronin',
-                f'Free {name} GSE macros by Ronin for {worlds}. {tag}', body, 'Classes')
+                f'Free {name} GSE macros by Ronin for {worlds}: guide, keys, what changed and quality check. {tag}', body, 'Classes')
 
 
 VORDER = ['Mythic', 'Raid', 'Delve', 'Beginner', 'Leveling', 'Level 1-10', 'Level 10-40', 'Level 40-60']
@@ -845,16 +911,59 @@ f.addEventListener('submit',function(e){e.preventDefault();var t=document.getEle
 STATUS_JS = r"""<script>(function(){var f=document.getElementById('sf'),i=document.getElementById('si'),o=document.getElementById('so');
 var S={received:['Received','Your report is in the queue.'],checking:['Being checked','We are looking at it in Ronin Simulation.'],fixed:['Fixed','The fix is out.'],answered:['Answered','No macro change needed: see the note.']};
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function show(id){id=id.trim().toUpperCase();if(!/^R-[A-Z0-9]{8}$/.test(id)){o.innerHTML='<p class="err">A code looks like R-AB12CD34.</p>';return;}
+function show(id){id=id.trim().toUpperCase();if(!/^[RL]-[A-Z0-9]{8}$/.test(id)){o.innerHTML='<p class="err">A code looks like R-AB12CD34 (report) or L-AB12CD34 (combat log).</p>';return;}
  o.innerHTML='<p class="mute">Looking…</p>';
  fetch('/api/report/'+id).then(function(r){return r.json();}).then(function(j){if(j.error){o.innerHTML='<p class="err">'+esc(j.error)+'</p>';return;}
   var order=['received','checking','fixed'],st=j.status||'received',k=order.indexOf(st);
   var steps=order.map(function(s,n){return '<li class="'+(n<=k||(st==='answered'&&n===0)?'on':'')+'">'+S[s][0]+'</li>';}).join('');
-  o.innerHTML='<div class="okbox"><p><code class="big">'+esc(j.id)+'</code> · '+esc(j.world==='forever'?'WoW: Forever':'Retail')+(j.class?' · '+esc(j.class)+' '+esc(j.spec||''):'')+' · Ronin '+esc(j.version||'?')+' · sent '+esc((j.created||'').slice(0,10))+'</p>'
+  o.innerHTML='<div class="okbox"><p><code class="big">'+esc(j.id)+'</code> · '+esc(j.world==='forever'?'WoW: Forever':'Retail')+(j.class?' · '+esc(j.class)+' '+esc(j.spec||''):'')+(j.log?'':' · Ronin '+esc(j.version||'?'))+' · sent '+esc((j.created||'').slice(0,10))+'</p>'
    +'<ol class="track">'+steps+'</ol><p><b>'+esc((S[st]||S.received)[0])+'</b>: '+esc((S[st]||S.received)[1])+(j.fixed_in?' Fixed in Ronin <b>'+esc(j.fixed_in)+'</b>: update with <kbd>/ronin</kbd>.':'')+'</p>'+(j.note?'<p class="ver">Note: '+esc(j.note)+'</p>':'')+'</div>';})
  .catch(function(){o.innerHTML='<p class="err">No connection. Please try again.</p>';});}
 f.addEventListener('submit',function(e){e.preventDefault();history.replaceState(null,'','?id='+encodeURIComponent(i.value.trim()));show(i.value);});
 var q=new URLSearchParams(location.search).get('id');if(q){i.value=q;show(q);}})();</script>"""
+
+LOG_JS = r"""<script>(function(){
+// 5.3.0: combat log upload. Everything happens in YOUR browser first: only your own lines are kept, every player name and
+// player id becomes P1, P2..., then it is packed (gzip). Nothing leaves your computer before you press Send.
+var $=function(i){return document.getElementById(i)};var file=null,me=null,players={};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function lines(f,cb,done){var dec=new TextDecoder(),rd=f.stream().getReader(),rest='',seen=0;
+ function pump(){rd.read().then(function(r){if(r.done){if(rest)cb(rest);done();return;}seen+=r.value.length;
+  var t=rest+dec.decode(r.value,{stream:true}),a=t.split('\n');rest=a.pop();for(var i=0;i<a.length;i++)cb(a[i]);
+  $('lp').textContent=Math.round(seen*100/f.size)+'%';pump();});}pump();}
+var GR=/(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+),"([^"]*)"/g;
+$('lf').addEventListener('change',function(){file=this.files[0];players={};me=null;$('lpick').hidden=true;$('lo').innerHTML='';
+ if(!file)return;$('lst').hidden=false;$('lmsg').textContent='Reading your log…';
+ lines(file,function(l){if(l.indexOf('SPELL_CAST_SUCCESS')<0)return;var m=l.match(/SPELL_CAST_SUCCESS,(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+),"([^"]*)"/);
+  if(m){var p=players[m[1]]||(players[m[1]]={n:m[2],c:0});p.c++;}},function(){
+  var list=Object.keys(players).sort(function(a,b){return players[b].c-players[a].c;});
+  if(!list.length){$('lmsg').textContent='No fights found. Is this a WoWCombatLog file? Turn logging on with /combatlog before you play.';return;}
+  $('lmsg').textContent='Found '+list.length+' player'+(list.length>1?'s':'')+'. Pick YOUR character (the name stays on your computer):';
+  $('lwho').innerHTML=list.slice(0,12).map(function(g,i){return '<button class="chip" type="button" data-g="'+g+'" aria-pressed="'+(i===0)+'">'+esc(players[g].n)+' <small class="mute">'+players[g].c+' casts</small></button>';}).join('');
+  me=list[0];$('lpick').hidden=false;
+  $('lwho').querySelectorAll('button').forEach(function(b){b.onclick=function(){me=b.dataset.g;$('lwho').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});};});});});
+$('ls').addEventListener('click',function(){if(!file||!me)return;var btn=this;btn.disabled=true;$('lmsg').textContent='Keeping only your fights and hiding every name…';
+ var map={},n=1,keep=[],fights=0,world='retail',raw=0;map[me]='Player-0-1';var mine={};mine[me]=1;
+ function tok(g){if(!map[g]){n++;map[g]='Player-0-'+n;}return map[g];}
+ lines(file,function(l){raw+=l.length+1;
+  if(l.indexOf('COMBAT_LOG_VERSION')>=0){if(/BUILD_VERSION,1\./.test(l))world='forever';keep.push(l);return;}
+  var hit=false;for(var g in mine){if(l.indexOf(g)>=0){hit=true;break;}}
+  if(!hit&&!/ENCOUNTER_(START|END)|ZONE_CHANGE|MAP_CHANGE/.test(l))return;
+  if(l.indexOf('SPELL_SUMMON')>=0&&l.indexOf(me)>=0){var s=l.split(',');if(s[5])mine[s[5]]=1;}
+  if(l.indexOf('PARTY_KILL')>=0&&l.indexOf(me)>=0)fights++;
+  l=l.replace(/(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+)(,"[^"]*")?/g,function(_,g,nm){var t=tok(g);return t+(nm?',"P'+t.split('-')[2]+'"':'');});
+  keep.push(l);},function(){
+  var txt=keep.join('\n');$('lmsg').textContent='Packing '+keep.length.toLocaleString('en')+' lines…';
+  new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function(gz){
+   if(gz.byteLength>10*1024*1024){btn.disabled=false;$('lmsg').textContent='';$('lo').innerHTML='<p class="err">Still '+Math.round(gz.byteLength/1048576)+' MB after packing (max 10). Please send a shorter log: delete the old file, play 10-20 fights, send again.</p>';return;}
+   $('lmsg').textContent='Sending '+(gz.byteLength/1048576).toFixed(1)+' MB…';
+   fetch('/api/log',{method:'POST',body:gz,headers:{'content-type':'application/gzip','x-ronin-raw':String(raw),'x-ronin-lines':String(keep.length),'x-ronin-fights':String(fights),'x-ronin-world':world,'x-ronin-note':encodeURIComponent($('ln').value.slice(0,600))}})
+   .then(function(r){return r.json().then(function(j){return[r.ok,j];});}).then(function(x){btn.disabled=false;$('lmsg').textContent='';
+    if(!x[0]){$('lo').innerHTML='<p class="err">'+esc(x[1].error||'Something went wrong, please try again.')+'</p>';return;}
+    var id=x[1].id;$('lo').innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This log was already sent: same code.':'Your combat log is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Follow it: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p></div>';})
+   .catch(function(){btn.disabled=false;$('lo').innerHTML='<p class="err">No connection. Please try again.</p>';});});});});
+})();</script>
+"""
 
 LEARN_JS = r"""<script>(function(){fetch('/api/stats').then(function(r){return r.json();}).then(function(j){
  var n=function(id,v){var e=document.getElementById(id);if(e)e.textContent=Number(v||0).toLocaleString('en');};
@@ -875,29 +984,50 @@ code.big{font-size:1.15rem;color:var(--gold);letter-spacing:.06em}
 
 
 def report_page():
+    # 5.3.0 (Ron1n, 21 Dec 2026): report + combat log + a clear how-to, as tabs
+    rep = ('<div class="panel">'
+           '<p class="pstep"><b>1</b> · In game: <kbd>/ronin log reset</kbd>, play a few fights, then <kbd>/ronin report</kbd> and press <b>Copy</b> (then Ctrl+C)</p>'
+           '<p class="pstep"><b>2</b> · Paste it here, add one line about what happened, press Send</p>'
+           '<form id="rf" class="rform" autocomplete="off"><label for="rt">Your /ronin report</label><textarea id="rt" required placeholder="Ronin 5.3.0 (Retail 7.14.0, Forever 5.3.0) | GSE ... "></textarea>'
+           '<label for="rw">What happened? (optional, one line)</label><input type="text" id="rw" maxlength="600" placeholder="For example: runs out of mana at bosses">'
+           '<div class="hp" aria-hidden="true"><label for="rh">Leave empty</label><input type="text" id="rh" tabindex="-1"></div>'
+           '<div class="cta"><button class="btn rep" id="rb" type="submit"><span class="dot"></span>Send report</button><a class="btn" href="/status.html">Check a code</a></div></form>'
+           '<div id="ro" aria-live="polite"></div></div>')
+    log = ('<div class="panel"><p class="mute">The best way to make your macro better: a real fight, exactly as you played it. '
+           'Your browser does all the work: it keeps only <b>your</b> lines, turns every player name into P1, P2..., packs the file, and only then sends it.</p>'
+           '<label class="rfile" for="lf"><b>Choose your WoWCombatLog file</b><br><span class="ver">Logs folder of your game · type /combatlog in game before you play</span><input type="file" id="lf" accept=".txt,text/plain"></label>'
+           '<div id="lst" hidden><p class="ver"><span id="lmsg"></span> <span id="lp"></span></p></div>'
+           '<div id="lpick" hidden><div class="chips" id="lwho" role="group" aria-label="Your character"></div>'
+           '<label class="rform" style="display:block"><b style="display:block;margin:14px 0 6px">What did you play? (optional, one line)</b><input type="text" id="ln" maxlength="600" placeholder="For example: Paladin level 22, Protection, dungeon" style="width:100%;background:#0a1024;color:var(--fg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font:500 .95rem Poppins,sans-serif;min-height:44px"></label>'
+           '<div class="cta"><button class="btn rep" id="ls" type="button"><span class="dot"></span>Hide names, pack and send</button></div></div>'
+           '<div id="lo" aria-live="polite"></div><p class="ver">Max 10 MB after packing (about 100 MB of log). Works on a computer; a phone cannot open the game folder.</p></div>')
     body = ('<main class="wrap">\n<header class="phead"><span class="eyebrow">Make Ronin better</span><h1>Send your report</h1>\n'
-            '<p class="lede">Your fights make every macro better, for everyone. Paste your <kbd>/ronin report</kbd> here: it takes ten seconds, it is anonymous, and you can follow what happens with it.</p></header>\n'
-            '<section style="padding-top:6px"><div class="panel">\n'
-            '<p class="pstep"><b>1</b> · In game, after a few fights: type <kbd>/ronin report</kbd> and press <b>Copy</b> (then Ctrl+C)</p>\n'
-            '<p class="pstep"><b>2</b> · Paste it here, add one line about what happened, press Send</p>\n'
-            '<form id="rf" class="rform" autocomplete="off"><label for="rt">Your /ronin report</label><textarea id="rt" required placeholder="Ronin 4.8.10 (Retail 7.14.0, Forever 4.9.8) | GSE ... "></textarea>'
-            '<label for="rw">What happened? (optional, one line)</label><input type="text" id="rw" maxlength="600" placeholder="For example: runs out of mana at bosses">'
-            '<div class="hp" aria-hidden="true"><label for="rh">Leave empty</label><input type="text" id="rh" tabindex="-1"></div>'
-            '<div class="cta"><button class="btn primary" id="rb" type="submit">Send report</button><a class="btn" href="/status.html">Check a code</a></div></form>\n'
-            '<div id="ro" aria-live="polite"></div>\n</div></section>\n'
-            '<section><div class="panel"><h2>Anonymous, and what happens next</h2><ul class="mute">'
-            '<li>The report has no character name, no realm and no account: only your class, spec, level, talents, Ronin version and what the game refused while the macro ran.</li>'
-            '<li>We do not store your IP address or use cookies. Please do not type names in the note.</li>'
-            '<li>Every report is read and played through <a href="/tested.html">Ronin Simulation</a>. When it leads to a fix, your code shows the version it is in.</li>'
-            '<li>Everything we learn is public: <a href="/learned.html">What we learned from your reports</a> · <a href="/known-issues.html">Known issues</a> · <a href="/changes.html">What changed</a>.</li>'
-            '</ul><p class="ver">Strings only (no add-on)? <kbd>/ronin report</kbd> and the Ronin log exist only in the free <a href="' + CF + '" target="_blank" rel="noopener">Ronin add-on</a>.</p></div></section>\n</main>' + REPORT_JS)
-    return page('report.html', 'Send your report · Ronin GSE macros', 'Paste your /ronin report: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code.', body, 'Report', RCSS).replace('https://ron1n.cc/assets/og.png', 'https://ron1n.cc/assets/og-report.png')
+            '<p class="lede">Your fights make every macro better, for everyone, just like a good group in a dungeon. A report takes ten seconds, a combat log a minute. Both are anonymous, and you can follow what happens with them.</p></header>\n'
+            '<section style="padding-top:6px">' + tabs('rep', [('report', 'Report', rep), ('log', 'Combat log', log), ('how', 'How it works', HOW)]) + '</section>\n'
+            '<p class="ver">Strings only (no add-on)? <kbd>/ronin report</kbd> and the Ronin log exist only in the free <a href="' + CF + '" target="_blank" rel="noopener">Ronin add-on</a>.</p>\n</main>' + REPORT_JS + LOG_JS)
+    return page('report.html', 'Send your report or combat log · Ronin GSE macros', 'Paste your /ronin report or send your combat log: anonymous, read by Ron1n and played through Ronin Simulation. Follow it with your code.', body, 'Report', RCSS).replace('https://ron1n.cc/assets/og.png', 'https://ron1n.cc/assets/og-report.png')
+
+
+HOW = """<div class="grid2"><div class="panel"><h3>1 · Your report (10 seconds)</h3><ol class="howto">
+<li><b>Update Ronin, then clear the log</b><span>Type <kbd>/ronin log reset</kbd>. The Ronin log counts until you clear it, so old errors from older versions go away and we see only what your macro does now.</span></li>
+<li><b>Play a few fights</b><span>10 or more fights with your Ronin macro. Dungeons, quests, bosses: all count.</span></li>
+<li><b>Type /ronin report</b><span>Press <b>Copy</b> (then Ctrl+C) and paste it in the <a href="#report">Report</a> tab with one line about what happened.</span></li></ol></div>
+<div class="panel"><h3>2 · Your combat log (the best help)</h3><ol class="howto">
+<li><b>Turn logging on</b><span>Type <kbd>/combatlog</kbd> in game before you play. The chat says "Combat being logged". On Retail also tick <b>Advanced Combat Logging</b> (Options, Network).</span></li>
+<li><b>Play</b><span>10-20 fights with your Ronin macro. Type <kbd>/combatlog</kbd> again to stop.</span></li>
+<li><b>Find the file</b><span>In your game folder: <code>World of Warcraft\\_retail_\\Logs</code> (WoW: Forever: its own game folder, also <code>Logs</code>), file <code>WoWCombatLog-....txt</code>.</span></li>
+<li><b>Send it</b><span>Choose it in the <a href="#log">Combat log</a> tab. Your browser keeps only your own fights and hides every name before anything is sent.</span></li></ol></div></div>
+<div class="panel" style="margin-top:16px"><h3>Anonymous, and what happens next</h3><ul class="mute">
+<li>A report has no character name, no realm and no account. A combat log keeps only your own fights; every player name becomes P1, P2... in your browser, before you press Send.</li>
+<li>We do not store your IP address or use cookies. Please do not type names in the note.</li>
+<li>Every report and log is read and played through <a href="/tested.html">Ronin Simulation</a>. When it leads to a fix, your code shows the version it is in. Logs are deleted after they are read.</li>
+<li>Everything we learn is public: <a href="/learned.html">What we learned</a> · <a href="/known-issues.html">Known issues</a> · <a href="/changes.html">What changed</a>.</li></ul></div>"""
 
 
 def status_page():
     body = ('<main class="wrap">\n<header class="phead"><span class="eyebrow">Your report</span><h1>Report status</h1>\n'
-            '<p class="lede">Type the code you got when you sent your report.</p></header>\n'
-            '<section style="padding-top:6px"><div class="panel"><form id="sf" class="rform"><label for="si">Your code</label><input type="text" id="si" placeholder="R-AB12CD34" maxlength="12">'
+            '<p class="lede">Type the code you got when you sent your report (R-...) or your combat log (L-...).</p></header>\n'
+            '<section style="padding-top:6px"><div class="panel"><form id="sf" class="rform"><label for="si">Your code</label><input type="text" id="si" placeholder="R-AB12CD34 or L-AB12CD34" maxlength="12">'
             '<div class="cta"><button class="btn primary" type="submit">Show status</button><a class="btn" href="/report.html">Send a report</a></div></form><div id="so" aria-live="polite"></div></div></section>\n</main>' + STATUS_JS)
     return page('status.html', 'Report status · Ronin GSE macros', 'Follow your Ronin report: received, being checked, fixed.', body, 'Report', RCSS)
 
