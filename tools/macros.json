@@ -1,5 +1,5 @@
 {
- "version": "5.3.0",
+ "version": "5.3.1",
  "date": "21 Dec 2026",
  "groups": [
   {
@@ -5564,6 +5564,7 @@
      "mods": {
       "Shift": [
        "Backstab",
+       "Cheap Shot",
        "Garrote"
       ],
       "Ctrl": [
@@ -5818,6 +5819,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ],
       "Alt": [
@@ -5853,6 +5855,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ],
       "Alt": [
@@ -5886,6 +5889,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ]
      },
@@ -5925,6 +5929,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ],
       "Alt": [
@@ -5958,6 +5963,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ],
       "Alt": [
@@ -5990,6 +5996,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ]
      },
@@ -6027,6 +6034,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ],
       "Alt": [
@@ -6063,6 +6071,7 @@
        "Drain Life"
       ],
       "Ctrl": [
+       "Fear",
        "Death Coil"
       ],
       "Alt": [
@@ -6105,7 +6114,7 @@
        "Victory Rush"
       ],
       "Ctrl": [
-       "Pummel"
+       "Hamstring"
       ],
       "Alt": [
        "Intimidating Shout"
@@ -6141,7 +6150,7 @@
        "Victory Rush"
       ],
       "Ctrl": [
-       "Pummel"
+       "Hamstring"
       ],
       "Alt": [
        "Intimidating Shout"
@@ -6185,6 +6194,7 @@
        "Victory Rush"
       ],
       "Ctrl": [
+       "Hamstring",
        "Pummel"
       ],
       "Alt": [
@@ -6220,6 +6230,7 @@
        "Victory Rush"
       ],
       "Ctrl": [
+       "Hamstring",
        "Pummel"
       ],
       "Alt": [

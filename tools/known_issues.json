@@ -2,6 +2,11 @@
  "date": "21 December 2026",
  "items": [
   {
+   "title": "WoW: Forever: a Shift / Ctrl / Alt key did nothing at some levels",
+   "status": "fixed in 5.3.1",
+   "text": "Warrior Ctrl was Pummel (learned at 38, Berserker Stance only): now Hamstring (Fury 40-60 keeps Pummel). Warlock Ctrl was Death Coil (learned at 42): now Fear below 40. Combat Rogue Shift = Cheap Shot from 26 (any side)."
+  },
+  {
    "title": "WoW: Forever melee at level 1-10: no auto attack (Paladin, Warrior)",
    "status": "fixed in 5.3.0",
    "text": "At low level a seal or shout could start a press without starting your swing. Every level 1-10 melee step now starts the auto attack."
