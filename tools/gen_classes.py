@@ -467,8 +467,8 @@ def home():
 </div></section>
 <section><span class="eyebrow">How it works</span><h2>Three steps, then just play</h2>
 <div class="grid3">
-  <div class="panel feat"><h3><span class="gold">1</span> Install</h3><p>GSE and Ronin, then type <kbd>/ronin</kbd>. The macro for your spec has a gold <b>For you</b> mark.</p></div>
-  <div class="panel feat"><h3><span class="teal">2</span> Import and bind</h3><p>One click imports it, one key plays it. Talents for Retail are one click away.</p></div>
+  <div class="panel feat"><h3><span class="gold">1</span> Install</h3><p>GSE and Ronin, then type <kbd>/ronin</kbd> and press <b>Quick Start</b>: it picks the macro for your character.</p></div>
+  <div class="panel feat"><h3><span class="teal">2</span> Import and bind</h3><p>One click imports it, one key plays it. One button is enough: Shift, Ctrl and Alt are optional.</p></div>
   <div class="panel feat"><h3><span class="green">3</span> Play, then tell us</h3><p><kbd>/ronin report</kbd> after a few fights, pasted on <a href="/report.html">ron1n.cc/report</a>. Anonymous.</p></div>
 </div>
 <div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
@@ -560,6 +560,7 @@ def classes():
 
 
 FAQ = [
+    ('Do I have to use Shift, Ctrl and Alt?', 'No. One button is enough: press the Ronin macro again and again and it plays your rotation. Shift (heal), Ctrl (interrupt or crowd control) and Alt (a class extra) are there when you want them.'),
     ('What is a GSE macro?', 'GSE is a World of Warcraft add-on that plays a sequence of spells on one key, one spell per press. Ronin gives you ready sequences for your class: press one key and the rotation follows the priority.'),
     ('Does it work in Midnight?', 'Yes. The Retail pack is made for Midnight (12.x) and checked every week against the current class guides and Blizzard changes.'),
     ('And WoW: Forever?', 'Yes. Tank, DPS and Heal for every class from level 1 to 60, in the same add-on.'),
@@ -577,7 +578,7 @@ def guide():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     g_start = f'''<div><ol class="steps">
   <li><b>Install GSE, then Ronin</b><span>With the CurseForge app, or download the zip.</span></li>
-  <li><b>Type <kbd>/ronin</kbd></b><span>Choose Retail or WoW: Forever, then Tank, DPS or Heal, and import.</span></li>
+  <li><b>Type <kbd>/ronin</kbd>, press Quick Start</b><span>Retail: your macro is imported right away. WoW: Forever: the macros of your class, the one of your talent tree ticked. Or choose world and role yourself.</span></li>
   <li><b>Look for "For you"</b><span>The gold mark shows the macro for your spec and hero tree.</span></li>
   <li><b>Import the talents</b><span>Press Talents, copy the string, import it in your talent window.</span></li>
   <li><b>Bind it in GSE</b><span>Put the macro on your bar and play.</span></li>
@@ -745,8 +746,8 @@ def class_page(c):
                   for w, t in CLASS_TIPS.get(slug, []) if (w != 'Retail' or ret) and (w != 'WoW: Forever' or fov))
     guide_t = f'''<div class="grid2">{cards}</div>
 <div class="grid2" style="margin-top:16px"><div class="panel"><h3>Play {esc(name)} with Ronin</h3><ol class="howto">
-<li><b>Import</b><span><kbd>/ronin</kbd> → your world → your role → tick the row with the gold <b>For you</b> mark → Import.</span></li>
-<li><b>Bind and press</b><span>Put the macro on a key in GSE and press it again and again. Single target for one enemy, AoE for 3 or more.</span></li>
+<li><b>Import</b><span><kbd>/ronin</kbd> → <b>Quick Start</b> (or: your world → your role → the row with the gold <b>For you</b> mark → Import).</span></li>
+<li><b>Bind and press</b><span>Put the macro on a key in GSE and press it again and again. Single target for one enemy, AoE for 3 or more. One button is enough: the keys below are optional.</span></li>
 <li><b>Check</b><span><kbd>/ronin check</kbd> shows spells and talents you still miss.</span></li>
 <li><b>Tell us</b><span><kbd>/ronin log reset</kbd>, play a few fights, then <kbd>/ronin report</kbd> → <a href="/report.html">ron1n.cc/report</a>.</span></li></ol></div>
 <div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table><p class="ver">Each macro's exact keys: <a href="/pick.html">Which macro is for me?</a></p></div></div>
