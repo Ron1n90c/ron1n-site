@@ -2,6 +2,11 @@
  "date": "22 December 2026",
  "items": [
   {
+   "title": "/ronin window: names cut off in long lists",
+   "status": "fixed in 5.4.1",
+   "text": "In a small window some class and hero names did not fit next to the Talents button. The list is one column now until there is room for two, and the message above the buttons no longer touches the last row."
+  },
+  {
    "title": "Retail Marksmanship Hunter: idle moments, late procs",
    "status": "fixed in 5.4.0",
    "text": "A player's report and combat log showed 24 casts a minute where our simulator expected 42. The simulator read one macro condition wrong and did not know Multi-Shot by its name. Both are fixed, and every Retail macro that was touched by it was searched again: Hunter, Mage, Warlock, Havoc and Devourer Demon Hunter, Windwalker and a few more."

@@ -446,7 +446,7 @@ QUOTES = [
 def trust():
     q = ''.join(f'<blockquote><p>{esc(t)}</p><cite>{esc(w)}</cite></blockquote>' for t, w in QUOTES)
     return (f'<section id="trusted"><div class="panel cert">{CERT_SVG}<div><span class="eyebrow" style="color:var(--gold)">Trusted by players</span>'
-            f'<h2>Checked spell by spell, every release</h2><p class="mute">10,000+ downloads. Every Ronin macro is played in Ronin Simulation and checked step by step, '
+            f'<h2>Checked spell by spell, every release</h2><p class="mute">16,000+ downloads. Every Ronin macro is played in Ronin Simulation and checked step by step, '
             f'at every level range, against the last good version before it ships. Real player reports and combat logs decide what changes next.</p>'
             f'<p class="ver">{N_SEQ} macros · {N_VER} versions tested · release {VERSION} ({UPDATED})</p></div></div><div class="quotes">{q}</div></section>')
 
