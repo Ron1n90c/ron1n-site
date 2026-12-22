@@ -147,10 +147,22 @@ section{padding:34px 0}
 .btn.primary:hover{background:#ffd27e}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
 .ver{color:var(--mute);font-size:.88rem}
-.hero{padding:64px 0 30px}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
-.hero-art img{width:100%;max-width:340px;display:block;margin:auto;filter:drop-shadow(0 0 50px rgba(40,110,255,.35))}
-@media (max-width:800px){.hero{padding:26px 0 18px}.hero-grid{grid-template-columns:1fr;gap:10px}.hero-art{order:-1}.hero-art img{max-width:96px;margin:0}.hero .cta .btn{flex:1 1 100%;justify-content:center}}
+.hero,.phead{position:relative}.hero{padding:84px 0 56px;overflow:hidden}.hero>.wrap,.phead>*{position:relative;z-index:1}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.phead .fx{position:absolute;z-index:0;left:calc(50% - 50vw);width:100vw;opacity:.6}
+.hero .txt::before{content:"";position:absolute;z-index:-1;inset:-30px -10px;background:radial-gradient(closest-side,rgba(7,11,24,.82),rgba(7,11,24,.55) 70%,transparent)}.hero .txt{position:relative}
+.panel,.stat,.btn,.card,.cls,details.faq,details.tcls,.dl{position:relative}
+.panel::after,.stat::after,.btn::after,.card::after,.cls::after,details.faq::after,details.tcls::after,.dl::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(69,177,255,.20),rgba(240,187,92,.07) 45%,transparent 72%)}
+.btn::after,.dl::after{background:radial-gradient(110px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 72%)}
+.lit::after{opacity:1}.panel.lit,.stat.lit,.card.lit,.cls.lit{border-color:rgba(69,177,255,.55);box-shadow:0 0 34px rgba(69,177,255,.14)}.btn.lit{box-shadow:0 0 26px rgba(69,177,255,.35)}
+.first{margin:0 0 18px;padding-left:16px;border-left:3px solid var(--gold);font-size:1.08rem;color:#ffe3a8;line-height:1.45}.first small{display:block;color:var(--mute);font-size:.84rem}
+.rust{display:inline-block;background:var(--gold);color:#0b1020;font-weight:700;font-size:.9rem;border-radius:9px;padding:6px 14px;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:22px 0 10px}.facts b{display:block;font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.1;color:#ffd98a}.facts span{color:var(--mute)}
+@media (max-width:640px){.facts{grid-template-columns:1fr;gap:14px}}
+.hol{position:relative;overflow:hidden;border-color:rgba(240,187,92,.45);background:radial-gradient(700px 300px at 85% 0,rgba(240,187,92,.16),transparent 70%),linear-gradient(150deg,rgba(40,110,255,.16),rgba(10,16,36,.9))}.hol h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.08;margin:.1em 0 .35em}
+.hero-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
+.hero-art img{width:100%;max-width:360px;display:block;margin:auto;filter:drop-shadow(0 0 46px rgba(240,187,92,.42))}
+@media (max-width:800px){.hero{padding:40px 0 22px}.hero-grid{grid-template-columns:1fr;gap:10px}.hero-art img{max-width:150px;margin:0}.hero .cta .btn{flex:1 1 100%;justify-content:center}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .stat b{display:block;font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1.2}
@@ -349,7 +361,7 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(function(tl){var bs=tl.
 def page(path, title, desc, body, active='', extra_head=''):
     url = 'https://ron1n.cc' + ('/' if path == 'index.html' else '/' + path)
     links = ''.join(f'<a href="{h}" class="{"rp " if n == "Report" else ""}{"on" if n == active else ""}">{n}</a>' for n, h in NAV)
-    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV + [('Which macro is for me?', '/pick.html'), ('What changed', '/changes.html'), ('Tested', '/tested.html')])
+    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV + [('Which macro is for me?', '/pick.html'), ('Check your macro', '/check.html'), ('What changed', '/changes.html'), ('Tested', '/tested.html')])
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
@@ -358,7 +370,7 @@ def page(path, title, desc, body, active='', extra_head=''):
 <link rel="preload" href="/assets/fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="Ronin - GSE SUITE"><meta property="og:image" content="https://ron1n.cc/assets/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#070b18">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#070b18"><meta name="author" content="Ron1n90c (Ron1n)"><meta name="copyright" content="(c) 2026 Ron1n90c (Ron1n). All rights reserved." data-p="RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A">
 {extra_head}{CSS}
 </head>
 <body>
@@ -368,11 +380,12 @@ def page(path, title, desc, body, active='', extra_head=''):
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
 </div></nav>
 {body}
+<script src="/assets/fx.js?v=2" defer></script>
 <footer><div class="wrap foot">
   <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
-    <p>© 2026 Ronin. Free to use and share with credit. Please do not resell or republish it under another name.</p></div>
-  <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/pick.html">Which macro is for me?</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report or combat log</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+    <p>© 2026 Ron1n90c (Ron1n). All rights reserved. Free to play; not free to copy, resell or publish under another name. <a href="/copyright.html" style="display:inline;color:var(--teal)">Copyright and license</a>.</p></div>
+  <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/pick.html">Which macro is for me?</a><a href="/check.html">Check your macro</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report or combat log</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
   <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
@@ -450,17 +463,22 @@ def home():
         {"@type": "WebSite", "name": "Ronin - GSE SUITE", "url": "https://ron1n.cc/"}]}
     # 5.3.0 (Ron1n, 21 Dec 2026): a cleaner home: two calls (Download + Report), then only what a player needs
     body = f'''<header class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="eyebrow">Free WoW GSE macros</span>
+  <div class="hero-art"><img src="/assets/logo.webp" alt="Ronin - GSE SUITE logo" width="640" height="640" fetchpriority="high"></div>
+  <div class="txt">
+    <a class="rust" href="#simulation" style="text-decoration:none">Powered by Rust</a>
     <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
-    <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. One key, every class, tested every release, always free.</p>
+    <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. One key, every class, always free.</p>
+    <p class="first"><b>The first GSE add-on with its own simulator, powered by Rust.</b><small>As far as we know.</small></p>
     <div class="cta"><a class="btn big dlg" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn big rep" href="/report.html"><span class="dot"></span>Send a report</a></div>
     <p class="ver">Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b> · also on <a href="{CF}" target="_blank" rel="noopener">CurseForge</a></p>
     {BADGE}
   </div>
-  <div class="hero-art"><img src="/assets/logo.webp" alt="Ronin - GSE SUITE logo" width="640" height="640" fetchpriority="high"></div>
 </div></header>
 <main class="wrap">
+<section id="hol" hidden style="padding-top:6px"><div class="panel hol"><h2>Happy holidays, <span class="gold">Azeroth!</span></h2>
+<p class="lede">Ronin wishes you and the people you love happy holidays and a wonderful new year. Thank you for every fight, every report and every kind word this year.</p>
+<p class="mute">We take a short break with our families. Your reports still count: every one is read before the next release.</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn rep" href="/report.html"><span class="dot"></span>Send a report</a></div></div></section>
 <section style="padding-top:6px"><div class="stats">
   <div class="stat"><b>{N_SEQ}</b><span>macros</span></div><div class="stat"><b>{N_VER}</b><span>versions tested</span></div>
   <div class="stat"><b>12</b><span>classes</span></div><div class="stat"><b>Free</b><span>always</span></div>
@@ -473,16 +491,18 @@ def home():
 </div>
 <div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
 {trust()}
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Every press does something</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Your macro in one click, tested in Rust</h2>
 <ul>
-  <li><b>Ronin Simulation sees your mana</b>: real mana, level by level, for every WoW: Forever caster.</li>
-  <li><b>No press is lost</b> on a spell that fails now and then (out of range, wrong form, only below 20 %): checked automatically before every release.</li>
-  <li><b>Low levels attack by themselves</b>: Paladin and Warrior macros start the melee swing from level 1.</li>
-  <li><b>Send your combat log</b> here, anonymized in your browser: <a href="/report.html#log">how</a>.</li>
+  <li><b>Quick Start</b>: type <kbd>/ronin</kbd>, press one button and the macro for your character is there.</li>
+  <li><b>Ronin Simulation is now written in Rust</b>, a very fast programming language: about 50 times faster, so every macro is played in far more fights before you get it.</li>
+  <li><b>Big Retail update</b>: a hunter's combat log showed where our simulator was wrong. 95 Retail macros now put the core skills first, with far fewer empty presses. In simulation half of the changed versions gain more than a third in damage.</li>
+  <li><b><a href="/check.html">Check your macro</a></b>: paste any GSE string and see what can cost you a press.</li>
 </ul><p class="ver"><a href="/changes.html">Everything that changed, by class</a> · <a href="/known-issues.html">Known issues</a> · <a href="/learned.html">What we learned from your reports</a></p></div></section>
-<section id="simulation"><div class="panel sim"><span class="eyebrow">Ronin Simulation</span><h2>Played before you play it</h2>
-<p class="lede">Every macro runs in a combat simulator calibrated on real combat logs: how a key press really plays in game, cooldowns, rage, energy and now mana. It tries every GSE structure and step order and keeps only what plays better, spell by spell, at every level.</p>
-<div class="cta" style="margin-top:6px"><a class="btn" href="/tested.html">See every macro tested</a></div></div></section>
+<section id="simulation"><div class="panel sim"><span class="rust">Powered by Rust</span><h2>Played before you play it</h2>
+<p class="lede">Every macro runs in our own combat simulator before you get it: how a key press really plays in game, cooldowns, rage, energy and mana, calibrated on real combat logs. In 5.4 we rebuilt it in Rust, a very fast programming language.</p>
+<div class="facts"><div><b>50 times</b><span>faster than our old simulator</span></div><div><b>10 million</b><span>fights in one search for WoW: Forever</span></div><div><b>1,920</b><span>fights compared, old and new: 0 differences</span></div></div>
+<p>It tries thousands of step orders for one macro and keeps a new one only when it plays better. For Retail, SimulationCraft measures the damage. And your combat logs keep it honest: a hunter's log showed us where our simulator was wrong, and dozens of macros are better for it.</p>
+<div class="cta" style="margin-top:6px"><a class="btn" href="/tested.html">See every macro tested</a><a class="btn" href="/check.html">Check your macro</a></div></div></section>
 <section><div class="panel"><div class="about-grid">
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
   <div><span class="eyebrow">The person behind Ronin</span><h2>Hi, I'm Ron1n.</h2>
@@ -1143,8 +1163,60 @@ def tested(t):
                 f'Every Ronin GSE macro tested: {len(rows)} sequences, {nver} versions, GCD use per version. Version {t["addon"]}.', body, 'Tested')
 
 
+CHECK_JS = r'''<script>(function(){
+var M={fail:['Can fail','As the first spell of a step it costs the whole press while it cannot be used. Put it in its own Repeat block and let an always-ready spell start the step.'],
+failrep:['Fine as Repeat','It sits in a Repeat block: tried now and then, it blocks nothing.'],
+rank:['Fixed rank','is a fixed rank. Until your character has learned exactly this rank, the line does nothing, and a /castsequence stops on it. Use rank 1: the game casts your highest rank.'],
+len:['Too long','A macro step can hold 255 letters. The game cuts off the rest.'],
+cond:['Not a condition','is not a condition Blizzard macros know, so the line does not work as intended.'],
+noreset:['No reset','This /castsequence has no reset. When one spell cannot be cast it waits there, also in the next fight.'],
+seqcd:['Waits on a cooldown','stands in a /castsequence and has a cooldown. The sequence waits on it. Fine when that is on purpose and other steps keep playing.'],
+cdlead:['Long cooldown first','starts this step. While it is on cooldown this press plays nothing on the global cooldown. Fine for one step, not for many.']},
+E={sealed:'This string is sealed by its author: only the game can open it.',read:'This string could not be read. Copy it again, from !GSE3! to the very end.',old:'This is an older GSE format. Import it in game and export it again with GSE 3.3.',what:'Paste a GSE string (it starts with !GSE3!) or macro steps with /cast lines, an empty line between two steps.',empty:'No macro steps found in this string.'};
+var w=null,$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+async function load(){if(!w){var r=await fetch('/assets/ronin_analyzer.wasm');w=(await WebAssembly.instantiate(await r.arrayBuffer(),{})).instance.exports}return w}
+$('cf').addEventListener('submit',async function(ev){ev.preventDefault();var o=$('co');o.textContent='';var b=$('cb');b.disabled=true;
+try{var x=await load(),t=new TextEncoder().encode($('ct').value),n=t.length+1,p=x.alloc(n),m=new Uint8Array(x.memory.buffer,p,n);m[0]=+$('cw').value;m.set(t,1);
+var l=x.check(p,n),d=JSON.parse(new TextDecoder().decode(new Uint8Array(x.memory.buffer,x.out_ptr(),l)));show(o,d)}catch(e){o.appendChild(el('p','cerr','The check could not start in this browser. Please try a current version of Chrome, Edge, Firefox or Safari.'))}b.disabled=false});
+function show(o,d){if(d.error){o.appendChild(el('p','cerr',E[d.error]||E.read));return}
+var bad=0,look=0,st=0;d.versions.forEach(function(v){v.steps.forEach(function(s){st++;s.issues.forEach(function(i){if(i.l=='bad')bad++;if(i.l=='look')look++})})});
+var h=el('div','panel cres'),t=el('h2',null,bad?bad+(bad==1?' thing costs':' things cost')+' you presses':'Nothing here blocks a press');h.appendChild(t);
+h.appendChild(el('p','mute',(d.name?d.name+' · ':'')+(d.world=='forever'?'WoW: Forever':'Retail')+' · '+d.versions.length+(d.versions.length==1?' version':' versions')+' · '+st+' steps'+(look?' · '+look+' worth a look':'')));o.appendChild(h);
+d.versions.forEach(function(v,k){var b=v.steps.reduce(function(a,s){return a+s.issues.filter(function(i){return i.l=='bad'}).length},0),D=el('details','tcls'),S=el('summary',null,v.label);D.open=k==0||(b>0&&d.versions.length<4);S.appendChild(el('small',null,v.steps.length+' steps · '+(b?b+' to fix':'clean')));D.appendChild(S);
+v.steps.forEach(function(s,j){var q=el('div','cstep'),r=el('div','chead');r.appendChild(el('b',null,'Step '+(j+1)));r.appendChild(el('span','ver',s.len+' of 255 letters'+(s.rep?' · Repeat block':'')));q.appendChild(r);q.appendChild(el('pre',null,s.text));
+s.issues.forEach(function(i){var c=el('p','ci '+i.l),m=M[i.c];c.appendChild(el('b',null,m[0]+'. '));c.appendChild(document.createTextNode((i.d&&i.c!='noreset'?i.d+(/len|fail/.test(i.c)?'. ':' '):'')+m[1]));q.appendChild(c)});D.appendChild(q)});o.appendChild(D)})}
+})()</script>'''
+CHECK_CSS = '''<style>.cform textarea{width:100%;min-height:150px;background:#0a1024;color:var(--fg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font:500 .85rem ui-monospace,Consolas,monospace;resize:vertical}
+.cform select{background:#0a1024;color:var(--fg);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font:500 .95rem Poppins,sans-serif;min-height:44px}.cform label{display:block;margin:14px 0 6px;font-weight:600}
+.cres{margin:22px 0 14px}.cres h2{margin:0 0 .2em}.cstep{border-top:1px solid var(--line2);padding:14px 4px}.chead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.cstep pre{margin:8px 0;padding:12px 14px;background:#0a1024;border-radius:10px;overflow-x:auto;font:500 .8rem/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.ci{margin:8px 0;padding-left:14px;border-left:3px solid var(--line2);font-size:.92rem}.ci.bad{border-color:#ff7a6b}.ci.bad b{color:#ff9a8c}.ci.look{border-color:var(--gold)}.ci.look b{color:var(--gold)}.ci.ok{border-color:#62dc8c}.ci.ok b{color:#62dc8c}.cerr{color:#ff9a8c;margin:18px 0}</style>'''
+def check_page():
+    # 22 Dec 2026 (Ron1n): Ronin Analyzer, the release checks of Ronin for everyone; Rust, compiled for the browser (rust/ronin_analyzer in the private repo)
+    body = '''<main class="wrap"><header class="phead"><span class="eyebrow">Ronin Analyzer</span><h1>Check your macro</h1>
+<p class="lede">Paste any GSE string or macro steps and see what can cost you a press: spells that fail, fixed ranks, sequences that get stuck, steps that are too long. The same rules check every Ronin macro before a release.</p></header>
+<section style="padding-top:6px"><div class="panel"><form id="cf" class="cform" autocomplete="off"><label for="ct" style="margin-top:0">GSE string or macro steps</label>
+<textarea id="ct" required spellcheck="false" placeholder="!GSE3!..."></textarea>
+<label for="cw">Game</label><select id="cw"><option value="0">Find out by itself</option><option value="1">WoW: Forever</option><option value="2">Retail</option></select>
+<div class="cta" style="justify-content:flex-start"><button class="btn primary" id="cb" type="submit">Check my macro</button></div></form>
+<p class="ver">Your string stays with you: the check runs in your browser, nothing is sent and nothing is saved.</p></div><div id="co" aria-live="polite"></div></section>
+<section><div class="grid2"><div class="panel"><h3>What it can tell you</h3><p>It reads the text of the macro. It knows the cooldowns, ranks and levels of about 1,600 spell ranks that Ronin uses, so a spell it does not know is simply not judged.</p></div>
+<div class="panel"><h3>What it cannot tell you</h3><p>How much damage a macro does. For that Ronin has its own simulator: see <a href="/tested.html">every Ronin macro tested</a>. A macro with a remark here can still play well.</p></div></div></section></main>''' + CHECK_JS
+    return page('check.html', 'Check your GSE macro · Ronin Analyzer', 'Free GSE macro checker: paste a GSE string and see fixed ranks, failing spells, stuck cast sequences and steps over 255 letters. Runs in your browser, nothing is sent.', body, '', CHECK_CSS)
+
+
+def copyright_page():
+    body = '''<main class="wrap"><header class="phead"><span class="eyebrow">Copyright and license</span><h1>Our work, your game</h1>
+<p class="lede">© 2026 Ron1n90c (Ron1n). All rights reserved. This covers the Ronin add-on, its macros and exported GSE strings, Ronin Simulation and Ronin Analyzer, this website, the texts, the images and the Ronin logo.</p></header>
+<section style="padding-top:6px"><div class="grid2"><div class="panel"><h3 style="color:#62dc8c">You may</h3><ul><li>play with Ronin, for free, on as many characters as you like</li><li>change your own macros for your own play</li><li>share the unmodified add-on with credit to "Ronin - GSE SUITE by Ron1n" and a link to ron1n.cc</li><li>show Ronin in videos and streams</li></ul></div>
+<div class="panel"><h3 style="color:#ff9a8c">You may not, without written permission</h3><ul><li>sell Ronin or any part of it, or put it behind a paywall</li><li>publish the macros, GSE strings, code, texts or images under another name or in another package</li><li>remove or change the author information or the Ronin signature in a macro</li><li>use the name Ronin - GSE SUITE or the Ronin logo for another product</li></ul></div></div></section>
+<section><div class="panel"><h3>Good to know</h3><p>Every Ronin macro carries its own signature. Want to use something from Ronin in your project? Ask first: leave a comment on <a href="''' + CF + '''" target="_blank" rel="noopener">CurseForge</a>.</p>
+<p class="mute">World of Warcraft and all spell names belong to Blizzard Entertainment. GSE is a separate add-on by its own authors. The Poppins font is under the SIL Open Font License. These parts are not ours and this page does not claim them.</p></div></section></main>'''
+    return page('copyright.html', 'Copyright and license · Ronin', 'Copyright and license of Ronin - GSE SUITE: free to play, not free to copy, resell or publish under another name.', body)
+
+
 def main():
-    out = {'index.html': home(), 'retail.html': retail(), 'forever.html': forever(), 'classes.html': classes(),
+    out = {'index.html': home(), 'check.html': check_page(), 'copyright.html': copyright_page(), 'retail.html': retail(), 'forever.html': forever(), 'classes.html': classes(),
            'guide.html': guide(), 'about.html': about()}
     if T_DATA: out['tested.html'] = tested(T_DATA)
     if MAC: out['pick.html'] = pick()

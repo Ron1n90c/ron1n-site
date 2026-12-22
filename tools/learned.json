@@ -1,6 +1,20 @@
 {
  "fixed": [
   {
+   "version": "5.4.0",
+   "date": "22 Dec 2026",
+   "world": "Retail",
+   "what": "Marksmanship Hunter: idle moments, late procs (report + combat log)",
+   "how": "The log showed that our simulator misread a macro condition. Fixed, and all touched Retail macros searched again."
+  },
+  {
+   "version": "5.4.0",
+   "date": "22 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Keys that do nothing at low level",
+   "how": "New check before every release: Shift, Ctrl and Alt must do something in their level range."
+  },
+  {
    "version": "5.3.0",
    "date": "21 Dec 2026",
    "world": "WoW: Forever",

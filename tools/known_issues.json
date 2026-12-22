@@ -1,6 +1,16 @@
 {
- "date": "21 December 2026",
+ "date": "22 December 2026",
  "items": [
+  {
+   "title": "Retail Marksmanship Hunter: idle moments, late procs",
+   "status": "fixed in 5.4.0",
+   "text": "A player's report and combat log showed 24 casts a minute where our simulator expected 42. The simulator read one macro condition wrong and did not know Multi-Shot by its name. Both are fixed, and every Retail macro that was touched by it was searched again: Hunter, Mage, Warlock, Havoc and Devourer Demon Hunter, Windwalker and a few more."
+  },
+  {
+   "title": "WoW: Forever level 1-10: Ctrl did nothing on Mage and Protection Warrior",
+   "status": "fixed in 5.4.0",
+   "text": "Counterspell comes at 24 and Shield Bash at 12. Below 10 Ctrl is now Polymorph (Mage) and Hamstring (Protection Warrior), both from level 8."
+  },
   {
    "title": "WoW: Forever: a Shift / Ctrl / Alt key did nothing at some levels",
    "status": "fixed in 5.3.1",

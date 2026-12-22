@@ -3,10 +3,10 @@
   "date": "2026-12-21"
  },
  "Forever/DPS/Arcane_Mage.txt": {
-  "date": "2026-12-20"
+  "date": "2026-12-22"
  },
  "Forever/DPS/Arms_Warrior.txt": {
-  "date": "2026-12-21"
+  "date": "2026-12-22"
  },
  "Forever/DPS/Assassination_Rogue.txt": {
   "date": "2026-12-15"
@@ -18,7 +18,7 @@
   "date": "2026-12-20"
  },
  "Forever/DPS/Combat_Rogue.txt": {
-  "date": "2026-12-21"
+  "date": "2026-12-22"
  },
  "Forever/DPS/Demonology_Warlock.txt": {
   "date": "2026-12-21"
@@ -36,13 +36,16 @@
   "date": "2026-12-21"
  },
  "Forever/DPS/Fire_Mage.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Forever/DPS/Frost_Mage.txt": {
-  "date": "2026-12-13"
+  "date": "2026-12-22"
  },
  "Forever/DPS/Fury_Warrior.txt": {
   "date": "2026-12-21"
+ },
+ "Forever/DPS/Mage_Wand_any_tree.txt": {
+  "date": "2026-12-22"
  },
  "Forever/DPS/Marksmanship_Hunter.txt": {
   "date": "2026-12-20"
@@ -60,7 +63,7 @@
   "date": "2026-12-19"
  },
  "Forever/DPS/Survival_Hunter.txt": {
-  "date": "2026-12-20"
+  "date": "2026-12-22"
  },
  "Forever/Heal/Holy_Discipline_Priest.txt": {
   "date": "2026-12-18"
@@ -81,79 +84,79 @@
   "date": "2026-12-21"
  },
  "Forever/Tank/Protection_Warrior.txt": {
-  "date": "2026-12-21"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Affliction_Warlock.txt": {
-  "date": "2026-12-13"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Arcane_Mage.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Arms_Warrior.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Assassination_Rogue.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Balance_Druid.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Beast_Mastery_Hunter.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Demonology_Warlock.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Destruction_Warlock.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Devourer_Demon_Hunter.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Elemental_Shaman.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Enhancement_Shaman.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Feral_Druid.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Fire_Mage.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Frost_Death_Knight.txt": {
-  "date": "2026-12-13"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Frost_Mage.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Fury_Warrior.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Havoc_Demon_Hunter.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Marksmanship_Hunter.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Outlaw_Rogue.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Retribution_Paladin.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Subtlety_Rogue.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Survival_Hunter.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Unholy_Death_Knight.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/DPS/Windwalker_Monk.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/Heal/Holy_Paladin.txt": {
   "date": "2026-12-11"
@@ -168,21 +171,21 @@
   "date": "2026-12-11"
  },
  "Retail/Tank/Blood_Death_Knight.txt": {
-  "date": "2026-12-15"
+  "date": "2026-12-22"
  },
  "Retail/Tank/Brewmaster_Monk.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/Tank/Guardian_Druid.txt": {
-  "date": "2026-12-13"
+  "date": "2026-12-22"
  },
  "Retail/Tank/Protection_Paladin.txt": {
-  "date": "2026-12-11"
+  "date": "2026-12-22"
  },
  "Retail/Tank/Protection_Warrior.txt": {
-  "date": "2026-12-13"
+  "date": "2026-12-22"
  },
  "Retail/Tank/Vengeance_Demon_Hunter.txt": {
-  "date": "2026-12-13"
+  "date": "2026-12-22"
  }
 }

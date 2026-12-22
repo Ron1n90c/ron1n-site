@@ -1,6 +1,6 @@
 {
- "version": "5.3.2",
- "date": "21 Dec 2026",
+ "version": "5.4.0",
+ "date": "2026-12-22",
  "groups": [
   {
    "world": "retail",
@@ -263,7 +263,8 @@
       "Breath of Fire",
       "Keg Smash",
       "Spinning Crane Kick",
-      "Tiger Palm"
+      "Tiger Palm",
+      "Touch of Death"
      ],
      "checked": true,
      "sim": [
@@ -336,12 +337,14 @@
      },
      "core": [
       "Fel Devastation",
+      "Felblade",
       "Fiery Brand",
       "Fracture",
       "Immolation Aura",
       "Reaver's Glaive",
       "Sigil of Flame",
       "Sigil of Spite",
+      "Soul Carver",
       "Soul Cleave",
       "Spirit Bomb"
      ],
@@ -373,6 +376,7 @@
      },
      "core": [
       "Fel Devastation",
+      "Felblade",
       "Fiery Brand",
       "Fracture",
       "Immolation Aura",
@@ -491,6 +495,7 @@
        "Victory Rush"
       ],
       "Ctrl": [
+       "Hamstring",
        "Shield Bash"
       ],
       "Alt": [
@@ -527,6 +532,7 @@
        "Victory Rush"
       ],
       "Ctrl": [
+       "Hamstring",
        "Shield Bash"
       ],
       "Alt": [
@@ -784,7 +790,8 @@
       "Festering Strike",
       "Outbreak",
       "Putrefy",
-      "Scourge Strike"
+      "Scourge Strike",
+      "Soul Reaper"
      ],
      "checked": true,
      "sim": [
@@ -816,6 +823,7 @@
       "Army of the Dead",
       "Dark Transformation",
       "Death Coil",
+      "Death and Decay",
       "Festering Scythe",
       "Festering Strike",
       "Outbreak",
@@ -854,6 +862,7 @@
       "Dark Transformation",
       "Death and Decay",
       "Epidemic",
+      "Festering Scythe",
       "Festering Strike",
       "Outbreak",
       "Putrefy",
@@ -896,6 +905,7 @@
       ]
      },
      "core": [
+      "Empower Rune Weapon",
       "Frost Strike",
       "Frostwyrm's Fury",
       "Howling Blast",
@@ -998,6 +1008,7 @@
      },
      "core": [
       "Empower Rune Weapon",
+      "Frost Strike",
       "Frostscythe",
       "Frostwyrm's Fury",
       "Glacial Advance",
@@ -1040,11 +1051,15 @@
       ]
      },
      "core": [
+      "Blade Dance",
       "Chaos Strike",
+      "Essence Break",
       "Eye Beam",
       "Felblade",
       "Immolation Aura",
-      "The Hunt"
+      "Reaver's Glaive",
+      "The Hunt",
+      "Throw Glaive"
      ],
      "checked": true,
      "sim": [
@@ -1075,7 +1090,11 @@
      "core": [
       "Blade Dance",
       "Chaos Strike",
+      "Essence Break",
+      "Eye Beam",
+      "Felblade",
       "Immolation Aura",
+      "Reaver's Glaive",
       "The Hunt",
       "Throw Glaive"
      ],
@@ -1108,10 +1127,12 @@
      "core": [
       "Blade Dance",
       "Chaos Strike",
+      "Essence Break",
       "Eye Beam",
       "Felblade",
       "Immolation Aura",
-      "The Hunt"
+      "The Hunt",
+      "Throw Glaive"
      ],
      "checked": true,
      "sim": [
@@ -1142,8 +1163,11 @@
      "core": [
       "Blade Dance",
       "Chaos Strike",
+      "Essence Break",
       "Eye Beam",
+      "Felblade",
       "Immolation Aura",
+      "The Hunt",
       "Throw Glaive"
      ],
      "checked": true,
@@ -1182,9 +1206,12 @@
       ]
      },
      "core": [
+      "Collapsing Star",
       "Consume",
+      "Cull",
       "Reap",
       "Soul Immolation",
+      "Void Metamorphosis",
       "Void Ray",
       "Voidblade"
      ],
@@ -1215,9 +1242,12 @@
       ]
      },
      "core": [
+      "Collapsing Star",
       "Consume",
+      "Cull",
       "Reap",
       "Soul Immolation",
+      "Void Metamorphosis",
       "Void Ray",
       "Voidblade"
      ],
@@ -1248,10 +1278,13 @@
       ]
      },
      "core": [
+      "Collapsing Star",
       "Consume",
+      "Cull",
       "Hungering Slash",
       "Reap",
       "Soul Immolation",
+      "Void Metamorphosis",
       "Void Ray",
       "Voidblade"
      ],
@@ -1282,10 +1315,15 @@
       ]
      },
      "core": [
+      "Collapsing Star",
+      "Consume",
+      "Cull",
       "Eradicate",
       "Hungering Slash",
       "Reap",
       "Soul Immolation",
+      "The Hunt",
+      "Void Metamorphosis",
       "Void Ray",
       "Voidblade"
      ],
@@ -1358,6 +1396,7 @@
      },
      "core": [
       "Ferocious Bite",
+      "Primal Wrath",
       "Rake"
      ],
      "checked": true,
@@ -1529,6 +1568,7 @@
       "Moonfire",
       "Starfire",
       "Starsurge",
+      "Sunfire",
       "Wrath"
      ],
      "checked": true,
@@ -1669,7 +1709,8 @@
       "Bestial Wrath",
       "Black Arrow",
       "Cobra Shot",
-      "Kill Command"
+      "Kill Command",
+      "Wailing Arrow"
      ],
      "checked": true,
      "sim": [
@@ -1701,6 +1742,7 @@
       "Barbed Shot",
       "Bestial Wrath",
       "Black Arrow",
+      "Cobra Shot",
       "Kill Command",
       "Wailing Arrow",
       "Wild Thrash"
@@ -1744,6 +1786,7 @@
       "Aimed Shot",
       "Arcane Shot",
       "Black Arrow",
+      "Explosive Shot",
       "Rapid Fire",
       "Steady Shot",
       "Volley",
@@ -1777,7 +1820,10 @@
      },
      "core": [
       "Aimed Shot",
+      "Black Arrow",
       "Explosive Shot",
+      "Multi-Shot",
+      "Rapid Fire",
       "Steady Shot",
       "Volley",
       "Wailing Arrow"
@@ -1847,6 +1893,8 @@
      "core": [
       "Aimed Shot",
       "Explosive Shot",
+      "Moonlight Chakram",
+      "Multi-Shot",
       "Rapid Fire",
       "Steady Shot",
       "Volley"
@@ -2032,7 +2080,8 @@
       "Arcane Blast",
       "Arcane Missiles",
       "Arcane Orb",
-      "Arcane Surge"
+      "Arcane Surge",
+      "Prismatic Bolt"
      ],
      "checked": true,
      "sim": [
@@ -2065,7 +2114,8 @@
       "Arcane Blast",
       "Arcane Missiles",
       "Arcane Orb",
-      "Arcane Surge"
+      "Arcane Surge",
+      "Prismatic Bolt"
      ],
      "checked": true,
      "sim": [
@@ -2098,7 +2148,8 @@
       "Arcane Blast",
       "Arcane Missiles",
       "Arcane Orb",
-      "Arcane Surge"
+      "Arcane Surge",
+      "Prismatic Bolt"
      ],
      "checked": true,
      "sim": [
@@ -2171,6 +2222,7 @@
      },
      "core": [
       "Fireball",
+      "Meteor",
       "Pyroblast",
       "Scorch"
      ],
@@ -2203,6 +2255,7 @@
      "core": [
       "Fireball",
       "Flamestrike",
+      "Meteor",
       "Scorch"
      ],
      "checked": true,
@@ -2233,6 +2286,7 @@
      },
      "core": [
       "Fireball",
+      "Meteor",
       "Pyroblast"
      ],
      "checked": true,
@@ -2263,7 +2317,8 @@
      },
      "core": [
       "Fireball",
-      "Flamestrike"
+      "Flamestrike",
+      "Meteor"
      ],
      "checked": true,
      "sim": [
@@ -2304,6 +2359,7 @@
       "Flurry",
       "Frostbolt",
       "Frostfire Bolt",
+      "Frozen Orb",
       "Glacial Spike",
       "Ice Lance",
       "Ray of Frost"
@@ -2336,6 +2392,7 @@
      },
      "core": [
       "Blizzard",
+      "Flurry",
       "Frostbolt",
       "Frostfire Bolt",
       "Frozen Orb",
@@ -2373,6 +2430,7 @@
       "Comet Storm",
       "Flurry",
       "Frostfire Bolt",
+      "Frozen Orb",
       "Glacial Spike",
       "Ice Lance",
       "Ray of Frost"
@@ -2409,7 +2467,8 @@
       "Frostfire Bolt",
       "Frozen Orb",
       "Glacial Spike",
-      "Ice Lance"
+      "Ice Lance",
+      "Ray of Frost"
      ],
      "checked": true,
      "sim": [
@@ -2447,8 +2506,10 @@
       ]
      },
      "core": [
+      "Blackout Kick",
       "Fists of Fury",
       "Rising Sun Kick",
+      "Rushing Wind Kick",
       "Tiger Palm",
       "Whirling Dragon Punch"
      ],
@@ -2517,6 +2578,7 @@
       "Blackout Kick",
       "Fists of Fury",
       "Rising Sun Kick",
+      "Rushing Wind Kick",
       "Tiger Palm",
       "Whirling Dragon Punch"
      ],
@@ -2550,6 +2612,7 @@
       "Blackout Kick",
       "Fists of Fury",
       "Rising Sun Kick",
+      "Rushing Wind Kick",
       "Spinning Crane Kick",
       "Tiger Palm",
       "Whirling Dragon Punch"
@@ -2593,6 +2656,7 @@
       "Blade of Justice",
       "Divine Toll",
       "Execution Sentence",
+      "Final Verdict",
       "Hammer of Wrath",
       "Judgment",
       "Wake of Ashes"
@@ -2662,6 +2726,7 @@
       "Blade of Justice",
       "Divine Toll",
       "Execution Sentence",
+      "Final Verdict",
       "Hammer of Light",
       "Hammer of Wrath",
       "Judgment",
@@ -2696,6 +2761,7 @@
      "core": [
       "Blade of Justice",
       "Divine Storm",
+      "Divine Toll",
       "Execution Sentence",
       "Hammer of Light",
       "Hammer of Wrath",
@@ -2771,6 +2837,8 @@
       ]
      },
      "core": [
+      "Crimson Tempest",
+      "Deathmark",
       "Envenom",
       "Fan of Knives",
       "Garrote",
@@ -2849,8 +2917,11 @@
      "core": [
       "Between the Eyes",
       "Blade Flurry",
+      "Blade Rush",
       "Dispatch",
+      "Killing Spree",
       "Pistol Shot",
+      "Roll the Bones",
       "Sinister Strike"
      ],
      "checked": true,
@@ -2923,14 +2994,15 @@
      },
      "core": [
       "Black Powder",
+      "Goremaw's Bite",
       "Secret Technique",
       "Shadowstrike",
       "Shuriken Storm"
      ],
      "checked": true,
      "sim": [
-      81,
-      70
+      82,
+      71
      ],
      "aoe": true,
      "damage": false,
@@ -2988,13 +3060,14 @@
      },
      "core": [
       "Black Powder",
+      "Goremaw's Bite",
       "Secret Technique",
       "Shadowstrike",
       "Shuriken Storm"
      ],
      "checked": true,
      "sim": [
-      80,
+      82,
       71
      ],
      "aoe": true,
@@ -3031,6 +3104,7 @@
       "Ascendance",
       "Earth Shock",
       "Elemental Blast",
+      "Flame Shock",
       "Lava Burst",
       "Lightning Bolt",
       "Stormkeeper",
@@ -3067,6 +3141,7 @@
       "Chain Lightning",
       "Earthquake",
       "Elemental Blast",
+      "Flame Shock",
       "Lava Burst",
       "Stormkeeper",
       "Voltaic Blaze"
@@ -3100,6 +3175,7 @@
      "core": [
       "Ascendance",
       "Earth Shock",
+      "Flame Shock",
       "Lava Burst",
       "Lightning Bolt",
       "Stormkeeper",
@@ -3136,6 +3212,7 @@
       "Chain Lightning",
       "Earthquake",
       "Elemental Blast",
+      "Flame Shock",
       "Lava Burst",
       "Stormkeeper",
       "Voltaic Blaze"
@@ -3213,6 +3290,7 @@
       "Ascendance",
       "Chain Lightning",
       "Crash Lightning",
+      "Lava Lash",
       "Stormstrike",
       "Voltaic Blaze"
      ],
@@ -3324,6 +3402,7 @@
      "core": [
       "Agony",
       "Haunt",
+      "Malefic Grasp",
       "Shadow Bolt",
       "Summon Darkglare",
       "Unstable Affliction"
@@ -3423,6 +3502,7 @@
      },
      "core": [
       "Agony",
+      "Dark Harvest",
       "Drain Soul",
       "Haunt",
       "Seed of Corruption",
@@ -3467,6 +3547,7 @@
       "Call Dreadstalkers",
       "Demonbolt",
       "Hand of Gul'dan",
+      "Shadow Bolt",
       "Summon Demonic Tyrant"
      ],
      "checked": true,
@@ -3497,6 +3578,7 @@
      },
      "core": [
       "Call Dreadstalkers",
+      "Demonbolt",
       "Hand of Gul'dan",
       "Implosion",
       "Shadow Bolt",
@@ -3530,6 +3612,7 @@
      },
      "core": [
       "Call Dreadstalkers",
+      "Demonbolt",
       "Hand of Gul'dan",
       "Shadow Bolt",
       "Summon Demonic Tyrant"
@@ -3562,6 +3645,7 @@
      },
      "core": [
       "Call Dreadstalkers",
+      "Demonbolt",
       "Hand of Gul'dan",
       "Implosion",
       "Shadow Bolt",
@@ -3606,7 +3690,9 @@
       "Chaos Bolt",
       "Conflagrate",
       "Incinerate",
+      "Malevolence",
       "Shadowburn",
+      "Soul Fire",
       "Summon Infernal"
      ],
      "checked": true,
@@ -3636,9 +3722,13 @@
       ]
      },
      "core": [
+      "Chaos Bolt",
+      "Conflagrate",
       "Incinerate",
+      "Malevolence",
       "Rain of Fire",
       "Shadowburn",
+      "Soul Fire",
       "Summon Infernal"
      ],
      "checked": true,
@@ -3672,6 +3762,7 @@
       "Conflagrate",
       "Incinerate",
       "Shadowburn",
+      "Soul Fire",
       "Summon Infernal"
      ],
      "checked": true,
@@ -3702,9 +3793,11 @@
      },
      "core": [
       "Chaos Bolt",
+      "Conflagrate",
       "Incinerate",
       "Rain of Fire",
       "Shadowburn",
+      "Soul Fire",
       "Summon Infernal"
      ],
      "checked": true,
@@ -5080,6 +5173,7 @@
        "Evocation"
       ],
       "Ctrl": [
+       "Polymorph",
        "Counterspell"
       ],
       "Alt": [
@@ -5116,6 +5210,7 @@
        "Evocation"
       ],
       "Ctrl": [
+       "Polymorph",
        "Counterspell"
       ],
       "Alt": [
@@ -5157,6 +5252,7 @@
        "Evocation"
       ],
       "Ctrl": [
+       "Polymorph",
        "Counterspell"
       ],
       "Alt": [
@@ -5192,6 +5288,7 @@
        "Evocation"
       ],
       "Ctrl": [
+       "Polymorph",
        "Counterspell"
       ],
       "Alt": [
@@ -5236,6 +5333,7 @@
        "Evocation"
       ],
       "Ctrl": [
+       "Polymorph",
        "Counterspell"
       ],
       "Alt": [
@@ -5267,6 +5365,7 @@
        "Evocation"
       ],
       "Ctrl": [
+       "Polymorph",
        "Counterspell"
       ],
       "Alt": [
@@ -5287,6 +5386,44 @@
      "aoe": true,
      "damage": false,
      "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "DPS",
+   "class": "Mage",
+   "name": "Mage Wand (any tree)",
+   "sub": "Level 1-10 | 10-40 | 40-60 (leveling, saves mana)",
+   "seqs": [
+    {
+     "key": "RoninFDPS_Mage_Wand",
+     "versions": [
+      "Level 1-10",
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Evocation"
+      ],
+      "Ctrl": [
+       "Polymorph",
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [],
+     "checked": false,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": true
     }
    ]
   },
