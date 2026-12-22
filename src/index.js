@@ -30,8 +30,23 @@ function parse(t) {
   return { version: m(/Ronin (\d+(?:\.\d+){1,3})/), world, cls: ch ? ch[1].trim() : null, spec: ch ? ch[2].trim() : null,
            level: +(m(/level (\d+)/) || 0) || null, fights, presses };
 }
+// Films in parts: Safari on iPhone / iPad plays a video only when the server answers byte ranges (static assets do not).
+async function film(req, env) {
+  const full = await env.ASSETS.fetch(new Request(req.url, { method: 'GET' }));
+  if (full.status !== 200) return full;
+  const h = new Headers(full.headers); h.set('accept-ranges', 'bytes');
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!m || (!m[1] && !m[2])) return new Response(req.method === 'HEAD' ? null : full.body, { status: 200, headers: h });
+  const buf = await full.arrayBuffer(), n = buf.byteLength;
+  const a = m[1] ? +m[1] : Math.max(0, n - +m[2]), b = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+  if (a > b || a >= n) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${n}` } });
+  h.set('content-range', `bytes ${a}-${b}/${n}`); h.set('content-length', String(b - a + 1));
+  return new Response(req.method === 'HEAD' ? null : buf.slice(a, b + 1), { status: 206, headers: h });
+}
+
 export default {
   async fetch(req, env) {
+    if ((req.method === 'GET' || req.method === 'HEAD') && /^\/assets\/[\w-]+\.mp4$/.test(new URL(req.url).pathname)) return film(req, env);
     const url = new URL(req.url);
     if (url.pathname === '/api/report' && req.method === 'POST') {
       let body; try { body = await req.json(); } catch { return json({ error: 'Send JSON.' }, 400); }
