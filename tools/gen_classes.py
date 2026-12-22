@@ -500,6 +500,7 @@ def home():
 </ul><p class="ver"><a href="/changes.html">Everything that changed, by class</a> · <a href="/known-issues.html">Known issues</a> · <a href="/learned.html">What we learned from your reports</a></p></div></section>
 <section id="simulation"><div class="panel sim"><span class="rust">Powered by Rust</span><h2>Played before you play it</h2>
 <p class="lede">Every macro runs in our own combat simulator before you get it: how a key press really plays in game, cooldowns, rage, energy and mana, calibrated on real combat logs. In 5.4 we rebuilt it in Rust, a very fast programming language.</p>
+<video class="intro" style="margin-left:auto;margin-right:auto" src="/assets/ronin-rust.mp4" poster="/assets/ronin-rust.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Ronin film, 23 seconds, with music: one key press, 10.8 million simulated fights, our simulator in Rust about 50 times faster, the /ronin window"></video>
 <div class="facts"><div><b>50 times</b><span>faster than our old simulator</span></div><div><b>10 million</b><span>fights in one search for WoW: Forever</span></div><div><b>1,920</b><span>fights compared, old and new: 0 differences</span></div></div>
 <p>It tries thousands of step orders for one macro and keeps a new one only when it plays better. For Retail, SimulationCraft measures the damage. And your combat logs keep it honest: a hunter's log showed us where our simulator was wrong, and dozens of macros are better for it.</p>
 <div class="cta" style="margin-top:6px"><a class="btn" href="/tested.html">See every macro tested</a><a class="btn" href="/check.html">Check your macro</a></div></div></section>
@@ -605,7 +606,7 @@ def guide():
   <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
 </ol></div>
 <div id="quick"><h2>30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
-<video class="intro" src="/assets/ronin-install.mp4" poster="/assets/ronin-install.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="Ronin in 30 seconds: install, import, play"></video>
+<video class="intro" src="/assets/ronin-install-54.mp4" poster="/assets/ronin-install-54.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="Ronin in 30 seconds: install GSE and Ronin, type /ronin, press Quick Start, copy the talents, bind the key and play"></video>
 <ol class="quick">
   <li><span class="n">1</span><b>Install GSE + Ronin</b><p>CurseForge app or the zip, then log in.</p><div class="mock"><div class="row">GSE <span style="margin-left:auto" class="green">✓ enabled</span></div><div class="row">Ronin - GSE SUITE <span style="margin-left:auto" class="green">✓ enabled</span></div></div></li>
   <li><span class="n">2</span><b>Type /ronin</b><p>In the chat box.</p><div class="mock"><div class="chat"><i>[Say]:</i> /ronin<span class="caret"></span></div><span class="mbar" style="width:70%"></span><span class="mbar" style="width:45%"></span></div></li>
