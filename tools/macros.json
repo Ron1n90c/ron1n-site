@@ -1,6 +1,6 @@
 {
- "version": "5.4.1",
- "date": "2026-12-22",
+ "version": "5.4.2",
+ "date": "2026-12-23",
  "groups": [
   {
    "world": "retail",
@@ -1501,6 +1501,7 @@
       "Force of Nature",
       "Moonfire",
       "Starsurge",
+      "Sunfire",
       "Wrath"
      ],
      "checked": true,
@@ -4675,6 +4676,7 @@
       ]
      },
      "core": [
+      "Flame Shock",
       "Healing Stream Totem",
       "Healing Wave",
       "Lava Burst",

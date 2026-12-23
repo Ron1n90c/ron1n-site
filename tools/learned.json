@@ -1,6 +1,20 @@
 {
  "fixed": [
   {
+   "version": "5.4.2",
+   "date": "23 Dec 2026",
+   "world": "Retail",
+   "what": "Balance Druid: Eclipse and Convoke stopped the macro (an Italian player's report, grazie mille!)",
+   "how": "Our simulator treated Eclipse and Demolish as spells that are only sometimes on your bar. Fixed, a new check looks for this mistake before every release, and the touched macros were searched again."
+  },
+  {
+   "version": "5.4.2",
+   "date": "23 Dec 2026",
+   "world": "Retail",
+   "what": "Protection Paladin: the log named the wrong spell for \"Not enough Holy Power\"",
+   "how": "The Ronin log now knows which spells cost which resource."
+  },
+  {
    "version": "5.4.0",
    "date": "22 Dec 2026",
    "world": "Retail",

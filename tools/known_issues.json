@@ -1,6 +1,31 @@
 {
- "date": "22 December 2026",
+ "date": "23 December 2026",
  "items": [
+  {
+   "title": "Balance Druid: the macro stops on Eclipse",
+   "status": "fixed in 5.4.2",
+   "text": "While Eclipse was already active the game refused it (\"a more powerful spell is already active\") and the press was lost. New step order in every Balance macro. Press Update in /ronin."
+  },
+  {
+   "title": "Balance and Feral Druid: Convoke the Spirits, \"You are in the wrong zone\"",
+   "status": "fixed in 5.4.2",
+   "text": "Without the talent the macro called an old spell with the same name. Now it is only used when you have the talent."
+  },
+  {
+   "title": "Arms and Protection Warrior (Colossus): pauses on Demolish",
+   "status": "fixed in 5.4.2",
+   "text": "Demolish on cooldown held up presses. Colossus Smash and Thunder Clap have their own steps now."
+  },
+  {
+   "title": "Ronin log: \"Not enough Holy Power\" next to the wrong spell",
+   "status": "fixed in 5.4.2",
+   "text": "The macro was fine, only the log named the wrong spell. A message about a missing resource is no longer paired with a spell that does not cost it."
+  },
+  {
+   "title": "Some Retail steps are longer than 255 letters in Italian and other languages",
+   "status": "open",
+   "text": "Long spell names can make a step too long for the game. /ronin lang shows it for your language. We shorten these steps in January."
+  },
   {
    "title": "/ronin window: names cut off in long lists",
    "status": "fixed in 5.4.1",
