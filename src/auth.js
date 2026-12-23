@@ -19,7 +19,11 @@ export async function auth(req, env, url) {
   if (req.method !== 'GET') return null;
   const secret = (env.DISCORD_CLIENT_SECRET || '').trim(), admin = (env.ADMIN_DISCORD_ID || '').trim();
   if (url.pathname === '/api/auth/login') {
-    if (!secret) return page('Login is not ready yet', ['DISCORD_CLIENT_SECRET is missing in Cloudflare.'], 503, false);
+    if (!secret) return page('Login is not ready yet', [
+      'DISCORD_CLIENT_SECRET: ' + ('DISCORD_CLIENT_SECRET' in env ? 'there, but empty' : 'missing'),
+      'ADMIN_DISCORD_ID: ' + (admin ? 'ok' : 'ADMIN_DISCORD_ID' in env ? 'there, but empty' : 'missing'),
+      // only yes / no: a wrong name is never printed, it could be the secret itself in the wrong box
+      'Something else was added under another name: ' + (Object.keys(env).some((k) => !['DB', 'ASSETS', 'ADMIN_DISCORD_ID', 'DISCORD_CLIENT_SECRET'].includes(k)) ? 'yes' : 'no')], 503, false);
     const state = [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, '0')).join('');
     const to = 'https://discord.com/oauth2/authorize?' + new URLSearchParams({ client_id: CLIENT, response_type: 'code', redirect_uri: BACK, scope: 'identify', state });
     return new Response(null, { status: 302, headers: { location: to, 'set-cookie': cookie(state, 600), 'cache-control': 'no-store' } });
