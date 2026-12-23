@@ -1,50 +1,105 @@
 // Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
-// Login with Discord, TEST (23 Dec 2026): no button on the site leads here, nothing is stored, the Discord key is given back at once.
-// GET /api/auth/login -> Discord -> GET /api/auth/callback -> a page that says if it worked.
+// Login with Discord + reviews (5.5, 23 Dec 2026). Closed until Ron1n says yes: with REVIEW_LIVE != "1" only the admin can log in.
 // Secrets live only in Cloudflare: DISCORD_CLIENT_SECRET, ADMIN_DISCORD_ID.
-const CLIENT = '1585371247259422804', BACK = 'https://ron1n.cc/api/auth/callback', API = 'https://discord.com/api/v10';
-const COOKIE = '__Host-ronin_state';
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const cookie = (v, age) => `${COOKIE}=${v}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
-function page(title, lines, status = 200, again = true) {
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${esc(title)}</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b18;color:#e8edfb;font:17px/1.6 system-ui,sans-serif}main{box-sizing:border-box;width:min(94vw,460px);background:#0f1730;border-radius:18px;padding:30px 28px}h1{margin:0 0 12px;font-size:26px;line-height:1.25;color:#fff}p{margin:0 0 10px;overflow-wrap:anywhere}a{color:#7cc8ff}</style></head>
-<body><main><h1>${esc(title)}</h1>${lines.map((l) => `<p>${esc(l)}</p>`).join('')}<p>${again ? '<a href="/api/auth/login">Try again</a> · ' : ''}<a href="/">Back to Ronin</a></p></main></body></html>`,
-    { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
-      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'", 'set-cookie': cookie('', 0) } });
+// Stored: a scrambled code made from the Discord ID (not the ID itself), the display name, the reviews. Never: email, servers,
+// messages, IP address. The Discord key is given back at once. A player can delete everything with one button.
+const CLIENT = '1585371247259422804', SITE = 'https://ron1n.cc', BACK = SITE + '/api/auth/callback', API = 'https://discord.com/api/v10';
+const STATE = '__Host-ronin_state', SESSION = '__Host-ronin_s', DAYS = 30;
+export const TARGETS = /^(ronin|(retail|forever):[a-z]+(-[a-z]+)*:[a-z]+(-[a-z]+)*)$/;
+const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...h } });
+const go = (to, cookies) => { const h = new Headers({ location: to, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }); for (const c of cookies) h.append('set-cookie', c); return new Response(null, { status: 302, headers: h }); };
+const cookie = (n, v, age) => `${n}=${v}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
+const rnd = () => [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, '0')).join('');
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const sha = async (t) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+async function scramble(id, key) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('ronin-user:' + id)));
 }
 const form = (path, o) => fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o) });
+const read = (req, n) => { const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + n + '=([0-9a-f]{48})')); return m ? m[1] : null; };
+const live = (env) => String(env.REVIEW_LIVE || '').trim() === '1';
+
+async function who(req, env) {
+  const t = read(req, SESSION); if (!t) return null;
+  const u = await env.DB.prepare("SELECT u.id, u.name, u.admin FROM sessions s JOIN users u ON u.id = s.user WHERE s.token = ? AND s.expires > datetime('now')").bind(await sha(t)).first();
+  return u && (live(env) || u.admin) ? u : null;
+}
+const clean = (t, n) => String(t || '').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
 
 export async function auth(req, env, url) {
-  if (req.method !== 'GET') return null;
-  const secret = (env.DISCORD_CLIENT_SECRET || '').trim(), admin = (env.ADMIN_DISCORD_ID || '').trim();
-  if (url.pathname === '/api/auth/login') {
-    if (!secret) return page('Login is not ready yet', [
-      'DISCORD_CLIENT_SECRET: ' + ('DISCORD_CLIENT_SECRET' in env ? 'there, but empty' : 'missing'),
-      'ADMIN_DISCORD_ID: ' + (admin ? 'ok' : 'ADMIN_DISCORD_ID' in env ? 'there, but empty' : 'missing'),
-      // only yes / no: a wrong name is never printed, it could be the secret itself in the wrong box
-      'Something else was added under another name: ' + (Object.keys(env).some((k) => !['DB', 'ASSETS', 'ADMIN_DISCORD_ID', 'DISCORD_CLIENT_SECRET'].includes(k)) ? 'yes' : 'no')], 503, false);
-    const state = [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, '0')).join('');
-    const to = 'https://discord.com/oauth2/authorize?' + new URLSearchParams({ client_id: CLIENT, response_type: 'code', redirect_uri: BACK, scope: 'identify', state });
-    return new Response(null, { status: 302, headers: { location: to, 'set-cookie': cookie(state, 600), 'cache-control': 'no-store' } });
+  const p = url.pathname, secret = (env.DISCORD_CLIENT_SECRET || '').trim(), admin = (env.ADMIN_DISCORD_ID || '').trim();
+  if (p === '/api/auth/login' && req.method === 'GET') {
+    if (!secret) return go('/review.html#login-not-ready', []);
+    const state = rnd();
+    return go('https://discord.com/oauth2/authorize?' + new URLSearchParams({ client_id: CLIENT, response_type: 'code', redirect_uri: BACK, scope: 'identify', state }), [cookie(STATE, state, 600)]);
   }
-  if (url.pathname === '/api/auth/callback') {
-    const have = (req.headers.get('cookie') || '').match(/(?:^|;\s*)__Host-ronin_state=([0-9a-f]{48})/), state = url.searchParams.get('state');
-    if (!have || !state || have[1] !== state) return page('Please start again', ['This login was not started in this browser, or it is older than 10 minutes.'], 400);
-    if (url.searchParams.get('error')) return page('Login stopped', ['You pressed Cancel on Discord. Nothing happened.']);
+  if (p === '/api/auth/callback' && req.method === 'GET') {
+    const st = url.searchParams.get('state'), have = read(req, STATE), off = cookie(STATE, '', 0);
+    if (!have || !st || have !== st) return go('/review.html#login-again', [off]);
     const code = url.searchParams.get('code') || '';
-    if (!secret || !code) return page('Login did not work', ['No code from Discord.'], 400);
+    if (url.searchParams.get('error') || !code || !secret) return go('/review.html#login-stopped', [off]);
     try {
       const r = await form('/oauth2/token', { client_id: CLIENT, client_secret: secret, grant_type: 'authorization_code', code, redirect_uri: BACK });
       const t = await r.json().catch(() => ({}));
-      if (!r.ok || !t.access_token) return page('Login did not work', [`Discord answered: ${t.error || r.status}`], 502);
+      if (!r.ok || !t.access_token) return go('/review.html#login-again', [off]);
       const u = await (await fetch(API + '/users/@me', { headers: { authorization: 'Bearer ' + t.access_token } })).json();
       await form('/oauth2/token/revoke', { client_id: CLIENT, client_secret: secret, token: t.access_token }).catch(() => {});
-      if (!u.id) return page('Login did not work', ['Discord did not send your profile.'], 502);
-      return page('It works!', [`Hello ${u.global_name || u.username}.`,
-        !admin ? 'Admin: ADMIN_DISCORD_ID is missing in Cloudflare.' : admin === u.id ? 'Admin: yes, this is you. You will approve the reviews.' : 'Admin: no. This account is not the one in ADMIN_DISCORD_ID.',
-        'This was only a test. Nothing was stored.']);
-    } catch (e) { return page('Login did not work', ['Discord did not answer. Please try again in a minute.'], 502); }
+      if (!u.id) return go('/review.html#login-again', [off]);
+      const isAdmin = !!admin && u.id === admin;
+      if (!live(env) && !isAdmin) return go('/review.html#soon', [off]);                       // closed: nothing is stored
+      const id = await scramble(u.id, secret), name = clean(u.global_name || u.username, 40) || 'Player', tok = rnd();
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO users (id, name, admin, created) VALUES (?, ?, ?, datetime('now')) ON CONFLICT(id) DO UPDATE SET name = excluded.name, admin = excluded.admin").bind(id, name, isAdmin ? 1 : 0),
+        env.DB.prepare("DELETE FROM sessions WHERE expires < datetime('now')"),
+        env.DB.prepare(`INSERT INTO sessions (token, user, expires) VALUES (?, ?, datetime('now', '+${DAYS} days'))`).bind(await sha(tok), id)]);
+      return go('/review.html', [off, cookie(SESSION, tok, DAYS * 86400)]);
+    } catch (e) { return go('/review.html#login-again', [off]); }
   }
   return null;
+}
+
+export async function review(req, env, url) {
+  const p = url.pathname;
+  if (p === '/api/reviews' && req.method === 'GET') {
+    if (!live(env)) return json({ live: false, reviews: [], score: {} });
+    const rows = (await env.DB.prepare("SELECT target, stars, text, reply, shown, updated FROM reviews WHERE status = 'ok' ORDER BY updated DESC LIMIT 200").all()).results;
+    const sc = (await env.DB.prepare("SELECT target, COUNT(*) n, AVG(stars) a FROM reviews WHERE status = 'ok' GROUP BY target").all()).results, score = {};
+    for (const s of sc) score[s.target] = s.n >= 5 ? { n: s.n, a: Math.round(s.a * 10) / 10 } : { n: s.n };   // an average only from 5 reviews
+    return json({ live: true, reviews: rows, score }, 200, { 'cache-control': 'public, max-age=60' });
+  }
+  const me = await who(req, env);
+  if (p === '/api/me' && req.method === 'GET') {
+    if (!me) return json({ in: false, live: live(env) });
+    const mine = (await env.DB.prepare('SELECT target, stars, text, status, reply, shown FROM reviews WHERE user = ?').bind(me.id).all()).results;
+    return json({ in: true, live: live(env), name: me.name, admin: !!me.admin, mine });
+  }
+  if (p === '/api/admin/reviews' && req.method === 'GET') {
+    if (!me || !me.admin) return json({ error: 'Not found.' }, 404);
+    return json({ reviews: (await env.DB.prepare("SELECT r.id, r.target, r.stars, r.text, r.status, r.reply, r.updated, u.name FROM reviews r JOIN users u ON u.id = r.user ORDER BY r.status = 'new' DESC, r.updated DESC LIMIT 300").all()).results });
+  }
+  if (req.method !== 'POST' || !['/api/review', '/api/logout', '/api/delete-me', '/api/admin/review'].includes(p)) return null;
+  // only our own page may send: same origin + our header
+  if (req.headers.get('origin') !== SITE || req.headers.get('x-ronin') !== '1') return json({ error: 'Please use the page on ron1n.cc.' }, 403);
+  if (!me) return json({ error: 'Please log in again.' }, 401);
+  if (p === '/api/logout') { await env.DB.prepare('DELETE FROM sessions WHERE token = ?').bind(await sha(read(req, SESSION))).run(); return json({ ok: 1 }, 200, { 'set-cookie': cookie(SESSION, '', 0) }); }
+  if (p === '/api/delete-me') {
+    await env.DB.batch(['reviews WHERE user', 'sessions WHERE user', 'users WHERE id'].map((x) => env.DB.prepare(`DELETE FROM ${x} = ?`).bind(me.id)));
+    return json({ ok: 1 }, 200, { 'set-cookie': cookie(SESSION, '', 0) });
+  }
+  let b; try { b = await req.json(); } catch { return json({ error: 'Send JSON.' }, 400); }
+  if (p === '/api/admin/review') {
+    if (!me.admin) return json({ error: 'Not found.' }, 404);
+    if (!Number.isInteger(b.id) || !['ok', 'no', 'new'].includes(b.status)) return json({ error: 'Unknown review.' }, 400);
+    await env.DB.prepare('UPDATE reviews SET status = ?, reply = ? WHERE id = ?').bind(b.status, clean(b.reply, 600) || null, b.id).run();
+    return json({ ok: 1 });
+  }
+  const target = String(b.target || ''), stars = b.stars, text = clean(b.text, 800);
+  if (!TARGETS.test(target) || target.length > 80) return json({ error: 'Pick a specialization.' }, 400);
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5) return json({ error: 'Pick 1 to 5 stars.' }, 400);
+  const n = await env.DB.prepare("SELECT COUNT(*) n FROM reviews WHERE user = ? AND updated > datetime('now', '-1 day')").bind(me.id).first();
+  if (n && n.n >= 20) return json({ error: 'That is a lot of reviews for one day. Please go on tomorrow.' }, 429);
+  await env.DB.prepare("INSERT INTO reviews (user, target, stars, text, shown, status, created, updated) VALUES (?, ?, ?, ?, ?, 'new', datetime('now'), datetime('now')) ON CONFLICT(user, target) DO UPDATE SET stars = excluded.stars, text = excluded.text, shown = excluded.shown, status = 'new', reply = NULL, updated = excluded.updated")
+    .bind(me.id, target, stars, text || null, b.showName ? me.name : null).run();
+  return json({ ok: 1 });
 }

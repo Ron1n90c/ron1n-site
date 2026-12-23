@@ -5,13 +5,17 @@ Pages: / (home), /retail.html, /forever.html, /classes.html, /guide.html, /about
 tools/tested.json = SIM numbers only, never the recipe), /class/<slug>.html, sitemap.xml.
 Style = the Ronin add-on style: deep violet, warm gold, teal, Poppins (self-hosted, SIL OFL, assets/fonts/OFL.txt).
 Emblems are original Ronin drawings (SVG) in the class colours. No game art anywhere."""
-import json, os, datetime, html, re
+import sys, json, os, datetime, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'public')
 TODAY = datetime.date.today().isoformat()
 TJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tested.json')
 T_DATA = json.load(open(TJ)) if os.path.exists(TJ) else None
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import class_pages as CP
+import review_page as RP
 
 # ---- release facts (update on every full release) ----
 VERSION = T_DATA['addon'] if T_DATA else '4.4.2'
@@ -141,7 +145,7 @@ section{padding:34px 0}
 .grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
 @media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
 @media (max-width:640px){.grid2,.grid4{grid-template-columns:1fr}}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font-weight:600;font-size:1rem;cursor:pointer}
+.btn{font-family:Poppins,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font-weight:600;font-size:1rem;cursor:pointer}
 .btn:hover{text-decoration:none;border-color:var(--teal);transform:translateY(-1px)}
 .btn.primary{background:var(--gold);border-color:transparent;color:#070b18;font-weight:700;box-shadow:0 0 30px rgba(240,187,92,.28)}
 .btn.primary:hover{background:#ffd27e}
@@ -240,7 +244,7 @@ details.faq p{color:var(--mute);margin-top:0}
 @media (max-width:560px){.chero{flex-direction:column;align-items:flex-start;gap:12px}}
 .center{text-align:center}.center .cta{justify-content:center}.center .lede{margin:0 auto}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:34px 0 46px;color:var(--mute);font-size:.88rem}
-footer .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:26px}
 footer h4{color:var(--fg);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
 footer a{color:var(--mute);display:block;padding:3px 0}footer a:hover{color:var(--fg)}
 @media (max-width:760px){footer .foot{grid-template-columns:1fr}}
@@ -335,7 +339,8 @@ table.tt th{color:var(--mute);font-weight:600}table.tt td.n{font-variant-numeric
 </style>'''
 
 # 5.3.0 (Ron1n, 21 Dec 2026: "much cleaner"): four links + Download; Report has its own glow
-NAV = [('Classes', '/classes.html'), ('Guide', '/guide.html'), ('Report', '/report.html'), ('About', '/about.html')]
+REVIEW_LIVE = os.path.exists(os.path.join(HERE, 'REVIEW_LIVE'))   # 5.5: the review page is linked only after Ron1n's yes
+NAV = [('Classes', '/classes.html')] + ([('Review', '/review.html')] if REVIEW_LIVE else []) + [('Report', '/report.html'), ('Guide', '/guide.html')]
 
 JS = '''<script>
 (function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
@@ -361,7 +366,7 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(function(tl){var bs=tl.
 def page(path, title, desc, body, active='', extra_head=''):
     url = 'https://ron1n.cc' + ('/' if path == 'index.html' else '/' + path)
     links = ''.join(f'<a href="{h}" class="{"rp " if n == "Report" else ""}{"on" if n == active else ""}">{n}</a>' for n, h in NAV)
-    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV + [('Which macro is for me?', '/pick.html'), ('Check your macro', '/check.html'), ('What changed', '/changes.html'), ('Tested', '/tested.html')])
+    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV + [('Check your macro', '/check.html'), ('About Ron1n', '/about.html')])
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
@@ -385,7 +390,8 @@ def page(path, title, desc, body, active='', extra_head=''):
   <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ron1n90c (Ron1n). All rights reserved. Free to play; not free to copy, resell or publish under another name. <a href="/copyright.html" style="display:inline;color:var(--teal)">Copyright and license</a>.</p></div>
-  <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/pick.html">Which macro is for me?</a><a href="/check.html">Check your macro</a><a href="/guide.html">Guide &amp; FAQ</a><a href="/changes.html">What changed</a><a href="/known-issues.html">Known issues</a><a href="/report.html">Send a report or combat log</a><a href="/learned.html">What we learned</a><a href="/tested.html">Tested</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/guide.html">Guide</a><a href="/about.html">About Ron1n</a></div>
+  <div><h4>Your reports</h4><a href="/report.html">Send a report</a><a href="/check.html">Check your macro</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a></div>
   <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
@@ -398,17 +404,6 @@ def page(path, title, desc, body, active='', extra_head=''):
 def roles_of(c):
     roles = sorted({r for r, _ in c[4] + c[5]}, key=[T, D, H].index)
     return ' · '.join(roles)
-
-
-def tiles(only=None):
-    out = ''
-    for c in CLASSES:
-        if only == 'retail' and not c[4]: continue
-        if only == 'forever' and not c[5]: continue
-        rs = c[4] if only == 'retail' else c[5] if only == 'forever' else c[4] + c[5]
-        roles = ' · '.join(sorted({r for r, _ in rs}, key=[T, D, H].index))
-        out += f'<a class="ctile" href="/class/{c[0]}.html">{emblem(c[0], c[2], 34)}<span>{c[1]}<small>{roles}</small></span></a>'
-    return f'<div class="ctiles">{out}</div>'
 
 
 def roles_list(rows):
@@ -451,6 +446,36 @@ def trust():
             f'<p class="ver">{N_SEQ} macros · {N_VER} versions tested · release {VERSION} ({UPDATED})</p></div></div><div class="quotes">{q}</div></section>')
 
 
+SAID = [   # real reports; no names. (who, their words, when, what we did, result)
+    ('Marksmanship Hunter', 'A lot of procs missing on the AoE rotation.', 'Fixed in 1 day', 'The combat log showed that our simulator misread one macro condition. All touched macros were searched again.'),
+    ('Protection Paladin', '\u2026 a logging issue or a sequence issue?', 'Fixed the same day', 'The macro was fine, our log named the wrong spell. Now it knows what every spell costs.'),
+    ('Paladin, level 2', '', 'Fixed in 5.3.0', 'The macro did not start the auto attack. Now every low level melee step does, and a check keeps it that way.'),
+]
+
+
+def said():
+    line = [('23 December, 11:35', 'Report sent', 'Ten seconds: /ronin report, copy, paste.'), ('Two hours later', 'Found the reason', 'Eclipse and Convoke stopped the presses, and our simulator had missed it. We fixed both.'),
+            ('Before 17:00', '5.4.2 for everyone', 'Arms, Protection and four healers got better too.'), ('20:11', 'The answer from the game', 'Presses lost on Eclipse: from 15 in 100 to 1 in 100. Grazie mille!')]
+    t = ''.join(f'<li><small>{a}</small><b>{b}</b><span>{esc(c)}</span></li>' for a, b, c in line)
+    c = ''.join(f'<div class="sfix"><small>{esc(w)}</small>{chr(60) + 'q>' + esc(q) + '</q>' if q else ''}<b>{esc(f)}</b><span>{esc(h)}</span></div>' for w, q, f, h in SAID)
+    return f'''<section id="fixed" class="said"><h2 class="big1">You said, we fixed.</h2><p class="lede">Every report is read. These are real ones, from players like you.</p>
+<div class="story"><div><small>Balance Druid, plays in Italian</small><q>In single target the macro blocks.</q></div><ol>{t}</ol></div><div class="sfixes">{c}</div>
+<div class="cta"><a class="btn rep big" href="/report.html"><span class="dot"></span>What should we fix next?</a><a class="btn big" href="/learned.html">See everything we fixed</a></div></section>'''
+
+
+SAID_CSS = '''<style>
+@font-face{font-family:Marcellus;src:url(/assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}
+.said{padding:64px 0 40px}.said .big1{font:400 clamp(2.4rem,6vw,4rem)/1.05 Marcellus,Georgia,serif;letter-spacing:0;color:#fff;margin:0 0 .25em}
+.said small{display:block;color:var(--gold);font-weight:600;font-size:.92rem}.said q{display:block;quotes:"\\201C" "\\201D";font:400 clamp(1.5rem,3.4vw,2.3rem)/1.2 Marcellus,Georgia,serif;color:#fff;margin:.2em 0}
+.story{position:relative;margin:34px 0 26px;padding:38px 36px 34px;border-radius:24px;overflow:hidden;isolation:isolate;background:#0f1730}.story::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1730 30%,rgba(15,23,48,.66)),url(/assets/scenes/druid.webp) 100% 40%/auto 210%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transform:scale(1.02)}.story:hover::before{transform:scale(1.07)}
+.story ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}.story ol::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.story li{position:relative;padding-top:30px}.story li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #0f1730,0 0 22px var(--gold);transition:transform .2s}.story li:hover::before{transform:scale(1.35)}.story li b{display:block;color:#fff;font-size:1.08rem}.story li span{color:#c9d6f0}
+.sfixes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:36px 0 30px}.sfix q{font-size:1.45rem}.sfix b{display:block;color:var(--green);margin:.5em 0 .1em}.sfix span{color:var(--mute)}
+@media (max-width:860px){.story{padding:28px 22px}.story::before{background:linear-gradient(180deg,rgba(15,23,48,.72),#0f1730 60%),url(/assets/scenes/druid.webp) 60% 0/auto 320px no-repeat}.story ol{grid-template-columns:1fr;gap:20px}.story ol::before{left:7px;right:auto;top:0;bottom:20px;width:2px;height:auto;background:linear-gradient(var(--teal),var(--gold))}.story li{padding:0 0 0 36px}.sfixes{grid-template-columns:1fr;gap:26px}}
+@media (prefers-reduced-motion:reduce){.story::before,.story li::before{transition:none}}
+</style>'''
+
+
 # ---------------- pages ----------------
 
 def home():
@@ -483,13 +508,14 @@ def home():
   <div class="stat"><b>{N_SEQ}</b><span>macros</span></div><div class="stat"><b>{N_VER}</b><span>versions tested</span></div>
   <div class="stat"><b>12</b><span>classes</span></div><div class="stat"><b>Free</b><span>always</span></div>
 </div></section>
+{said()}
 <section><span class="eyebrow">How it works</span><h2>Three steps, then just play</h2>
 <div class="grid3">
   <div class="panel feat"><h3><span class="gold">1</span> Install</h3><p>GSE and Ronin, then type <kbd>/ronin</kbd> and press <b>Quick Start</b>: it picks the macro for your character.</p></div>
   <div class="panel feat"><h3><span class="teal">2</span> Import and bind</h3><p>One click imports it, one key plays it. One button is enough: Shift, Ctrl and Alt are optional.</p></div>
   <div class="panel feat"><h3><span class="green">3</span> Play, then tell us</h3><p><kbd>/ronin report</kbd> after a few fights, pasted on <a href="/report.html">ron1n.cc/report</a>. Anonymous.</p></div>
 </div>
-<div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/pick.html">Which macro is for me?</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
+<div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
 {trust()}
 <section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Your macro in one click, tested in Rust</h2>
 <ul>
@@ -497,13 +523,13 @@ def home():
   <li><b>Ronin Simulation is now written in Rust</b>, a very fast programming language: about 50 times faster, so every macro is played in far more fights before you get it.</li>
   <li><b>Big Retail update</b>: a hunter's combat log showed where our simulator was wrong. 95 Retail macros now put the core skills first, with far fewer empty presses. In simulation half of the changed versions gain more than a third in damage.</li>
   <li><b><a href="/check.html">Check your macro</a></b>: paste any GSE string and see what can cost you a press.</li>
-</ul><p class="ver"><a href="/changes.html">Everything that changed, by class</a> · <a href="/known-issues.html">Known issues</a> · <a href="/learned.html">What we learned from your reports</a></p></div></section>
+</ul><p class="ver"><a href="/learned.html">Everything we fixed</a> · <a href="/known-issues.html">Known issues</a></p></div></section>
 <section id="simulation"><div class="panel sim"><span class="rust">Powered by Rust</span><h2>Played before you play it</h2>
 <p class="lede">Every macro runs in our own combat simulator before you get it: how a key press really plays in game, cooldowns, rage, energy and mana, calibrated on real combat logs. In 5.4 we rebuilt it in Rust, a very fast programming language.</p>
 <video class="intro" style="margin-left:auto;margin-right:auto" src="/assets/ronin-rust.mp4" poster="/assets/ronin-rust.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Ronin film, 23 seconds, with music: one key press, 10.8 million simulated fights, our simulator in Rust about 50 times faster, the /ronin window"></video>
 <div class="facts"><div><b>50 times</b><span>faster than our old simulator</span></div><div><b>10 million</b><span>fights in one search for WoW: Forever</span></div><div><b>1,920</b><span>fights compared, old and new: 0 differences</span></div></div>
 <p>It tries thousands of step orders for one macro and keeps a new one only when it plays better. For Retail, SimulationCraft measures the damage. And your combat logs keep it honest: a hunter's log showed us where our simulator was wrong, and dozens of macros are better for it.</p>
-<div class="cta" style="margin-top:6px"><a class="btn" href="/tested.html">See every macro tested</a><a class="btn" href="/check.html">Check your macro</a></div></div></section>
+<div class="cta" style="margin-top:6px"><a class="btn" href="/classes.html">See your class</a><a class="btn" href="/check.html">Check your macro</a></div></div></section>
 <section><div class="panel"><div class="about-grid">
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
   <div><span class="eyebrow">The person behind Ronin</span><h2>Hi, I'm Ron1n.</h2>
@@ -516,7 +542,7 @@ def home():
 </main>'''
     return page('index.html', 'Ronin - GSE SUITE · Free WoW GSE Macros',
                 'Free WoW GSE macros: Tank, DPS and Heal for Retail (Midnight) and WoW: Forever. One add-on, easy installer, tested every release.',
-                body, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+                body, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + SAID_CSS)
 
 
 def retail():
@@ -537,14 +563,14 @@ def retail():
 </table></div></section>
 <section><div class="grid2">
   <div class="panel"><h3>Talents included</h3><p class="mute">Press <b>Talents</b> next to a macro in <kbd>/ronin</kbd>: Mythic+, Delve, Raid and Leveling strings for your hero tree, ready to copy and import. <kbd>/ronin check</kbd> tells you whether your talents fit.</p></div>
-  <div class="panel"><h3>Keys</h3><table class="kv"><tr><td><kbd>Shift</kbd></td><td class="mute">heal (healers: heal the friend under your mouse, otherwise you)</td></tr><tr><td><kbd>Alt</kbd></td><td class="mute">crowd control</td></tr><tr><td>Interrupt</td><td class="mute">on its own key</td></tr></table></div>
+  <div class="panel"><h3>Keys</h3><table class="kv"><tr><td><kbd>Shift</kbd></td><td class="mute">heal (healers: heal the friend under your mouse, otherwise you)</td></tr><tr><td><kbd>Ctrl</kbd></td><td class="mute">interrupt (healers: dispel)</td></tr><tr><td><kbd>Alt</kbd></td><td class="mute">crowd control</td></tr></table></div>
 </div></section>
-<section><h2>Classes on Retail</h2>{tiles('retail')}</section>
+<section><h2>Choose your class</h2>{CP.cards(globals(), 'retail')}</section>
 {GET}
 </main>'''
     return page('retail.html', 'Retail GSE Macros (Midnight) · Tank, DPS, Heal · Ronin',
                 'Free Retail (Midnight) GSE macros by Ronin: every tank and healer, DPS for eleven classes, Mythic+, Raid, Delve, Beginner and Leveling versions, talents included.',
-                body, 'Retail')
+                body, 'Retail', CP.CSS + '<script src="/assets/class.js?v=1" defer></script>')
 
 
 def forever():
@@ -561,23 +587,16 @@ def forever():
   <p class="ver">Tanks and DPS get a single target and an AoE macro (Shadow Priest and Rogue: one macro). Every spell is a WoW: Forever spell, so it works in every client language.</p></div>
   <div class="panel"><h3>Keys</h3><table class="kv"><tr><td><kbd>Shift</kbd></td><td class="mute">heal</td></tr><tr><td><kbd>Ctrl</kbd></td><td class="mute">interrupt / stun</td></tr><tr><td><kbd>Alt</kbd></td><td class="mute">class extra</td></tr><tr><td>Rogue</td><td class="mute"><kbd>Shift</kbd> opener from Stealth · <kbd>Ctrl</kbd> Kick · <kbd>Alt</kbd> Evasion</td></tr><tr><td>Hunter</td><td class="mute"><kbd>Shift</kbd> Mend Pet · <kbd>Ctrl</kbd> Concussive Shot · <kbd>Alt</kbd> Freezing Trap</td></tr></table></div>
 </div></section>
-<section><h2>Classes on WoW: Forever</h2>{tiles('forever')}</section>
+<section><h2>Choose your class</h2>{CP.cards(globals(), 'forever')}</section>
 {GET}
 </main>'''
     return page('forever.html', 'WoW: Forever GSE Macros · Level 1-60 · Ronin',
                 'Free WoW: Forever GSE macros by Ronin: every class from level 1 to 60, tank, DPS and heal, single target and AoE, one macro for every level.',
-                body, 'WoW: Forever')
+                body, 'WoW: Forever', CP.CSS + '<script src="/assets/class.js?v=1" defer></script>')
 
 
 def classes():
-    # 5.3.0: world tabs; a class tile opens that class's guide, changes and quality check
-    body = f'''<main class="wrap"><header class="phead"><span class="eyebrow">Classes</span><h1>Every class, every role</h1>
-<p class="lede">Pick your class: its guide, what changed and the quality check of every macro open on one page.</p></header>
-<section style="padding-top:6px">{tabs("world", [("all", "All classes", tiles()), ("retail", "Retail (Midnight)", tiles("retail")), ("forever", "WoW: Forever", tiles("forever"))])}
-<p class="ver">Not sure which macro? <a href="/pick.html">Which macro is for me?</a> · <a href="/retail.html">About Retail</a> · <a href="/forever.html">About WoW: Forever</a></p></section>{GET}</main>'''
-    return page('classes.html', 'GSE Macros for Every Class · Ronin',
-                'Ronin GSE macros for every World of Warcraft class: Death Knight, Demon Hunter, Druid, Hunter, Mage, Monk, Paladin, Priest, Rogue, Shaman, Warlock, Warrior.',
-                body, 'Classes')
+    return CP.classes_page(globals())
 
 
 FAQ = [
@@ -615,7 +634,7 @@ def guide():
   <li><span class="n">5</span><b>Bind the key in GSE</b><p>Open GSE (<kbd>/gse</kbd>), put the Ronin macro on a key or your action bar.</p><div class="mock"><span class="key">1</span><span class="key">2</span><span class="key" style="border-color:var(--gold);color:var(--gold)">3</span><div class="slots"><span></span><span></span><span class="on"></span><span></span><span></span><span></span></div></div></li>
   <li><span class="n">6</span><b>Play</b><p>Press the key again and again. Hold <kbd>Shift</kbd> / <kbd>Alt</kbd> / <kbd>Ctrl</kbd> for the extras.</p><div class="mock"><div class="slots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div><span class="mbar" style="width:88%;background:linear-gradient(90deg,#45b1ff,#f0bb5c)"></span></div></li>
 </ol>
-<p class="ver">Not sure which row? <a href="/pick.html">Which macro is for me?</a></p></div>
+<p class="ver">Your class page shows the macro, the keys and the talents: <a href="/classes.html">Classes</a></p></div>
 '''
     g_cmds = f'''<div><h2>Commands</h2><div class="panel"><table class="kv">
   <tr><td><code>/ronin</code></td><td class="mute">Opens the installer: import, Update, Talents.</td></tr>
@@ -675,7 +694,7 @@ def about():
   <p>So I built Ronin: a way for every player, casual or hardcore, to learn the rotation of their class and enjoy the game. It is also for players for whom many keys are hard, because of time, age or a disability. One key should be enough to play well.</p>
   <p class="quote">Ronin takes care of the rotation. Mechanics and positioning stay yours, and that is where you grow.</p></div>
   <div class="panel"><h2>How Ronin is made</h2>
-  <p>Every sequence is written from scratch for Ronin and built on the talent build it is meant for. Before each release every macro runs in a simulation, every version on its own, and the numbers are public on the <a href="/tested.html">Tested</a> page.</p>
+  <p>Every sequence is written from scratch for Ronin and built on the talent build it is meant for. Before each release every macro runs in a simulation, every version on its own, and every class page shows the day it was tested.</p>
   <p>Every week (Wednesday morning, after the weekly maintenance) I check the latest class changes from Blizzard and Wowhead, for Retail and WoW: Forever, and update what changed. Your feedback from the CurseForge comments and the Ronin log goes straight into the next update.</p>
   <p>Ronin is and will stay free.</p></div>
 </div></section>
@@ -729,60 +748,8 @@ CLASS_TIPS = {
 }
 
 
-def class_updated(name):
-    # 18 Dec 2026: the date this class's macros last changed, per world (from the LazyMacros post dates = string changes)
-    key = name.replace(' ', '_')
-    out = []
-    for w, lab in (('Retail', 'Retail'), ('Forever', 'WoW: Forever')):
-        ds = []
-        for fn, v in PD.items():
-            if not fn.startswith(w + '/'): continue
-            stem = fn.rsplit('/', 1)[-1][:-4]
-            if key == 'Hunter' and 'Demon_Hunter' in stem: continue
-            if key in stem or (key == 'Priest' and 'Priest' in stem): ds.append(v['date'])
-        if ds:
-            d = datetime.date.fromisoformat(max(ds))
-            out.append(f'{lab}: <b>{d.day} {d.strftime("%b %Y")}</b>')
-    return f'<p class="ver" style="margin:.4em 0 0">Last updated · {" · ".join(out)}</p>' if out else ''
-
-
 def class_page(c):
-    slug, name, colour, tag, ret, fov = c
-    worlds = ' + '.join(w for w, x in (('Retail', ret), ('WoW: Forever', fov)) if x)
-    cards = ''
-    if ret:
-        cards += f'<div class="panel"><h3 style="color:var(--retail)">Retail (Midnight)</h3>{roles_list(ret)}<p class="ver">Mythic+, Raid, Delve, Beginner and Leveling versions, talents included. DPS: single target + AoE.</p></div>'
-    if fov:
-        note = 'All levels (auto): one version that switches to 1-10, 10-40 and 40-60 by itself.'
-        if slug == 'rogue': note += ' One macro per talent tree (rogues have no AoE spell).'
-        elif slug == 'priest': note += ' Shadow: one macro. Holy: Heal + Damage.'
-        else: note += ' Single target + AoE (healers: Heal + Damage).'
-        cards += f'<div class="panel"><h3 style="color:var(--forever)">WoW: Forever</h3>{roles_list(fov)}<p class="ver">{note}</p></div>'
-    keys = ''
-    if ret: keys += '<tr><td><b>Retail</b></td><td class="mute"><kbd>Shift</kbd> heal · <kbd>Alt</kbd> crowd control · interrupt on its own key</td></tr>'
-    if fov: keys += '<tr><td><b>Forever</b></td><td class="mute"><kbd>Shift</kbd> heal · <kbd>Ctrl</kbd> interrupt · <kbd>Alt</kbd> class extra</td></tr>'
-    if slug == 'rogue' and fov: keys += '<tr><td><b>Rogue</b></td><td class="mute"><kbd>Shift</kbd> opener from Stealth · <kbd>Ctrl</kbd> Kick · <kbd>Alt</kbd> Evasion</td></tr>'
-    if slug == 'hunter' and fov: keys += '<tr><td><b>Hunter</b></td><td class="mute"><kbd>Shift</kbd> Mend Pet · <kbd>Ctrl</kbd> Concussive Shot · <kbd>Alt</kbd> Freezing Trap</td></tr>'
-    tip = ''.join(f'<p class="tip"><b class="{"gold" if w == "WoW: Forever" else "green" if w == "Retail" else "teal"}">{w}</b> · {esc(t)}</p>'
-                  for w, t in CLASS_TIPS.get(slug, []) if (w != 'Retail' or ret) and (w != 'WoW: Forever' or fov))
-    guide_t = f'''<div class="grid2">{cards}</div>
-<div class="grid2" style="margin-top:16px"><div class="panel"><h3>Play {esc(name)} with Ronin</h3><ol class="howto">
-<li><b>Import</b><span><kbd>/ronin</kbd> → <b>Quick Start</b> (or: your world → your role → the row with the gold <b>For you</b> mark → Import).</span></li>
-<li><b>Bind and press</b><span>Put the macro on a key in GSE and press it again and again. Single target for one enemy, AoE for 3 or more. One button is enough: the keys below are optional.</span></li>
-<li><b>Check</b><span><kbd>/ronin check</kbd> shows spells and talents you still miss.</span></li>
-<li><b>Tell us</b><span><kbd>/ronin log reset</kbd>, play a few fights, then <kbd>/ronin report</kbd> → <a href="/report.html">ron1n.cc/report</a>.</span></li></ol></div>
-<div class="panel"><h3>Your keys</h3><table class="kv">{keys}</table><p class="ver">Each macro's exact keys: <a href="/pick.html">Which macro is for me?</a></p></div></div>
-{('<div class="panel" style="margin-top:16px"><h3>Tips for ' + esc(name) + '</h3>' + tip + '</div>') if tip else ''}'''
-    unwrap = lambda h: h.replace('<section', '<div').replace('</section>', '</div>')
-    chg = unwrap(class_changes(name)); q = unwrap(quality_section(name)) or '<p class="mute">Checked by hand.</p>'
-    body = f'''<main class="wrap">
-<div class="crumb"><a href="/">Ronin</a> › <a href="/classes.html">Classes</a> › {name}</div>
-<header class="chero">{emblem(slug, colour, 104)}<div><h1 style="margin:0">{name}</h1><p>{tag}</p>{class_updated(name)}</div></header>
-<section style="padding-top:10px">{tabs("cls", [("guide", "Guide", guide_t), ("changes", "What changed", chg), ("quality", "Quality check", q)])}</section>
-{GET}
-</main>'''
-    return page(f'class/{slug}.html', f'{name} GSE Macros · {worlds} · Ronin',
-                f'Free {name} GSE macros by Ronin for {worlds}: guide, keys, what changed and quality check. {tag}', body, 'Classes')
+    return CP.class_page(globals(), c)
 
 
 VORDER = ['Mythic', 'Raid', 'Delve', 'Beginner', 'Leveling', 'Level 1-10', 'Level 10-40', 'Level 40-60']
@@ -791,122 +758,6 @@ CHECKED = (MAC or {}).get('date') or UPDATED
 
 def esc(x):
     return html.escape(str(x))
-
-
-def kind(m):
-    if m.get('damage'): return 'Damage'
-    if m.get('wand'): return 'DoT + wand'
-    if m.get('aoe'): return 'AoE'
-    return 'Single target'
-
-
-def qcard(g, m):
-    """quality card of one macro: only what the release check really verified"""
-    core = m.get('core') or []
-    sim = m.get('sim')
-    simt = f'Simulator: {sim[0]}% · {sim[1]}% of the global cooldown kept busy (<a href="/tested.html">how</a>)' if sim else 'Simulator: healer model by hand'
-    li = ''.join(f'<li>{esc(c)}</li>' for c in core)
-    lead = (f'<p class="ver" style="margin:.6em 0 0">Core spells (Ronin Class Book) that lead a step of this macro:</p><ul>{li}</ul>' if core
-            else '<p class="ver" style="margin:.6em 0 0">Core spells: checked by hand.</p>')
-    return (f'<div class="mcard qcard"><div class="qhead"><h3 style="margin:0"><code>{esc(m["key"])}</code><span class="tag">{kind(m)}</span></h3>'
-            f'<small>last checked: {esc(CHECKED)}</small></div>{lead}<p class="ver" style="margin:.7em 0 0">{simt}</p></div>')
-
-
-def quality_section(name):
-    if not MAC: return ''
-    gs = [g for g in MAC['groups'] if g['class'] == name]
-    if not gs: return ''
-    out = ''
-    for w, title in (('retail', 'Retail (Midnight)'), ('forever', 'WoW: Forever')):
-        ws = [g for g in gs if g['world'] == w]
-        if not ws: continue
-        out += f'<h3 style="margin-top:18px;color:var({"--retail" if w == "retail" else "--forever"})">{title}</h3>'
-        for g in ws:
-            out += (f'<details class="tcls"><summary>{esc(g["name"])}<small>{esc(g["role"])} · {len(g["seqs"])} macro{"s" if len(g["seqs"]) > 1 else ""}</small></summary>'
-                    + ''.join(qcard(g, m) for m in g['seqs']) + '</details>')
-    return (f'<section><h2>Quality check</h2><p class="ver">Every release checks each macro spell by spell against the last good version. '
-            f'A key press plays only the first spell with a global cooldown your character knows, so every core spell must lead a step. Last check: {esc(CHECKED)}.</p>{out}</section>')
-
-
-# ---- what changed per class (from the package CHANGELOG) ----
-SPECWORDS = [
-    ('Death Knight', ['Death Knight', 'Blood ', 'Unholy', 'Frost Death', 'Deathbringer', "San'layn", 'Rider', 'Marrowrend', 'Bone Shield']),
-    ('Demon Hunter', ['Demon Hunter', 'Vengeance', 'Havoc', 'Devourer', 'Aldrachi', 'Annihilator', 'Fel-Scarred', 'Void-Scarred']),
-    ('Druid', ['Druid', 'Bear', 'Feral', 'Guardian', 'Balance', 'Cat ']),
-    ('Hunter', ['Hunter', 'Beast Mastery', 'Marksmanship', 'Survival']),
-    ('Mage', ['Mage', 'Arcane', 'Fire Blast', 'Flamestrike', 'Frostfire', 'Spellslinger', 'Sunfury']),
-    ('Monk', ['Monk', 'Brewmaster', 'Windwalker', 'Mistweaver', 'Shado-Pan']),
-    ('Paladin', ['Paladin', 'Retribution', 'Shockadin', 'Herald', 'Templar', 'Lightsmith', 'Seal of']),
-    ('Priest', ['Priest']),
-    ('Rogue', ['Rogue', 'Assassination', 'Outlaw', 'Subtlety']),
-    ('Shaman', ['Shaman', 'Enhancement', 'Elemental', 'Farseer', 'Stormbringer', 'Totemic']),
-    ('Warlock', ['Warlock', 'Affliction', 'Demonology', 'Destruction', 'Hellcaller', 'Diabolist']),
-    ('Warrior', ['Warrior', 'Arms', 'Fury', 'Colossus', 'Mountain Thane', 'Slayer']),
-]
-
-
-def changes_data(limit=10):
-    rel = []
-    for block in re.split(r'\n(?=RONIN - GSE SUITE )', CHG.strip()):
-        lines = block.split('\n')
-        m = re.match(r'RONIN - GSE SUITE (\S+) - (\S+)', lines[0])
-        if not m: continue
-        items, cur, intro = [], None, []
-        for ln in lines[1:]:
-            if re.match(r'\s*[-*] ', ln):
-                if cur: items.append(cur)
-                cur = re.sub(r'^\s*[-*]\s+', '', ln).strip()
-            elif cur is not None and ln.startswith('  ') and ln.strip():
-                cur += ' ' + ln.strip()
-            else:
-                if cur: items.append(cur); cur = None
-                if ln.strip() and not items: intro.append(ln.strip())
-        if cur: items.append(cur)
-        if not items and intro: items = [' '.join(intro)]
-        tagged = []
-        for it in items:
-            t = it.replace('Seal of Fury', 'Seal of F.')   # a Paladin seal, not the Fury Warrior
-            cl = [c for c, words in SPECWORDS if any(re.search(r'(?<![A-Za-z])' + re.escape(w.strip()) + r'(?![a-z])', t) for w in words)]
-            tagged.append((it, cl))
-        rel.append({'v': m.group(1), 'date': m.group(2), 'items': tagged})
-        if len(rel) >= limit: break
-    return rel
-
-
-def class_changes(name):
-    if not CHG: return ''
-    slug = next(c[0] for c in CLASSES if c[1] == name)
-    out = ''
-    for r in changes_data(10):
-        its = [it for it, cl in r['items'] if name in cl]
-        if its: out += f'<div class="chg"><h3>{esc(r["v"])} <small>{esc(r["date"])}</small></h3><ul>' + ''.join(f'<li>{esc(i)}</li>' for i in its) + '</ul></div>'
-    if not out: out = '<p class="mute">No class-specific change in the last releases. General changes: <a href="/changes.html">What changed</a>.</p>'
-    return f'<section id="changes"><h2>What changed for {esc(name)}</h2>{out}<p class="ver"><a href="/changes.html#{slug}">All changes, filtered by class</a></p></section>'
-
-
-CHG_JS = """<script>(function(){var cs=document.querySelectorAll('.chip[data-f]');function f(k){cs.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===k?'true':'false');});
-document.querySelectorAll('li[data-c]').forEach(function(l){var s=l.dataset.c.split(' ');l.hidden=!(k==='all'||s.indexOf(k)>=0||s.indexOf('general')>=0);});
-document.querySelectorAll('[data-rel]').forEach(function(r){r.hidden=!r.querySelector('li:not([hidden])');});}
-cs.forEach(function(c){c.addEventListener('click',function(){f(c.dataset.f);history.replaceState(null,'',c.dataset.f==='all'?location.pathname:'#'+c.dataset.f);});});
-var h=location.hash.slice(1);if(h&&document.querySelector('.chip[data-f="'+h+'"]'))f(h);})();</script>"""
-
-
-def changes():
-    rel = changes_data(12)
-    chips = '<button class="chip" type="button" data-f="all" aria-pressed="true">All</button>' + ''.join(
-        f'<button class="chip" type="button" data-f="{c[0]}" aria-pressed="false">{esc(c[1])}</button>' for c in CLASSES)
-    body = ''
-    for r in rel:
-        lis = ''
-        for it, cl in r['items']:
-            slugs = ' '.join(c[0] for c in CLASSES if c[1] in cl) or 'general'
-            tag = ', '.join(cl) if cl else 'All classes'
-            lis += f'<li data-c="{slugs}"><span class="ct">{esc(tag)}</span>{esc(it)}</li>'
-        body += f'<div class="chg" data-rel><h3>{esc(r["v"])} <small>{esc(r["date"])}</small></h3><ul>{lis}</ul></div>'
-    page_body = (f'<main class="wrap">\n<header class="phead"><span class="eyebrow">Changes</span><h1>What changed for my class</h1>\n'
-                 f'<p class="lede">The last releases, filtered by class. Changes for every class (installer, tools, checks) always show.</p></header>\n'
-                 f'<section style="padding-top:8px"><div class="chips" role="group" aria-label="Class filter">{chips}</div>{body}</section>\n{GET}\n</main>{CHG_JS}')
-    return page('changes.html', 'What changed · Ronin GSE macros', 'What changed in Ronin, release by release, filtered by class.', page_body, '')
 
 
 def known_issues():
@@ -1043,8 +894,8 @@ HOW = """<div class="grid2"><div class="panel"><h3>1 · Your report (10 seconds)
 <div class="panel" style="margin-top:16px"><h3>Anonymous, and what happens next</h3><ul class="mute">
 <li>A report has no character name, no realm and no account. A combat log keeps only your own fights; every player name becomes P1, P2... in your browser, before you press Send.</li>
 <li>We do not store your IP address or use cookies. Please do not type names in the note.</li>
-<li>Every report and log is read and played through <a href="/tested.html">Ronin Simulation</a>. When it leads to a fix, your code shows the version it is in. Logs are deleted after they are read.</li>
-<li>Everything we learn is public: <a href="/learned.html">What we learned</a> · <a href="/known-issues.html">Known issues</a> · <a href="/changes.html">What changed</a>.</li></ul></div>"""
+<li>Every report and log is read and played through Ronin Simulation. When it leads to a fix, your code shows the version it is in. Logs are deleted after they are read.</li>
+<li>Everything we learn is public: <a href="/learned.html">What we learned</a> · <a href="/known-issues.html">Known issues</a>.</li></ul></div>"""
 
 
 def status_page():
@@ -1067,101 +918,6 @@ def learned_page():
             '<section><div class="panel center"><h2>Help the next fix</h2><p class="mute">Play a few fights with the Ronin add-on, then <kbd>/ronin report</kbd>.</p>'
             '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS)
     return page('learned.html', 'What we learned from your reports · Ronin GSE macros', 'Every Ronin fix that started with a player report, and live numbers of the reports sent.', body, '', RCSS)
-
-
-PICK_JS = r"""<script>(function(){var D=JSON.parse(document.getElementById('pickdata').textContent);var st={w:null,c:null,g:null,l:60};
-var $=function(i){return document.getElementById(i)};
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function chips(el,list,cur,on){el.innerHTML=list.map(function(x){return '<button class="chip" type="button" aria-pressed="'+(x[0]===cur)+'" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>';}).join('');
- el.querySelectorAll('button').forEach(function(b){b.onclick=function(){on(b.dataset.v);};});}
-function range(l){return l<10?'Level 1-10':(l<40?'Level 10-40':'Level 40-60');}
-function draw(){chips($('pw'),[['retail','Retail (Midnight)'],['forever','WoW: Forever']],st.w,function(v){st.w=v;st.c=null;st.g=null;draw();});
- var gs=D.groups.filter(function(g){return g.w===st.w;});var cl=[];gs.forEach(function(g){if(cl.indexOf(g.c)<0)cl.push(g.c);});cl.sort();
- $('sc').hidden=!st.w;chips($('pc'),cl.map(function(c){return[c,c];}),st.c,function(v){st.c=v;st.g=null;draw();});
- var sp=gs.filter(function(g){return g.c===st.c;});$('ss').hidden=!st.c;
- chips($('ps'),sp.map(function(g){return[g.n+'|'+g.r,g.n+' · '+g.r];}),st.g,function(v){st.g=v;draw();});
- $('sl').hidden=!(st.g&&st.w==='forever');var g=sp.filter(function(x){return x.n+'|'+x.r===st.g;})[0];var out='';
- if(g){g.m.forEach(function(m){var mods=Object.keys(m.mods).map(function(k){return '<tr><td><kbd>'+k+'</kbd></td><td class="mute">'+esc(m.mods[k].join(' / '))+'</td></tr>';}).join('')||'<tr><td colspan="2" class="mute">No modifier keys.</td></tr>';
-  var ver=st.w==='retail'?'GSE switches by itself: <b>Mythic</b> in Mythic+ keys and dungeons, <b>Raid</b> in raids, <b>Delve</b> in Delves. <b>Beginner</b> and <b>Leveling</b> can be picked in GSE. Versions: '+esc(m.v.join(', '))
-   :'<b>All levels (auto)</b>: GSE switches by itself. At level '+st.l+' it plays <b>'+range(st.l)+'</b>.';
-  var tal=st.w==='retail'?'Open <kbd>/ronin</kbd> → <b>Talents</b> next to the row and copy the string for your content (Mythic+, Delve, Raid, Leveling).':'Your talent tree picks the macro: the row gets the gold <b>For you</b> mark. <kbd>/ronin check</kbd> shows spells still to learn.';
-  var core=m.core.length?'<ul>'+m.core.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="ver">Core spells: checked by hand.</p>';
-  var sim=m.sim?'Simulator: '+m.sim[0]+'% · '+m.sim[1]+'% of the global cooldown kept busy':'Simulator: healer model by hand';
-  out+='<div class="mcard"><h3><code>'+esc(m.k)+'</code><span class="tag">'+esc(m.t)+'</span></h3><table class="kv"><tr><td><b>Plays</b></td><td class="mute">'+ver+'</td></tr><tr><td><b>Keys</b></td><td><table class="kv">'+mods+'</table></td></tr><tr><td><b>Talents</b></td><td class="mute">'+tal+'</td></tr></table>'
-   +'<div class="mcard qcard" style="margin-bottom:0"><div class="qhead"><b>Quality check</b><small>last checked: '+esc(D.checked)+'</small></div><p class="ver" style="margin:.5em 0 0">Core spells that lead a step:</p>'+core+'<p class="ver" style="margin:.6em 0 0">'+sim+'</p></div></div>';});
-  out='<p class="pstep"><b>4</b> · Your macro'+(g.m.length>1?'s':'')+' in /ronin ('+esc(g.s)+')</p>'+out+'<p class="ver">Install: <kbd>/ronin</kbd> → '+(st.w==='retail'?'Retail':'WoW: Forever')+' → '+esc(g.r)+' → tick the row → Import, then bind the macro in GSE. <a href="/guide.html#quick">30-second guide</a></p>';}
- $('pr').innerHTML=out;}
-$('plv').oninput=function(){st.l=+this.value;$('plo').value=this.value;draw();};draw();})();</script>"""
-
-
-def pick():
-    data = {'checked': CHECKED, 'groups': []}
-    for g in (MAC or {}).get('groups', []):
-        data['groups'].append({'w': g['world'], 'r': g['role'], 'c': g['class'], 'n': g['name'], 's': g['sub'],
-                               'm': [{'k': m['key'], 't': kind(m), 'v': m['versions'], 'mods': m['mods'], 'core': m['core'], 'sim': m['sim']} for m in g['seqs']]})
-    dj = json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
-    body = (f'<main class="wrap">\n<header class="phead"><span class="eyebrow">Picker</span><h1>Which macro is for me?</h1>\n'
-            f'<p class="lede">Four clicks: your world, class and spec (WoW: Forever: your level). You get the macro name exactly as in <kbd>/ronin</kbd>, which version plays where, its keys and its quality check.</p></header>\n'
-            f'<section style="padding-top:6px"><div class="panel">\n'
-            f'<p class="pstep"><b>1</b> · World</p><div class="chips" id="pw" role="group" aria-label="World"></div>\n'
-            f'<div id="sc" hidden><p class="pstep"><b>2</b> · Class</p><div class="chips" id="pc" role="group" aria-label="Class"></div></div>\n'
-            f'<div id="ss" hidden><p class="pstep"><b>3</b> · Spec</p><div class="chips" id="ps" role="group" aria-label="Spec"></div></div>\n'
-            f'<div id="sl" hidden><p class="pstep">Your level</p><div class="lvl"><input id="plv" type="range" min="1" max="60" value="60" aria-label="Level"><output id="plo">60</output></div></div>\n'
-            f'<div id="pr" aria-live="polite"></div>\n</div></section>\n{GET}\n</main>\n'
-            f'<script type="application/json" id="pickdata">{dj}</script>{PICK_JS}')
-    return page('pick.html', 'Which macro is for me? · Ronin GSE macros',
-                'Find your Ronin GSE macro in four clicks: world, class, spec, level. Name as in /ronin, versions, modifier keys and quality check.', body, 'My macro')
-
-
-
-def _pc(x):
-    a, b = x
-    c = 'g' if min(a, b) >= 90 else ('y' if min(a, b) >= 80 else 'r')
-    return f'<td class="n {c}">{a}% · {b}%</td>'
-
-
-def tested(t):
-    rows = t['rows']
-    nver = sum(len(r['v']) for r in rows)
-    ok = sum(1 for r in rows for x in r['v'].values() if min(x) >= 90)
-    avg = round(sum(sum(x) / 2 for r in rows for x in r['v'].values()) / nver, 1)
-    tk = t['tank']
-    tavg = round(sum(v[0] for v in tk.values()) / max(1, len(tk)), 1)
-    blocks = ''
-    for slug, name, colour, *_ in CLASSES:
-        rs = sorted([r for r in rows if r['c'] == name], key=lambda r: (r['w'] != 'Retail', ['Tank', 'DPS', 'Heal'].index(r['r']), r['n']))
-        if not rs: continue
-        body = ''
-        for w in ('Retail', 'Forever'):
-            ws = [r for r in rs if r['w'] == w]
-            if not ws: continue
-            vs = [v for v in VORDER if any(v in r['v'] for r in ws)]
-            head = ''.join(f'<th>{v}</th>' for v in vs)
-            tr = ''.join(f'<tr><td>{r["n"].replace("Ronin", "", 1).strip("_")}</td><td>{r["r"]}</td>' +
-                         ''.join(_pc(r['v'][v]) if v in r['v'] else '<td>-</td>' for v in vs) + '</tr>' for r in ws)
-            body += (f'<h4>{"Retail (Midnight)" if w == "Retail" else "WoW: Forever"}</h4><div class="tscroll"><table class="tt">'
-                     f'<tr><th>Sequence</th><th>Role</th>{head}</tr>{tr}</table></div>')
-        cok = sum(1 for r in rs for x in r['v'].values() if min(x) >= 90)
-        cn = sum(len(r['v']) for r in rs)
-        blocks += f'<details class="tcls"><summary>{emblem(slug, colour, 30)}{name}<small>{len(rs)} sequences · {cok}/{cn} at 90%+</small></summary>{body}</details>'
-    trow = ''
-    for k in sorted(tk):
-        n, v = k.split('|')
-        trow += f'<tr><td>{n.replace("Ronin", "", 1).strip("_")}</td><td>{v}</td><td class="n">{tk[k][0]}%</td><td class="n">{tk[k][1]}%</td></tr>'
-    body = f'''<main class="wrap">
-<header class="phead"><span class="eyebrow">Tested</span><h1>Every macro, tested</h1>
-<p class="lede">Before every release each Ronin sequence runs in a simulation, every version on its own. The number is how much of the global cooldown the macro keeps busy at 8 and at 4 presses per second. 90% or more is our bar.</p>
-<p class="ver">Version {t["addon"]} (Retail pack {t["ret"]}, Forever pack {t["fore"]}), tested {t["date"]}.</p></header>
-<div class="tstat"><div><b>{len(rows)}</b><span>sequences</span></div><div><b>{nver}</b><span>versions tested</span></div>
-<div><b>{ok}</b><span>versions at 90%+</span></div><div><b>{avg}%</b><span>average GCD use</span></div><div><b>{t["strings"]}</b><span>talent strings checked</span></div></div>
-<section><h2>By class</h2><p class="ver">Green 90%+ · gold 80-89% · red below 80%. First number: 8 presses per second, second: 4. Low levels in WoW: Forever have few spells, so a few 1-10 versions sit lower.</p>{blocks}</section>
-<section><h2>Tanks, tested with cooldowns</h2><p class="ver">The tank test also tracks cooldowns, charges and resources. "Dead presses" are presses where nothing could be cast. Average of 4 to 7 presses per second.</p>
-<details class="tcls"><summary>All tank versions<small>average GCD use {tavg}%</small></summary><div class="tscroll"><table class="tt">
-<tr><th>Sequence</th><th>Version</th><th>GCD use</th><th>Dead presses</th></tr>{trow}</table></div></details></section>
-{GET}
-</main>'''
-    return page('tested.html', 'Tested: every Ronin macro · Ronin',
-                f'Every Ronin GSE macro tested: {len(rows)} sequences, {nver} versions, GCD use per version. Version {t["addon"]}.', body, 'Tested')
 
 
 CHECK_JS = r'''<script>(function(){
@@ -1202,7 +958,7 @@ def check_page():
 <div class="cta" style="justify-content:flex-start"><button class="btn primary" id="cb" type="submit">Check my macro</button></div></form>
 <p class="ver">Your string stays with you: the check runs in your browser, nothing is sent and nothing is saved.</p></div><div id="co" aria-live="polite"></div></section>
 <section><div class="grid2"><div class="panel"><h3>What it can tell you</h3><p>It reads the text of the macro. It knows the cooldowns, ranks and levels of about 1,600 spell ranks that Ronin uses, so a spell it does not know is simply not judged.</p></div>
-<div class="panel"><h3>What it cannot tell you</h3><p>How much damage a macro does. For that Ronin has its own simulator: see <a href="/tested.html">every Ronin macro tested</a>. A macro with a remark here can still play well.</p></div></div></section></main>''' + CHECK_JS
+<div class="panel"><h3>What it cannot tell you</h3><p>How much damage a macro does. For that Ronin has its own simulator. A macro with a remark here can still play well.</p></div></div></section></main>''' + CHECK_JS
     return page('check.html', 'Check your GSE macro · Ronin Analyzer', 'Free GSE macro checker: paste a GSE string and see fixed ranks, failing spells, stuck cast sequences and steps over 255 letters. Runs in your browser, nothing is sent.', body, '', CHECK_CSS)
 
 
@@ -1219,11 +975,16 @@ def copyright_page():
 def main():
     out = {'index.html': home(), 'check.html': check_page(), 'copyright.html': copyright_page(), 'retail.html': retail(), 'forever.html': forever(), 'classes.html': classes(),
            'guide.html': guide(), 'about.html': about()}
-    if T_DATA: out['tested.html'] = tested(T_DATA)
-    if MAC: out['pick.html'] = pick()
-    if CHG: out['changes.html'] = changes()
+    for old in ('tested.html', 'pick.html', 'changes.html'):   # 5.5: gone, _redirects sends old links to the right page
+        if os.path.exists(os.path.join(PUB, old)): os.remove(os.path.join(PUB, old))
+    open(os.path.join(PUB, '_redirects'), 'w').write('/tested.html /classes.html 301\n/pick.html /classes.html 301\n/changes.html /learned.html 301\n/tested /classes.html 301\n/pick /classes.html 301\n/changes /learned.html 301\n')
     out['known-issues.html'] = known_issues()
     out['report.html'] = report_page(); out['status.html'] = status_page(); out['learned.html'] = learned_page()
+    # 5.5: closed until Ron1n's yes: built, but not linked, not in the sitemap, not for search engines
+    hidden = {'review.html': RP.review(globals()), 'privacy.html': RP.privacy(globals(), open(os.path.join(HERE, 'CONTACT.txt'), encoding='utf-8').read().strip() if os.path.exists(os.path.join(HERE, 'CONTACT.txt')) else 'Contact follows before the reviews open.')}
+    if REVIEW_LIVE: out.update(hidden)
+    else:
+        for p, h in hidden.items(): open(os.path.join(PUB, p), 'w', encoding='utf-8').write(h.replace('content="index,follow"', 'content="noindex,nofollow"'))
     for c in CLASSES: out[f'class/{c[0]}.html'] = class_page(c)
     os.makedirs(os.path.join(PUB, 'class'), exist_ok=True)
     for p, s in out.items():
