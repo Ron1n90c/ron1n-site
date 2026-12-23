@@ -1,3 +1,4 @@
+import { auth } from './auth.js';
 // Ronin site worker (18 Dec 2026): static site (public/) + anonymous /ronin report inbox.
 // POST /api/report  {text, website(honeypot)} -> {id}      GET /api/report/<id> -> status (never the text)
 // GET  /api/stats   -> public numbers for /learned.html
@@ -101,6 +102,7 @@ export default {
       const fx = (await env.DB.prepare("SELECT world, class, spec, fixed_in, note, created FROM reports WHERE status = 'fixed' ORDER BY created DESC LIMIT 20").all()).results;
       return json({ logs: lg ? lg.n : 0, reports: t.n, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx }, 200, 'public, max-age=300');
     }
+    if (url.pathname.startsWith('/api/auth/')) { const r = await auth(req, env, url); if (r) return r; }
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
     return env.ASSETS.fetch(req);
   }
