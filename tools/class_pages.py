@@ -33,9 +33,9 @@ CSS = '''<style>
 .plays{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 44px;padding:0;list-style:none}.plays li{padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,#0f1730);color:#eaf0fb;transition:background .2s,transform .2s}.plays li:hover{background:color-mix(in srgb,var(--c) 38%,#0f1730);transform:translateY(-2px)}
 .tal{margin:0 0 46px}.tal .bar2{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:18px 0 8px}
 .cpy{min-height:54px;padding:0 28px;border-radius:14px;border:0;background:linear-gradient(135deg,#ffd27e,#f0bb5c 55%,#e0a23c);color:#14100a;font:700 1.05rem Poppins,sans-serif;cursor:pointer;box-shadow:0 0 28px rgba(240,187,92,.35);transition:transform .15s,box-shadow .25s}.cpy:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(240,187,92,.6)}
-.tsay{position:sticky;top:64px;z-index:5;margin:14px 0 26px;padding:12px 18px;border-radius:12px;background:rgba(15,23,48,.94);display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between}.tsay b{color:#fff}.tsay span{color:var(--mute)}
+.tsay{position:sticky;top:12px;z-index:5;margin:14px 0 26px;padding:12px 18px;border-radius:12px;background:rgba(15,23,48,.94);display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between}.tsay b{color:#fff}.tsay span{color:var(--mute)}
 .trees{display:grid;gap:40px 28px;align-items:start;padding:0 12px;overflow-x:clip}.trees h4{font:400 1.5rem Marcellus,Georgia,serif;text-align:center;margin:0 0 16px;color:#fff}
-@media (min-width:700px){.trees{grid-template-columns:1fr 1fr}.th{grid-column:1/-1;order:-1}}@media (min-width:1080px){.trees{grid-template-columns:7fr 3fr 7fr}.th{grid-column:auto;order:0}}
+@media (min-width:700px){.trees{grid-template-columns:1fr 1fr}.th{grid-column:1/-1;order:-1}}@media (min-width:1300px){.trees{grid-template-columns:7fr 3.2fr 7fr;gap:40px 18px}.th{grid-column:auto;order:0}}
 .tv{position:relative;margin:0 auto;max-width:100%}.tv svg{position:absolute;inset:0;width:100%;height:100%}
 .nd{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;padding:0;border:0;border-radius:28%;cursor:pointer;background:#0c1226 center/118%;color:#6b7aa6;font:700 .68rem Poppins,sans-serif;box-shadow:0 0 0 2px #2b3658;transition:transform .16s,box-shadow .16s,filter .2s}
 .nd.ch{clip-path:none;border-radius:50%}.nd.o{color:#0b1020;background-color:var(--c);background-image:linear-gradient(145deg,rgba(255,255,255,.38),transparent 55%,rgba(0,0,0,.28));background-size:cover;box-shadow:0 0 0 2px #f0bb5c,0 0 14px 1px rgba(240,187,92,.45)}
@@ -45,7 +45,14 @@ CSS = '''<style>
 .nd i{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) scale(.8);white-space:nowrap;background:#0f1730;border:1px solid var(--c);border-radius:8px;padding:5px 11px;font-style:normal;font-size:.9rem;font-weight:600;color:#fff;visibility:hidden;pointer-events:none}@media (hover:hover){.nd:hover i{visibility:visible}}
 .tips{display:grid;gap:18px;max-width:760px;margin:0 0 30px}.tips p{margin:0;padding-left:22px;position:relative;color:#dbe4f7}.tips p::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;rotate:45deg;background:var(--c);box-shadow:0 0 12px var(--c)}
 .goes{position:relative;border-radius:22px;padding:34px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 26%,#0f1730),#0f1730 62%);display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:space-between}.goes h3{margin:0 0 4px}.goes p{margin:0;color:#dbe4f7}
-@media (max-width:800px){.scene{min-height:0}.scene .pic{position:absolute;inset:0 0 auto;width:100%;height:430px;-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}.scene::after{background:linear-gradient(180deg,rgba(7,11,24,.5),transparent 90px)}.scene .in{padding:318px 0 18px}.tsay{top:64px}}
+@media (max-width:800px){.scene{min-height:0}.scene .pic{position:absolute;inset:0 0 auto;width:100%;height:430px;-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}.scene::after{background:linear-gradient(180deg,rgba(7,11,24,.5),transparent 90px)}.scene .in{padding:318px 0 18px}.tsay{top:146px}}
+.lay{display:grid;grid-template-columns:232px minmax(0,1fr);gap:54px;align-items:start;max-width:1200px}.stabs{position:sticky;top:26px;display:grid;gap:8px;padding:30px 0}
+.stabs button{position:relative;display:flex;align-items:center;min-height:68px;padding:10px 18px 10px 22px;border:0;border-radius:16px;background:none;color:#aebbd8;text-align:left;font:400 1.35rem/1.15 Marcellus,Georgia,serif;cursor:pointer;transition:color .25s,padding .35s cubic-bezier(.2,.8,.2,1);overflow:hidden;isolation:isolate}.stabs small{display:block;font:500 .84rem Poppins,sans-serif;margin-top:3px;opacity:.85}
+.stabs button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 42%,transparent),color-mix(in srgb,var(--c) 6%,transparent));transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.stabs i{position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:#2b3658;transition:background .3s,box-shadow .3s,top .3s,bottom .3s}
+.stabs button:hover{color:#fff;padding-left:28px}.stabs button:hover i{background:var(--c)}.stabs button[aria-pressed=true]{color:#fff;padding-left:28px}.stabs button[aria-pressed=true]::before{transform:none}.stabs button[aria-pressed=true] i{top:6px;bottom:6px;background:var(--c);box-shadow:0 0 18px var(--c)}
+.stabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}.stabs button[hidden]{display:none}.sec:not([hidden]){animation:secin .5s cubic-bezier(.2,.8,.2,1)}@keyframes secin{from{opacity:0;transform:translateX(34px)}}
+@media (max-width:1000px){.lay{grid-template-columns:minmax(0,1fr);gap:0}.stabs{top:62px;z-index:8;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px;background:rgba(7,11,24,.92);backdrop-filter:blur(12px)}.stabs button{flex:0 0 auto;min-height:54px;font-size:1.12rem;padding:8px 16px 8px 18px}.stabs button:hover,.stabs button[aria-pressed=true]{padding-left:20px}.stabs small{font-size:.76rem}}
+@media (prefers-reduced-motion:reduce){.stabs button,.stabs button::before,.sec{transition:none;animation:none!important}}
 /* the class cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .cc{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;color:#fff;isolation:isolate;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .3s}
@@ -113,16 +120,16 @@ def class_page(G, c):
     worlds = [w for w in ('retail', 'forever') if any(s[0]['world'] == w for s in S)]
     tips = [(w, t) for w, t in G['CLASS_TIPS'].get(cid, []) if (w != 'Retail' or ret) and (w != 'WoW: Forever' or fov)]
     wb = ''.join(f'<button type="button" data-w="{w}" aria-pressed="{"true" if w == worlds[0] else "false"}">{"Retail" if w == "retail" else "WoW: Forever"}</button>' for w in worlds) if len(worlds) > 1 else ''
-    sb = ''.join(f'<button type="button" data-s="{i}" data-w="{g["world"]}" aria-pressed="false">{esc(n)}<small>{role}</small></button>' for g, i, n, role, _ in S)
+    sb = ''.join(f'<button type="button" data-s="{i}" data-w="{g["world"]}" aria-pressed="false"><i></i><span>{esc(n)}<small>{role}</small></span></button>' for g, i, n, role, _ in S)
     where = ' and '.join('Retail' if w == 'retail' else 'WoW: Forever' for w in worlds)
     body = f'''<div style="--c:{colour}" class="cpage">
 <header class="scene"><div class="pic"><img src="/assets/scenes/{cid}.webp" alt="" width="1350" height="1170" fetchpriority="high"></div>
 <div class="wrap" style="width:100%"><div class="in"><p class="kick">{where}</p><h1 class="big1">{name}</h1><p class="lede">{tag}</p>
-{'<div class="seg" id="wsel" role="group" aria-label="Game">' + wb + '</div>' if wb else ''}<div class="seg" id="ssel" role="group" aria-label="Specialization">{sb}</div></div></div></header>
-<main class="wrap">{"".join(h for *_, h in S)}
+{'<div class="seg" id="wsel" role="group" aria-label="Game">' + wb + '</div>' if wb else ''}</div></div></header>
+<main class="wrap lay"><aside class="stabs" id="ssel" role="group" aria-label="Specialization">{sb}</aside><div class="cont0">{"".join(h for *_, h in S)}
 {'<section class="sec"><h3>Good to know</h3><div class="tips">' + "".join(f'<p data-w="{dict(Retail="retail").get(w, "forever" if w != "Both" else "")}">{esc(t)}</p>' for w, t in tips) + '</div></section>' if tips else ''}
 <section style="padding:0 0 40px"><div class="goes"><div><h3 style="font:400 1.7rem Marcellus,Georgia,serif;color:#fff">Play it tonight</h3><p>Install Ronin and GSE, type <kbd>/ronin</kbd>, press Quick Start.</p></div><div class="cta" style="margin:0"><a class="btn big dlg" href="/downloads/Ronin.zip" download>Download V{G["VERSION"]}</a><a class="btn big rep" href="/report.html"><span class="dot"></span>Send a report</a></div></div></section>
-</main></div><script src="/assets/class.js?v=1" defer></script>'''
+</div></main></div><script src="/assets/class.js?v=1" defer></script>'''
     w2 = ' + '.join('Retail' if w == 'retail' else 'WoW: Forever' for w in worlds)
     return G['page'](f'class/{cid}.html', f'{name} GSE Macros · {w2} · Ronin', f'Free {name} GSE macros by Ronin for {w2}: your keys, talents with copy button, tested every release. {tag}', body, 'Classes',
                      CSS + f'<link rel="preload" as="image" href="/assets/scenes/{cid}.webp">\n')

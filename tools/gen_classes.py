@@ -15,6 +15,7 @@ T_DATA = json.load(open(TJ)) if os.path.exists(TJ) else None
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import class_pages as CP
+import side_nav as SN
 import review_page as RP
 
 # ---- release facts (update on every full release) ----
@@ -365,8 +366,6 @@ document.querySelectorAll('.tabs[role=tablist]').forEach(function(tl){var bs=tl.
 
 def page(path, title, desc, body, active='', extra_head=''):
     url = 'https://ron1n.cc' + ('/' if path == 'index.html' else '/' + path)
-    links = ''.join(f'<a href="{h}" class="{"rp " if n == "Report" else ""}{"on" if n == active else ""}">{n}</a>' for n, h in NAV)
-    drawer = ''.join(f'<a class="it" href="{h}">{n}</a>' for n, h in [('Home', '/')] + NAV + [('Check your macro', '/check.html'), ('About Ron1n', '/about.html')])
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
@@ -376,14 +375,10 @@ def page(path, title, desc, body, active='', extra_head=''):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="Ronin - GSE SUITE"><meta property="og:image" content="https://ron1n.cc/assets/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#070b18"><meta name="author" content="Ron1n90c (Ron1n)"><meta name="copyright" content="(c) 2026 Ron1n90c (Ron1n). All rights reserved." data-p="RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A">
-{extra_head}{CSS}
+{extra_head}{CSS.replace('</style>', '@font-face{font-family:Marcellus;src:url(/assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}' + SN.CSS + '</style>')}
 </head>
 <body>
-<nav class="top"><div class="wrap">
-  <a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="34" height="34">RONIN<small>GSE SUITE</small></a>
-  <div class="links">{links}<a class="dl" href="/downloads/Ronin.zip" download>Download</a></div>
-  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
-</div></nav>
+{SN.nav(globals(), path, active)}
 {body}
 <script src="/assets/fx.js?v=2" defer></script>
 <footer><div class="wrap foot">
@@ -395,8 +390,8 @@ def page(path, title, desc, body, active='', extra_head=''):
   <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div>{drawer}<a class="it" href="/downloads/Ronin.zip" download style="color:var(--gold);font-weight:700">Download Ronin V{VERSION}</a></aside>
-{JS}
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div>{SN.drawer(globals(), path)}</aside>
+{JS}{SN.JS}
 </body></html>
 '''
 
