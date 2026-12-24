@@ -16,6 +16,8 @@ T_DATA = json.load(open(TJ)) if os.path.exists(TJ) else None
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import class_pages as CP
 import side_nav as SN
+import tools_page as TP
+import proof_block as PB
 import review_page as RP
 
 # ---- release facts (update on every full release) ----
@@ -386,7 +388,7 @@ def page(path, title, desc, body, active='', extra_head=''):
     <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
     <p>© 2026 Ron1n90c (Ron1n). All rights reserved. Free to play; not free to copy, resell or publish under another name. <a href="/copyright.html" style="display:inline;color:var(--teal)">Copyright and license</a>.</p></div>
   <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/guide.html">Guide</a><a href="/about.html">About Ron1n</a></div>
-  <div><h4>Your reports</h4><a href="/report.html">Send a report</a><a href="/check.html">Check your macro</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a></div>
+  <div><h4>Your reports</h4><a href="/report.html">Send a report</a><a href="/tools.html">Ronin Tools</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a></div>
   <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
 </div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
 <div class="drawer-bg" id="drawerBg"></div>
@@ -520,12 +522,13 @@ def home():
   <li><b>Your language</b>: every step fits, in every client language.</li>
   <li><b>Talents</b> compared with what top players use today, and a page for every class with the tree to copy.</li>
 </ul><p class="ver"><a href="/learned.html">Everything we fixed</a> · <a href="/known-issues.html">Known issues</a></p></div></section>
+<section id="proof">@@PROOF@@</section>
 <section id="simulation"><div class="panel sim"><span class="rust">Powered by Rust</span><h2>Played before you play it</h2>
 <p class="lede">Every macro runs in our own combat simulator before you get it: how a key press really plays in game, cooldowns, rage, energy and mana, calibrated on real combat logs. In 5.4 we rebuilt it in Rust, a very fast programming language.</p>
 <video class="intro" style="margin-left:auto;margin-right:auto" src="/assets/ronin-rust.mp4" poster="/assets/ronin-rust.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Ronin film, 23 seconds, with music: one key press, 10.8 million simulated fights, our simulator in Rust about 50 times faster, the /ronin window"></video>
 <div class="facts"><div><b>50 times</b><span>faster than our old simulator</span></div><div><b>10 million</b><span>fights in one search for WoW: Forever</span></div><div><b>1,920</b><span>fights compared, old and new: 0 differences</span></div></div>
 <p>It tries thousands of step orders for one macro and keeps a new one only when it plays better. For Retail, SimulationCraft measures the damage. And your combat logs keep it honest: a hunter's log showed us where our simulator was wrong, and dozens of macros are better for it.</p>
-<div class="cta" style="margin-top:6px"><a class="btn" href="/classes.html">See your class</a><a class="btn" href="/check.html">Check your macro</a></div></div></section>
+<div class="cta" style="margin-top:6px"><a class="btn" href="/classes.html">See your class</a><a class="btn" href="/tools.html">Ronin Tools</a></div></div></section>
 <section><div class="panel"><div class="about-grid">
   <img class="portrait" src="/assets/ron1n.webp" alt="Ron1n, creator of Ronin" width="640" height="640" loading="lazy">
   <div><span class="eyebrow">The person behind Ronin</span><h2>Hi, I'm Ron1n.</h2>
@@ -538,7 +541,7 @@ def home():
 </main>'''
     return page('index.html', 'Ronin - GSE SUITE · Free WoW GSE Macros',
                 'Free WoW GSE macros: Tank, DPS and Heal for Retail (Midnight) and WoW: Forever. One add-on, easy installer, tested every release.',
-                body, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + SAID_CSS)
+                body.replace('@@PROOF@@', PB.block()) + PB.JS, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + SAID_CSS + PB.CSS)
 
 
 def retail():
@@ -890,7 +893,7 @@ HOW = """<div class="grid2"><div class="panel"><h3>1 · Your report (10 seconds)
 <div class="panel" style="margin-top:16px"><h3>Anonymous, and what happens next</h3><ul class="mute">
 <li>A report has no character name, no realm and no account. A combat log keeps only your own fights; every player name becomes P1, P2... in your browser, before you press Send.</li>
 <li>We do not store your IP address or use cookies. Please do not type names in the note.</li>
-<li>Every report and log is read and played through Ronin Simulation. When it leads to a fix, your code shows the version it is in. Logs are deleted after they are read.</li>
+<li>Every report and log is read and played through Ronin Simulation. When it leads to a fix, your code shows the version it is in. Logs are deleted after they are read. What can stay is an average, like 24.6 Tiger Palms a minute, on the start page: no name, no character.</li>
 <li>Everything we learn is public: <a href="/learned.html">What we learned</a> · <a href="/known-issues.html">Known issues</a>.</li></ul></div>"""
 
 
@@ -1011,7 +1014,7 @@ def copyright_page():
 
 
 def main():
-    out = {'index.html': home(), 'check.html': check_page(), 'copyright.html': copyright_page(), 'retail.html': retail(), 'forever.html': forever(), 'classes.html': classes(),
+    out = {'index.html': home(), 'tools.html': TP.build(globals(), 'tools.html'), 'check.html': TP.build(globals(), 'check.html'), 'copyright.html': copyright_page(), 'retail.html': retail(), 'forever.html': forever(), 'classes.html': classes(),
            'guide.html': guide(), 'about.html': about()}
     for old in ('tested.html', 'pick.html', 'changes.html'):   # 5.5: gone, _redirects sends old links to the right page
         if os.path.exists(os.path.join(PUB, old)): os.remove(os.path.join(PUB, old))

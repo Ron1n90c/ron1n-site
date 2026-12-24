@@ -7,7 +7,7 @@ ICON = {
  'Review': I('<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.5-4.8-2.7L7.200 19l1-5.500-4-3.800 5.400-.7z"/>'),
  'Report': I('<path d="M5 5h14a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 16h-7l-4.500 4v-4H5a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 5 5zM8 9h8M8 12h5"/>'),
  'Guide': I('<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>'),
- 'Check your macro': I('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500M8.500 11l2 2 3.500-4"/>'),
+ 'Ronin Tools': I('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500M8.500 11l2 2 3.500-4"/>'),
  'About Ron1n': I('<circle cx="12" cy="8.500" r="3.800"/><path d="M5 20c.6-4 3.300-6 7-6s6.400 2 7 6"/>'),
  'Download': I('<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>'),
 }
@@ -59,7 +59,7 @@ def cards(G, path):
     return '<div class="fg">' + ''.join(f'<a class="fc{" on" if path == f"class/{c[0]}.html" else ""}" href="/class/{c[0]}.html" style="--c:{c[2]};--i:{i}"><img data-src="/assets/scenes/{c[0]}-s.webp" alt="" width="480" height="600"><span>{c[1]}</span></a>' for i, c in enumerate(G['CLASSES'])) + '</div>'
 
 def links(G):
-    return [('Home', '/')] + [n for n in G['NAV'] if n[0] != 'Classes'] + [('Check your macro', '/check.html'), ('About Ron1n', '/about.html')]
+    return [('Home', '/')] + [n for n in G['NAV'] if n[0] != 'Classes'] + [('Ronin Tools', '/tools.html'), ('About Ron1n', '/about.html')]
 
 def nav(G, path, active):
     cur = lambda n, h: ' on' if n == active or h == '/' + path or (n == 'Home' and path == 'index.html') else ''
