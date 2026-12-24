@@ -981,13 +981,14 @@ CHECK_CSS = '''<style>.cform textarea{width:100%;min-height:150px;background:#0a
 .cvid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}.cvid video{width:100%;aspect-ratio:1;border-radius:20px;border:1px solid var(--line2);display:block;background:#070b18}.cvid ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}.cvid li b{display:block;color:var(--gold)}.cvid li{color:var(--mute)}@media (max-width:800px){.cvid{grid-template-columns:minmax(0,1fr)}}</style>'''
 def check_page():
     # 22 Dec 2026 (Ron1n): Ronin Analyzer, the release checks of Ronin for everyone; 24 Dec 2026: 2.0 with repaired steps, languages and the whole macro (rust/ronin_analyzer in the private repo)
-    body = '''<main class="wrap"><header class="phead"><span class="eyebrow">Ronin Analyzer</span><h1>Check your macro</h1>
-<p class="lede">For new and veteran creators. Paste any GSE string or macro steps: you see what costs a press, why, and the repaired step ready to copy.</p></header>
+    body = '''<main class="wrap"><header class="phead"><span class="rust">Powered by Rust</span><h1>Ronin <span class="gold glow">Analyzer</span></h1>
+<p class="lede">Check your macro. For new and veteran creators: paste any GSE string or macro steps: you see what costs a press, why, and the repaired step ready to copy.</p>
+<p class="first"><b>The first GSE add-on with its own macro analyzer, powered by Rust.</b><small>As far as we know.</small></p></header>
 <section style="padding-top:6px"><div class="panel"><form id="cf" class="cform" autocomplete="off"><label for="ct" style="margin-top:0">GSE string or macro steps</label>
 <textarea id="ct" required spellcheck="false" placeholder="!GSE3!..."></textarea>
 <label for="cw">Game</label><select id="cw"><option value="0">Find out by itself</option><option value="1">WoW: Forever</option><option value="2">Retail</option></select>
 <div class="cta" style="justify-content:flex-start"><button class="btn primary" id="cb" type="submit">Check my macro</button><button class="btn" id="ce" type="button">Show me an example</button></div></form>
-<p class="ver">Your string stays with you: the check runs in your browser, nothing is sent and nothing is saved.</p></div><div id="co" aria-live="polite"></div></section>
+<p class="ver">Your string stays with you: the Analyzer is written in Rust and runs inside your browser. Nothing is sent and nothing is saved.</p></div><div id="co" aria-live="polite"></div></section>
 <section><h2>Ronin learned this the hard way</h2><p class="lede" style="margin-bottom:22px">Much of what this check knows comes from our own mistakes and from reports players sent us. When we learn something new, it learns it too.</p>
 <div class="cvid"><video controls playsinline preload="none" poster="/assets/ronin-helps.jpg" src="/assets/ronin-helps.mp4" aria-label="Short film: Ronin wants to help"></video>
 <ul><li><b>Too long in Italian</b>Our steps fit in English. In Italian some were too long, and a player told us. Now every step is measured in all client languages.</li>
