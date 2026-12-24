@@ -26,7 +26,7 @@ async function shaBytes(b) {
 function parse(t) {
   const m = (re) => { const x = t.match(re); return x ? x[1] : null; };
   const world = /^Forever talents:/m.test(t) ? 'forever' : 'retail';   // the add-on writes this line only on a WoW: Forever client
-  const ch = t.match(/Character:\s*([A-Za-z ]+?)\s+([A-Za-z ]*?)\s*(\(|\|)/);
+  const ch = t.match(/Character:\s*([A-Za-z ]+?)\s+([A-Za-z ]*?)\s*(\(|\|)/) || t.match(/Character:\s*(\S+)\s+([^(|\n]*?)\s*(\(|\|)/);   // second: Chinese, Russian, Korean clients
   let fights = 0, presses = 0;
   for (const x of t.matchAll(/(\d+) presses in (\d+) fights/g)) { presses += +x[1]; fights += +x[2]; }
   return { version: m(/Ronin (\d+(?:\.\d+){1,3})/), world, cls: ch ? ch[1].trim() : null, spec: ch ? ch[2].trim() : null,
@@ -77,12 +77,15 @@ export default {
       const dup = await env.DB.prepare("SELECT id FROM logs WHERE hash = ?").bind(h).first();
       if (dup) return json({ id: dup.id, again: true });
       const id = newId('L'), n = Math.ceil(buf.length / CHUNK);
-      const meta = (k) => { const v = req.headers.get(k); return v == null ? null : String(v).slice(0, 300); };
+      const meta = (k) => { const v = req.headers.get(k); return v == null ? null : String(v).slice(0, 8000); };
+      // 24 Dec 2026: a note longer than 300 letters was cut in the middle of a %XX code, decoding failed and the player read "No connection". Everything is read BEFORE the first write now.
+      const num = (k) => { const v = Math.floor(+(meta(k) || 0)); return Number.isFinite(v) ? v : 0; };
+      const note = (() => { let t = meta('x-ronin-note') || ''; for (let i = 0; i < 12 && t; i++) { try { return decodeURIComponent(t).slice(0, 600); } catch { t = t.slice(0, -1); } } return ''; })();
       for (let i = 0; i < n; i++)
         await env.DB.prepare('INSERT INTO log_chunks (id, n, data) VALUES (?, ?, ?)').bind(id, i, buf.slice(i * CHUNK, (i + 1) * CHUNK)).run();
       await env.DB.prepare("INSERT INTO logs (id, created, bytes, raw_bytes, lines, fights, chunks, world, note, hash) VALUES (?, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?)")
-        .bind(id, buf.length, +(meta('x-ronin-raw') || 0), +(meta('x-ronin-lines') || 0), +(meta('x-ronin-fights') || 0), n,
-              meta('x-ronin-world'), decodeURIComponent(meta('x-ronin-note') || '').slice(0, 600), h).run();
+        .bind(id, buf.length, num('x-ronin-raw'), num('x-ronin-lines'), num('x-ronin-fights'), n,
+              meta('x-ronin-world'), note, h).run();
       return json({ id });
     }
     const lm = url.pathname.match(/^\/api\/report\/(L-[A-Z0-9]{8})$/);
