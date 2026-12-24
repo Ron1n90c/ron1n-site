@@ -1,6 +1,21 @@
 {
- "date": "23 December 2026",
+ "date": "24 December 2026",
  "items": [
+  {
+   "title": "Elemental Shaman: \"Not enough Maelstrom\" in the Ronin log",
+   "status": "watching",
+   "text": "About 5 of 100 presses. We searched for a better order at slow and fast presses, with and without raid buffs, and found none: today's order does the most damage even with these presses."
+  },
+  {
+   "title": "Alt did nothing in some Retail builds",
+   "status": "fixed in 5.5.0",
+   "text": "The talent for that crowd control was not in the build. Alt is now a spell every recommended build has."
+  },
+  {
+   "title": "Steps longer than 255 letters in Italian and other languages",
+   "status": "fixed in 5.5.0",
+   "text": "Ronin fits every Retail step to your client language by itself. Press Update in /ronin."
+  },
   {
    "title": "Balance Druid: the macro stops on Eclipse",
    "status": "fixed in 5.4.2",
@@ -20,141 +35,6 @@
    "title": "Ronin log: \"Not enough Holy Power\" next to the wrong spell",
    "status": "fixed in 5.4.2",
    "text": "The macro was fine, only the log named the wrong spell. A message about a missing resource is no longer paired with a spell that does not cost it."
-  },
-  {
-   "title": "Some Retail steps are longer than 255 letters in Italian and other languages",
-   "status": "open",
-   "text": "Long spell names can make a step too long for the game. /ronin lang shows it for your language. We shorten these steps in January."
-  },
-  {
-   "title": "/ronin window: names cut off in long lists",
-   "status": "fixed in 5.4.1",
-   "text": "In a small window some class and hero names did not fit next to the Talents button. The list is one column now until there is room for two, and the message above the buttons no longer touches the last row."
-  },
-  {
-   "title": "Retail Marksmanship Hunter: idle moments, late procs",
-   "status": "fixed in 5.4.0",
-   "text": "A player's report and combat log showed 24 casts a minute where our simulator expected 42. The simulator read one macro condition wrong and did not know Multi-Shot by its name. Both are fixed, and every Retail macro that was touched by it was searched again: Hunter, Mage, Warlock, Havoc and Devourer Demon Hunter, Windwalker and a few more."
-  },
-  {
-   "title": "WoW: Forever level 1-10: Ctrl did nothing on Mage and Protection Warrior",
-   "status": "fixed in 5.4.0",
-   "text": "Counterspell comes at 24 and Shield Bash at 12. Below 10 Ctrl is now Polymorph (Mage) and Hamstring (Protection Warrior), both from level 8."
-  },
-  {
-   "title": "WoW: Forever: a Shift / Ctrl / Alt key did nothing at some levels",
-   "status": "fixed in 5.3.1",
-   "text": "Warrior Ctrl was Pummel (learned at 38, Berserker Stance only): now Hamstring (Fury 40-60 keeps Pummel). Warlock Ctrl was Death Coil (learned at 42): now Fear below 40. Combat Rogue Shift = Cheap Shot from 26 (any side)."
-  },
-  {
-   "title": "WoW: Forever melee at level 1-10: no auto attack (Paladin, Warrior)",
-   "status": "fixed in 5.3.0",
-   "text": "At low level a seal or shout could start a press without starting your swing. Every level 1-10 melee step now starts the auto attack."
-  },
-  {
-   "title": "WoW: Forever Feral Druid: Cat macro pulled me out of Bear Form",
-   "status": "fixed in 5.3.0",
-   "text": "Feral uses two buttons: the Cat macro for damage, the Bear macro for tanking. Each macro shifts you into its own form. /ronin check no longer reports form spells as missing while you are in the other form."
-  },
-  {
-   "title": "WoW: Forever: a press can start with a spell that fails",
-   "status": "fixed in 5.3.0",
-   "text": "A new Ronin check reads every step: no step may start with a spell that only works sometimes (wrong range, wrong form, wrong stance, low health targets). Those spells are tried every few presses instead."
-  },
-  {
-   "title": "WoW: Forever Arcane Mage: \"Fire Blast: Out of range\"",
-   "status": "fixed in 5.2.0",
-   "text": "Fire Blast reaches only 20 yards. In the 1-10 macro it is now tried every few presses instead of starting a main step, so from range your presses keep casting Frostbolt."
-  },
-  {
-   "title": "WoW: Forever Feral Cat: \"Claw: Must be in Cat Form\"",
-   "status": "fixed in 5.2.0",
-   "text": "When you are in Bear Form, the Cat macro now shifts you into Cat Form."
-  },
-  {
-   "title": "WoW: Forever Bear: \"Maul: Must be in Bear Form\" before the Bear Form quest",
-   "status": "fixed in 5.2.0",
-   "text": "Maul is learned at 10, Bear Form comes from the class quest. Until then the macro casts Wrath. In Bear Form nothing changes."
-  },
-  {
-   "title": "WoW: Forever Paladin: seal ran out in long fights / came twice on pulls",
-   "status": "fixed in 5.1.0",
-   "text": "The seal now comes on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds). Update with /ronin and /reload."
-  },
-  {
-   "title": "WoW: Forever: \"Invalid target\" from Exorcism, Hammer of Wrath, Execute",
-   "status": "fixed in 5.1.0",
-   "text": "These spells only work on some targets or below 20 % health. They are now tried every few presses instead of starting a main step, so they no longer block the rest."
-  },
-  {
-   "title": "WoW: Forever Enhancement Shaman: no auto attacks between shocks",
-   "status": "fixed in 5.1.0",
-   "text": "The macro starts your melee swing by itself (also Warrior and Paladin)."
-  },
-  {
-   "title": "WoW: Forever Fury / Arms: Battle Shout too often while leveling",
-   "status": "fixed in 5.1.0",
-   "text": "Battle Shout now only comes back in long fights."
-  },
-  {
-   "title": "WoW: Forever Subtlety Rogue: Ghostly Strike rarely cast",
-   "status": "fixed in 5.0.1",
-   "text": "When you press fast, Hemorrhage took the energy first. 5.0.1 brings Ghostly Strike back to about 3 a minute; Hemorrhage and Death Mark come a little less often because that energy now goes to Ghostly Strike."
-  },
-  {
-   "title": "WoW: Forever Combat Rogue: Adrenaline Rush / Blade Flurry not cast",
-   "status": "fixed in 5.0.0",
-   "text": "Both spells are on the global cooldown; behind Sinister Strike they never came (Blade Flurry 10-40, Adrenaline Rush 40-60). 5.0.0 gives each its own step again. Update with /ronin and /reload."
-  },
-  {
-   "title": "WoW: Forever Warrior: the macro icon cycles while nothing is cast",
-   "status": "how GSE works",
-   "text": "Every press moves a GSE macro one step forward, also when that step has nothing to cast yet. A warrior has no rage or a cooldown on most presses, so the icon keeps moving while the macro waits. Keep pressing at a steady pace; Bloodthirst, Whirlwind, Execute and Heroic Strike come as soon as the rage is there."
-  },
-  {
-   "title": "WoW: Forever Shadow Priest and Holy Damage (40-60)",
-   "status": "improved in 5.0.0",
-   "text": "Shadow Priest casts Mind Blast more often. The Holy Paladin Damage macro puts the seal on once per round and casts Holy Shock again."
-  },
-  {
-   "title": "WoW: Forever Paladin: the seal recast every few seconds",
-   "status": "fixed in 4.9.0",
-   "text": "GSE starts a macro again at the first step after every fight; together with the seal line before the pull this gave two seals per mob. 4.9.0 puts the seal on once per round: on the first press of a fight, then about every 25-30 seconds in long fights (Shockadin, Retribution, Protection and the Holy Damage macro, levels 1-40; 40-60 already had one seal per fight)."
-  },
-  {
-   "title": "WoW: Forever Shockadin: running out of mana in long fights",
-   "status": "improved in 4.8.10",
-   "text": "Shockadin uses a lot of mana. 4.8.10 puts the seal on a little less often when you press fast and, in the AoE macro, casts Consecration about every 10 seconds instead of on every cooldown, so more mana is left for Holy Shock and Judgement. A macro cannot read your mana, so Blessing of Wisdom and a short drink between pulls still help. Tell us how it plays with /ronin report."
-  },
-  {
-   "title": "WoW: Forever Paladin: seal not coming back in long fights",
-   "status": "fixed in 4.8.9",
-   "text": "In long fights the seal could run out and the macro brought it back only once per round of steps, so Judgement stopped and the macro seemed to hang. Fixed in 4.8.9 (emergency fix) for every Paladin macro: the seal step now comes a few presses in a row and often enough at any pace. Found thanks to your /ronin report. Update with /ronin and /reload."
-  },
-  {
-   "title": "WoW: Forever Fury and Arms Warrior: \"Not enough rage\"",
-   "status": "fixed in 4.8.8",
-   "text": "Cleave and Heroic Strike were in every step and used up the rage Bloodthirst, Whirlwind and Mortal Strike need. Fixed in 4.8.8 (emergency fix): they now come only when you have spare rage. Found thanks to your /ronin report logs. Update with /ronin and /reload."
-  },
-  {
-   "title": "WoW: Forever Arms Warrior (40-60): Slam",
-   "status": "under review, 23 Dec",
-   "text": "Slam does not lead a step of its own yet: without Improved Slam it resets your swing. We are checking in game whether it should."
-  },
-  {
-   "title": "WoW: Forever Destruction Warlock: Shadowburn",
-   "status": "under review, 23 Dec",
-   "text": "Shadowburn costs a Soul Shard, so it sits behind other spells for now. We are checking how often it should come."
-  },
-  {
-   "title": "WoW: Forever Destruction Warlock AoE (levels 20-29): Immolate",
-   "status": "being checked",
-   "text": "Immolate comes about once per target in the AoE macro before Hellfire (level 30). The older layout cast it more often but was weaker from level 30 on, so it stays as it is for now."
-  },
-  {
-   "title": "Retail Mistweaver Monk Damage: Touch of Death",
-   "status": "being checked",
-   "text": "Touch of Death leads one step. It only works on low targets, so on other targets that press may do nothing. Our simulator cannot play healers; an in-game test decides."
   }
  ]
 }

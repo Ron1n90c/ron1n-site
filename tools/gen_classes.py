@@ -442,9 +442,9 @@ def trust():
 
 
 SAID = [   # real reports; no names. (who, their words, when, what we did, result)
+    ('Balance Druid, the same player', '', 'Fixed in 5.5.0', 'Alt did nothing, trinkets were not used, some steps were too long in Italian. Now every key, trinket and language is checked.'),
     ('Marksmanship Hunter', 'A lot of procs missing on the AoE rotation.', 'Fixed in 1 day', 'The combat log showed that our simulator misread one macro condition. All touched macros were searched again.'),
     ('Protection Paladin', '\u2026 a logging issue or a sequence issue?', 'Fixed the same day', 'The macro was fine, our log named the wrong spell. Now it knows what every spell costs.'),
-    ('Paladin, level 2', '', 'Fixed in 5.3.0', 'The macro did not start the auto attack. Now every low level melee step does, and a check keeps it that way.'),
 ]
 
 
@@ -512,12 +512,13 @@ def home():
 </div>
 <div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
 {trust()}
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Your macro in one click, tested in Rust</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Retail, checked from A to Z</h2>
 <ul>
-  <li><b>Quick Start</b>: type <kbd>/ronin</kbd>, press one button and the macro for your character is there.</li>
-  <li><b>Ronin Simulation is now written in Rust</b>, a very fast programming language: about 50 times faster, so every macro is played in far more fights before you get it.</li>
-  <li><b>Big Retail update</b>: a hunter's combat log showed where our simulator was wrong. 95 Retail macros now put the core skills first, with far fewer empty presses. In simulation half of the changed versions gain more than a third in damage.</li>
-  <li><b><a href="/check.html">Check your macro</a></b>: paste any GSE string and see what can cost you a press.</li>
+  <li><b>Ctrl is your interrupt</b> on Retail too. Healers: dispel.</li>
+  <li><b>Alt always works</b>: a crowd control you really have in your build.</li>
+  <li><b>Trinkets</b>: every DPS macro uses both together with your big cooldowns.</li>
+  <li><b>Your language</b>: every step fits, in every client language.</li>
+  <li><b>Talents</b> compared with what top players use today, and a page for every class with the tree to copy.</li>
 </ul><p class="ver"><a href="/learned.html">Everything we fixed</a> · <a href="/known-issues.html">Known issues</a></p></div></section>
 <section id="simulation"><div class="panel sim"><span class="rust">Powered by Rust</span><h2>Played before you play it</h2>
 <p class="lede">Every macro runs in our own combat simulator before you get it: how a key press really plays in game, cooldowns, rage, energy and mana, calibrated on real combat logs. In 5.4 we rebuilt it in Rust, a very fast programming language.</p>

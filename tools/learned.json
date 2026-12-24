@@ -1,6 +1,27 @@
 {
  "fixed": [
   {
+   "version": "5.5.0",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "Alt did nothing in some builds (second report of our Italian Druid)",
+   "how": "The talent was missing in builds we recommend ourselves. Alt is now a crowd control every build has, and every key is checked against every talent build before a release."
+  },
+  {
+   "version": "5.5.0",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "Trinkets were not used",
+   "how": "Every DPS macro now uses both trinkets together with the big cooldowns, only in combat."
+  },
+  {
+   "version": "5.5.0",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "Steps too long in Italian and other languages",
+   "how": "Ronin measures every step in your client language and fits it by itself. Checked in nine languages, the rotation stays the same."
+  },
+  {
    "version": "5.4.2",
    "date": "23 Dec 2026",
    "world": "Retail",
