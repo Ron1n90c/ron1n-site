@@ -40,9 +40,11 @@ CSS = '''
 .shade{position:fixed;inset:0;z-index:28;background:rgba(4,7,16,.6);opacity:0;pointer-events:none;transition:opacity .35s}.shade.open{opacity:1;pointer-events:auto}
 @media (min-width:1001px){body{padding-left:78px}.mtop,.drawer,.drawer-bg{display:none}.phead .fx{left:calc(50% - 50vw + 39px);width:calc(100vw - 78px)}}
 @media (max-width:1000px){.side,.fly,.shade{display:none}}
-.drawer{width:min(400px,92vw);padding:14px 16px 44px;background:#090e1e;border:0;transition:transform .42s cubic-bezier(.2,.8,.2,1)}.drawer .fg{grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 20px}.drawer .fc{height:92px;animation:none}.menu-open .drawer .fc{animation:fcin .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*26ms + 120ms)}
+.drawer{width:min(400px,92vw);padding:14px 16px 44px;background:#090e1e;border:0;transition:transform .42s cubic-bezier(.2,.8,.2,1)}.drawer .fg{grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 20px}.drawer .fc{height:92px;animation:none}.drawer .dcl.open .fc{animation:fcin .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*24ms + 60ms)}
+.drawer .dcl{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}.drawer .dcl.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1),visibility 0s}.drawer .dcl>div{overflow:hidden;min-height:0;padding:0 3px;margin:0 -3px}
+.drawer button.it{display:flex;align-items:center;gap:15px;width:100%;border:0;background:none;color:var(--fg);font:inherit;font-weight:500;font-size:1.06rem;padding:12px 6px;border-radius:12px;text-align:left;cursor:pointer}.drawer button.it svg{color:#7cc8ff}.drawer button.it .ar{margin-left:auto;padding-right:8px;font-size:1.5rem;line-height:1;color:var(--gold);transition:transform .3s}.drawer button.it[aria-expanded=true] .ar{transform:rotate(90deg)}
 .drawer a.it{display:flex;align-items:center;gap:15px;border:0;padding:12px 6px;font-size:1.06rem;border-radius:12px}.drawer a.it svg{color:#7cc8ff}.drawer a.it.dl0{background:linear-gradient(135deg,#ffd27e,#f0bb5c);color:#14100a;font-weight:700;padding:14px 16px;margin-top:12px}.drawer a.it.dl0 svg{color:inherit}
-@media (prefers-reduced-motion:reduce){.side,.side *,.fly,.fc,.fc img,.drawer,.shade{transition:none!important;animation:none!important}.fc{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.side,.side *,.fly,.fc,.fc img,.drawer,.drawer .dcl,.drawer .ar,.shade{transition:none!important;animation:none!important}.fc{opacity:1;transform:none}}
 '''
 JS = '''<script>(function(){var s=document.getElementById('side'),b=document.getElementById('clsBtn'),f=document.getElementById('fly'),h=document.getElementById('shade');if(!s)return;var t,pin=false;
 function set(o,p){clearTimeout(t);pin=!!p&&o;s.classList.toggle('open',o);f.classList.toggle('open',o);h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);f.setAttribute('aria-hidden',!o);if(o)[].forEach.call(f.querySelectorAll('img[data-src]'),function(i){i.src=i.dataset.src;i.removeAttribute('data-src')})}
@@ -50,7 +52,7 @@ function later(o,ms){clearTimeout(t);t=setTimeout(function(){set(o)},ms)}
 b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true'||!pin;set(o,true)});
 if(matchMedia('(hover:hover)').matches){b.addEventListener('mouseenter',function(){if(!pin)later(true,130)});[].forEach.call(s.querySelectorAll('.si'),function(x){if(x!==b)x.addEventListener('mouseenter',function(){if(!pin)later(false,240)})});[s,f].forEach(function(x){x.addEventListener('mouseleave',function(e){if(!pin&&!(e.relatedTarget&&(f.contains(e.relatedTarget)||s.contains(e.relatedTarget))))later(false,280)})});f.addEventListener('mouseenter',function(){clearTimeout(t)})}
 h.addEventListener('click',function(){set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&f.classList.contains('open')){set(false);b.focus()}});
-var m=document.getElementById('menuBtn');if(m)m.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.drawer img[data-src]'),function(i){i.src=i.dataset.src;i.removeAttribute('data-src')})});
+var m=document.getElementById('menuBtn'),k=document.getElementById('dclBtn'),w=document.getElementById('dcl');function cl(o){k.setAttribute('aria-expanded',o);w.classList.toggle('open',o);if(o)[].forEach.call(w.querySelectorAll('img[data-src]'),function(i){i.src=i.dataset.src;i.removeAttribute('data-src')})}if(k){k.addEventListener('click',function(){cl(k.getAttribute('aria-expanded')!=='true')});m.addEventListener('click',function(){cl(false)})}
 })();</script>'''
 
 def cards(G, path):
@@ -70,4 +72,4 @@ def nav(G, path, active):
 
 def drawer(G, path):
     L = links(G)
-    return ''.join(f'<a class="it" href="{h}">{ICON[n]}{n}</a>' for n, h in L[:1]) + f'<a class="it" href="/classes.html">{ICON["Classes"]}Classes</a>' + cards(G, path) + ''.join(f'<a class="it" href="{h}">{ICON[n]}{n}</a>' for n, h in L[1:]) + f'<a class="it dl0" href="/downloads/Ronin.zip" download>{ICON["Download"]}Download V{G["VERSION"]}</a>'
+    return ''.join(f'<a class="it" href="{h}">{ICON[n]}{n}</a>' for n, h in L[:1]) + f'<button class="it" id="dclBtn" type="button" aria-expanded="false" aria-controls="dcl">{ICON["Classes"]}Classes<span class="ar" aria-hidden="true">›</span></button><div class="dcl" id="dcl"><div>{cards(G, path)}</div></div>' + ''.join(f'<a class="it" href="{h}">{ICON[n]}{n}</a>' for n, h in L[1:]) + f'<a class="it dl0" href="/downloads/Ronin.zip" download>{ICON["Download"]}Download V{G["VERSION"]}</a>'
