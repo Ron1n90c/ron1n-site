@@ -102,9 +102,9 @@ export default {
       const t = await env.DB.prepare("SELECT COUNT(*) n, COALESCE(SUM(fights),0) f, COALESCE(SUM(presses),0) p, SUM(created > datetime('now','-7 day')) w FROM reports").first();
       const st = (await env.DB.prepare('SELECT status, COUNT(*) n FROM reports GROUP BY status').all()).results;
       const wd = (await env.DB.prepare('SELECT world, COUNT(*) n FROM reports GROUP BY world').all()).results;
-      const lg = await env.DB.prepare('SELECT COUNT(*) n FROM logs').first();
+      const lg = await env.DB.prepare("SELECT COUNT(*) n, COALESCE(SUM(lines),0) l, SUM(created > datetime('now','-7 day')) w, SUM(status = 'fixed') x FROM logs").first();
       const fx = (await env.DB.prepare("SELECT world, class, spec, fixed_in, note, created FROM reports WHERE status = 'fixed' ORDER BY created DESC LIMIT 20").all()).results;
-      return json({ logs: lg ? lg.n : 0, reports: t.n, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx }, 200, 'public, max-age=300');
+      return json({ logs: lg ? lg.n : 0, loglines: lg ? lg.l : 0, logweek: (lg && lg.w) || 0, logfixed: (lg && lg.x) || 0, reports: t.n, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx }, 200, 'public, max-age=300');
     }
     if (url.pathname.startsWith('/api/auth/')) { const r = await auth(req, env, url); if (r) return r; }
     if (url.pathname.startsWith('/api/icon/')) { const r = await icon(req, env, url, ctx); if (r) return r; }

@@ -846,7 +846,7 @@ $('ls').addEventListener('click',function(){if(!file||!me)return;var btn=this;bt
 
 LEARN_JS = r"""<script>(function(){fetch('/api/stats').then(function(r){return r.json();}).then(function(j){
  var n=function(id,v){var e=document.getElementById(id);if(e)e.textContent=Number(v||0).toLocaleString('en');};
- n('lr',j.reports);n('lw',j.week);n('lf',j.fights);n('lp',j.presses);var fx=0;(j.status||[]).forEach(function(s){if(s.status==='fixed')fx=s.n;});n('lx',fx);
+ n('lr',j.reports);n('lw',j.week);n('lf',j.fights);n('lp',j.presses);var fx=0;(j.status||[]).forEach(function(s){if(s.status==='fixed')fx=s.n;});n('lx',fx);n('cl',j.logs);n('cw',j.logweek);n('cn',j.loglines);n('cx',j.logfixed);
 }).catch(function(){});})();</script>"""
 
 RCSS = '''<style>
@@ -918,7 +918,10 @@ def learned_page():
             '<section style="padding-top:6px"><div class="panel"><h2>Live numbers</h2><div class="nums">'
             '<div><b id="lr">–</b><span>reports sent</span></div><div><b id="lw">–</b><span>this week</span></div><div><b id="lf">–</b><span>fights in them</span></div>'
             '<div><b id="lp">–</b><span>key presses</span></div><div><b id="lx">–</b><span>reports fixed</span></div></div>'
-            '<p class="ver">Counted from the reports sent on this site (anonymous). Before the report page: CurseForge comments and logs, listed below.</p></div></section>\n'
+            '<h2 style="margin-top:28px">Combat logs</h2><div class="nums"><div><b id="cl">–</b><span>logs sent</span></div><div><b id="cw">–</b><span>this week</span></div>'
+            '<div><b id="cn">–</b><span>lines read</span></div><div><b id="cx">–</b><span>led to a fix</span></div></div>'
+            '<p class="mute">A combat log shows us every cast of your fight. It helps the most.</p><div class="cta"><a class="btn" href="/report.html">Send a combat log</a></div>'
+            '<p class="ver">Counted live from the reports and combat logs sent on this site (anonymous). Before the report page: CurseForge comments and logs, listed below.</p></div></section>\n'
             f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n'
             '<section><div class="panel center"><h2>Help the next fix</h2><p class="mute">Play a few fights with the Ronin add-on, then <kbd>/ronin report</kbd>.</p>'
             '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS)
