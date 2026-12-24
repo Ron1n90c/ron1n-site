@@ -514,13 +514,13 @@ def home():
 </div>
 <div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
 {trust()}
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">Retail, checked from A to Z</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">PvP comes to WoW: Forever</h2>
 <ul>
-  <li><b>Ctrl is your interrupt</b> on Retail too. Healers: dispel.</li>
-  <li><b>Alt always works</b>: a crowd control you really have in your build.</li>
-  <li><b>Trinkets</b>: every DPS macro uses both together with your big cooldowns.</li>
-  <li><b>Your language</b>: every step fits, in every client language.</li>
-  <li><b>Talents</b> compared with what top players use today, and a page for every class with the tree to copy.</li>
+  <li><b>PvP, for the first time in Ronin</b>: 21 macros, one for every damage spec, level 10 to 60.</li>
+  <li><b>Safe for your team</b>: single target only, Polymorph, Sap and roots stay on.</li>
+  <li><b>Trinkets on WoW: Forever</b>: damage macros use the lower slot from level 40. The Insignia stays yours.</li>
+  <li><b>Balance Druid and Subtlety Rogue (Retail)</b>: better, thanks to player reports.</li>
+  <li><b>We need you</b>: send a battleground <a href="/tools.html">combat log</a> or your <a href="/report.html">Ronin report</a>. Your name is removed first.</li>
 </ul><p class="ver"><a href="/learned.html">Everything we fixed</a> · <a href="/known-issues.html">Known issues</a></p></div></section>
 <section id="proof">@@PROOF@@</section>
 <section id="simulation"><div class="panel sim"><span class="rust">Powered by Rust</span><h2>Played before you play it</h2>
@@ -580,7 +580,8 @@ def forever():
   <div class="panel"><h3 style="color:var(--retail)">Tank</h3><p class="mute">Protection Paladin, Protection Warrior, Bear Druid.</p></div>
   <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Retribution Paladin, Arms and Fury Warrior, Cat and Balance Druid, Beast Mastery, Marksmanship and Survival Hunter, Elemental and Enhancement Shaman, Affliction, Demonology and Destruction Warlock, Arcane, Fire and Frost Mage, Shadow Priest, Assassination, Combat and Subtlety Rogue.</p></div>
   <div class="panel"><h3 style="color:var(--heal)">Heal</h3><p class="mute">Holy Paladin, Restoration Druid, Restoration Shaman, Holy Priest: a Heal macro for one friend and the group, plus a Damage macro.</p></div>
-</div></section>
+</div>
+<div class="panel" style="margin-top:18px"><h3 class="gold">⚔️ PvP, new in 5.6</h3><p class="mute">One macro for every damage spec, for battlegrounds, duels and world PvP. Single target only, so your team's Polymorph, Sap and roots stay on. One macro from level 10 to 60. Your Insignia stays your press: wear it in the upper trinket slot.</p><p class="mute">It is our first PvP version. It is played thousands of times in our simulator, but real battlegrounds are different: <a href="/tools.html">open your combat log and send it</a>. Your name is removed first.</p></div></section>
 <section><div class="grid2">
   <div class="panel"><h3>Level ranges</h3><table class="kv"><tr><td><b class="gold">1-10</b></td><td class="mute">your first spells</td></tr><tr><td><b class="gold">10-40</b></td><td class="mute">the core rotation</td></tr><tr><td><b class="gold">40-60</b></td><td class="mute">everything, including your big talents</td></tr></table>
   <p class="ver">Tanks and DPS get a single target and an AoE macro (Shadow Priest and Rogue: one macro). Every spell is a WoW: Forever spell, so it works in every client language.</p></div>
@@ -590,7 +591,7 @@ def forever():
 {GET}
 </main>'''
     return page('forever.html', 'WoW: Forever GSE Macros · Level 1-60 · Ronin',
-                'Free WoW: Forever GSE macros by Ronin: every class from level 1 to 60, tank, DPS and heal, single target and AoE, one macro for every level.',
+                'Free WoW: Forever GSE macros by Ronin: every class from level 1 to 60, tank, DPS, heal and PvP, single target and AoE, one macro for every level.',
                 body, 'WoW: Forever', CP.CSS + '<script src="/assets/class.js?v=1" defer></script>')
 
 

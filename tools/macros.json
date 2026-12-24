@@ -1,5 +1,5 @@
 {
- "version": "5.5.0",
+ "version": "5.6.0",
  "date": "24 December 2026",
  "groups": [
   {
@@ -4666,15 +4666,7 @@
        "Leg Sweep"
       ]
      },
-     "core": [
-      "Enveloping Mist",
-      "Fortifying Brew",
-      "Renewing Mist",
-      "Rising Sun Kick",
-      "Thunder Focus Tea",
-      "Tiger Palm",
-      "Vivify"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4704,15 +4696,7 @@
        "Leg Sweep"
       ]
      },
-     "core": [
-      "Enveloping Mist",
-      "Fortifying Brew",
-      "Renewing Mist",
-      "Rising Sun Kick",
-      "Thunder Focus Tea",
-      "Tiger Palm",
-      "Vivify"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4742,16 +4726,7 @@
        "Leg Sweep"
       ]
      },
-     "core": [
-      "Blackout Kick",
-      "Enveloping Mist",
-      "Fortifying Brew",
-      "Renewing Mist",
-      "Rising Sun Kick",
-      "Thunder Focus Tea",
-      "Tiger Palm",
-      "Vivify"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4781,15 +4756,7 @@
        "Leg Sweep"
       ]
      },
-     "core": [
-      "Enveloping Mist",
-      "Fortifying Brew",
-      "Renewing Mist",
-      "Rising Sun Kick",
-      "Thunder Focus Tea",
-      "Tiger Palm",
-      "Vivify"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4819,15 +4786,7 @@
        "Leg Sweep"
       ]
      },
-     "core": [
-      "Blackout Kick",
-      "Fortifying Brew",
-      "Renewing Mist",
-      "Rising Sun Kick",
-      "Spinning Crane Kick",
-      "Thunder Focus Tea",
-      "Tiger Palm"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4866,16 +4825,7 @@
        "Hammer of Justice"
       ]
      },
-     "core": [
-      "Avenging Wrath",
-      "Divine Toll",
-      "Eternal Flame",
-      "Flash of Light",
-      "Holy Light",
-      "Holy Shock",
-      "Judgment",
-      "Word of Glory"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4905,16 +4855,7 @@
        "Hammer of Justice"
       ]
      },
-     "core": [
-      "Avenging Wrath",
-      "Divine Toll",
-      "Eternal Flame",
-      "Flash of Light",
-      "Holy Light",
-      "Holy Shock",
-      "Judgment",
-      "Light of Dawn"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4944,16 +4885,7 @@
        "Hammer of Justice"
       ]
      },
-     "core": [
-      "Avenging Wrath",
-      "Divine Toll",
-      "Eternal Flame",
-      "Flash of Light",
-      "Holy Light",
-      "Holy Shock",
-      "Judgment",
-      "Word of Glory"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -4983,16 +4915,7 @@
        "Hammer of Justice"
       ]
      },
-     "core": [
-      "Avenging Wrath",
-      "Divine Toll",
-      "Flash of Light",
-      "Holy Light",
-      "Holy Shock",
-      "Judgment",
-      "Light of Dawn",
-      "Word of Glory"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -5022,13 +4945,7 @@
        "Hammer of Justice"
       ]
      },
-     "core": [
-      "Avenging Wrath",
-      "Crusader Strike",
-      "Holy Shock",
-      "Judgment",
-      "Shield of the Righteous"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -5216,12 +5133,7 @@
        "Earthbind Totem"
       ]
      },
-     "core": [
-      "Chain Lightning",
-      "Flame Shock",
-      "Healing Rain",
-      "Lava Burst"
-     ],
+     "core": [],
      "checked": true,
      "sim": [
       96,
@@ -7141,6 +7053,915 @@
      ],
      "aoe": false,
      "damage": true,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Druid",
+   "name": "Feral Druid (Cat)",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Druid_Cat",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Touch"
+      ],
+      "Ctrl": [
+       "Feral Charge"
+      ],
+      "Alt": [
+       "Nature's Grasp",
+       "Barkskin"
+      ]
+     },
+     "core": [
+      "Claw",
+      "Faerie Fire",
+      "Ferocious Bite",
+      "Pounce",
+      "Rake",
+      "Rip",
+      "Shifting Power"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Druid",
+   "name": "Balance Druid",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Druid_Balance",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Regrowth"
+      ],
+      "Ctrl": [
+       "Entangling Roots"
+      ],
+      "Alt": [
+       "Nature's Grasp",
+       "Barkskin"
+      ]
+     },
+     "core": [
+      "Faerie Fire",
+      "Insect Swarm",
+      "Moonfire",
+      "Starfire",
+      "Wrath"
+     ],
+     "checked": true,
+     "sim": [
+      94,
+      93
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Hunter",
+   "name": "Beast Mastery Hunter",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Hunter_BM",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Arcane Shot",
+      "Bestial Wrath",
+      "Hunter's Mark",
+      "Intimidation",
+      "Raptor Strike",
+      "Serpent Sting",
+      "Summon Hawk",
+      "Wing Clip"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Hunter",
+   "name": "Marksmanship Hunter",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Hunter_MM",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Aimed Shot",
+      "Arcane Shot",
+      "Hunter's Mark",
+      "Rapid Fire",
+      "Raptor Strike",
+      "Serpent Sting",
+      "Wing Clip"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Hunter",
+   "name": "Survival Hunter",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Hunter_Surv",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mend Pet"
+      ],
+      "Ctrl": [
+       "Concussive Shot"
+      ],
+      "Alt": [
+       "Freezing Trap"
+      ]
+     },
+     "core": [
+      "Arcane Shot",
+      "Counterattack",
+      "Hunter's Mark",
+      "Mongoose Bite",
+      "Raptor Strike",
+      "Serpent Sting",
+      "Strider Kick",
+      "Wing Clip"
+     ],
+     "checked": true,
+     "sim": [
+      94,
+      94
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Mage",
+   "name": "Arcane Mage",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Mage_Arcane",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mana Shield"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Arcane Blast",
+      "Arcane Missiles",
+      "Arcane Power",
+      "Arcane Wrath",
+      "Fire Blast",
+      "Frostbolt"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Mage",
+   "name": "Fire Mage",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Mage_Fire",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mana Shield"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Combustion",
+      "Fire Blast",
+      "Fireball",
+      "Frostfire Bolt",
+      "Pyroblast",
+      "Scorch"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Mage",
+   "name": "Frost Mage",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Mage_Frost",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Mana Shield",
+       "Ice Barrier"
+      ],
+      "Ctrl": [
+       "Counterspell"
+      ],
+      "Alt": [
+       "Frost Nova"
+      ]
+     },
+     "core": [
+      "Fire Blast",
+      "Frostbolt",
+      "Ice Lance"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Paladin",
+   "name": "Retribution Paladin",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Paladin_Ret",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Blessing of Freedom"
+      ]
+     },
+     "core": [
+      "Hammer of Wrath",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Command",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Paladin",
+   "name": "Shockadin Paladin",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Paladin_Shock",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Flash of Light"
+      ],
+      "Ctrl": [
+       "Hammer of Justice"
+      ],
+      "Alt": [
+       "Blessing of Freedom"
+      ]
+     },
+     "core": [
+      "Divine Favor",
+      "Hammer of Wrath",
+      "Holy Shock",
+      "Holy Strike",
+      "Judgement",
+      "Seal of Righteousness"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Priest",
+   "name": "Shadow Priest",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Priest_Shadow",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Power Word: Shield"
+      ],
+      "Ctrl": [
+       "Psychic Scream"
+      ],
+      "Alt": [
+       "Dispel Magic"
+      ]
+     },
+     "core": [
+      "Devouring Plague",
+      "Mind Blast",
+      "Mind Flay",
+      "Shadow Word: Pain",
+      "Smite",
+      "Vampiric Embrace"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Rogue",
+   "name": "Assassination Rogue",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Rogue_Assassin",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Gouge"
+      ],
+      "Ctrl": [
+       "Kick"
+      ],
+      "Alt": [
+       "Evasion"
+      ]
+     },
+     "core": [
+      "Cheap Shot",
+      "Eviscerate",
+      "Kidney Shot",
+      "Mutilate",
+      "Shank",
+      "Sinister Strike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Rogue",
+   "name": "Combat Rogue",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Rogue_Combat",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Gouge"
+      ],
+      "Ctrl": [
+       "Kick"
+      ],
+      "Alt": [
+       "Evasion"
+      ]
+     },
+     "core": [
+      "Adrenaline Rush",
+      "Cheap Shot",
+      "Riposte",
+      "Shank",
+      "Sinister Strike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Rogue",
+   "name": "Subtlety Rogue",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Rogue_Subtlety",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Gouge"
+      ],
+      "Ctrl": [
+       "Kick"
+      ],
+      "Alt": [
+       "Evasion"
+      ]
+     },
+     "core": [
+      "Cheap Shot",
+      "Ghostly Strike",
+      "Hemorrhage",
+      "Shank",
+      "Sinister Strike"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Shaman",
+   "name": "Enhancement Shaman",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Shaman_Enh",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave",
+       "Lesser Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Earthbind Totem"
+      ]
+     },
+     "core": [
+      "Earth Shock",
+      "Flame Shock",
+      "Frost Shock",
+      "Rage of the Farseer",
+      "Stormstrike"
+     ],
+     "checked": true,
+     "sim": [
+      76,
+      62
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Shaman",
+   "name": "Elemental Shaman",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Shaman_Ele",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Healing Wave",
+       "Lesser Healing Wave"
+      ],
+      "Ctrl": [
+       "Earth Shock"
+      ],
+      "Alt": [
+       "Earthbind Totem"
+      ]
+     },
+     "core": [
+      "Flame Shock",
+      "Frost Shock",
+      "Lightning Bolt",
+      "Lightning Mastery"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Warlock",
+   "name": "Affliction Warlock",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Warlock_Aff",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Fear"
+      ],
+      "Alt": [
+       "Curse of Tongues",
+       "Death Coil"
+      ]
+     },
+     "core": [
+      "Bane of Agony",
+      "Corruption",
+      "Curse of Exhaustion",
+      "Shadow Bolt",
+      "Siphon Life",
+      "Wrack"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Warlock",
+   "name": "Demonology Warlock",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Warlock_Demo",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Fear"
+      ],
+      "Alt": [
+       "Curse of Tongues",
+       "Death Coil"
+      ]
+     },
+     "core": [
+      "Bane of Agony",
+      "Corruption",
+      "Immolate",
+      "Searing Pain",
+      "Shadow Bolt",
+      "Soul Link"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Warlock",
+   "name": "Destruction Warlock",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Warlock_Destro",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Drain Life"
+      ],
+      "Ctrl": [
+       "Fear"
+      ],
+      "Alt": [
+       "Curse of Tongues",
+       "Death Coil"
+      ]
+     },
+     "core": [
+      "Bane of Agony",
+      "Conflagrate",
+      "Immolate",
+      "Incinerate",
+      "Searing Pain",
+      "Shadow Bolt",
+      "Shadowburn"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Warrior",
+   "name": "Arms Warrior",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Warrior_Arms",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Hamstring"
+      ],
+      "Alt": [
+       "Intimidating Shout"
+      ]
+     },
+     "core": [
+      "Execute",
+      "Hamstring",
+      "Mortal Strike",
+      "Overpower",
+      "Spearing Strike"
+     ],
+     "checked": true,
+     "sim": [
+      94,
+      94
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    }
+   ]
+  },
+  {
+   "world": "forever",
+   "role": "PvP",
+   "class": "Warrior",
+   "name": "Fury Warrior",
+   "sub": "PvP, level 10-60 | first version",
+   "seqs": [
+    {
+     "key": "RoninFPVP_Warrior_Fury",
+     "versions": [
+      "Level 10-40",
+      "Level 40-60"
+     ],
+     "mods": {
+      "Shift": [
+       "Victory Rush"
+      ],
+      "Ctrl": [
+       "Hamstring",
+       "Pummel"
+      ],
+      "Alt": [
+       "Intimidating Shout",
+       "Intercept"
+      ]
+     },
+     "core": [
+      "Bloodthirst",
+      "Death Wish",
+      "Execute",
+      "Hamstring",
+      "Overpower"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
      "wand": false
     }
    ]

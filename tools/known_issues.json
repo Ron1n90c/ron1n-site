@@ -2,6 +2,21 @@
  "date": "24 December 2026",
  "items": [
   {
+   "title": "WoW: Forever PvP: first version",
+   "status": "watching",
+   "text": "Played thousands of times in our simulator, but not yet in many real battlegrounds. Please send your combat log (Ronin Tools) or your /ronin report."
+  },
+  {
+   "title": "Subtlety Rogue (Retail): \"Must be in Stealth\" in the Ronin log",
+   "status": "fixed in 5.6.0",
+   "text": "Shadowstrike is only pressed in Stealth and Shadow Dance now. Press Update in /ronin. Thank you for the report!"
+  },
+  {
+   "title": "Balance Druid (Retail): Astral Power is wasted",
+   "status": "fixed in 5.6.0",
+   "text": "New step orders for Elune's Chosen (one target and AoE) and Keeper of the Grove. Some versions still lose a part of it at fast presses; we keep working on it. Press Update in /ronin."
+  },
+  {
    "title": "Elemental Shaman: \"Not enough Maelstrom\" in the Ronin log",
    "status": "watching",
    "text": "About 5 of 100 presses. We searched for a better order at slow and fast presses, with and without raid buffs, and found none: today's order does the most damage even with these presses."

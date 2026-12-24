@@ -1,6 +1,27 @@
 {
  "fixed": [
   {
+   "version": "5.6.0",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "Subtlety Rogue: \"Must be in Stealth\"",
+   "how": "Two reports on Christmas Eve, fixed the same day: Shadowstrike is only pressed in Stealth and Shadow Dance. New step orders for Trickster AoE and Deathstalker leveling."
+  },
+  {
+   "version": "5.6.0",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "Balance Druid wasted Astral Power (another player's report)",
+   "how": "He was right: up to a third was lost. New step orders for Elune's Chosen (one target and AoE) and Keeper of the Grove."
+  },
+  {
+   "version": "5.6.0",
+   "date": "24 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Trinkets were not used on WoW: Forever",
+   "how": "Every damage macro uses the lower trinket slot from level 40. The upper slot stays yours, for the Insignia."
+  },
+  {
    "version": "5.5.0",
    "date": "24 Dec 2026",
    "world": "Retail",

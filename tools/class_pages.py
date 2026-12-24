@@ -4,7 +4,7 @@ Used by gen_classes.py (G = its globals)."""
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAL = json.load(open(os.path.join(HERE, 'talents.json'))) if os.path.exists(os.path.join(HERE, 'talents.json')) else {}
-ORDER = {'Tank': 0, 'DPS': 1, 'Heal': 2}
+ORDER = {'Tank': 0, 'DPS': 1, 'Heal': 2, 'PvP': 3}
 CSS = '''<style>
 @font-face{font-family:Marcellus;src:url(/assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}
 .big1,.sec h2,.sec h3{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:0}
@@ -83,8 +83,8 @@ def spec_html(G, g, cls, cid):
     for m in g['seqs']:
         if not m.get('aoe'): st = m['key']
         hero = next((b['h'] for b in TAL.get(m['key']) or TAL.get(st) or []), '')
-        kind = 'Damage, for solo play' if m.get('damage') else 'DoTs and wand, saves mana' if m.get('wand') else ('3 or more targets' if g['role'] != 'Heal' else 'Group heal') if m.get('aoe') else 'All targets' if g['role'] == 'Tank' and g['world'] == 'retail' else 'One target' if g['role'] != 'Heal' else 'Heal'
-        ver = 'Every level by itself: 1-10, 10-40, 40-60' if g['world'] == 'forever' else ', '.join('Mythic+' if v == 'Mythic' else v for v in m['versions'])
+        kind = 'PvP, one target' if g['role'] == 'PvP' else 'Damage, for solo play' if m.get('damage') else 'DoTs and wand, saves mana' if m.get('wand') else ('3 or more targets' if g['role'] != 'Heal' else 'Group heal') if m.get('aoe') else 'All targets' if g['role'] == 'Tank' and g['world'] == 'retail' else 'One target' if g['role'] != 'Heal' else 'Heal'
+        ver = 'Level 10 to 60, by itself' if g['role'] == 'PvP' else 'Every level by itself: 1-10, 10-40, 40-60' if g['world'] == 'forever' else ', '.join('Mythic+' if v == 'Mythic' else v for v in m['versions'])
         macs += f'<div class="mac"><b>{esc(hero + ", " + kind[0].lower() + kind[1:] if hero else kind)}</b><code>{esc(m["key"])}</code><small>{esc(ver)}</small></div>'
         for c in m.get('core') or []:
             if c not in plays: plays.append(c)
@@ -97,7 +97,8 @@ def spec_html(G, g, cls, cid):
                 if x not in mods.setdefault(k, []): mods[k].append(x)
     what = {'Shift': 'Heal or survive', 'Ctrl': 'Interrupt', 'Alt': 'Crowd control'} if g['world'] == 'retail' else {'Shift': 'Heal', 'Ctrl': 'Interrupt or control', 'Alt': 'Class extra'}
     if g['world'] == 'retail' and g['role'] == 'Heal' and 'Wind Shear' not in mods.get('Ctrl', []): what['Ctrl'] = 'Dispel'
-    if cls == 'Rogue' and g['world'] == 'forever': what = {'Shift': 'Opener from Stealth', 'Ctrl': 'Interrupt', 'Alt': 'Evade'}
+    if g['role'] == 'PvP': what = {'Shift': 'Heal, shield or stop', 'Ctrl': 'Interrupt, stun or control', 'Alt': 'Escape or control'}
+    elif cls == 'Rogue' and g['world'] == 'forever': what = {'Shift': 'Opener from Stealth', 'Ctrl': 'Interrupt', 'Alt': 'Evade'}
     if cls == 'Demon Hunter' and 'Disrupt' in mods.get('Shift', []): what['Shift'] = 'Interrupt'
     def sp(v): v = v[:3]; return v[0] if len(v) == 1 else ', '.join(v[:-1]) + ' or ' + v[-1]
     keys = '<div class="kr"><span class="kcap">Your key</span><div><b>The whole rotation</b><span>Press it again and again</span></div></div>' + ''.join(f'<div class="kr"><span class="kcap">{k}</span><div><b>{esc(sp(mods[k]))}</b><span>{what[k]}</span></div></div>' for k in ('Shift', 'Ctrl', 'Alt') if mods.get(k))
@@ -106,10 +107,12 @@ def spec_html(G, g, cls, cid):
         tal = (f'<div class="tal" data-cls="{cid}"><h3>Talents</h3><div class="hsel seg"></div><div class="cont seg"></div><div class="bar2"><button class="cpy" type="button">Copy talent string</button><span class="mute" aria-live="polite">In game: Talents, Import, paste.</span></div>'
                f'<noscript>{"".join("<p>" + esc(b["h"]) + ", " + esc(b["l"]) + "</p><code>" + b["s"] + "</code>" for b in builds)}</noscript>'
                f'<div class="tsay"><b>Tap a talent to see its name</b><span></span></div><div class="trees"></div><script type="application/json">{json.dumps(builds)}</script></div>')
+    elif g['role'] == 'PvP':
+        tal = '<div class="tal"><h3>First version, help us</h3><p class="lede">This is the first time Ronin does PvP. Insignia in the upper trinket slot, it stays your press. Please open your battleground combat log in <a href="/tools.html">Ronin Tools</a> and send it: every fight makes the next version better.</p></div>'
     elif g['world'] == 'forever':
         tal = '<div class="tal"><h3>Talents</h3><p class="lede">Every tree works: the macro skips what you have not learned. <kbd>/ronin check</kbd> shows the spells you still miss.</p></div>'
-    n = short(g['name'], cls); role = {'Tank': 'Tank', 'DPS': 'Damage', 'Heal': 'Healer'}[g['role']]
-    i = ('retail-' if g['world'] == 'retail' else 'forever-') + slug(n)
+    n = short(g['name'], cls); role = {'Tank': 'Tank', 'DPS': 'Damage', 'Heal': 'Healer', 'PvP': 'PvP, first version'}[g['role']]
+    i = ('retail-' if g['world'] == 'retail' else 'forever-') + slug(n) + ('-pvp' if g['role'] == 'PvP' else '')
     return i, n, role, (f'<section class="sec" id="{i}" data-w="{g["world"]}"><div class="top"><h2>{esc(n)}</h2><span class="chk">{role}, {"Retail" if g["world"] == "retail" else "WoW: Forever"}. Tested on {G["UPDATED"]}.</span></div>'
         f'<div class="two"><div><h3>Your keys</h3>{keys}</div><div><h3>Your macros</h3>{macs}</div></div>'
         + (f'<h3>What it plays</h3><ul class="plays">{"".join("<li>" + esc(c) + "</li>" for c in plays)}</ul>' if plays else '') + tal + '</section>')
