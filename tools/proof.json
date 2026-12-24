@@ -1,10 +1,7 @@
 {
  "fights": [
-  {"spec": "Brewmaster Monk", "color": "#00ff98", "where": "Delve", "date": "13 Dec 2026", "macro": "4.7.7", "casts": [49.0, 45.0],
-   "rows": [["Tiger Palm", 24.6, 25.0], ["Blackout Kick", 13.0, 11.8], ["Purifying Brew", 8.5, 6.8], ["Breath of Fire", 5.7, 5.0], ["Keg Smash", 2.6, 1.6], ["Celestial Infusion", 1.6, 1.7]],
-   "note": "Still open: Purifying Brew and Keg Smash are too low in the simulator."},
-  {"spec": "Blood Death Knight", "color": "#ff5c6c", "where": "Delve", "date": "12 Dec 2026", "macro": "4.7.7", "casts": [44.8, 45.9],
-   "rows": [["Heart Strike", 12.2, 14.9], ["Blood Boil", 9.7, 10.0], ["Death Strike", 9.5, 10.5], ["Death and Decay", 6.9, 4.9], ["Dancing Rune Weapon", 1.0, 0.9], ["Marrowrend", 0.6, 2.3]],
-   "note": "Still open: Heart Strike and Marrowrend are too high in the simulator, Death and Decay too low."}
+  {"spec": "Balance Druid", "color": "#ff7c0a", "where": "Sent by a player, training dummies", "date": "24 Dec 2026", "macro": "5.6.0", "casts": [42.5, 40.6], "rows": [["Starfire", 24.2, 22.3], ["Starsurge", 12.9, 14.0], ["Lunar Eclipse", 2.4, 2.1], ["Fury of Elune", 1.6, 1.7], ["Moonfire", 0.3, 0.3], ["Sunfire", 0.3, 0.3]], "note": "This log showed a real mistake of ours: Moonfire and Sunfire came once per target and never again while you kept pressing. Our simulator thought they come back. The simulator is repaired and shows it now too, the macros get the fix in 5.6.1. Thank you!"},
+  {"spec": "Brewmaster Monk", "color": "#00ff98", "where": "Delve", "date": "13 Dec 2026", "macro": "4.7.7", "casts": [49.0, 45.0], "rows": [["Tiger Palm", 24.6, 25.0], ["Blackout Kick", 13.0, 11.8], ["Purifying Brew", 8.5, 6.8], ["Breath of Fire", 5.7, 5.0], ["Keg Smash", 2.6, 1.6], ["Celestial Infusion", 1.6, 1.7]], "note": "Still open: Purifying Brew and Keg Smash are too low in the simulator."},
+  {"spec": "Blood Death Knight", "color": "#ff5c6c", "where": "Delve", "date": "12 Dec 2026", "macro": "4.7.7", "casts": [44.8, 45.9], "rows": [["Heart Strike", 12.2, 14.9], ["Blood Boil", 9.7, 10.0], ["Death Strike", 9.5, 10.5], ["Death and Decay", 6.9, 4.9], ["Dancing Rune Weapon", 1.0, 0.9], ["Marrowrend", 0.6, 2.3]], "note": "Still open: Heart Strike and Marrowrend are too high in the simulator, Death and Decay too low."}
  ]
 }

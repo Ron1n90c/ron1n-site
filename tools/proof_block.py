@@ -42,7 +42,7 @@ def block(home=True):
     n = len(D)
     head = '<span class="eyebrow">Not a promise, a measurement</span><h2>Ronin Simulation against the real game</h2>' if home else '<h3>This is how we check ourselves</h3>'
     more = f'<div class="cta" style="margin-top:14px"><a class="btn primary" href="/report.html#log">Send your combat log</a><a class="btn" href="/tools.html#log">Read your own log here</a></div>' if home else ''
-    return (f'<div class="panel prf">{head}<p class="lede">The same macro twice: played by Ron1n in a real Delve, and played by our simulator. Gold is the combat log, blue is the simulation.</p>'
+    return (f'<div class="panel prf">{head}<p class="lede">The same macro twice: played by a real person in the game, and played by our simulator. Gold is the combat log, blue is the simulation.</p>'
             f'<div class="ptabs" role="tablist" aria-label="Combat logs">{tabs}</div>{pans}'
             f'<p>{n} combat logs so far. Every log we can compare joins this list, whether it makes us look good or not: a difference shows us what to fix next.</p>'
             f'<p class="ver">Casts per minute, nothing adjusted to fit. Walking and pauses are taken out, because a simulator never walks. Retail runs on SimulationCraft with our own model of a key press. No names, only averages.</p>{more}</div>')

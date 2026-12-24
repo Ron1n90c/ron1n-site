@@ -920,7 +920,7 @@ def learned_page():
             '<div><b id="lp">–</b><span>key presses</span></div><div><b id="lx">–</b><span>reports fixed</span></div></div>'
             '<h2 style="margin-top:28px">Combat logs</h2><div class="nums"><div><b id="cl">–</b><span>logs sent</span></div><div><b id="cw">–</b><span>this week</span></div>'
             '<div><b id="cn">–</b><span>lines read</span></div><div><b id="cx">–</b><span>led to a fix</span></div></div>'
-            '<p class="mute">A combat log shows us every cast of your fight. It helps the most.</p><div class="cta"><a class="btn" href="/report.html">Send a combat log</a></div>'
+            '<p class="mute">A combat log shows us every cast of your fight. It helps the most.</p><div class="cta"><a class="btn" href="/report.html#log">Send a combat log</a></div>'
             '<p class="ver">Counted live from the reports and combat logs sent on this site (anonymous). Before the report page: CurseForge comments and logs, listed below.</p></div></section>\n'
             f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n'
             '<section><div class="panel center"><h2>Help the next fix</h2><p class="mute">Play a few fights with the Ronin add-on, then <kbd>/ronin report</kbd>.</p>'
