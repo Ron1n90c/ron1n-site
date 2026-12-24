@@ -5,6 +5,7 @@ Pages: / (home), /retail.html, /forever.html, /classes.html, /guide.html, /about
 tools/tested.json = SIM numbers only, never the recipe), /class/<slug>.html, sitemap.xml.
 Style = the Ronin add-on style: deep violet, warm gold, teal, Poppins (self-hosted, SIL OFL, assets/fonts/OFL.txt).
 Emblems are original Ronin drawings (SVG) in the class colours. No game art anywhere."""
+import galaxy_block as GB
 import sys, json, os, datetime, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -445,6 +446,7 @@ def trust():
 
 
 SAID = [   # real reports; no names. (who, their words, when, what we did, result)
+    ('Balance Druid, on Christmas Eve', 'In all string Null is red not work.', 'Fixed the same day', 'He was right. In 223 seconds his combat log had one Moonfire, and it showed a mistake in our simulator. The DoTs of all Retail classes come back by themselves now. Out in 5.6.1.'),
     ('Subtlety Rogue, on Christmas Eve', 'You must be on stealth mode.', 'Fixed the same day', 'Shadowstrike was pressed outside Stealth too. Now only in Stealth and Shadow Dance. Out in 5.6.0, two hours after the report.'),
     ('Marksmanship Hunter', 'A lot of procs missing on the AoE rotation.', 'Fixed in 1 day', 'The combat log showed that our simulator misread one macro condition. All touched macros were searched again.'),
     ('Protection Paladin', '\u2026 a logging issue or a sequence issue?', 'Fixed the same day', 'The macro was fine, our log named the wrong spell. Now it knows what every spell costs.'),
@@ -488,7 +490,7 @@ def home():
     body = f'''<header class="hero"><div class="wrap hero-grid">
   <div class="hero-art"><img src="/assets/logo.webp" alt="Ronin - GSE SUITE logo" width="640" height="640" fetchpriority="high"></div>
   <div class="txt">
-    <a class="rust" href="#simulation" style="text-decoration:none">Powered by Rust</a>
+    <a class="rust" href="#galaxy" style="text-decoration:none">Powered by Rust</a>
     <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
     <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>, and now <b class="gold">PvP</b> on Forever. One key, every class, always free.</p>
     <p class="first"><b>The first GSE add-on with its own simulator, powered by Rust.</b><small>As far as we know.</small></p>
@@ -497,6 +499,7 @@ def home():
     {BADGE}
   </div>
 </div></header>
+{GB.home([(c[0], c[1], c[2]) for c in CLASSES], N_SEQ)}
 <main class="wrap">
 <section style="padding:10px 0 6px"><div class="panel pvpb"><img src="/assets/swords.svg" alt="Two crossed swords" width="150" height="150"><div><span class="eyebrow">New in 5.6</span><h2>PvP for <span class="gold">WoW: Forever</span></h2>
 <p class="lede">21 macros, one for every damage spec, level 10 to 60. For battlegrounds, duels and world PvP.</p>
@@ -519,13 +522,15 @@ def home():
 </div>
 <div class="cta"><a class="btn" href="/classes.html">Find your class</a><a class="btn" href="/guide.html#quick">&#9654; 30-second video</a></div></section>
 {trust()}
-<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">PvP comes to WoW: Forever</h2>
+<section><div class="panel new"><span class="eyebrow" style="color:var(--gold)">New in {VERSION}</span><h2 style="margin-bottom:.3em">A repair for Retail, thanks to you</h2>
 <ul>
-  <li><b>PvP, for the first time in Ronin</b>: 21 macros, one for every damage spec, level 10 to 60.</li>
-  <li><b>Safe for your team</b>: single target only, Polymorph, Sap and roots stay on.</li>
-  <li><b>Trinkets on WoW: Forever</b>: damage macros use the lower slot from level 40. The Insignia stays yours.</li>
-  <li><b>Balance Druid and Subtlety Rogue (Retail)</b>: better, thanks to player reports.</li>
-  <li><b>We need you</b>: send a battleground <a href="/tools.html">combat log</a> or your <a href="/report.html">Ronin report</a>. Your name is removed first.</li>
+  <li><b>We are sorry</b>: in many Retail macros the DoTs came once per target and never again. Now they come back by themselves.</li>
+  <li><b>Healers too</b>: Lifebloom after every Swiftmend, Flame Shock renewed.</li>
+  <li><b>Paladin</b>: Hammer of Wrath at the right moment, no lost presses during Avenging Wrath.</li>
+  <li><b>Delve and Beginner</b>: the defensive spell is back in every version.</li>
+  <li><b>Shift, Ctrl and Alt</b>: the same keys in many more steps.</li>
+  <li><b>Still new in 5.6</b>: PvP for WoW: Forever, 21 macros.</li>
+  <li><b>A player's <a href="/report.html#log">combat log</a> showed us the reason.</b> 5 minutes of yours can do the same. Thank you!</li>
 </ul><p class="ver"><a href="/learned.html">Everything we fixed</a> · <a href="/known-issues.html">Known issues</a></p></div></section>
 <section id="proof">@@PROOF@@</section>
 <section id="simulation"><div class="panel sim"><span class="rust">Powered by Rust</span><h2>Played before you play it</h2>
@@ -546,7 +551,7 @@ def home():
 </main>'''
     return page('index.html', 'Ronin - GSE SUITE · Free WoW GSE Macros',
                 'Free WoW GSE macros: Tank, DPS and Heal for Retail (Midnight) and WoW: Forever. One add-on, easy installer, tested every release.',
-                body.replace('@@PROOF@@', PB.block()) + PB.JS, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + SAID_CSS + PB.CSS)
+                body.replace('@@PROOF@@', PB.block()) + PB.JS, '', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + SAID_CSS + PB.CSS + GB.CSS)
 
 
 def retail():
@@ -874,6 +879,7 @@ def report_page():
            '<div id="ro" aria-live="polite"></div></div>')
     log = ('<div class="panel"><p class="mute">The best way to make your macro better: a real fight, exactly as you played it. '
            'Your browser does all the work: it keeps only <b>your</b> lines, turns every player name into P1, P2..., packs the file, and only then sends it.</p>'
+           '<p><b>Please send at least 5 minutes of fighting</b> with one macro: a boss, a training dummy or a dungeon. A long fight shows us what comes back and what gets lost, a short one hides it.</p>'
            '<label class="rfile" for="lf"><b>Choose your WoWCombatLog file</b><br><span class="ver">Logs folder of your game · type /combatlog in game before you play</span><input type="file" id="lf" accept=".txt,text/plain"></label>'
            '<div id="lst" hidden><p class="ver"><span id="lmsg"></span> <span id="lp"></span></p></div>'
            '<div id="lpick" hidden><div class="chips" id="lwho" role="group" aria-label="Your character"></div>'
@@ -893,7 +899,7 @@ HOW = """<div class="grid2"><div class="panel"><h3>1 · Your report (10 seconds)
 <li><b>Type /ronin report</b><span>Press <b>Copy</b> (then Ctrl+C) and paste it in the <a href="#report">Report</a> tab with one line about what happened.</span></li></ol></div>
 <div class="panel"><h3>2 · Your combat log (the best help)</h3><ol class="howto">
 <li><b>Turn logging on</b><span>Type <kbd>/combatlog</kbd> in game before you play. The chat says "Combat being logged". On Retail also tick <b>Advanced Combat Logging</b> (Options, Network).</span></li>
-<li><b>Play</b><span>10-20 fights with your Ronin macro. Type <kbd>/combatlog</kbd> again to stop.</span></li>
+<li><b>Play at least 5 minutes in combat</b><span>The best is one long fight: a boss, or 5 minutes on a training dummy, with the same Ronin macro all the time. A dungeon is great too. Type <kbd>/combatlog</kbd> again to stop.</span></li>
 <li><b>Find the file</b><span>In your game folder: <code>World of Warcraft\\_retail_\\Logs</code> (WoW: Forever: its own game folder, also <code>Logs</code>), file <code>WoWCombatLog-....txt</code>.</span></li>
 <li><b>Send it</b><span>Choose it in the <a href="#log">Combat log</a> tab. Your browser keeps only your own fights and hides every name before anything is sent.</span></li></ol></div></div>
 <div class="panel" style="margin-top:16px"><h3>Anonymous, and what happens next</h3><ul class="mute">
@@ -936,6 +942,7 @@ len:['Too long','A macro step can hold 255 letters. The game cuts off the rest.'
 lang:['Too long in other languages','GSE writes spell names in the language of the player. Where they are longer, the end of this step is cut off.'],
 cond:['Not a condition','is not a condition Blizzard macros know, so the line does not work as you want. A macro cannot see buffs or cooldowns.'],
 noreset:['No reset','This /castsequence has no reset. When one spell cannot be cast it waits there, also in the next fight.'],
+once:['Only once per target','comes once and then never again while you keep pressing: the game counts the reset time from your last press, not from the cast. For a DoT, count your casts instead: /castsequence reset=target/combat Moonfire, Wrath, Wrath, Wrath, Wrath. Fine for a mark that lasts the whole fight.'],
 seqcd:['Waits on a cooldown','stands in a /castsequence and has a cooldown. The sequence waits on it. Fine when that is on purpose and other steps keep playing.'],
 keylate:['Key line comes too late','stands above the line with your Shift, Ctrl or Alt spell and takes the press first. Key lines belong at the top of the step.'],
 tgt:['Jumps between targets','This line picks a new enemy on every press, even in the middle of a fight. With [noexists][dead] it only helps when you have no living target.'],

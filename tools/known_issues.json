@@ -2,6 +2,31 @@
  "date": "24 December 2026",
  "items": [
   {
+   "title": "DoTs come only once per target (Retail)",
+   "status": "fixed in 5.6.1",
+   "text": "Moonfire, Sunfire, Rake, Agony, Garrote, Flame Shock, Lifebloom and others come back by themselves now. We are sorry, and thank you for the combat log that showed it. Press Update in /ronin."
+  },
+  {
+   "title": "Paladin: \"Judgment: spell not learned\"",
+   "status": "fixed in 5.6.1",
+   "text": "During Avenging Wrath, Judgment is Hammer of Wrath. The macro presses it by the right name now."
+  },
+  {
+   "title": "Delve and Beginner: the defensive spell was missing",
+   "status": "fixed in 5.6.1",
+   "text": "It is back in every version, at almost no cost in damage."
+  },
+  {
+   "title": "A full step goes without Ctrl or Alt",
+   "status": "better in 5.6.1",
+   "text": "A step holds 255 letters. Most versions now have every key in every step. Where one step is full, your next press has the key."
+  },
+  {
+   "title": "Combat log upload: \"No connection\"",
+   "status": "fixed",
+   "text": "A long note broke the upload. Our error, it is repaired. Please try again."
+  },
+  {
    "title": "WoW: Forever PvP: first version",
    "status": "watching",
    "text": "Played thousands of times in our simulator, but not yet in many real battlegrounds. Please send your combat log (Ronin Tools) or your /ronin report."
@@ -13,8 +38,8 @@
   },
   {
    "title": "Balance Druid (Retail): Astral Power is wasted",
-   "status": "fixed in 5.6.0",
-   "text": "New step orders for Elune's Chosen (one target and AoE) and Keeper of the Grove. Some versions still lose a part of it at fast presses; we keep working on it. Press Update in /ronin."
+   "status": "better in 5.6.1",
+   "text": "The step orders of 5.6.0 lost less Astral Power, but our damage numbers were too good: the simulator thought Moonfire and Sunfire come back, and they did not. Fixed in 5.6.1. Press Update in /ronin."
   },
   {
    "title": "Elemental Shaman: \"Not enough Maelstrom\" in the Ronin log",

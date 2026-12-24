@@ -1,6 +1,41 @@
 {
  "fixed": [
   {
+   "version": "5.6.1",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "DoTs came once per target and never again (Balance Druid, report and combat log)",
+   "how": "In 223 seconds of fighting there was one Moonfire. The game counts the reset time of a castsequence from your last press, so it never ends while you keep pressing. Our simulator had it wrong. Now the macro counts your casts and the DoT comes back: Balance, Feral, Affliction, Destruction, Assassination, Elemental, Restoration Druid (Lifebloom too) and Restoration Shaman."
+  },
+  {
+   "version": "5.6.1",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "Paladin: \"Judgment, spell not learned\" (report from a Retribution Paladin)",
+   "how": "During Avenging Wrath the game turns Judgment into Hammer of Wrath and refuses the old name. Hammer of Wrath now stands first."
+  },
+  {
+   "version": "5.6.1",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "The defensive was missing in many Delve and Beginner versions",
+   "how": "Found by our own new check: a step order copied from Mythic+ forgot the extra step. 152 versions have it back, and no step can get lost again."
+  },
+  {
+   "version": "5.6.1",
+   "date": "24 Dec 2026",
+   "world": "Retail",
+   "what": "Shift, Ctrl and Alt changed from step to step (Balance Druid, same player)",
+   "how": "Long steps left out a key. We made them shorter without touching the rotation: 460 of 620 Retail versions now have all their keys in every step, before it was 244."
+  },
+  {
+   "version": "Website",
+   "date": "24 Dec 2026",
+   "world": "ron1n.cc",
+   "what": "Combat log upload: \"No connection\"",
+   "how": "A long note broke the upload after the log had already arrived. Our error, repaired the same day, and the log was saved."
+  },
+  {
    "version": "5.6.0",
    "date": "24 Dec 2026",
    "world": "Retail",

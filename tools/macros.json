@@ -1,5 +1,5 @@
 {
- "version": "5.6.0",
+ "version": "5.6.1",
  "date": "24 December 2026",
  "groups": [
   {
@@ -785,8 +785,8 @@
        "Mind Freeze"
       ],
       "Alt": [
-       "Death Grip",
-       "Asphyxiate"
+       "Asphyxiate",
+       "Death Grip"
       ]
      },
      "core": [
@@ -825,8 +825,8 @@
        "Mind Freeze"
       ],
       "Alt": [
-       "Death Grip",
-       "Asphyxiate"
+       "Asphyxiate",
+       "Death Grip"
       ]
      },
      "core": [
@@ -866,8 +866,8 @@
        "Mind Freeze"
       ],
       "Alt": [
-       "Death Grip",
-       "Asphyxiate"
+       "Asphyxiate",
+       "Death Grip"
       ]
      },
      "core": [
@@ -907,8 +907,8 @@
        "Mind Freeze"
       ],
       "Alt": [
-       "Death Grip",
-       "Asphyxiate"
+       "Asphyxiate",
+       "Death Grip"
       ]
      },
      "core": [
@@ -1466,8 +1466,8 @@
      ],
      "checked": true,
      "sim": [
-      96,
-      96
+      92,
+      92
      ],
      "aoe": false,
      "damage": false,
@@ -1496,7 +1496,8 @@
      "core": [
       "Ferocious Bite",
       "Primal Wrath",
-      "Rake"
+      "Rake",
+      "Swipe"
      ],
      "checked": true,
      "sim": [
@@ -1535,8 +1536,8 @@
      ],
      "checked": true,
      "sim": [
-      96,
-      96
+      93,
+      92
      ],
      "aoe": false,
      "damage": false,
@@ -1565,7 +1566,8 @@
      "core": [
       "Ferocious Bite",
       "Primal Wrath",
-      "Rake"
+      "Rake",
+      "Swipe"
      ],
      "checked": true,
      "sim": [
@@ -1609,7 +1611,6 @@
       "Force of Nature",
       "Moonfire",
       "Starsurge",
-      "Sunfire",
       "Wrath"
      ],
      "checked": true,
@@ -1683,7 +1684,6 @@
       "Moonfire",
       "Starfire",
       "Starsurge",
-      "Sunfire",
       "Wrath"
      ],
      "checked": true,
@@ -1830,8 +1830,8 @@
        "Counter Shot"
       ],
       "Alt": [
-       "Freezing Trap",
-       "Intimidation"
+       "Intimidation",
+       "Freezing Trap"
       ]
      },
      "core": [
@@ -3032,6 +3032,7 @@
       "Deathmark",
       "Envenom",
       "Garrote",
+      "Kingsbane",
       "Mutilate",
       "Rupture"
      ],
@@ -3070,12 +3071,13 @@
       "Envenom",
       "Fan of Knives",
       "Garrote",
+      "Kingsbane",
       "Rupture"
      ],
      "checked": true,
      "sim": [
-      83,
-      74
+      82,
+      72
      ],
      "aoe": true,
      "damage": false,
@@ -3678,7 +3680,8 @@
       "Malefic Grasp",
       "Shadow Bolt",
       "Summon Darkglare",
-      "Unstable Affliction"
+      "Unstable Affliction",
+      "Wither"
      ],
      "checked": true,
      "sim": [
@@ -3747,6 +3750,7 @@
      },
      "core": [
       "Agony",
+      "Corruption",
       "Dark Harvest",
       "Drain Soul",
       "Haunt",
@@ -3784,6 +3788,7 @@
      },
      "core": [
       "Agony",
+      "Corruption",
       "Dark Harvest",
       "Drain Soul",
       "Haunt",
@@ -3990,7 +3995,8 @@
       "Malevolence",
       "Shadowburn",
       "Soul Fire",
-      "Summon Infernal"
+      "Summon Infernal",
+      "Wither"
      ],
      "checked": true,
      "sim": [
@@ -4029,7 +4035,8 @@
       "Rain of Fire",
       "Shadowburn",
       "Soul Fire",
-      "Summon Infernal"
+      "Summon Infernal",
+      "Wither"
      ],
      "checked": true,
      "sim": [
@@ -4063,10 +4070,12 @@
      "core": [
       "Chaos Bolt",
       "Conflagrate",
+      "Immolate",
       "Incinerate",
       "Shadowburn",
       "Soul Fire",
-      "Summon Infernal"
+      "Summon Infernal",
+      "Wither"
      ],
      "checked": true,
      "sim": [
@@ -4100,11 +4109,13 @@
      "core": [
       "Chaos Bolt",
       "Conflagrate",
+      "Immolate",
       "Incinerate",
       "Rain of Fire",
       "Shadowburn",
       "Soul Fire",
-      "Summon Infernal"
+      "Summon Infernal",
+      "Wither"
      ],
      "checked": true,
      "sim": [
@@ -4478,8 +4489,8 @@
      ],
      "checked": true,
      "sim": [
-      96,
-      96
+      93,
+      92
      ],
      "aoe": false,
      "damage": false,
@@ -4517,8 +4528,8 @@
      ],
      "checked": true,
      "sim": [
-      96,
-      96
+      93,
+      92
      ],
      "aoe": true,
      "damage": false,
@@ -4556,8 +4567,8 @@
      ],
      "checked": true,
      "sim": [
-      96,
-      96
+      93,
+      92
      ],
      "aoe": false,
      "damage": false,
@@ -4596,8 +4607,8 @@
      ],
      "checked": true,
      "sim": [
-      96,
-      96
+      93,
+      92
      ],
      "aoe": true,
      "damage": false,
@@ -5130,10 +5141,16 @@
        "Wind Shear"
       ],
       "Alt": [
+       "Capacitor Totem",
        "Earthbind Totem"
       ]
      },
-     "core": [],
+     "core": [
+      "Chain Lightning",
+      "Flame Shock",
+      "Lava Burst",
+      "Lightning Bolt"
+     ],
      "checked": true,
      "sim": [
       96,
