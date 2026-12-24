@@ -22,6 +22,13 @@
    "how": "Every damage macro uses the lower trinket slot from level 40. The upper slot stays yours, for the Insignia."
   },
   {
+   "version": "5.6.0",
+   "date": "24 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Arcane Mage, level 10 to 40: Arcane Missiles could be cut short",
+   "how": "Found by our own check. The next press waits now until the channel ends, and every WoW: Forever macro with a channeled spell is checked for it."
+  },
+  {
    "version": "5.5.0",
    "date": "24 Dec 2026",
    "world": "Retail",

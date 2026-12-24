@@ -4,7 +4,7 @@ var $=function(s,e){return (e||document).querySelector(s)},A=function(s,e){retur
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 // class cards: tilt with the mouse, filter
 if(fine&&!still)A('.cc').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--ry',(x-.5)*14+'deg');c.style.setProperty('--rx',(.5-y)*12+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
-A('.flt button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;A('.flt button').forEach(function(q){q.setAttribute('aria-pressed',q===b)});A('.cc').forEach(function(c){c.hidden=!!f&&(c.dataset.w+' '+c.dataset.r).split(' ').indexOf(f)<0})})});
+A('.flt button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;A('.flt button').forEach(function(q){q.setAttribute('aria-pressed',q===b)});A('.cc').forEach(function(c){c.hidden=!!f&&(c.dataset.w+' '+c.dataset.r).split(' ').indexOf(f)<0;c.href=c.href.split('#')[0]+(f=='PvP'||f=='forever'?'#forever':f=='retail'?'#retail':'')});});if(b.dataset.f&&'#'+b.dataset.f==location.hash)b.click()});
 var page=$('.cpage');if(!page)return;
 var scene=$('.scene'),col=getComputedStyle(page).getPropertyValue('--c').trim();
 // the picture follows the mouse a little, sparks in the class colour rise in front of it

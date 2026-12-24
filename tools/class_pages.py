@@ -63,6 +63,7 @@ CSS = '''<style>
 .cc div{position:absolute;left:20px;right:20px;bottom:18px}.cc strong{display:block;font:400 1.9rem/1.1 Marcellus,Georgia,serif}.cc span{color:#c9d6f0;font-size:.95rem}.cc u{display:block;height:3px;width:34px;border-radius:3px;margin:0 0 10px;background:var(--c);transition:width .35s}.cc:hover u{width:100%}
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}.flt button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:#0f1730;color:#fff;font:600 .95rem Poppins,sans-serif;cursor:pointer;transition:background .2s,color .2s}.flt button:hover{border-color:var(--gold)}.flt button[aria-pressed=true]{background:var(--gold);color:#14100a;border-color:transparent}
 .cc[hidden]{display:none}
+.cc .pvb{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 7px;border-radius:99px;font:600 .82rem Poppins,Arial,sans-serif;color:#ffe3a8;background:rgba(8,13,30,.78);border:1px solid rgba(240,187,92,.6);box-shadow:0 0 16px rgba(240,187,92,.32)}.cc .pvb img{position:static;width:22px;height:22px;inset:auto;transform:none!important;filter:none;z-index:auto}
 @media (max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:12px}.cc strong{font-size:1.35rem}.cc span{font-size:.82rem}.cc div{left:14px;right:12px;bottom:13px}}
 @media (prefers-reduced-motion:reduce){.scene .pic img,.cc,.cc img,.nd,.seg button,.cpy,.kcap{animation:none;transition:none}.cc{transform:none}}
 </style>
@@ -132,11 +133,12 @@ def class_page(G, c):
 <main class="wrap lay"><aside class="stabs" id="ssel" role="group" aria-label="Specialization">{sb}</aside><div class="cont0">{"".join(h for *_, h in S)}
 {'<section class="sec"><h3>Good to know</h3><div class="tips">' + "".join(f'<p data-w="{dict(Retail="retail").get(w, "forever" if w != "Both" else "")}">{esc(t)}</p>' for w, t in tips) + '</div></section>' if tips else ''}
 <section style="padding:0 0 40px"><div class="goes"><div><h3 style="font:400 1.7rem Marcellus,Georgia,serif;color:#fff">Play it tonight</h3><p>Install Ronin and GSE, type <kbd>/ronin</kbd>, press Quick Start.</p></div><div class="cta" style="margin:0"><a class="btn big dlg" href="/downloads/Ronin.zip" download>Download V{G["VERSION"]}</a><a class="btn big rep" href="/report.html"><span class="dot"></span>Send a report</a></div></div></section>
-</div></main></div><script src="/assets/class.js?v=1" defer></script>'''
+</div></main></div><script src="/assets/class.js?v=2" defer></script>'''
     w2 = ' + '.join('Retail' if w == 'retail' else 'WoW: Forever' for w in worlds)
     return G['page'](f'class/{cid}.html', f'{name} GSE Macros · {w2} · Ronin', f'Free {name} GSE macros by Ronin for {w2}: your keys, talents with copy button, tested every release. {tag}', body, 'Classes',
                      CSS + f'<link rel="preload" as="image" href="/assets/scenes/{cid}.webp">\n')
 
+PVPB = '<em class="pvb"><img src="/assets/swords.svg" alt="" width="22" height="22">PvP</em>'
 def cards(G, only=None):
     out = ''
     for c in G['CLASSES']:
@@ -144,11 +146,12 @@ def cards(G, only=None):
         if not rs: continue
         roles = sorted({r for r, _ in rs}, key=[G['T'], G['D'], G['H']].index)
         nice = {G['T']: 'Tank', G['D']: 'Damage', G['H']: 'Healer'}
-        out += (f'<a class="cc" href="/class/{c[0]}.html{"#" + only if only else ""}" style="--c:{c[2]}" data-w="{"retail " if c[4] else ""}{"forever" if c[5] else ""}" data-r="{" ".join(nice[r] for r in roles)}">'
-                f'<img src="/assets/scenes/{c[0]}-s.webp" alt="" width="480" height="600" loading="lazy"><div><u></u><strong>{c[1]}</strong><span>{", ".join(nice[r] for r in roles)}</span></div></a>')
+        pvp = only != 'retail' and any(r == G['D'] for r, _ in c[5])   # 5.6: every WoW: Forever damage spec has a PvP macro
+        out += (f'<a class="cc" href="/class/{c[0]}.html{"#" + only if only else ""}" style="--c:{c[2]}" data-w="{"retail " if c[4] else ""}{"forever" if c[5] else ""}" data-r="{" ".join(nice[r] for r in roles)}{" PvP" if pvp else ""}">'
+                f'<img src="/assets/scenes/{c[0]}-s.webp" alt="" width="480" height="600" loading="lazy">{PVPB if pvp else ""}<div><u></u><strong>{c[1]}</strong><span>{", ".join(nice[r] for r in roles)}</span></div></a>')
     return f'<div class="cards">{out}</div>'
 
 def classes_page(G):
-    f = ''.join(f'<button type="button" data-f="{v}" aria-pressed="{"true" if v == "" else "false"}">{n}</button>' for v, n in (('', 'All'), ('retail', 'Retail'), ('forever', 'WoW: Forever'), ('Tank', 'Tank'), ('Damage', 'Damage'), ('Healer', 'Healer')))
-    body = f'<main class="wrap"><header class="phead"><h1 class="big1" style="font-size:clamp(2.6rem,6vw,4rem)">Choose your class</h1><p class="lede">Your keys, your talents and what the macro plays. All on one page.</p></header><div class="flt" role="group" aria-label="Filter">{f}</div>{cards(G)}<div style="height:44px"></div></main><script src="/assets/class.js?v=1" defer></script>'
+    f = ''.join(f'<button type="button" data-f="{v}" aria-pressed="{"true" if v == "" else "false"}">{n}</button>' for v, n in (('', 'All'), ('retail', 'Retail'), ('forever', 'WoW: Forever'), ('Tank', 'Tank'), ('Damage', 'Damage'), ('Healer', 'Healer'), ('PvP', 'PvP')))
+    body = f'<main class="wrap"><header class="phead"><h1 class="big1" style="font-size:clamp(2.6rem,6vw,4rem)">Choose your class</h1><p class="lede">Your keys, your talents and what the macro plays. All on one page.</p></header><div class="flt" role="group" aria-label="Filter">{f}</div>{cards(G)}<div style="height:44px"></div></main><script src="/assets/class.js?v=2" defer></script>'
     return G['page']('classes.html', 'GSE Macros for Every Class · Ronin', 'Ronin GSE macros for every World of Warcraft class: Death Knight, Demon Hunter, Druid, Hunter, Mage, Monk, Paladin, Priest, Rogue, Shaman, Warlock, Warrior.', body, 'Classes', CSS)

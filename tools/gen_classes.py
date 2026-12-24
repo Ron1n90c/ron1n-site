@@ -166,6 +166,7 @@ section{padding:34px 0}
 .rust{display:inline-block;background:var(--gold);color:#0b1020;font-weight:700;font-size:.9rem;border-radius:9px;padding:6px 14px;margin-bottom:14px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:22px 0 10px}.facts b{display:block;font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.1;color:#ffd98a}.facts span{color:var(--mute)}
 @media (max-width:640px){.facts{grid-template-columns:1fr;gap:14px}}
+.pvpb{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:30px 36px;border-color:rgba(240,187,92,.62);box-shadow:0 0 46px rgba(240,187,92,.24),inset 0 0 60px rgba(240,187,92,.07);background:radial-gradient(520px 300px at 8% 50%,rgba(240,187,92,.2),transparent 70%),linear-gradient(120deg,rgba(40,110,255,.16),rgba(10,16,36,.92))}.pvpb h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.12;margin:.15em 0 .3em}.pvpb>img{width:clamp(96px,15vw,170px);height:auto;animation:pvg 3.4s ease-in-out infinite}@keyframes pvg{50%{filter:drop-shadow(0 0 22px rgba(240,187,92,.75))}}.btn.pv{background:linear-gradient(180deg,#ffd98a,#e0a03c);color:#0b1020;border-color:#ffe3a8}@media (max-width:640px){.pvpb{grid-template-columns:1fr;gap:12px;padding:22px 20px}}@media (prefers-reduced-motion:reduce){.pvpb>img{animation:none}}
 .hol{position:relative;overflow:hidden;border-color:rgba(240,187,92,.45);background:radial-gradient(700px 300px at 85% 0,rgba(240,187,92,.16),transparent 70%),linear-gradient(150deg,rgba(40,110,255,.16),rgba(10,16,36,.9))}.hol h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.08;margin:.1em 0 .35em}
 .hero-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
 .hero-art img{width:100%;max-width:360px;display:block;margin:auto;filter:drop-shadow(0 0 46px rgba(240,187,92,.42))}
@@ -444,7 +445,7 @@ def trust():
 
 
 SAID = [   # real reports; no names. (who, their words, when, what we did, result)
-    ('Balance Druid, the same player', '', 'Fixed in 5.5.0', 'Alt did nothing, trinkets were not used, some steps were too long in Italian. Now every key, trinket and language is checked.'),
+    ('Subtlety Rogue, on Christmas Eve', 'You must be on stealth mode.', 'Fixed the same day', 'Shadowstrike was pressed outside Stealth too. Now only in Stealth and Shadow Dance. Out in 5.6.0, two hours after the report.'),
     ('Marksmanship Hunter', 'A lot of procs missing on the AoE rotation.', 'Fixed in 1 day', 'The combat log showed that our simulator misread one macro condition. All touched macros were searched again.'),
     ('Protection Paladin', '\u2026 a logging issue or a sequence issue?', 'Fixed the same day', 'The macro was fine, our log named the wrong spell. Now it knows what every spell costs.'),
 ]
@@ -489,7 +490,7 @@ def home():
   <div class="txt">
     <a class="rust" href="#simulation" style="text-decoration:none">Powered by Rust</a>
     <h1>One add-on.<br><span class="gold glow">Two worlds.</span></h1>
-    <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>. One key, every class, always free.</p>
+    <p class="lede">Tank, DPS and Heal macros for <b>Retail (Midnight)</b> and <b>WoW: Forever</b>, and now <b class="gold">PvP</b> on Forever. One key, every class, always free.</p>
     <p class="first"><b>The first GSE add-on with its own simulator, powered by Rust.</b><small>As far as we know.</small></p>
     <div class="cta"><a class="btn big dlg" href="/downloads/Ronin.zip" download>Download V{VERSION}</a><a class="btn big rep" href="/report.html"><span class="dot"></span>Send a report</a></div>
     <p class="ver">Retail pack {RET} · Forever pack {FORE} · updated {UPDATED} · needs <b>GSE</b> · also on <a href="{CF}" target="_blank" rel="noopener">CurseForge</a></p>
@@ -497,6 +498,10 @@ def home():
   </div>
 </div></header>
 <main class="wrap">
+<section style="padding:10px 0 6px"><div class="panel pvpb"><img src="/assets/swords.svg" alt="Two crossed swords" width="150" height="150"><div><span class="eyebrow">New in 5.6</span><h2>PvP for <span class="gold">WoW: Forever</span></h2>
+<p class="lede">21 macros, one for every damage spec, level 10 to 60. For battlegrounds, duels and world PvP.</p>
+<p class="mute">Our first PvP version: played thousands of times in our simulator, now it needs real battlegrounds. Your log makes it better, and your name is removed first.</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn big pv" href="/classes.html#PvP">See the PvP macros</a><a class="btn big" href="/tools.html">Send a battleground log</a></div></div></div></section>
 <section id="hol" hidden style="padding-top:6px"><div class="panel hol"><h2>Happy holidays, <span class="gold">Azeroth!</span></h2>
 <p class="lede">Ronin wishes you and the people you love happy holidays and a wonderful new year. Thank you for every fight, every report and every kind word this year.</p>
 <p class="mute">We take a short break with our families. Your reports still count: every one is read before the next release.</p>
