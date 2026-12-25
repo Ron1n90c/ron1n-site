@@ -1,12 +1,13 @@
 import { auth, review } from './auth.js';
 import { icon } from './icon.js';
+import { allowed, full, store, remove, stats, clock } from './logs.js';
 // Ronin site worker (18 Dec 2026): static site (public/) + anonymous /ronin report inbox.
 // POST /api/report  {text, website(honeypot)} -> {id}      GET /api/report/<id> -> status (never the text)
 // GET  /api/stats   -> public numbers for /learned.html
 // Privacy: no IP, no cookies, no names stored. /ronin report text has no character or realm name.
 // 21 Dec 2026 (5.3.0): POST /api/log  gzip body (made in the player's browser: only the player's own lines, every player
-// name and player id replaced by P1, P2...) -> {id: L-XXXXXXXX}; stored in D1 in 900 KB chunks (tables logs + log_chunks),
-// GET /api/report/<L-id> = status. Max 10 MB compressed. Ron1n reads them with tools/get_logs.py; old logs are deleted.
+// name and player id replaced by P1, P2...) -> {id: L-XXXXXXXX}; the file is stored in R2 (src/logs.js), one line about it in D1,
+// GET /api/report/<L-id> = status. Max 10 MB compressed. Ron1n reads them with tools/get_logs.py; deleted after 30 days.
 const MAX = 12000;
 const json = (o, s = 200, cache = 'no-store') => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 
@@ -18,7 +19,8 @@ function newId(p = 'R') {
   const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(8));
   return p + '-' + [...r].map(x => a[x % a.length]).join('');
 }
-const LOG_MAX = 10 * 1024 * 1024, CHUNK = 900 * 1024;
+const LOG_MAX = 10 * 1024 * 1024;
+const ENOUGH = 'That is a lot for one day, thank you! Please send the rest tomorrow.';
 async function shaBytes(b) {
   const d = await crypto.subtle.digest('SHA-256', b);
   return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -61,6 +63,7 @@ export default {
       const h = await sha(text);
       const dup = await env.DB.prepare("SELECT id FROM reports WHERE hash = ? AND created > datetime('now','-1 day')").bind(h).first();
       if (dup) return json({ id: dup.id, again: true });
+      if (!await allowed(req, env, 'report', text.length)) return json({ error: ENOUGH }, 429);
       const p = parse(text), id = newId();
       await env.DB.prepare('INSERT INTO reports (id, created, version, world, class, spec, level, fights, presses, text, hash) VALUES (?, datetime(\'now\'), ?, ?, ?, ?, ?, ?, ?, ?, ?)')
         .bind(id, p.version, p.world, p.cls, p.spec, p.level, p.fights, p.presses, text, h).run();
@@ -70,22 +73,20 @@ export default {
       if (req.headers.get('x-ronin-hp')) return json({ id: newId('L') });          // honeypot
       const len = +(req.headers.get('content-length') || 0);
       if (len > LOG_MAX) return json({ error: 'The log is too big after packing (max 10 MB). Send a shorter log: a few fights are enough.' }, 413);
+      if (await full(env)) return json({ error: 'The log inbox is full right now. Please try again in a few days, and thank you!' }, 503);
       const buf = new Uint8Array(await req.arrayBuffer());
       if (buf.length < 200 || buf.length > LOG_MAX) return json({ error: 'The log is empty or too big (max 10 MB packed).' }, 400);
       if (buf[0] !== 0x1f || buf[1] !== 0x8b) return json({ error: 'Please use the button on this page: it packs and anonymizes the log for you.' }, 400);
       const h = await shaBytes(buf);
       const dup = await env.DB.prepare("SELECT id FROM logs WHERE hash = ?").bind(h).first();
       if (dup) return json({ id: dup.id, again: true });
-      const id = newId('L'), n = Math.ceil(buf.length / CHUNK);
+      if (!await allowed(req, env, 'log', buf.length)) return json({ error: ENOUGH }, 429);
+      const id = newId('L');
       const meta = (k) => { const v = req.headers.get(k); return v == null ? null : String(v).slice(0, 8000); };
       // 24 Dec 2026: a note longer than 300 letters was cut in the middle of a %XX code, decoding failed and the player read "No connection". Everything is read BEFORE the first write now.
       const num = (k) => { const v = Math.floor(+(meta(k) || 0)); return Number.isFinite(v) ? v : 0; };
       const note = (() => { let t = meta('x-ronin-note') || ''; for (let i = 0; i < 12 && t; i++) { try { return decodeURIComponent(t).slice(0, 600); } catch { t = t.slice(0, -1); } } return ''; })();
-      for (let i = 0; i < n; i++)
-        await env.DB.prepare('INSERT INTO log_chunks (id, n, data) VALUES (?, ?, ?)').bind(id, i, buf.slice(i * CHUNK, (i + 1) * CHUNK)).run();
-      await env.DB.prepare("INSERT INTO logs (id, created, bytes, raw_bytes, lines, fights, chunks, world, note, hash) VALUES (?, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?)")
-        .bind(id, buf.length, num('x-ronin-raw'), num('x-ronin-lines'), num('x-ronin-fights'), n,
-              meta('x-ronin-world'), note, h).run();
+      await store(env, id, buf, { raw: num('x-ronin-raw'), lines: num('x-ronin-lines'), fights: num('x-ronin-fights'), world: meta('x-ronin-world'), note, hash: h });
       return json({ id });
     }
     const lm = url.pathname.match(/^\/api\/report\/(L-[A-Z0-9]{8})$/);
@@ -93,23 +94,33 @@ export default {
       const r = await env.DB.prepare('SELECT id, created, world, status, fixed_in, reply AS note FROM logs WHERE id = ?').bind(lm[1]).first();
       return r ? json(Object.assign({ log: true }, r)) : json({ error: 'No combat log with this code.' }, 404);
     }
+    // 25 Dec 2026 (Ronin Client): whoever sent a log can delete it. Proof = the SHA-256 of the file, which only the sender has.
+    const rm = url.pathname.match(/^\/api\/report\/(R-[A-Z0-9]{8})$/);     // the same for a report: the proof is the SHA-256 of its text
+    if (rm && req.method === 'DELETE') {
+      const h = req.headers.get('x-ronin-hash') || '';
+      if (!/^[0-9a-f]{64}$/.test(h)) return json({ error: 'The proof is missing.' }, 400);
+      const r = await env.DB.prepare('DELETE FROM reports WHERE id = ? AND hash = ?').bind(rm[1], h).run();
+      return r.meta.changes ? json({ deleted: true }) : json({ error: 'No report with this code.' }, 404);
+    }
+    const dm = url.pathname.match(/^\/api\/log\/(L-[A-Z0-9]{8})$/);
+    if (dm && req.method === 'DELETE') {
+      const h = req.headers.get('x-ronin-hash') || '';
+      if (!/^[0-9a-f]{64}$/.test(h)) return json({ error: 'The proof is missing.' }, 400);
+      return await remove(env, dm[1], h) ? json({ deleted: true }) : json({ error: 'No combat log with this code.' }, 404);
+    }
     const sm = url.pathname.match(/^\/api\/report\/(R-[A-Z0-9]{8})$/);
     if (sm && req.method === 'GET') {
       const r = await env.DB.prepare('SELECT id, created, version, world, class, spec, status, fixed_in, note FROM reports WHERE id = ?').bind(sm[1]).first();
       return r ? json(r) : json({ error: 'No report with this code.' }, 404);
     }
     if (url.pathname === '/api/stats' && req.method === 'GET') {
-      const t = await env.DB.prepare("SELECT COUNT(*) n, COALESCE(SUM(fights),0) f, COALESCE(SUM(presses),0) p, SUM(created > datetime('now','-7 day')) w FROM reports").first();
-      const st = (await env.DB.prepare('SELECT status, COUNT(*) n FROM reports GROUP BY status').all()).results;
-      const wd = (await env.DB.prepare('SELECT world, COUNT(*) n FROM reports GROUP BY world').all()).results;
-      const lg = await env.DB.prepare("SELECT COUNT(*) n, COALESCE(SUM(lines),0) l, SUM(created > datetime('now','-7 day')) w, SUM(status = 'fixed') x FROM logs").first();
-      const fx = (await env.DB.prepare("SELECT world, class, spec, fixed_in, note, created FROM reports WHERE status = 'fixed' ORDER BY created DESC LIMIT 20").all()).results;
-      return json({ logs: lg ? lg.n : 0, loglines: lg ? lg.l : 0, logweek: (lg && lg.w) || 0, logfixed: (lg && lg.x) || 0, reports: t.n, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx }, 200, 'public, max-age=300');
+      return json(await stats(env), 200, 'public, max-age=300');
     }
     if (url.pathname.startsWith('/api/auth/')) { const r = await auth(req, env, url); if (r) return r; }
     if (url.pathname.startsWith('/api/icon/')) { const r = await icon(req, env, url, ctx); if (r) return r; }
     { const r = url.pathname.startsWith('/api/') && await review(req, env, url); if (r) return r; }
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
     return env.ASSETS.fetch(req);
-  }
+  },
+  async scheduled(ev, env) { await clock(env); }
 };

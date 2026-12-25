@@ -61,7 +61,7 @@ def review(G):
 def privacy(G, contact):
     body = f'''<main class="wrap"><header class="phead"><h1 class="big1" style="font-size:clamp(2.6rem,6vw,4rem)">Privacy</h1><p class="lede">Short and plain: what this site knows, and what it never knows.</p></header>
 <section style="max-width:760px;padding-top:10px"><h2>When you only read</h2><p>No cookies, no tracking, no advertising. The site runs on Cloudflare, which handles your IP address to deliver the pages and to stop attacks.</p>
-<h2>When you send a report or a combat log</h2><p>The text or the packed log, without names: your browser replaces every player name before it sends the log. We read it to fix the macros. Logs are deleted after they are read.</p>
+<h2>When you send a report or a combat log</h2><p>The text or the packed log, without names: your browser replaces every player name before it sends the log. We read it to fix the macros. Logs and the text of reports are deleted after 30 days at the latest. To stop floods we count how much one sender sends in a day: with a scrambled code made from the IP address, deleted the next day. The address itself is not stored.</p>
 <h2>When you log in with Discord</h2><p>You do it yourself, only to write a review. We keep a scrambled code made from your Discord ID (never the ID itself), your display name and your reviews. One cookie keeps you logged in for 30 days. We never get your password, email, messages or servers.</p>
 <p>Your name appears next to a review only when you tick the box.</p>
 <h2>Delete everything</h2><p>Log in, press Delete my account: your code, your name, your login and all your reviews are gone at once.</p>

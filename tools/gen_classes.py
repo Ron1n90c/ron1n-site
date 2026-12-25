@@ -906,7 +906,7 @@ HOW = """<div class="grid2"><div class="panel"><h3>1 · Your report (10 seconds)
 <div class="panel" style="margin-top:16px"><h3>Anonymous, and what happens next</h3><ul class="mute">
 <li>A report has no character name, no realm and no account. A combat log keeps only your own fights; every player name becomes P1, P2... in your browser, before you press Send.</li>
 <li>We do not store your IP address or use cookies. Please do not type names in the note.</li>
-<li>Every report and log is read and played through Ronin Simulation. When it leads to a fix, your code shows the version it is in. Logs are deleted after they are read. What can stay is an average, like 24.6 Tiger Palms a minute, on the start page: no name, no character.</li>
+<li>Every report and log is read and played through Ronin Simulation. When it leads to a fix, your code shows the version it is in. Logs are deleted after 30 days at the latest. What can stay is an average, like 24.6 Tiger Palms a minute, on the start page: no name, no character.</li>
 <li>Everything we learn is public: <a href="/learned.html">What we learned</a> · <a href="/known-issues.html">Known issues</a>.</li></ul></div>"""
 
 

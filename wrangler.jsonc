@@ -9,5 +9,9 @@
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "ronin-reports", "database_id": "8b5e2833-0e22-46a1-89d7-3613d2024074" }
-  ]
+  ],
+  "r2_buckets": [
+    { "binding": "LOGS", "bucket_name": "ronin-logs" }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] }
 }
