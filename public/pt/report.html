@@ -335,9 +335,10 @@ function lines(f,cb,done){var dec=new TextDecoder(),rd=f.stream().getReader(),re
 var GR=/(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+),"([^"]*)"/g;
 $('lf').addEventListener('change',function(){file=this.files[0];players={};me=null;$('lpick').hidden=true;$('lo').innerHTML='';
  if(!file)return;$('lst').hidden=false;$('lmsg').textContent='Reading your log…';
- lines(file,function(l){if(l.indexOf('SPELL_CAST_SUCCESS')<0)return;var m=l.match(/SPELL_CAST_SUCCESS,(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+),"([^"]*)"/);
-  if(m){var p=players[m[1]]||(players[m[1]]={n:m[2],c:0});p.c++;}},function(){
-  var list=Object.keys(players).sort(function(a,b){return players[b].c-players[a].c;});
+ lines(file,function(l){if(l.indexOf('SPELL_CAST_SUCCESS')<0)return;var m=l.match(/SPELL_CAST_SUCCESS,(Player-[0-9A-Fa-f]+-[0-9A-Fa-f]+),"([^"]*)",0x([0-9A-Fa-f]+)/);
+  if(m){var p=players[m[1]]||(players[m[1]]={n:m[2],c:0,me:0});p.c++;if(parseInt(m[3],16)&1)p.me++;}},function(){
+  // the game marks your own character: a friend with more casts must never be the first choice (L-9YHBC2CW, 25 Dec 2026)
+  var list=Object.keys(players).sort(function(a,b){return players[b].me-players[a].me||players[b].c-players[a].c;});if(list.some(function(g){return players[g].me}))list=list.filter(function(g){return players[g].me});
   if(!list.length){$('lmsg').textContent='No fights found. Is this a WoWCombatLog file? Turn logging on with /combatlog before you play.';return;}
   $('lmsg').textContent='Found '+list.length+' player'+(list.length>1?'s':'')+'. Pick YOUR character (the name stays on your computer):';
   $('lwho').innerHTML=list.slice(0,12).map(function(g,i){return '<button class="chip" type="button" data-g="'+g+'" aria-pressed="'+(i===0)+'">'+esc(players[g].n)+' <small class="mute">'+players[g].c+' casts</small></button>';}).join('');
