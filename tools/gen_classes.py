@@ -1052,6 +1052,7 @@ def main():
         sm += f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{"1.0" if p == "index.html" else "0.8"}</priority></url>\n'
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
     print('site built:', len(out), 'pages, version', VERSION)
+    import i18n; i18n.build()
 
 
 if __name__ == '__main__':

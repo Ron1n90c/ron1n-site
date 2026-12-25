@@ -52,7 +52,7 @@
       // view = translate(0,0,-D) * rotX(pit) * rotY(yaw) * translate(-tgt)
       var r = [cy, 0, sy, sp * sy, cp, -sp * cy, -cp * sy, sp, cp * cy], x = -tgt[0], y = -tgt[1], q = -tgt[2];
       var tx = r[0] * x + r[1] * y + r[2] * q, ty = r[3] * x + r[4] * y + r[5] * q, tz = r[6] * x + r[7] * y + r[8] * q - D, a = f / asp, c = (z + n) / (n - z), d = 2 * z * n / (n - z);
-      M.set([a * r[0], f * r[3], c * r[6], -r[6], a * r[1], f * r[4], c * r[7], -r[7], a * r[2], f * r[5], c * r[8], -r[8], a * tx, f * ty, c * tz + d, -tz]); var o = S.shift && W > 1000 ? S.shift * (dist - .5) * 2 : 0; if (o) for (var i = 0; i < 4; i++) M[i * 4] += o * M[i * 4 + 3];
+      M.set([a * r[0], f * r[3], c * r[6], -r[6], a * r[1], f * r[4], c * r[7], -r[7], a * r[2], f * r[5], c * r[8], -r[8], a * tx, f * ty, c * tz + d, -tz]); var o = S.shift && W > 1000 && W > H ? S.shift * (dist - .5) * 2 : 0; if (o) for (var i = 0; i < 4; i++) M[i * 4] += o * M[i * 4 + 3];
     }
     function bind(b) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 40, 24); }
     function draw(dt) {
@@ -83,6 +83,18 @@
     var api = {
       start: function () { if (run || dead || calm) return; run = true; last = 0; raf = requestAnimationFrame(step); }, stop: function () { run = false; cancelAnimationFrame(raf); }, focus: focus,
       again: function () { if (calm) return; play = 0; form = 1; api.start(); }, frame: function (o) { api.stop(); T = o.t || 0; form = o.form == null ? 1 : o.form; play = o.play == null ? 1 : o.play; if (o.yaw != null) yaw = o.yaw; if (o.pitch != null) pit = o.pitch; dist = dg; tgt = tg.slice(); size(); var n = o.sparks || 0; while (n--) S.sparks && S.sparks(SP, .03, foc); draw(.016); return cv; }
+    };
+    // the galaxy as a picture (w x h), names of the spells drawn on it: for "Make a picture to share"
+    api.picture = function (w, h) {
+      var was = run, k = [form, play, foc]; api.stop(); form = play = 1; foc = -1; W = w; H = h; cv.width = w; cv.height = h; var od = dist, ot = tgt, oy = pit; dist = 1; pit = 1.02; tgt = [0, 0, 0]; draw(0);
+      var B = [], o = document.createElement('canvas'); o.width = w; o.height = h; var c = o.getContext('2d'); c.globalCompositeOperation = 'lighter'; c.drawImage(cv, 0, 0); c.globalAlpha = .75; c.drawImage(cv, 0, 0); c.filter = 'blur(7px)'; c.drawImage(cv, 0, 0); c.filter = 'none'; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.textAlign = 'left'; c.textBaseline = 'middle';
+      S.labels.forEach(function (l) {
+        var p = l.p, q = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15], x = (M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / q, y = (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / q, f = Math.round(w / 34);
+        c.font = '600 ' + f + 'px Poppins,sans-serif'; var a = c.measureText(l.text + ' ').width, z = a + (l.small ? c.measureText(l.small).width : 0), X = Math.max(18, Math.min(w - z - 18, (x + 1) * w / 2 - z / 2)), Y = Math.max(f, Math.min(h - f, (1 - y) * h / 2 - f * .9));
+        for (var n = 0; n < 9 && B.some(function (q) { return X < q[0] + q[1] + 12 && q[0] < X + z + 12 && Math.abs(Y - q[2]) < f * 1.25; }); n++) Y = Math.max(f, Y - f * 1.3); B.push([X, z, Y]);
+        c.shadowColor = '#050915'; c.shadowBlur = 12; c.fillStyle = '#fff'; c.fillText(l.text, X, Y); c.fillText(l.text, X, Y); if (l.small) { c.fillStyle = l.color; c.fillText(l.small, X + a, Y); c.fillText(l.small, X + a, Y); }
+      });
+      form = k[0]; play = k[1]; foc = k[2]; dist = od; tgt = ot; pit = oy; size(); if (was) api.start(); else draw(0); return o;
     };
     var dx = 0, dy = 0, down = false, moved = 0;
     cv.addEventListener('pointerdown', function (e) { down = true; moved = 0; dx = e.clientX; dy = e.clientY; });

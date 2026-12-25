@@ -1,28 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ron1n.cc/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ron1n.cc/tools.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/check.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/copyright.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/retail.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/forever.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/classes.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/guide.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/about.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/known-issues.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/report.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/status.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/learned.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/death-knight.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/demon-hunter.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/druid.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/hunter.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/mage.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/monk.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/paladin.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/priest.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/rogue.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/shaman.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/warlock.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/warrior.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ron1n.cc/tools.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/check.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/copyright.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/retail.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/forever.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/classes.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/guide.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/about.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/known-issues.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/report.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/status.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/learned.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/death-knight.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/demon-hunter.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/druid.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/hunter.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/mage.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/monk.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/paladin.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/priest.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/rogue.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/shaman.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/warlock.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/warrior.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://ron1n.cc/de/</loc></url>
+<url><loc>https://ron1n.cc/de/guide.html</loc></url>
+<url><loc>https://ron1n.cc/de/classes.html</loc></url>
+<url><loc>https://ron1n.cc/de/retail.html</loc></url>
+<url><loc>https://ron1n.cc/de/forever.html</loc></url>
+<url><loc>https://ron1n.cc/de/tools.html</loc></url>
+<url><loc>https://ron1n.cc/de/report.html</loc></url>
+<url><loc>https://ron1n.cc/de/status.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/death-knight.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/demon-hunter.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/druid.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/hunter.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/mage.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/monk.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/paladin.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/priest.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/rogue.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/shaman.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/warlock.html</loc></url>
+<url><loc>https://ron1n.cc/de/class/warrior.html</loc></url>
+<url><loc>https://ron1n.cc/fr/</loc></url>
+<url><loc>https://ron1n.cc/fr/guide.html</loc></url>
+<url><loc>https://ron1n.cc/fr/classes.html</loc></url>
+<url><loc>https://ron1n.cc/fr/retail.html</loc></url>
+<url><loc>https://ron1n.cc/fr/forever.html</loc></url>
+<url><loc>https://ron1n.cc/fr/tools.html</loc></url>
+<url><loc>https://ron1n.cc/fr/report.html</loc></url>
+<url><loc>https://ron1n.cc/fr/status.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/death-knight.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/demon-hunter.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/druid.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/hunter.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/mage.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/monk.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/paladin.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/priest.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/rogue.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/shaman.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/warlock.html</loc></url>
+<url><loc>https://ron1n.cc/fr/class/warrior.html</loc></url>
+<url><loc>https://ron1n.cc/es/</loc></url>
+<url><loc>https://ron1n.cc/es/guide.html</loc></url>
+<url><loc>https://ron1n.cc/es/classes.html</loc></url>
+<url><loc>https://ron1n.cc/es/retail.html</loc></url>
+<url><loc>https://ron1n.cc/es/forever.html</loc></url>
+<url><loc>https://ron1n.cc/es/tools.html</loc></url>
+<url><loc>https://ron1n.cc/es/report.html</loc></url>
+<url><loc>https://ron1n.cc/es/status.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/death-knight.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/demon-hunter.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/druid.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/hunter.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/mage.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/monk.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/paladin.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/priest.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/rogue.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/shaman.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/warlock.html</loc></url>
+<url><loc>https://ron1n.cc/es/class/warrior.html</loc></url>
+<url><loc>https://ron1n.cc/it/</loc></url>
+<url><loc>https://ron1n.cc/it/guide.html</loc></url>
+<url><loc>https://ron1n.cc/it/classes.html</loc></url>
+<url><loc>https://ron1n.cc/it/retail.html</loc></url>
+<url><loc>https://ron1n.cc/it/forever.html</loc></url>
+<url><loc>https://ron1n.cc/it/tools.html</loc></url>
+<url><loc>https://ron1n.cc/it/report.html</loc></url>
+<url><loc>https://ron1n.cc/it/status.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/death-knight.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/demon-hunter.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/druid.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/hunter.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/mage.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/monk.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/paladin.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/priest.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/rogue.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/shaman.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/warlock.html</loc></url>
+<url><loc>https://ron1n.cc/it/class/warrior.html</loc></url>
+<url><loc>https://ron1n.cc/pt/</loc></url>
+<url><loc>https://ron1n.cc/pt/guide.html</loc></url>
+<url><loc>https://ron1n.cc/pt/classes.html</loc></url>
+<url><loc>https://ron1n.cc/pt/retail.html</loc></url>
+<url><loc>https://ron1n.cc/pt/forever.html</loc></url>
+<url><loc>https://ron1n.cc/pt/tools.html</loc></url>
+<url><loc>https://ron1n.cc/pt/report.html</loc></url>
+<url><loc>https://ron1n.cc/pt/status.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/death-knight.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/demon-hunter.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/druid.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/hunter.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/mage.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/monk.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/paladin.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/priest.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/rogue.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/shaman.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/warlock.html</loc></url>
+<url><loc>https://ron1n.cc/pt/class/warrior.html</loc></url>
+<url><loc>https://ron1n.cc/ro/</loc></url>
+<url><loc>https://ron1n.cc/ro/guide.html</loc></url>
+<url><loc>https://ron1n.cc/ro/classes.html</loc></url>
+<url><loc>https://ron1n.cc/ro/retail.html</loc></url>
+<url><loc>https://ron1n.cc/ro/forever.html</loc></url>
+<url><loc>https://ron1n.cc/ro/tools.html</loc></url>
+<url><loc>https://ron1n.cc/ro/report.html</loc></url>
+<url><loc>https://ron1n.cc/ro/status.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/death-knight.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/demon-hunter.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/druid.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/hunter.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/mage.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/monk.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/paladin.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/priest.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/rogue.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/shaman.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/warlock.html</loc></url>
+<url><loc>https://ron1n.cc/ro/class/warrior.html</loc></url>
 </urlset>
