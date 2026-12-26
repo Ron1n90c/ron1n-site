@@ -30,7 +30,7 @@ CSS = '''
 .side :focus-visible,.fly :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .fly{position:fixed;z-index:29;left:248px;top:0;bottom:0;width:min(640px,calc(100vw - 248px));padding:30px 30px 40px;overflow-y:auto;background:rgba(9,14,30,.95);backdrop-filter:blur(20px);box-shadow:40px 0 90px rgba(0,0,0,.5);visibility:hidden;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .48s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .48s}
 .fly.open{visibility:visible;opacity:1;clip-path:inset(0 -80px 0 0);transition:clip-path .48s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.fly .ft{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 20px}.fly .ft b{font:400 2rem/1.1 Marcellus,Georgia,serif;color:#fff}
+.fly .ft{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 20px}.fly .ft b{font:400 2rem/1.1 Poppins,system-ui,sans-serif;color:#fff}
 .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .fly .fg{height:calc(100vh - 126px);min-height:480px;grid-auto-rows:1fr}.fly .fc{height:auto}
 .fc{position:relative;display:block;height:118px;border-radius:15px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;opacity:0;transform:translateX(-26px);transition:box-shadow .25s}

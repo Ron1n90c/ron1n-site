@@ -17,6 +17,7 @@ T_DATA = json.load(open(TJ)) if os.path.exists(TJ) else None
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import class_pages as CP
 import side_nav as SN
+import next_look as NL
 import tools_page as TP
 import proof_block as PB
 import review_page as RP
@@ -348,10 +349,7 @@ REVIEW_LIVE = os.path.exists(os.path.join(HERE, 'REVIEW_LIVE'))   # 5.5: the rev
 NAV = [('Classes', '/classes.html')] + ([('Review', '/review.html')] if REVIEW_LIVE else []) + [('Report', '/report.html'), ('Guide', '/guide.html')]
 
 JS = '''<script>
-(function(){var r=document.documentElement,b=document.getElementById('menuBtn'),c=document.getElementById('menuClose'),bg=document.getElementById('drawerBg'),d=document.getElementById('drawer');
-function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');d.setAttribute('aria-hidden',o?'false':'true');}
-b.addEventListener('click',function(){set(true);c.focus();});c.addEventListener('click',function(){set(false);b.focus();});bg.addEventListener('click',function(){set(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+(function(){
 document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener('click',function(){
  var box=document.getElementById(x.getAttribute('data-copy'));var t=box.textContent.replace(x.textContent,'').trim();
  var done=function(){x.textContent='Copied';setTimeout(function(){x.textContent='Copy';},1500);};
@@ -379,23 +377,14 @@ def page(path, title, desc, body, active='', extra_head=''):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="Ronin - GSE SUITE"><meta property="og:image" content="https://ron1n.cc/assets/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ron1n.cc/assets/og.png"><meta name="theme-color" content="#070b18"><meta name="author" content="Ron1n90c (Ron1n)"><meta name="copyright" content="(c) 2026 Ron1n90c (Ron1n). All rights reserved." data-p="RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A">
-{extra_head}{CSS.replace('</style>', '@font-face{font-family:Marcellus;src:url(/assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}' + SN.CSS + '</style>')}
+{extra_head}{CSS.replace('</style>', '@font-face{font-family:Marcellus;src:url(/assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}' + SN.CSS.replace('body{padding-left:78px}', '') + NL.CSS + '</style>')}
 </head>
 <body>
-{SN.nav(globals(), path, active)}
+{NL.top(path)}
 {body}
 <script src="/assets/fx.js?v=2" defer></script>
-<footer><div class="wrap foot">
-  <div><a class="logo" href="/" style="display:flex"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a>
-    <p>Free GSE macros for World of Warcraft, Retail and WoW: Forever. Made by Ron1n, tested every week.</p>
-    <p>© 2026 Ron1n90c (Ron1n). All rights reserved. Free to play; not free to copy, resell or publish under another name. <a href="/copyright.html" style="display:inline;color:var(--teal)">Copyright and license</a>.</p></div>
-  <div><h4>Ronin</h4><a href="/classes.html">Classes</a><a href="/retail.html">Retail</a><a href="/forever.html">WoW: Forever</a><a href="/guide.html">Guide</a><a href="/about.html">About Ron1n</a></div>
-  <div><h4>Your reports</h4><a href="/report.html">Send a report</a><a href="/tools.html">Ronin Tools</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a></div>
-  <div><h4>Links</h4><a href="{CF}" target="_blank" rel="noopener">CurseForge</a><a href="{KOFI}" target="_blank" rel="noopener">Ko-fi</a><a href="{PATREON}" target="_blank" rel="noopener">Patreon</a><a href="{GSEU}" target="_blank" rel="noopener">GSE United</a><a href="/downloads/Ronin.zip" download>Download V{VERSION}</a></div>
-</div><div class="wrap" style="margin-top:18px;font-size:.78rem">World of Warcraft® and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is not affiliated with or endorsed by Blizzard Entertainment. GSE is a separate add-on by its own authors. Ronin is AI-assisted: <a href="/about.html#ai" style="display:inline;color:var(--teal)">how it is made</a>. Poppins font: SIL Open Font License.</div></footer>
-<div class="drawer-bg" id="drawerBg"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu"><div class="head"><a class="logo" href="/"><img src="/assets/logo-256.png" alt="" width="30" height="30">RONIN</a><button class="menu-btn" style="display:block;margin:0" id="menuClose" type="button" aria-label="Close menu">✕</button></div>{SN.drawer(globals(), path)}</aside>
-{JS}{SN.JS}
+{NL.foot(KOFI, PATREON, GSEU)}
+{JS}
 </body></html>
 '''
 
@@ -465,8 +454,8 @@ def said():
 
 SAID_CSS = '''<style>
 @font-face{font-family:Marcellus;src:url(/assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}
-.said{padding:64px 0 40px}.said .big1{font:400 clamp(2.4rem,6vw,4rem)/1.05 Marcellus,Georgia,serif;letter-spacing:0;color:#fff;margin:0 0 .25em}
-.said small{display:block;color:var(--gold);font-weight:600;font-size:.92rem}.said q{display:block;quotes:"\\201C" "\\201D";font:400 clamp(1.5rem,3.4vw,2.3rem)/1.2 Marcellus,Georgia,serif;color:#fff;margin:.2em 0}
+.said{padding:64px 0 40px}.said .big1{font:400 clamp(2.4rem,6vw,4rem)/1.05 Poppins,system-ui,sans-serif;letter-spacing:0;color:#fff;margin:0 0 .25em}
+.said small{display:block;color:var(--gold);font-weight:600;font-size:.92rem}.said q{display:block;quotes:"\\201C" "\\201D";font:400 clamp(1.5rem,3.4vw,2.3rem)/1.2 Poppins,system-ui,sans-serif;color:#fff;margin:.2em 0}
 .story{position:relative;margin:34px 0 26px;padding:38px 36px 34px;border-radius:24px;overflow:hidden;isolation:isolate;background:#0f1730}.story::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1730 30%,rgba(15,23,48,.66)),url(/assets/scenes/druid.webp) 100% 40%/auto 210%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transform:scale(1.02)}.story:hover::before{transform:scale(1.07)}
 .story ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}.story ol::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold))}
 .story li{position:relative;padding-top:30px}.story li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #0f1730,0 0 22px var(--gold);transition:transform .2s}.story li:hover::before{transform:scale(1.35)}.story li b{display:block;color:#fff;font-size:1.08rem}.story li span{color:#c9d6f0}
@@ -634,7 +623,7 @@ def guide():
   <li><b>Bind it in GSE</b><span>Put the macro on your bar and play.</span></li>
   <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
 </ol></div>
-<div id="quick"><h2>30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
+<div id="quick"><h2 style="margin-top:56px">30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
 <video class="intro" src="/assets/ronin-install-54.mp4" poster="/assets/ronin-install-54.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="Ronin in 30 seconds: install GSE and Ronin, type /ronin, press Quick Start, copy the talents, bind the key and play"></video>
 <ol class="quick">
   <li><span class="n">1</span><b>Install GSE + Ronin</b><p>CurseForge app or the zip, then log in.</p><div class="mock"><div class="row">GSE <span style="margin-left:auto" class="green">✓ enabled</span></div><div class="row">Ronin - GSE SUITE <span style="margin-left:auto" class="green">✓ enabled</span></div></div></li>
@@ -1055,6 +1044,7 @@ def main():
         sm += f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{"1.0" if p == "index.html" else "0.8"}</priority></url>\n'
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
     print('site built:', len(out), 'pages, version', VERSION)
+    open(os.path.join(PUB, 'assets', 'sky.js'), 'w', encoding='utf-8').write(NL.SKY)
     import i18n; i18n.build()
 
 

@@ -3,7 +3,7 @@
 import class_pages as CP
 CSS = '''<style>
 .rv{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}@media (max-width:860px){.rv{grid-template-columns:1fr}}
-.rbox{background:#0f1730;border-radius:22px;padding:28px}.rbox h2{font:400 2rem/1.15 Marcellus,Georgia,serif;letter-spacing:0;color:#fff;margin:0 0 6px}.rbox h3{font-size:1.05rem;margin:18px 0 6px;color:#fff}
+.rbox{background:#0f1730;border-radius:22px;padding:28px}.rbox h2{font:400 2rem/1.15 Poppins,system-ui,sans-serif;letter-spacing:0;color:#fff;margin:0 0 6px}.rbox h3{font-size:1.05rem;margin:18px 0 6px;color:#fff}
 .dsc{min-height:50px;padding:0 20px;border:0;border-radius:12px;background:#5865f2;color:#fff;font:600 1rem Poppins,sans-serif;display:inline-flex;align-items:center;gap:11px;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .25s}.dsc:hover{background:#4752c4;text-decoration:none;transform:translateY(-1px);box-shadow:0 10px 30px -8px #5865f2}.dsc img{width:24px}
 .stars{display:flex;gap:4px;border:0;padding:0;margin:10px 0 14px}.stars label{cursor:pointer;font-size:2.5rem;line-height:1;color:#33406a;transition:color .15s,transform .15s,text-shadow .2s;position:relative}.stars input{position:absolute;opacity:0;inset:0}
 .stars label:has(~ label input:checked),.stars label:has(input:checked){color:#f0bb5c;text-shadow:0 0 18px rgba(240,187,92,.6)}

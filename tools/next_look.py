@@ -1,0 +1,59 @@
+# Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+"""5.7: one look for the whole site (Ron1n, 26 Dec 2026: "every page like the new start page"). Top bar, menu, sky, footer and colours live only here."""
+CF = 'https://www.curseforge.com/wow/addons/ronin'
+LINKS = [('Classes', '/classes.html'), ('Guide', '/guide.html'), ('Ronin Tools', '/tools.html'), ('Your reports', '/reports.html')]
+CSS = '''
+/* ---------- 5.7 one look ---------- */
+:root{--bg:#05070f;--fg:#edf2ff;--mute:#b0bedb;--panel:#0d1530;--panel2:#142046;--line:rgba(110,160,255,.17);--line2:#2a3c6c;--teal:#8fc4ff}
+body{background:#05070f;font-weight:500;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}main,.nf{position:relative;z-index:1}.fx{display:none}
+h1,h2,h3,.big1,.sec h2,.sec h3,.said .big1,.rbox h2,.cc strong{font-family:Poppins,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important;text-wrap:balance}
+.big1,.phead h1{font-size:clamp(2.5rem,6.4vw,4.4rem)!important;line-height:1.06!important}
+.phead{padding:clamp(118px,16svh,160px) 0 14px}.phead .lede{font-size:1.13rem}
+.btn{min-height:52px;padding:0 26px;border-radius:999px;justify-content:center;border-color:rgba(240,187,92,.32);background:rgba(8,12,26,.55);font-weight:700;transition:transform .25s,box-shadow .25s,border-color .25s}.btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.btn.primary,.btn.dlg{background:linear-gradient(100deg,#ffd78a,#e2a33e);color:#120c02;border-color:transparent;box-shadow:0 14px 50px -14px rgba(240,187,92,.75);animation:none}.btn.primary:hover,.btn.dlg:hover{background:linear-gradient(100deg,#ffe0a3,#eab052)}
+.panel,.mcard,.steps li,.quick li,details.faq,details.tcls,.stat,.rbox,.adm{background:linear-gradient(160deg,rgba(18,29,64,.86),rgba(9,14,32,.9));border-color:rgba(110,160,255,.17)}
+.stabs{top:92px!important}.stabs button b,.stabs button{letter-spacing:-.01em}.tsay{top:84px!important}.steps+h2,.quick+h2,.howto+h2{margin-top:52px}
+html{scroll-padding-top:96px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.n1{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(16px,4vw,48px)}.n1::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(#05070f 45%,rgba(5,7,15,0));opacity:0;transition:opacity .4s;pointer-events:none}.n1.solid::before{opacity:1}
+.n1 a{text-decoration:none}.nl{display:inline-flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em;color:#fff}.nl:hover{text-decoration:none}.nl img{width:40px;height:40px}.n1 nav{display:flex;gap:30px;font-size:.97rem}.n1 nav a{color:#b9c6e2;padding:10px 0;border-bottom:2px solid transparent}.n1 nav a:hover{color:#fff}.n1 nav a[aria-current]{color:#fff;border-color:var(--gold)}
+.nr{display:flex;gap:10px;align-items:center}body:has(.lgb) .nr{padding-right:92px}.nb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:.95rem;border:1px solid rgba(240,187,92,.32);background:rgba(8,12,26,.55);color:#fff;white-space:nowrap}.nb:hover{border-color:var(--gold);text-decoration:none}.nb.go{background:linear-gradient(100deg,#ffd78a,#e2a33e);color:#120c02;border-color:transparent;box-shadow:0 14px 50px -14px rgba(240,187,92,.75)}
+.nm{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,187,92,.32);background:rgba(8,12,26,.7);color:#fff;font-size:1.2rem;cursor:pointer}
+.nx{position:fixed;inset:0;z-index:40;background:rgba(5,7,15,.97);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:70px 32px 30px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.nx.on{opacity:1;visibility:visible}.nx a{color:#fff;font-weight:700;font-size:clamp(1.5rem,7vw,2.1rem);padding:9px 0;text-decoration:none}.nx a.g{color:var(--gold)}.nx .nm{display:block;position:absolute;top:14px;right:16px}
+.lgb{top:15px!important;right:clamp(16px,4vw,48px)!important;z-index:21!important}.lgb>button{border-radius:999px!important;border-color:rgba(240,187,92,.32)!important;background:rgba(8,12,26,.7)!important}
+@media(max-width:1120px){.n1 nav{gap:20px}}@media(max-width:1000px){.n1 nav,.nr .nb:not(.go){display:none}.nm{display:block}.nr,body:has(.lgb) .nr{padding-right:0}body:has(.lgb) .nr .nb.go{margin-right:88px}.lgb{right:72px!important;top:15px!important}}@media(max-width:520px){.nr .nb.go{display:none}.nr{padding-left:88px}}
+.nf{margin-top:60px;padding:64px 0 34px;background:#070b19;border-top:1px solid rgba(240,187,92,.2);color:#8f9fc2;font-size:1rem}.nf a{color:#b9c6e2;text-decoration:none;display:inline-block;padding:7px 0}.nf a:hover{color:var(--gold)}.nw{width:min(1160px,calc(100% - 40px));margin:auto}
+.ng{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:36px 30px}.ng p{margin:14px 0 20px;max-width:19em;color:#b9c6e2}.ng nav{display:flex;flex-direction:column;align-items:flex-start}.ng nav b{color:#fff;margin-bottom:8px}.nf a.nl{color:#fff;display:inline-flex}.nf a.nb{display:inline-flex;padding:0 20px;color:#120c02}
+.nt{margin:44px 0 0;padding:24px 0;border-top:1px solid #1b2747;font-size:.84rem}.nt p{margin:0 0 8px;max-width:74em}.nt a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}.nz{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:center;border-top:1px solid #1b2747;padding-top:20px;font-size:.88rem}.nz nav{display:flex;flex-wrap:wrap;gap:2px 22px}
+@media(max-width:860px){.ng{grid-template-columns:1fr 1fr}.ng>div{grid-column:1/-1}.nz{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.btn,.nx,.n1::before{transition:none}}
+'''
+SKY = r'''// (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A  The sky of every page: gold threads and dust. Menu and top bar.
+(function(){var $=function(q){return document.getElementById(q)},n=$('n1'),x=$('nx'),b=$('nm');function mo(o){x.classList.toggle('on',o);b.setAttribute('aria-expanded',o);if(o)x.querySelector('button').focus()}
+b.onclick=function(){mo(true)};x.onclick=function(){mo(false)};addEventListener('keydown',function(e){if(e.key==='Escape'&&x.classList.contains('on')){mo(false);b.focus()}});
+function s(){n.classList.toggle('solid',scrollY>30)}addEventListener('scroll',s,{passive:true});s();
+var v=$('sky'),c=v.getContext('2d');if(!c)return;var still=matchMedia('(prefers-reduced-motion:reduce)').matches,W,H,R,S,w0;
+function size(){R=Math.min(1.5,devicePixelRatio||1);W=w0=innerWidth;H=innerHeight;v.width=W*R;v.height=H*R;S=[];for(var i=0;i<(W<700?26:60);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.pow(Math.random(),3)*3.2+.5,v:.1+Math.random()*.35,a:.15+Math.random()*.5,h:Math.random()*6.28,b:i%7==0})}size();
+addEventListener('resize',function(){if(innerWidth!==w0){size();if(still)draw(1e6)}});
+var d=document.createElement('canvas');d.width=d.height=64;var k=d.getContext('2d'),g=k.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,232,180,1)');g.addColorStop(.25,'rgba(240,187,92,.55)');g.addColorStop(1,'rgba(240,187,92,0)');k.fillStyle=g;k.fillRect(0,0,64,64);
+function draw(now){var t=now/1000,q=scrollY;c.setTransform(R,0,0,R,0,0);c.clearRect(0,0,W,H);
+for(var k=0;k<3;k++){var y=H*(.5+.3*Math.sin(q/H*.9+k*2.1)),a=H*(.07+.035*k),f=.5+.5*Math.sin(q/H*1.6+k*2);c.beginPath();for(var i=0;i<=48;i++){var u=i/48,X=-20+(W+40)*u,Y=y+Math.sin(u*5+t*.35+k*1.7+q/900)*a+Math.sin(u*11-t*.22+k)*a*.3;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle='rgba(240,187,92,'+(.03+.04*f)+')';c.lineWidth=7;c.stroke();c.strokeStyle=k==1?'rgba(110,170,255,'+(.1+.16*f)+')':'rgba(255,214,140,'+(.12+.24*f)+')';c.lineWidth=1.2;c.stroke()}
+S.forEach(function(s){if(!still){s.y-=s.v;s.x+=Math.sin(t*.6+s.h)*.16;if(s.y<-12)s.y=H+10}var r=(s.b?5:2.4)*s.r;c.globalAlpha=s.a*(.5+.3*Math.sin(t*1.3+s.h));c.drawImage(d,s.x-r,s.y-r,r*2,r*2)});c.globalAlpha=1}
+var l=0;function loop(now){if(document.hidden)return;requestAnimationFrame(loop);if(now-l<30)return;l=now;draw(now)}   // 30 pictures a second are enough here
+if(still)draw(1e6);else{requestAnimationFrame(loop);document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(loop)})}})();
+'''
+def _l(path, menu=False): return ''.join(f'<a href="{h}"{" aria-current=page" if h == "/" + path or h == "/classes.html" and path.startswith("class/") else ""}>{n}</a>' for n, h in LINKS)
+def top(path):
+    client = '<a class="{}" href="/client.html">Ronin Client</a>'
+    return (f'<canvas id="sky" aria-hidden="true"></canvas><header class="n1" id="n1"><a class="nl" href="/"><img src="/assets/logo-256.png" alt="" width="40" height="40">RONIN</a><nav aria-label="Ronin">{_l(path)}</nav>'
+            f'<div class="nr">{client.format("nb")}<a class="nb go" href="{CF}" target="_blank" rel="noopener">Get Ronin</a><button class="nm" id="nm" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nx">☰</button></div></header>'
+            f'<div class="nx" id="nx"><button class="nm" type="button" aria-label="Close menu">×</button>{_l(path)}{client.format("")}<a href="/review.html">Reviews</a><a class="g" href="{CF}">Get Ronin</a></div>')
+def foot(kofi, patreon, gseu):
+    o = 'target="_blank" rel="noopener"'
+    return f'''<footer class="nf"><div class="nw"><div class="ng"><div><a class="nl" href="/"><img src="/assets/logo-256.png" alt="" width="44" height="44">RONIN</a><p>Free GSE macros for Retail and WoW: Forever.</p><a class="nb go" href="{CF}" {o}>Get Ronin</a></div>
+<nav aria-label="Ronin"><b>Ronin</b><a href="/classes.html">Classes</a><a href="/guide.html">Guide</a><a href="/tools.html">Ronin Tools</a><a href="/client.html">Ronin Client</a></nav>
+<nav aria-label="Better together"><b>Better together</b><a href="/reports.html">Your reports</a><a href="/review.html">Reviews</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a><a href="/about.html">About Ron1n</a><a href="/about.html#support">Support Ronin</a></nav>
+<nav aria-label="Links"><b>Links</b><a href="{CF}" {o}>CurseForge</a><a href="{kofi}" {o}>Ko-fi</a><a href="{patreon}" {o}>Patreon</a><a href="{gseu}" {o}>GSE United</a></nav></div>
+<div class="nt"><p>World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is a fan project. It is not made, checked or supported by Blizzard Entertainment.</p><p>GSE is a separate add-on by its own authors. Ronin is made with the help of AI: <a href="/about.html#ai">how it is made</a>.</p></div>
+<div class="nz"><span>© 2026 Ron1n90c (Ron1n). All rights reserved.</span><nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a><a href="/copyright.html">Copyright</a></nav></div></div></footer><script src="/assets/sky.js?v=1" defer></script>'''

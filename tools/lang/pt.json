@@ -565,5 +565,19 @@
 "{0} macros": "{0} macros",
 "{0} macro": "{0} macro",
 "<1>Shift</1> Mend Pet · <3>Ctrl</3> Concussive Shot · <5>Alt</5> Freezing Trap": "<1>Shift</1> Mend Pet · <3>Ctrl</3> Concussive Shot · <5>Alt</5> Freezing Trap",
-"{a} ({0}): {1} % quiet. {b} ({2}): {3} % quiet.": "{a} ({0}): {1} % parado. {b} ({2}): {3} % parado."
+"{a} ({0}): {1} % quiet. {b} ({2}): {3} % quiet.": "{a} ({0}): {1} % parado. {b} ({2}): {3} % parado.",
+"Privacy": "Privacidade",
+"Better together": "Melhor juntos",
+"Copyright": "Direitos autorais",
+"© {0} Ron1n90c (Ron1n). All rights reserved.": "© {0} Ron1n90c (Ron1n). Todos os direitos reservados.",
+"Get Ronin": "Baixar Ronin",
+"Free GSE macros for Retail and WoW: Forever.": "Macros GSE grátis para Retail e WoW: Forever.",
+"Terms": "Termos",
+"World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is a fan project. It is not made, checked or supported by Blizzard Entertainment.": "World of Warcraft, Warcraft e Blizzard Entertainment são marcas ou marcas registradas da Blizzard Entertainment, Inc. Ronin é um projeto de fã. Não é feito, verificado nem apoiado pela Blizzard Entertainment.",
+"Ronin Client": "Ronin Client",
+"Legal": "Informações legais",
+"Reviews": "Avaliações",
+"GSE is a separate add-on by its own authors. Ronin is made with the help of AI: <1>how it is made</1>.": "GSE é um add-on separado, dos seus próprios autores. Ronin é feito com a ajuda de IA: <1>como é feito</1>.",
+"Cookies": "Cookies",
+"Support Ronin": "Apoie o Ronin"
 }

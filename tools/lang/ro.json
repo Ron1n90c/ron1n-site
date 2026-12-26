@@ -552,5 +552,19 @@
 "Combat log": "Combat log",
 "Holy / Discipline": "Holy / Discipline",
 "Holy / Discipline<1>Healer</1>": "Holy / Discipline<1>Healer</1>",
-"{a} ({0}): {1} % quiet. {b} ({2}): {3} % quiet.": "{a} ({0}): {1} % liniște. {b} ({2}): {3} % liniște."
+"{a} ({0}): {1} % quiet. {b} ({2}): {3} % quiet.": "{a} ({0}): {1} % liniște. {b} ({2}): {3} % liniște.",
+"Privacy": "Confidențialitate",
+"Better together": "Mai buni împreună",
+"Copyright": "Drepturi de autor",
+"© {0} Ron1n90c (Ron1n). All rights reserved.": "© {0} Ron1n90c (Ron1n). Toate drepturile rezervate.",
+"Get Ronin": "Ia Ronin",
+"Free GSE macros for Retail and WoW: Forever.": "Macro-uri GSE gratuite pentru Retail și WoW: Forever.",
+"Terms": "Termeni",
+"World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is a fan project. It is not made, checked or supported by Blizzard Entertainment.": "World of Warcraft, Warcraft și Blizzard Entertainment sunt mărci comerciale sau mărci înregistrate ale Blizzard Entertainment, Inc. Ronin este un proiect de fan. Nu este făcut, verificat sau susținut de Blizzard Entertainment.",
+"Ronin Client": "Ronin Client",
+"Legal": "Informații legale",
+"Reviews": "Recenzii",
+"GSE is a separate add-on by its own authors. Ronin is made with the help of AI: <1>how it is made</1>.": "GSE este un add-on separat, al autorilor lui. Ronin este făcut cu ajutorul AI: <1>cum este făcut</1>.",
+"Cookies": "Cookie-uri",
+"Support Ronin": "Susține Ronin"
 }
