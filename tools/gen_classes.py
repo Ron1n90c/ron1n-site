@@ -955,9 +955,11 @@ keypart:['Key works only sometimes','The key does nothing on the other steps. Pu
 noattack:['No /startattack','only lands while your character is already swinging. A /startattack line at the top makes sure of it.'],
 channel:['A channel can be cut short','is a spell you hold. The next press can end it early. Put /stopmacro [channeling] at the top of the steps, or [nochanneling] on the lines.'],
 lvl:['Not learned yet','comes after the levels in the name of this version. Until then the step plays its next spell.'],
+offback:['Put it in front','has no global cooldown, but it stands behind a spell that has one. In our own macro such a spell never came until we moved it. In front it costs no press.'],
+altself:['Tip: the Alt key','WoW often uses Alt as its own Self Cast Key. Then your Alt spell for an enemy does not come. Tell your players: Options, Combat, Self Cast Key: None. Leave Self Cast on Auto.'],
 trinket:['Idea: trinkets','/use 13 and /use 14 in the step of your big cooldown use both trinkets with it. In this version that could be the step with']},
 G={goodlang:'Every step fits, in all client languages',goodlen:'Every step fits in 255 letters',goodrank:'No fixed ranks',goodreset:'Every sequence has a reset',goodrep:'Spells that can fail sit in Repeat blocks',goodkeys:'A key answers on every step',goodlead:'Every spell gets its turn'},
-O=['len','fail','rank','keylate','tgt','stopcast','cond','hidden','lang','cdshare','cdmany','noreset','channel','keypart','noattack','seqcd','lvl'],
+O=['len','fail','rank','keylate','tgt','stopcast','cond','hidden','offback','lang','cdshare','cdmany','noreset','channel','keypart','noattack','seqcd','lvl'],
 FK={step:'The step, repaired',second:'New step, right after it',repeat:'New Repeat block'},
 E={sealed:'This string is sealed by its author: only the game can open it.',read:'This string could not be read. Copy it again, from !GSE3! to the very end.',old:'This is an older GSE format. Import it in game and export it again with GSE 3.3.',what:'Paste a GSE string (it starts with !GSE3!) or macro steps with /cast lines, an empty line between two steps.',empty:'No macro steps found in this string.'},
 X='/targetenemy\n/cast Colossus Smash\n/cast [mod:shift] Impending Victory\n/cast Mortal Strike\n/cast Overpower\n\n/cast Mortal Strike\n/cast [nobuff:Avatar] Avatar\n/cast Slam\n\n/castsequence Overpower, Mortal Strike, Slam\n/cast Slam';
