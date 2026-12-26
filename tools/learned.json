@@ -1,6 +1,83 @@
 {
  "fixed": [
   {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "Retail",
+   "what": "Big cooldowns that never came (Demonology Warlock, +12 combat log)",
+   "how": "This log showed more casts than our simulator. Some buttons turn into another spell for a moment, for example Hand of Gul'dan into Ruination. Our simulator thought the button is blocked then and learned a wrong order. It is repaired, and every Retail damage and tank macro was arranged again. Fury presses Recklessness, Havoc Metamorphosis and Brewmaster Keg Smash again."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "Both",
+   "what": "Alt did nothing (found on Ron1n's own Death Knight)",
+   "how": "WoW often uses Alt as its own Self Cast Key, so the game casts on you while you hold it. Set Self Cast Key to None in Options, Combat. /ronin check tells you now when a key is taken."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "Retail",
+   "what": "Feral Druid, AoE in Raid: no finisher",
+   "how": "That build has no Primal Wrath, and the macro had nothing in its place. It uses Rip now: about 25 % more damage for Druid of the Claw and 12 % for Wildstalker in our simulator."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "Retail",
+   "what": "Some orders fitted only one press speed",
+   "how": "Every macro is played at six speeds now, from slow to fast fingers. Demonology, Feral, Windwalker and Subtlety have a steady order."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "Retail",
+   "what": "Delve: the defensive of Fury Slayer did nothing",
+   "how": "The talent was not in the build. Delve is simply Mythic+ with one good defensive now, checked for every macro."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Marksmanship Hunter: Arcane Shot never came (player report)",
+   "how": "Our simulator used 6 seconds for Sniper Shot, the game has 15. Too many presses waited for it. Arcane Shot fills the time now."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Damage over time spells came once per target",
+   "how": "Corruption, Immolate, Bane of Agony, Moonfire, Insect Swarm, Shadow Word: Pain and Flame Shock come back by themselves now. You did not notice it on quest mobs, but on elites and bosses they were missing."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "Subtlety Rogue: Garrote at the wrong moment (player report)",
+   "how": "It comes right after Ghostly Strike now, in the seven seconds where it works without Stealth. In our simulator +12 to +38 % damage."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "PvP Warrior: Hamstring too often (player report)",
+   "how": "It only refreshes the slow now, and Mortal Strike gets the rage."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "/ronin check: \"Not learned yet\" for spells you have (level 57 Druid)",
+   "how": "The check looked only for the first rank. It finds every rank now."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "WoW: Forever",
+   "what": "AoE macros that lost a spell",
+   "how": "Elemental Shaman casts Lightning Bolt between Chain Lightnings, Hunters cast Arcane Shot at 40 to 60, Beast Mastery uses Summon Hawk. Protection Warrior from level 40: Shield Slam about twice as often."
+  },
+  {
    "version": "5.6.1",
    "date": "24 Dec 2026",
    "world": "Retail",

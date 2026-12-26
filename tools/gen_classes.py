@@ -473,7 +473,7 @@ def home():
         {"@type": "SoftwareApplication", "name": "Ronin - GSE SUITE", "alternateName": ["Ronin GSE macros", "Ronin WoW macros"],
          "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "url": "https://ron1n.cc/",
          "downloadUrl": CF, "softwareVersion": VERSION, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-         "description": "Free World of Warcraft GSE macros: Tank, DPS and Heal sequences for Retail (Midnight) and WoW: Forever, with Mythic+, Raid, Delve, Beginner and Leveling versions and a one-click installer.",
+         "description": "Free World of Warcraft GSE macros: Tank, DPS and Heal sequences for Retail (Midnight) and WoW: Forever, with Mythic+, Raid and Delve versions and a one-click installer.",
          "author": {"@type": "Person", "name": "Ron1n", "url": "https://ron1n.cc/about.html"}},
         {"@type": "WebSite", "name": "Ronin - GSE SUITE", "url": "https://ron1n.cc/"}]}
     # 5.3.0 (Ron1n, 21 Dec 2026): a cleaner home: two calls (Download + Report), then only what a player needs
@@ -547,28 +547,26 @@ def home():
 def retail():
     body = f'''<main class="wrap">
 <header class="phead"><span class="eyebrow" style="color:var(--retail)">Retail · Midnight</span><h1>GSE macros for Retail</h1>
-<p class="lede">Every tank and healer of Midnight and DPS for eleven classes. Each macro comes in five versions, for both hero trees, built on the build it was made for.</p></header>
+<p class="lede">Every tank and healer of Midnight and DPS for eleven classes. Each macro comes in three versions, for both hero trees, built on the build it was made for.</p></header>
 <section><div class="grid3">
   <div class="panel"><h3 style="color:var(--retail)">Tank</h3><p class="mute">Blood Death Knight, Vengeance Demon Hunter, Guardian Druid, Brewmaster Monk, Protection Paladin, Protection Warrior.</p></div>
   <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Death Knight, Demon Hunter (incl. Devourer), Druid, Hunter, Mage, Monk, Paladin, Rogue, Shaman, Warlock, Warrior. Single target + a separate AoE macro.</p></div>
   <div class="panel"><h3 style="color:var(--heal)">Heal</h3><p class="mute">Mistweaver, Holy Paladin, Restoration Druid, Restoration Shaman: Heal single target, Heal AoE and a Damage macro for solo and Delves.</p></div>
 </div></section>
-<section><h2>Five versions, one key</h2><div class="panel"><table class="kv">
+<section><h2>Three versions, one key</h2><div class="panel"><table class="kv">
   <tr><td><b class="gold">Mythic+</b></td><td class="mute">Cooldowns from the second step, made for keys.</td></tr>
   <tr><td><b class="gold">Raid</b></td><td class="mute">Cooldowns early, keeps your target.</td></tr>
-  <tr><td><b class="gold">Delve</b></td><td class="mute">Cooldowns early and one defensive, for solo play.</td></tr>
-  <tr><td><b class="gold">Beginner</b></td><td class="mute">A calmer rotation to learn the class.</td></tr>
-  <tr><td><b class="gold">Leveling</b></td><td class="mute">Uses spells as they unlock while you level.</td></tr>
+  <tr><td><b class="gold">Delve</b></td><td class="mute">The Mythic+ version plus one good defensive, for solo play.</td></tr>
 </table></div></section>
 <section><div class="grid2">
-  <div class="panel"><h3>Talents included</h3><p class="mute">Press <b>Talents</b> next to a macro in <kbd>/ronin</kbd>: Mythic+, Delve, Raid and Leveling strings for your hero tree, ready to copy and import. <kbd>/ronin check</kbd> tells you whether your talents fit.</p></div>
+  <div class="panel"><h3>Talents included</h3><p class="mute">Press <b>Talents</b> next to a macro in <kbd>/ronin</kbd>: Mythic+, Raid and Delve strings for your hero tree, ready to copy and import. <kbd>/ronin check</kbd> tells you whether your talents fit.</p></div>
   <div class="panel"><h3>Keys</h3><table class="kv"><tr><td><kbd>Shift</kbd></td><td class="mute">heal (healers: heal the friend under your mouse, otherwise you)</td></tr><tr><td><kbd>Ctrl</kbd></td><td class="mute">interrupt (healers: dispel)</td></tr><tr><td><kbd>Alt</kbd></td><td class="mute">crowd control</td></tr></table></div>
 </div></section>
 <section><h2>Choose your class</h2>{CP.cards(globals(), 'retail')}</section>
 {GET}
 </main>'''
     return page('retail.html', 'Retail GSE Macros (Midnight) · Tank, DPS, Heal · Ronin',
-                'Free Retail (Midnight) GSE macros by Ronin: every tank and healer, DPS for eleven classes, Mythic+, Raid, Delve, Beginner and Leveling versions, talents included.',
+                'Free Retail (Midnight) GSE macros by Ronin: every tank and healer, DPS for eleven classes, Mythic+, Raid and Delve versions, talents included.',
                 body, 'Retail', CP.CSS + '<script src="/assets/class.js?v=1" defer></script>')
 
 
@@ -604,7 +602,7 @@ FAQ = [
     ('What is a GSE macro?', 'GSE is a World of Warcraft add-on that plays a sequence of spells on one key, one spell per press. Ronin gives you ready sequences for your class: press one key and the rotation follows the priority.'),
     ('Does it work in Midnight?', 'Yes. The Retail pack is made for Midnight (12.x) and checked every week against the current class guides and Blizzard changes.'),
     ('And WoW: Forever?', 'Yes. Tank, DPS and Heal for every class from level 1 to 60, in the same add-on.'),
-    ('Which talents should I use?', 'Press Talents next to your macro in /ronin and copy the string for your content (Mythic+, Delve, Raid or Leveling). /ronin check tells you if your talents fit the macro.'),
+    ('Which talents should I use?', 'Press Talents next to your macro in /ronin and copy the string for your content (Mythic+, Raid or Delve). /ronin check tells you if your talents fit the macro.'),
     ('My macro does nothing. Why?', 'Type /ronin log after a fight: it shows what the game refused, for example "Not enough rage", "Out of range" or "You can\'t do that yet" (a talent or level is missing). /ronin check shows which spells you still miss.'),
     ('WoW: Forever Feral Druid: how do I switch between Bear and Cat?', 'Put the Bear macro (RoninForever_Druid) and the Cat macro (RoninFDPS_Druid_Cat) on two buttons. You need no extra shapeshift key: press the button of the role you want and the macro puts you in that form by itself, Cat for damage, Bear for tanking or many mobs. Pressing the same button again never cancels your form.'),
     ('Will Update overwrite my own changes?', 'No. Update replaces only Ronin macros that changed. Your keybinds stay, and macros you edited yourself are marked "Edited by you" and left alone.'),
@@ -655,7 +653,7 @@ def guide():
 <details class="faq"><summary>My heal macro does not heal me</summary><p>Ronin heals the friend under your mouse, then your friendly target, then you. The last part needs the game option <b>Auto Self Cast</b> (Options, Combat). Ronin tells you once if it is off.</p></details>
 <details class="faq"><summary>Which modifier key does what?</summary><p>The keys are in the macro description (GSE Notes) and on your class page here. Hold the key while you press the macro.</p></details>
 <details class="faq"><summary>"You can't do that yet"</summary><p>The spell is not learned yet: a talent, a trainer rank or a higher level. Below max level some lines wait for you. <kbd>/ronin check</kbd> lists what you still miss.</p></details>
-<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Open my report, copy and paste it on the <a href="/report.html">report page</a> (anonymous) or in a CurseForge comment. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
+<details class="faq"><summary>Something feels wrong</summary><p>Type <kbd>/ronin report</kbd>, press Open my report, copy and paste it on the <a href="/report.html">report page</a> (anonymous), or let the <a href="/client.html">Ronin Client</a> send it. <kbd>/ronin log</kbd> shows what the game refused. Open problems: <a href="/known-issues.html">Known issues</a>.</p></details>
 </div>
 <div><h2>Questions</h2>{faq}</div>
 '''
@@ -918,11 +916,11 @@ def learned_page():
             '<h2 style="margin-top:28px">Combat logs</h2><div class="nums"><div><b id="cl">–</b><span>logs sent</span></div><div><b id="cw">–</b><span>this week</span></div>'
             '<div><b id="cn">–</b><span>lines read</span></div><div><b id="cx">–</b><span>led to a fix</span></div></div>'
             '<p class="mute">A combat log shows us every cast of your fight. It helps the most.</p><div class="cta"><a class="btn" href="/report.html#log">Send a combat log</a></div>'
-            '<p class="ver">Counted live from the reports and combat logs sent on this site (anonymous). Before the report page: CurseForge comments and logs, listed below.</p></div></section>\n'
-            f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n'
+            '<p class="ver">Counted live from the reports and combat logs sent on this site (anonymous). Older ones came as comments and are listed below.</p></div></section>\n'
+            f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n<section>{PB.block()}</section>\n'
             '<section><div class="panel center"><h2>Help the next fix</h2><p class="mute">Play a few fights with the Ronin add-on, then <kbd>/ronin report</kbd>.</p>'
-            '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS)
-    return page('learned.html', 'What we learned from your reports · Ronin GSE macros', 'Every Ronin fix that started with a player report, and live numbers of the reports sent.', body, '', RCSS)
+            '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS + PB.JS)
+    return page('learned.html', 'What we learned from your reports · Ronin GSE macros', 'Every Ronin fix that started with a player report, and live numbers of the reports sent.', body, '', RCSS + PB.CSS)
 
 
 CHECK_JS = r'''<script>(function(){
@@ -1037,6 +1035,7 @@ def main():
         for p, h in hidden.items(): open(os.path.join(PUB, p), 'w', encoding='utf-8').write(h.replace('content="index,follow"', 'content="noindex,nofollow"'))
     for c in CLASSES: out[f'class/{c[0]}.html'] = class_page(c)
     out.update(NP.all_pages())   # 5.7: the new start page, client, reports, about, legal
+    out['guide.html'] = out['guide.html'].replace('href="#report"', 'href="/report.html"').replace('href="#log"', 'href="/report.html#log"')
     os.makedirs(os.path.join(PUB, 'class'), exist_ok=True)
     for p, s in out.items():
         open(os.path.join(PUB, p), 'w', encoding='utf-8').write(s)

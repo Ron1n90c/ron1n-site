@@ -105,7 +105,7 @@ def spec_html(G, g, cls, cid):
     keys = '<div class="kr"><span class="kcap">Your key</span><div><b>The whole rotation</b><span>Press it again and again</span></div></div>' + ''.join(f'<div class="kr"><span class="kcap">{k}</span><div><b>{esc(sp(mods[k]))}</b><span>{what[k]}</span></div></div>' for k in ('Shift', 'Ctrl', 'Alt') if mods.get(k))
     tal = ''
     if builds:
-        tal = (f'<div class="tal" data-cls="{cid}"><h3>Talents</h3><div class="hsel seg"></div><div class="cont seg"></div><div class="bar2"><button class="cpy" type="button">Copy talent string</button><span class="mute" aria-live="polite">In game: Talents, Import, paste.</span></div>'
+        tal = (f'<div class="tal" data-cls="{cid}"><h3>Talents</h3><div class="hsel seg"></div><div class="cont seg"></div><div class="bar2"><button class="cpy" type="button">Copy talent string</button><span class="mute" aria-live="polite">In game: Talents, Import, paste.</span>{'<span class="mute dlv">Delve: the same talents as Mythic+. The macro only has one more defensive.</span>' if g['role'] != 'Heal' else ''}</div>'
                f'<noscript>{"".join("<p>" + esc(b["h"]) + ", " + esc(b["l"]) + "</p><code>" + b["s"] + "</code>" for b in builds)}</noscript>'
                f'<div class="tsay"><b>Tap a talent to see its name</b><span></span></div><div class="trees"></div><script type="application/json">{json.dumps(builds)}</script></div>')
     elif g['role'] == 'PvP':

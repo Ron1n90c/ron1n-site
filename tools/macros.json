@@ -1,6 +1,6 @@
 {
- "version": "5.6.1",
- "date": "24 December 2026",
+ "version": "5.7.0",
+ "date": "27 December 2026",
  "groups": [
   {
    "world": "retail",
@@ -14,9 +14,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -53,9 +51,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -101,9 +97,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -140,9 +134,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -187,9 +179,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -223,9 +213,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -241,6 +229,7 @@
      "core": [
       "Lunar Beam",
       "Mangle",
+      "Raze",
       "Thrash"
      ],
      "checked": true,
@@ -266,9 +255,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -284,8 +271,8 @@
      "core": [
       "Blackout Kick",
       "Breath of Fire",
+      "Exploding Keg",
       "Keg Smash",
-      "Spinning Crane Kick",
       "Tiger Palm",
       "Touch of Death"
      ],
@@ -303,9 +290,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -321,8 +306,8 @@
      "core": [
       "Blackout Kick",
       "Breath of Fire",
+      "Exploding Keg",
       "Keg Smash",
-      "Spinning Crane Kick",
       "Tiger Palm",
       "Touch of Death"
      ],
@@ -349,9 +334,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -365,7 +348,6 @@
       ]
      },
      "core": [
-      "Fel Devastation",
       "Felblade",
       "Fiery Brand",
       "Fracture",
@@ -391,9 +373,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -407,7 +387,6 @@
       ]
      },
      "core": [
-      "Fel Devastation",
       "Felblade",
       "Fiery Brand",
       "Fracture",
@@ -416,7 +395,8 @@
       "Sigil of Spite",
       "Soul Carver",
       "Soul Cleave",
-      "Spirit Bomb"
+      "Spirit Bomb",
+      "Throw Glaive"
      ],
      "checked": true,
      "sim": [
@@ -441,9 +421,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -480,9 +458,7 @@
      "versions": [
       "Mythic",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -521,7 +497,7 @@
    "role": "Tank",
    "class": "Warrior",
    "name": "Protection Warrior",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninForever_Warrior",
@@ -604,7 +580,7 @@
    "role": "Tank",
    "class": "Paladin",
    "name": "Protection Paladin",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninForever_Paladin",
@@ -684,7 +660,7 @@
    "role": "Tank",
    "class": "Druid",
    "name": "Feral Druid (Bear)",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninForever_Druid",
@@ -715,8 +691,8 @@
      ],
      "checked": true,
      "sim": [
-      93,
-      92
+      92,
+      87
      ],
      "aoe": false,
      "damage": false,
@@ -773,9 +749,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -794,7 +768,6 @@
       "Dark Transformation",
       "Death Coil",
       "Festering Strike",
-      "Outbreak",
       "Putrefy",
       "Scourge Strike",
       "Soul Reaper"
@@ -813,9 +786,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -835,7 +806,6 @@
       "Death and Decay",
       "Epidemic",
       "Festering Strike",
-      "Outbreak",
       "Putrefy",
       "Scourge Strike",
       "Soul Reaper"
@@ -854,9 +824,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -874,9 +842,8 @@
       "Army of the Dead",
       "Dark Transformation",
       "Death Coil",
-      "Death and Decay",
       "Festering Strike",
-      "Outbreak",
+      "Necrotic Coil",
       "Putrefy",
       "Scourge Strike",
       "Soul Reaper"
@@ -895,9 +862,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -917,10 +882,8 @@
       "Death and Decay",
       "Epidemic",
       "Festering Strike",
-      "Outbreak",
       "Putrefy",
-      "Scourge Strike",
-      "Soul Reaper"
+      "Scourge Strike"
      ],
      "checked": true,
      "sim": [
@@ -945,9 +908,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -957,8 +918,7 @@
        "Mind Freeze"
       ],
       "Alt": [
-       "Death Grip",
-       "Asphyxiate"
+       "Death Grip"
       ]
      },
      "core": [
@@ -983,9 +943,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1005,7 +963,6 @@
       "Frostwyrm's Fury",
       "Glacial Advance",
       "Howling Blast",
-      "Obliterate",
       "Reaper's Mark"
      ],
      "checked": true,
@@ -1022,9 +979,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1059,9 +1014,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1077,12 +1030,10 @@
      },
      "core": [
       "Empower Rune Weapon",
-      "Frost Strike",
       "Frostscythe",
       "Frostwyrm's Fury",
       "Glacial Advance",
-      "Howling Blast",
-      "Obliterate"
+      "Howling Blast"
      ],
      "checked": true,
      "sim": [
@@ -1107,9 +1058,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1130,8 +1079,7 @@
       "Felblade",
       "Immolation Aura",
       "Reaver's Glaive",
-      "The Hunt",
-      "Throw Glaive"
+      "The Hunt"
      ],
      "checked": true,
      "sim": [
@@ -1147,9 +1095,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1170,8 +1116,7 @@
       "Felblade",
       "Immolation Aura",
       "Reaver's Glaive",
-      "The Hunt",
-      "Throw Glaive"
+      "The Hunt"
      ],
      "checked": true,
      "sim": [
@@ -1187,9 +1132,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1209,8 +1152,7 @@
       "Eye Beam",
       "Felblade",
       "Immolation Aura",
-      "The Hunt",
-      "Throw Glaive"
+      "The Hunt"
      ],
      "checked": true,
      "sim": [
@@ -1226,9 +1168,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1246,7 +1186,6 @@
       "Chaos Strike",
       "Essence Break",
       "Eye Beam",
-      "Felblade",
       "Immolation Aura",
       "The Hunt",
       "Throw Glaive"
@@ -1274,9 +1213,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1296,8 +1233,7 @@
       "Reap",
       "Soul Immolation",
       "Void Metamorphosis",
-      "Void Ray",
-      "Voidblade"
+      "Void Ray"
      ],
      "checked": true,
      "sim": [
@@ -1313,9 +1249,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1335,8 +1269,7 @@
       "Reap",
       "Soul Immolation",
       "Void Metamorphosis",
-      "Void Ray",
-      "Voidblade"
+      "Void Ray"
      ],
      "checked": true,
      "sim": [
@@ -1352,9 +1285,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1374,6 +1305,7 @@
       "Hungering Slash",
       "Reap",
       "Soul Immolation",
+      "The Hunt",
       "Void Metamorphosis",
       "Void Ray",
       "Voidblade"
@@ -1392,9 +1324,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1443,9 +1373,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1478,9 +1406,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1497,6 +1423,7 @@
       "Ferocious Bite",
       "Primal Wrath",
       "Rake",
+      "Rip",
       "Swipe"
      ],
      "checked": true,
@@ -1513,9 +1440,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1548,9 +1473,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1567,6 +1490,7 @@
       "Ferocious Bite",
       "Primal Wrath",
       "Rake",
+      "Rip",
       "Swipe"
      ],
      "checked": true,
@@ -1592,9 +1516,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1609,6 +1531,7 @@
      },
      "core": [
       "Force of Nature",
+      "Fury of Elune",
       "Moonfire",
       "Starsurge",
       "Wrath"
@@ -1627,9 +1550,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1664,9 +1585,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1700,9 +1619,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1745,9 +1662,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1781,9 +1696,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1818,9 +1731,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1856,9 +1767,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1904,9 +1813,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1943,9 +1850,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -1982,9 +1887,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2021,9 +1924,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2068,9 +1969,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2105,9 +2004,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2142,9 +2039,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2179,9 +2074,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2225,9 +2118,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2262,9 +2153,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2299,9 +2188,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2336,9 +2223,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2382,9 +2267,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2398,10 +2281,8 @@
       ]
      },
      "core": [
-      "Fireball",
       "Meteor",
-      "Pyroblast",
-      "Scorch"
+      "Pyroblast"
      ],
      "checked": true,
      "sim": [
@@ -2417,9 +2298,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2433,10 +2312,8 @@
       ]
      },
      "core": [
-      "Fireball",
       "Flamestrike",
-      "Meteor",
-      "Scorch"
+      "Meteor"
      ],
      "checked": true,
      "sim": [
@@ -2452,9 +2329,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2486,9 +2361,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2502,7 +2375,6 @@
       ]
      },
      "core": [
-      "Fireball",
       "Flamestrike",
       "Meteor"
      ],
@@ -2529,9 +2401,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2547,7 +2417,6 @@
      "core": [
       "Flurry",
       "Frostbolt",
-      "Frostfire Bolt",
       "Frozen Orb",
       "Glacial Spike",
       "Ice Lance",
@@ -2567,9 +2436,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2586,7 +2453,6 @@
       "Blizzard",
       "Flurry",
       "Frostbolt",
-      "Frostfire Bolt",
       "Frozen Orb",
       "Glacial Spike",
       "Ice Lance",
@@ -2606,9 +2472,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2644,9 +2508,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2660,13 +2522,11 @@
       ]
      },
      "core": [
-      "Blizzard",
       "Flurry",
       "Frostfire Bolt",
       "Frozen Orb",
       "Glacial Spike",
-      "Ice Lance",
-      "Ray of Frost"
+      "Ice Lance"
      ],
      "checked": true,
      "sim": [
@@ -2691,9 +2551,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2728,9 +2586,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2766,9 +2622,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2782,7 +2636,6 @@
       ]
      },
      "core": [
-      "Blackout Kick",
       "Fists of Fury",
       "Rising Sun Kick",
       "Rushing Wind Kick",
@@ -2803,9 +2656,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2850,9 +2701,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2888,9 +2737,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2926,9 +2773,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -2965,9 +2810,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3013,9 +2856,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3050,9 +2891,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3097,9 +2936,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3114,7 +2951,6 @@
      },
      "core": [
       "Between the Eyes",
-      "Blade Rush",
       "Dispatch",
       "Killing Spree",
       "Pistol Shot",
@@ -3135,9 +2971,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3183,9 +3017,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3219,9 +3051,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3255,9 +3085,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3291,9 +3119,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3336,9 +3162,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3353,7 +3177,6 @@
      },
      "core": [
       "Ascendance",
-      "Earth Shock",
       "Elemental Blast",
       "Flame Shock",
       "Lava Burst",
@@ -3375,9 +3198,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3414,9 +3235,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3432,6 +3251,7 @@
      "core": [
       "Ascendance",
       "Earth Shock",
+      "Elemental Blast",
       "Flame Shock",
       "Lava Burst",
       "Lightning Bolt",
@@ -3452,9 +3272,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3500,9 +3318,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3537,9 +3353,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3574,9 +3388,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3612,9 +3424,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3659,9 +3469,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3680,8 +3488,7 @@
       "Malefic Grasp",
       "Shadow Bolt",
       "Summon Darkglare",
-      "Unstable Affliction",
-      "Wither"
+      "Unstable Affliction"
      ],
      "checked": true,
      "sim": [
@@ -3697,9 +3504,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3733,9 +3538,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3750,9 +3553,7 @@
      },
      "core": [
       "Agony",
-      "Corruption",
       "Dark Harvest",
-      "Drain Soul",
       "Haunt",
       "Summon Darkglare",
       "Unstable Affliction"
@@ -3771,9 +3572,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3788,7 +3587,6 @@
      },
      "core": [
       "Agony",
-      "Corruption",
       "Dark Harvest",
       "Drain Soul",
       "Haunt",
@@ -3818,9 +3616,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3854,9 +3650,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3891,9 +3685,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3910,6 +3702,7 @@
       "Call Dreadstalkers",
       "Demonbolt",
       "Hand of Gul'dan",
+      "Power Siphon",
       "Shadow Bolt",
       "Summon Demonic Tyrant"
      ],
@@ -3927,9 +3720,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -3973,9 +3764,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4012,9 +3801,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4052,9 +3839,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4074,8 +3859,7 @@
       "Incinerate",
       "Shadowburn",
       "Soul Fire",
-      "Summon Infernal",
-      "Wither"
+      "Summon Infernal"
      ],
      "checked": true,
      "sim": [
@@ -4091,9 +3875,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4114,8 +3896,7 @@
       "Rain of Fire",
       "Shadowburn",
       "Soul Fire",
-      "Summon Infernal",
-      "Wither"
+      "Summon Infernal"
      ],
      "checked": true,
      "sim": [
@@ -4140,45 +3921,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
-     ],
-     "mods": {
-      "Shift": [
-       "Impending Victory"
-      ],
-      "Ctrl": [
-       "Pummel"
-      ],
-      "Alt": [
-       "Storm Bolt"
-      ]
-     },
-     "core": [
-      "Bladestorm",
-      "Bloodthirst",
-      "Execute",
-      "Raging Blow",
-      "Rampage"
-     ],
-     "checked": true,
-     "sim": [
-      96,
-      96
-     ],
-     "aoe": false,
-     "damage": false,
-     "wand": false
-    },
-    {
-     "key": "RoninDPS_Fury_Slayer_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4197,7 +3940,41 @@
       "Execute",
       "Raging Blow",
       "Rampage",
-      "Thunder Clap",
+      "Whirlwind"
+     ],
+     "checked": true,
+     "sim": [
+      96,
+      96
+     ],
+     "aoe": false,
+     "damage": false,
+     "wand": false
+    },
+    {
+     "key": "RoninDPS_Fury_Slayer_AoE",
+     "versions": [
+      "Mythic+",
+      "Raid",
+      "Delve"
+     ],
+     "mods": {
+      "Shift": [
+       "Impending Victory"
+      ],
+      "Ctrl": [
+       "Pummel"
+      ],
+      "Alt": [
+       "Storm Bolt"
+      ]
+     },
+     "core": [
+      "Bladestorm",
+      "Bloodthirst",
+      "Execute",
+      "Raging Blow",
+      "Rampage",
       "Whirlwind"
      ],
      "checked": true,
@@ -4214,9 +3991,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4231,7 +4006,6 @@
      },
      "core": [
       "Bloodthirst",
-      "Execute",
       "Raging Blow",
       "Rampage",
       "Thunder Blast"
@@ -4250,9 +4024,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4267,6 +4039,7 @@
      },
      "core": [
       "Bloodthirst",
+      "Execute",
       "Raging Blow",
       "Rampage",
       "Thunder Blast",
@@ -4296,9 +4069,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4334,9 +4105,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4356,7 +4125,6 @@
       "Execute",
       "Mortal Strike",
       "Overpower",
-      "Rend",
       "Slam",
       "Sweeping Strikes"
      ],
@@ -4374,9 +4142,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4412,9 +4178,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4462,9 +4226,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4479,13 +4241,10 @@
      },
      "core": [
       "Lifebloom",
-      "Moonfire",
       "Regrowth",
       "Rejuvenation",
-      "Sunfire",
       "Swiftmend",
-      "Wild Growth",
-      "Wrath"
+      "Wild Growth"
      ],
      "checked": true,
      "sim": [
@@ -4501,9 +4260,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4519,10 +4276,8 @@
      "core": [
       "Efflorescence",
       "Lifebloom",
-      "Moonfire",
       "Regrowth",
       "Rejuvenation",
-      "Sunfire",
       "Swiftmend",
       "Wild Growth"
      ],
@@ -4540,9 +4295,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4579,9 +4332,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4619,9 +4370,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4636,7 +4385,6 @@
      },
      "core": [
       "Moonfire",
-      "Sunfire",
       "Wrath"
      ],
      "checked": true,
@@ -4662,9 +4410,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4692,9 +4438,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4722,9 +4466,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4752,9 +4494,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4782,9 +4522,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4821,9 +4559,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4851,9 +4587,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4881,9 +4615,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4911,9 +4643,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4941,9 +4671,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4980,9 +4708,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -4998,9 +4724,7 @@
      },
      "core": [
       "Flame Shock",
-      "Healing Stream Totem",
       "Healing Wave",
-      "Lava Burst",
       "Riptide",
       "Unleash Life"
      ],
@@ -5018,9 +4742,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -5055,9 +4777,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -5092,9 +4812,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -5129,9 +4847,7 @@
      "versions": [
       "Mythic+",
       "Raid",
-      "Delve",
-      "Beginner",
-      "Leveling"
+      "Delve"
      ],
      "mods": {
       "Shift": [
@@ -5167,7 +4883,7 @@
    "role": "DPS",
    "class": "Druid",
    "name": "Feral Druid (Cat)",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE in Bear)",
+   "sub": "All levels, 1 to 60 (+ AoE in Bear)",
    "seqs": [
     {
      "key": "RoninFDPS_Druid_Cat",
@@ -5243,7 +4959,7 @@
    "role": "DPS",
    "class": "Druid",
    "name": "Balance Druid",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Druid_Balance",
@@ -5321,7 +5037,7 @@
    "role": "DPS",
    "class": "Hunter",
    "name": "Beast Mastery Hunter",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Hunter",
@@ -5404,7 +5120,7 @@
    "role": "DPS",
    "class": "Hunter",
    "name": "Marksmanship Hunter",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Hunter_MM",
@@ -5486,7 +5202,7 @@
    "role": "DPS",
    "class": "Hunter",
    "name": "Survival Hunter",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Hunter_Surv",
@@ -5569,7 +5285,7 @@
    "role": "DPS",
    "class": "Mage",
    "name": "Arcane Mage",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Mage_Arcane",
@@ -5630,6 +5346,7 @@
      "core": [
       "Arcane Explosion",
       "Arcane Power",
+      "Flamestrike",
       "Frostbolt"
      ],
      "checked": true,
@@ -5648,7 +5365,7 @@
    "role": "DPS",
    "class": "Mage",
    "name": "Fire Mage",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Mage_Fire",
@@ -5729,7 +5446,7 @@
    "role": "DPS",
    "class": "Mage",
    "name": "Frost Mage",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Mage_Frost",
@@ -5783,8 +5500,10 @@
       ]
      },
      "core": [
+      "Arcane Explosion",
       "Blizzard",
       "Cone of Cold",
+      "Flamestrike",
       "Frostbolt",
       "Ice Barrier"
      ],
@@ -5804,7 +5523,7 @@
    "role": "DPS",
    "class": "Mage",
    "name": "Mage Wand (any tree)",
-   "sub": "Level 1-10 | 10-40 | 40-60 (leveling, saves mana)",
+   "sub": "All levels, 1 to 60 (leveling, saves mana)",
    "seqs": [
     {
      "key": "RoninFDPS_Mage_Wand",
@@ -5842,7 +5561,7 @@
    "role": "DPS",
    "class": "Paladin",
    "name": "Retribution Paladin",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Paladin_Ret",
@@ -5924,7 +5643,7 @@
    "role": "DPS",
    "class": "Paladin",
    "name": "Shockadin Paladin",
-   "sub": "All In | Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All In | All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Paladin_Shock",
@@ -6008,7 +5727,7 @@
    "role": "DPS",
    "class": "Priest",
    "name": "Priest (Damage)",
-   "sub": "Level 1-10 | 10-40 | 40-60",
+   "sub": "All levels, 1 to 60",
    "seqs": [
     {
      "key": "RoninFDPS_Priest",
@@ -6054,7 +5773,7 @@
    "role": "DPS",
    "class": "Rogue",
    "name": "Assassination Rogue",
-   "sub": "Level 1-10 | 10-40 | 40-60",
+   "sub": "All levels, 1 to 60",
    "seqs": [
     {
      "key": "RoninFDPS_Rogue_Assassin",
@@ -6099,7 +5818,7 @@
    "role": "DPS",
    "class": "Rogue",
    "name": "Combat Rogue",
-   "sub": "Level 1-10 | 10-40 | 40-60",
+   "sub": "All levels, 1 to 60",
    "seqs": [
     {
      "key": "RoninFDPS_Rogue_Combat",
@@ -6146,7 +5865,7 @@
    "role": "DPS",
    "class": "Rogue",
    "name": "Subtlety Rogue",
-   "sub": "Level 1-10 | 10-40 | 40-60",
+   "sub": "All levels, 1 to 60",
    "seqs": [
     {
      "key": "RoninFDPS_Rogue_Subtlety",
@@ -6172,6 +5891,7 @@
      "core": [
       "Death Mark",
       "Eviscerate",
+      "Garrote",
       "Ghostly Strike",
       "Hemorrhage",
       "Rupture",
@@ -6194,7 +5914,7 @@
    "role": "DPS",
    "class": "Shaman",
    "name": "Enhancement Shaman",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Shaman_Enh",
@@ -6273,7 +5993,7 @@
    "role": "DPS",
    "class": "Shaman",
    "name": "Elemental Shaman",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Shaman_Ele",
@@ -6352,7 +6072,7 @@
    "role": "DPS",
    "class": "Warlock",
    "name": "Affliction Warlock",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE, + Wand)",
+   "sub": "All levels, 1 to 60 (+ AoE, + Wand)",
    "seqs": [
     {
      "key": "RoninFDPS_Warlock_Aff",
@@ -6462,7 +6182,7 @@
    "role": "DPS",
    "class": "Warlock",
    "name": "Demonology Warlock",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE, + Wand)",
+   "sub": "All levels, 1 to 60 (+ AoE, + Wand)",
    "seqs": [
     {
      "key": "RoninFDPS_Warlock_Demo",
@@ -6567,7 +6287,7 @@
    "role": "DPS",
    "class": "Warlock",
    "name": "Destruction Warlock",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Warlock_Destro",
@@ -6594,7 +6314,6 @@
       "Corruption",
       "Immolate",
       "Incinerate",
-      "Searing Pain",
       "Shadow Bolt"
      ],
      "checked": true,
@@ -6647,7 +6366,7 @@
    "role": "DPS",
    "class": "Warrior",
    "name": "Arms Warrior",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Warrior",
@@ -6727,7 +6446,7 @@
    "role": "DPS",
    "class": "Warrior",
    "name": "Fury Warrior",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ AoE)",
+   "sub": "All levels, 1 to 60 (+ AoE)",
    "seqs": [
     {
      "key": "RoninFDPS_Warrior_Fury",
@@ -6807,7 +6526,7 @@
    "role": "Heal",
    "class": "Druid",
    "name": "Restoration Druid",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "sub": "All levels, 1 to 60 (+ Damage)",
    "seqs": [
     {
      "key": "RoninFHeal_Druid",
@@ -6877,7 +6596,7 @@
    "role": "Heal",
    "class": "Paladin",
    "name": "Holy Paladin",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "sub": "All levels, 1 to 60 (+ Damage)",
    "seqs": [
     {
      "key": "RoninFHeal_Paladin",
@@ -6944,7 +6663,7 @@
    "role": "Heal",
    "class": "Priest",
    "name": "Holy / Discipline Priest",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "sub": "All levels, 1 to 60 (+ Damage)",
    "seqs": [
     {
      "key": "RoninFHeal_Priest",
@@ -7008,7 +6727,7 @@
    "role": "Heal",
    "class": "Shaman",
    "name": "Restoration Shaman",
-   "sub": "Level 1-10 | 10-40 | 40-60 (+ Damage)",
+   "sub": "All levels, 1 to 60 (+ Damage)",
    "seqs": [
     {
      "key": "RoninFHeal_Shaman",
@@ -7663,6 +7382,7 @@
      },
      "core": [
       "Cheap Shot",
+      "Garrote",
       "Ghostly Strike",
       "Hemorrhage",
       "Shank",

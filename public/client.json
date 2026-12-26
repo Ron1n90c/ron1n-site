@@ -1,0 +1,15 @@
+{
+ "version": "0.3.1",
+ "news": "New window, your own fights, three looks",
+ "addon": "5.7.0",
+ "linux": {
+  "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
+  "sha256": "f1a54c80e17f8b642dfcdbcba89c608316a9a0e537bdea0f6692b614d25b160b",
+  "size": 6679032
+ },
+ "windows": {
+  "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client_Setup.exe",
+  "sha256": "8df04bd05e278e851555bb5731c6709b98d22841e75a2dffdf4c2774beaa3de2",
+  "size": 3389416
+ }
+}
