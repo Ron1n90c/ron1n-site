@@ -1,6 +1,5 @@
 # Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
 """5.5: the review page and the privacy page. Not linked and not in the sitemap until tools/REVIEW_LIVE exists (Ron1n's yes)."""
-import json
 import class_pages as CP
 CSS = '''<style>
 .rv{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}@media (max-width:860px){.rv{grid-template-columns:1fr}}
@@ -16,9 +15,9 @@ CSS = '''<style>
 .adm{background:#0f1730;border-radius:18px;padding:22px;margin:16px 0}.adm textarea{min-height:70px}.adm .cta{margin:10px 0 0}
 [hidden]{display:none!important}
 </style>'''
-JS = r'''<script>(function(){var $=function(i){return document.getElementById(i)},H={'content-type':'application/json','x-ronin':'1'},ME={},SP=JSON.parse($('specs').textContent);
+JS = r'''<script>(function(){var $=function(i){return document.getElementById(i)},H={'content-type':'application/json','x-ronin':'1'},ME={};
 var post=function(u,b){return fetch(u,{method:'POST',headers:H,body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Please try again.');return j})})};
-var name=function(t){return t==='ronin'?'Ronin':SP[t]||t},star=function(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)};
+var name=function(t){return 'Ronin'},star=function(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)};
 var MSG={'login-again':'The login did not finish. Please try again.','login-stopped':'Login stopped. Nothing was saved.','login-not-ready':'The login is not ready yet.','soon':'Reviews open soon. Nothing was saved.'};var m=MSG[location.hash.slice(1)];if(m){$('note').textContent=m;history.replaceState(null,'',location.pathname)}
 function fill(f){var t=f.dataset.t||f.spec.value,r=(ME.mine||[]).filter(function(x){return x.target===t})[0],s=f.querySelector('.rmsg');f.reset2=1;[].forEach.call(f.star,function(i){i.checked=!!r&&+i.value===r.stars});f.text.value=r&&r.text||'';f.show.checked=!!(r&&r.shown);s.textContent=r?(r.status==='ok'?'Your review is online.':r.status==='no'?'This one is not online. You can change it and send it again.':'Thank you! Ron1n reads it before it appears.'):''}
 function admin(){fetch('/api/admin/reviews').then(function(r){return r.json()}).then(function(j){var A=$('adm');A.hidden=false;var L=$('admlist');L.innerHTML='';(j.reviews||[]).forEach(function(r){var d=document.createElement('div');d.className='adm';d.innerHTML='<b></b> <small></small><p style="white-space:pre-wrap"></p><textarea aria-label="Your answer" placeholder="Your answer (optional)"></textarea><div class="cta"></div>';d.querySelector('b').textContent=star(r.stars)+' '+name(r.target);d.querySelector('small').textContent=r.name+', '+r.updated+', '+({ok:'online','new':'waiting',no:'not online'})[r.status];d.querySelector('p').textContent=r.text||'(no text)';var t=d.querySelector('textarea');t.value=r.reply||'';[['ok','Put online'],['no','Keep offline']].forEach(function(z){var b=document.createElement('button');b.className='btn';b.type='button';b.textContent=z[1];b.onclick=function(){post('/api/admin/review',{id:r.id,status:z[0],reply:t.value}).then(admin,function(e){alert(e.message)})};d.querySelector('.cta').appendChild(b)});L.appendChild(d)});if(!(j.reviews||[]).length)L.textContent='No reviews yet.'})}
@@ -28,34 +27,21 @@ $('lo').onclick=function(){post('/api/logout').then(function(){location.reload()
 me();fetch('/api/reviews').then(function(r){return r.json()}).then(function(j){var L=$('rlist');(j.reviews||[]).forEach(function(r){var a=document.createElement('article');a.innerHTML='<b></b><p></p><small></small>';a.querySelector('b').textContent=star(r.stars);a.querySelector('b').setAttribute('aria-label',r.stars+' of 5 stars');a.querySelector('p').textContent=r.text||'';a.querySelector('small').textContent=name(r.target)+', '+(r.shown||'a player')+', '+r.updated.slice(0,10);if(r.reply){var d=document.createElement('div');d.className='rep2';d.innerHTML='<small>Ron1n</small><p></p>';d.querySelector('p').textContent=r.reply;a.appendChild(d)}L.appendChild(a)});if(L.children.length)$('all').hidden=false;var g=j.score&&j.score.ronin;if(g&&g.a)$('avg').textContent=g.a+' of 5 stars, from '+g.n+' players'})
 })();</script>'''
 
-def specs(G):
-    out = {}
-    for c in G['CLASSES']:
-        for g in CP.groups(G, c[1]):
-            if 'any tree' in g['name']: continue
-            n = CP.short(g['name'], c[1]); out[f'{g["world"]}:{c[0]}:{CP.slug(n)}'] = f'{n} {c[1]}, {"Retail" if g["world"] == "retail" else "WoW: Forever"}'
-    return out
-
 def form(title, sub, extra, target):
     st = ''.join(f'<label aria-label="{i} star{"s" if i > 1 else ""}"><input type="radio" name="star" value="{i}">★</label>' for i in range(1, 6))
     return f'''<form class="rbox"{f' data-t="{target}"' if target else ''}><h2>{title}</h2><p class="mute" style="margin:0">{sub}</p>{extra}<fieldset class="stars">{st}</fieldset>
 <label><span class="mute">What can we do better?</span><textarea name="text" maxlength="800"></textarea></label><label class="ck"><input type="checkbox" name="show">Show my Discord name</label><button class="btn primary" type="submit">Send review</button><p class="rmsg" aria-live="polite"></p></form>'''
 
 def review(G):
-    S = specs(G); cur = None; opt = ''
-    for k, v in sorted(S.items(), key=lambda x: (x[0].split(':')[1], x[0].split(':')[0] != 'retail', x[1])):
-        cl = k.split(':')[1]
-        if cl != cur: opt += ('</optgroup>' if cur else '') + f'<optgroup label="{next(c[1] for c in G["CLASSES"] if c[0] == cl)}">'; cur = cl
-        opt += f'<option value="{k}">{v}</option>'
-    body = f'''<main class="wrap"><header class="phead"><h1 class="big1" style="font-size:clamp(2.6rem,6vw,4rem)">Tell us how it plays</h1><p class="lede">Good or bad, both help. Ron1n reads every review before it appears, and bad ones appear too. Only insults and spam stay out.</p><p id="avg" class="gold"></p></header>
+    body = f'''<main class="wrap"><header class="phead"><h1 class="big1" style="font-size:clamp(2.6rem,6vw,4rem)">What do you think of Ronin?</h1><p class="lede">Good or bad, both help. Ron1n reads every review before it appears, and bad ones appear too. Only insults and spam stay out.</p><p id="avg" class="gold"></p></header>
 <p id="note" class="gold" role="status"></p>
 <div id="out" hidden><div class="rbox" style="max-width:520px"><h2>Login to write</h2><p class="mute">One account, so every review comes from a real player.</p><a class="dsc" href="/api/auth/login"><img src="/assets/discord-white.png" alt="">Login with Discord</a>
 <p class="mute" style="margin:18px 0 0">We see your Discord name and a code that belongs to you. We never see your password, email, messages or servers. <a href="/privacy.html">Privacy</a></p><p id="soon" class="gold" hidden style="margin:14px 0 0">Reviews open soon.</p></div></div>
 <div id="inn" hidden><div class="who"><b id="uname"></b><button type="button" id="lo">Log out</button><button type="button" id="del">Delete my account</button></div>
-<div class="rv">{form('Ronin', 'The add-on, the site, everything.', '', 'ronin')}{form('One specialization', 'How does your macro play?', f'<label><span class="mute" style="display:block;margin-top:14px">Your specialization</span><select name="spec">{opt}</optgroup></select></label>', None)}</div></div>
+<div style="max-width:620px">{form('Ronin', 'The add-on, the client, the site, everything.', '', 'ronin')}</div></div>
 <section id="adm" hidden><h2>Reviews to read</h2><p class="mute">Only you see this part.</p><div id="admlist"></div></section>
 <section id="all" hidden><h2>What players say</h2><div class="rlist" id="rlist"></div></section>
-<script type="application/json" id="specs">{json.dumps(S)}</script></main>{JS}'''
+</main>{JS}'''
     return G['page']('review.html', 'Reviews · Ronin GSE macros', 'What players say about Ronin, the free GSE macros for Retail and WoW: Forever.', body, 'Review', CP.CSS + CSS)
 
 def privacy(G, contact):

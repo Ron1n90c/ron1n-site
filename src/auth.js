@@ -5,7 +5,7 @@
 // messages, IP address. The Discord key is given back at once. A player can delete everything with one button.
 const CLIENT = '1585371247259422804', SITE = 'https://ron1n.cc', BACK = SITE + '/api/auth/callback', API = 'https://discord.com/api/v10';
 const STATE = '__Host-ronin_state', SESSION = '__Host-ronin_s', DAYS = 30;
-export const TARGETS = /^(ronin|(retail|forever):[a-z]+(-[a-z]+)*:[a-z]+(-[a-z]+)*)$/;
+export const TARGETS = /^ronin$/;   // one review for Ronin as a whole, no classes (Ron1n, 26 Dec 2026)
 const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...h } });
 const go = (to, cookies) => { const h = new Headers({ location: to, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }); for (const c of cookies) h.append('set-cookie', c); return new Response(null, { status: 302, headers: h }); };
 const cookie = (n, v, age) => `${n}=${v}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
@@ -95,7 +95,7 @@ export async function review(req, env, url) {
     return json({ ok: 1 });
   }
   const target = String(b.target || ''), stars = b.stars, text = clean(b.text, 800);
-  if (!TARGETS.test(target) || target.length > 80) return json({ error: 'Pick a specialization.' }, 400);
+  if (!TARGETS.test(target) || target.length > 80) return json({ error: 'Please use the page on ron1n.cc.' }, 400);
   if (!Number.isInteger(stars) || stars < 1 || stars > 5) return json({ error: 'Pick 1 to 5 stars.' }, 400);
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM reviews WHERE user = ? AND updated > datetime('now', '-1 day')").bind(me.id).first();
   if (n && n.n >= 20) return json({ error: 'That is a lot of reviews for one day. Please go on tomorrow.' }, 429);
