@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import class_pages as CP
 import side_nav as SN
 import next_look as NL
+import next_pages as NP
 import tools_page as TP
 import proof_block as PB
 import review_page as RP
@@ -781,7 +782,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var t=document.getEle
   var id=x[1].id;o.innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This report was already sent: same code.':'Your report is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Keep it to follow what happens: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p></div>';f.reset();})
  .catch(function(){b.disabled=false;b.textContent='Send report';o.innerHTML='<p class="err">No connection. Please try again.</p>';});});})();</script>"""
 
-STATUS_JS = r"""<script>(function(){var f=document.getElementById('sf'),i=document.getElementById('si'),o=document.getElementById('so');
+STATUS_JS = r"""<script>(function(){if(/^#all=/.test(location.hash)){location.replace('/reports.html'+location.hash);return}var f=document.getElementById('sf'),i=document.getElementById('si'),o=document.getElementById('so');
 var S={received:['Received','Your report is in the queue.'],checking:['Being checked','We are looking at it in Ronin Simulation.'],fixed:['Fixed','The fix is out.'],answered:['Answered','No macro change needed: see the note.']};
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function show(id){id=id.trim().toUpperCase();if(!/^[RL]-[A-Z0-9]{8}$/.test(id)){o.innerHTML='<p class="err">A code looks like R-AB12CD34 (report) or L-AB12CD34 (combat log).</p>';return;}
@@ -1035,6 +1036,7 @@ def main():
     else:
         for p, h in hidden.items(): open(os.path.join(PUB, p), 'w', encoding='utf-8').write(h.replace('content="index,follow"', 'content="noindex,nofollow"'))
     for c in CLASSES: out[f'class/{c[0]}.html'] = class_page(c)
+    out.update(NP.all_pages())   # 5.7: the new start page, client, reports, about, legal
     os.makedirs(os.path.join(PUB, 'class'), exist_ok=True)
     for p, s in out.items():
         open(os.path.join(PUB, p), 'w', encoding='utf-8').write(s)

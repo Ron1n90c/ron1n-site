@@ -13,6 +13,8 @@
   <url><loc>https://ron1n.cc/report.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ron1n.cc/status.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ron1n.cc/learned.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/review.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/privacy.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ron1n.cc/class/death-knight.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ron1n.cc/class/demon-hunter.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ron1n.cc/class/druid.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -25,6 +27,10 @@
   <url><loc>https://ron1n.cc/class/shaman.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ron1n.cc/class/warlock.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ron1n.cc/class/warrior.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/client.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/reports.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/terms.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/cookies.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://ron1n.cc/de/</loc></url>
 <url><loc>https://ron1n.cc/de/guide.html</loc></url>
 <url><loc>https://ron1n.cc/de/classes.html</loc></url>
@@ -33,6 +39,9 @@
 <url><loc>https://ron1n.cc/de/tools.html</loc></url>
 <url><loc>https://ron1n.cc/de/report.html</loc></url>
 <url><loc>https://ron1n.cc/de/status.html</loc></url>
+<url><loc>https://ron1n.cc/de/client.html</loc></url>
+<url><loc>https://ron1n.cc/de/reports.html</loc></url>
+<url><loc>https://ron1n.cc/de/about.html</loc></url>
 <url><loc>https://ron1n.cc/de/class/death-knight.html</loc></url>
 <url><loc>https://ron1n.cc/de/class/demon-hunter.html</loc></url>
 <url><loc>https://ron1n.cc/de/class/druid.html</loc></url>
@@ -53,6 +62,9 @@
 <url><loc>https://ron1n.cc/fr/tools.html</loc></url>
 <url><loc>https://ron1n.cc/fr/report.html</loc></url>
 <url><loc>https://ron1n.cc/fr/status.html</loc></url>
+<url><loc>https://ron1n.cc/fr/client.html</loc></url>
+<url><loc>https://ron1n.cc/fr/reports.html</loc></url>
+<url><loc>https://ron1n.cc/fr/about.html</loc></url>
 <url><loc>https://ron1n.cc/fr/class/death-knight.html</loc></url>
 <url><loc>https://ron1n.cc/fr/class/demon-hunter.html</loc></url>
 <url><loc>https://ron1n.cc/fr/class/druid.html</loc></url>
@@ -73,6 +85,9 @@
 <url><loc>https://ron1n.cc/es/tools.html</loc></url>
 <url><loc>https://ron1n.cc/es/report.html</loc></url>
 <url><loc>https://ron1n.cc/es/status.html</loc></url>
+<url><loc>https://ron1n.cc/es/client.html</loc></url>
+<url><loc>https://ron1n.cc/es/reports.html</loc></url>
+<url><loc>https://ron1n.cc/es/about.html</loc></url>
 <url><loc>https://ron1n.cc/es/class/death-knight.html</loc></url>
 <url><loc>https://ron1n.cc/es/class/demon-hunter.html</loc></url>
 <url><loc>https://ron1n.cc/es/class/druid.html</loc></url>
@@ -93,6 +108,9 @@
 <url><loc>https://ron1n.cc/it/tools.html</loc></url>
 <url><loc>https://ron1n.cc/it/report.html</loc></url>
 <url><loc>https://ron1n.cc/it/status.html</loc></url>
+<url><loc>https://ron1n.cc/it/client.html</loc></url>
+<url><loc>https://ron1n.cc/it/reports.html</loc></url>
+<url><loc>https://ron1n.cc/it/about.html</loc></url>
 <url><loc>https://ron1n.cc/it/class/death-knight.html</loc></url>
 <url><loc>https://ron1n.cc/it/class/demon-hunter.html</loc></url>
 <url><loc>https://ron1n.cc/it/class/druid.html</loc></url>
@@ -113,6 +131,9 @@
 <url><loc>https://ron1n.cc/pt/tools.html</loc></url>
 <url><loc>https://ron1n.cc/pt/report.html</loc></url>
 <url><loc>https://ron1n.cc/pt/status.html</loc></url>
+<url><loc>https://ron1n.cc/pt/client.html</loc></url>
+<url><loc>https://ron1n.cc/pt/reports.html</loc></url>
+<url><loc>https://ron1n.cc/pt/about.html</loc></url>
 <url><loc>https://ron1n.cc/pt/class/death-knight.html</loc></url>
 <url><loc>https://ron1n.cc/pt/class/demon-hunter.html</loc></url>
 <url><loc>https://ron1n.cc/pt/class/druid.html</loc></url>
@@ -133,6 +154,9 @@
 <url><loc>https://ron1n.cc/ro/tools.html</loc></url>
 <url><loc>https://ron1n.cc/ro/report.html</loc></url>
 <url><loc>https://ron1n.cc/ro/status.html</loc></url>
+<url><loc>https://ron1n.cc/ro/client.html</loc></url>
+<url><loc>https://ron1n.cc/ro/reports.html</loc></url>
+<url><loc>https://ron1n.cc/ro/about.html</loc></url>
 <url><loc>https://ron1n.cc/ro/class/death-knight.html</loc></url>
 <url><loc>https://ron1n.cc/ro/class/demon-hunter.html</loc></url>
 <url><loc>https://ron1n.cc/ro/class/druid.html</loc></url>

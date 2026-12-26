@@ -5,7 +5,7 @@ release does not break it. A unit without a translation stops the site build (py
 import json, os, re, sys, html
 H = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.join(H, '..', 'public')
 LANGS = [('en', 'English'), ('de', 'Deutsch'), ('fr', 'Français'), ('es', 'Español'), ('it', 'Italiano'), ('pt', 'Português'), ('ro', 'Română')]
-PAGES = ['index.html', 'guide.html', 'classes.html', 'retail.html', 'forever.html', 'tools.html', 'report.html', 'status.html']
+PAGES = ['index.html', 'guide.html', 'classes.html', 'retail.html', 'forever.html', 'tools.html', 'report.html', 'status.html', 'client.html', 'reports.html', 'about.html']
 def pages(): return PAGES + sorted('class/' + f for f in os.listdir(PUB + '/class') if f.endswith('.html'))
 INL = {'b', 'i', 'em', 'strong', 'code', 'kbd', 'a', 'span', 'small', 'br', 'u', 'sup', 'time'}
 SKIP = {'script', 'style', 'svg', 'textarea', 'template', 'noscript'}
@@ -220,7 +220,7 @@ def build():
             h = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + rt(l, p), h, count=1); h = heads(h, l, p)
             d = os.path.join(PUB, l, p); os.makedirs(os.path.dirname(d), exist_ok=True); open(d, 'w', encoding='utf-8').write(h); n += 1
     if miss:
-        for k, v in list(miss.items())[:60]: print('NOT TRANSLATED', ','.join(sorted(v)), '|', k)
+        for k, v in list(miss.items()): print('NOT TRANSLATED', ','.join(sorted(v)), '|', k)
         raise SystemExit('%d texts are not translated (tools/lang/<code>.json)' % len(miss))
     sm = open(PUB + '/sitemap.xml').read(); add = ''.join(f'<url><loc>https://ron1n.cc{url(l, p)}</loc></url>\n' for l, _ in LANGS[1:] for p in P)
     open(PUB + '/sitemap.xml', 'w').write(re.sub(r'<url><loc>https://ron1n\.cc/(de|fr|es|it|pt|ro)/[^<]*</loc></url>\n', '', sm).replace('</urlset>', add + '</urlset>'))

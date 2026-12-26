@@ -323,7 +323,7 @@ if(!want&&L==='en'){var g=(navigator.language||'en').slice(0,2).toLowerCase();if
 <header class="phead"><span class="eyebrow">Your report</span><h1>Report status</h1>
 <p class="lede">Type the code you got when you sent your report (R-...) or your combat log (L-...).</p></header>
 <section style="padding-top:6px"><div class="panel"><form id="sf" class="rform"><label for="si">Your code</label><input type="text" id="si" placeholder="R-AB12CD34 or L-AB12CD34" maxlength="12"><div class="cta"><button class="btn primary" type="submit">Show status</button><a class="btn" href="/report.html">Send a report</a></div></form><div id="so" aria-live="polite"></div></div></section>
-</main><script>(function(){var f=document.getElementById('sf'),i=document.getElementById('si'),o=document.getElementById('so');
+</main><script>(function(){if(/^#all=/.test(location.hash)){location.replace('/reports.html'+location.hash);return}var f=document.getElementById('sf'),i=document.getElementById('si'),o=document.getElementById('so');
 var S={received:['Received','Your report is in the queue.'],checking:['Being checked','We are looking at it in Ronin Simulation.'],fixed:['Fixed','The fix is out.'],answered:['Answered','No macro change needed: see the note.']};
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function show(id){id=id.trim().toUpperCase();if(!/^[RL]-[A-Z0-9]{8}$/.test(id)){o.innerHTML='<p class="err">A code looks like R-AB12CD34 (report) or L-AB12CD34 (combat log).</p>';return;}
