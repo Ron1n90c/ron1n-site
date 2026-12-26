@@ -586,7 +586,7 @@ var ex=Object.keys(log).filter(function(k){return log[k]>=1}).sort(function(a,b)
 f.addEventListener('submit',function(e){e.preventDefault();if(t.value.trim())go(0)});if(mac)go(0)}
 // Your fight next to Ronin (Ron1n, 25 Dec 2026): the closest Ronin macro is found from the spells, then at most three tips
 var REF=null,NM=null;function nk(s){return s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
-function load(p){return Promise.all([REF||fetch('/assets/ref.json?v=7b022566').then(function(r){return r.json()}).then(function(j){REF=j}),p.w!='R'||NM?0:fetch('/assets/names.json?v=7b022566').then(function(r){return r.json()}).then(function(j){NM={};for(var k in j)NM[nk(k)]=j[k]})])}
+function load(p){return Promise.all([REF||fetch('/assets/ref.json?v=5c9d5aa0').then(function(r){return r.json()}).then(function(j){REF=j}),p.w!='R'||NM?0:fetch('/assets/names.json?v=5c9d5aa0').then(function(r){return r.json()}).then(function(j){NM={};for(var k in j)NM[nk(k)]=j[k]})])}
 function near(h,p,z){var box=el('div','near');h.appendChild(box);load(p).then(function(){var L=REF[p.w]||[],act=Math.max(1,z.len-z.idle)/60,mine={},loc={},all={};L.forEach(function(e){for(var k in e[4])all[nk(k)]=k});
 for(var k in z.sp){var e=EN[k]||k,q=nk(e);if(!all[q]&&NM&&NM[q])q=nk(NM[q]);if(all[q]){mine[all[q]]=(mine[all[q]]||0)+z.sp[k]/act;loc[all[q]]=k}}
 var tot=0;for(k in mine)tot+=mine[k];if(!tot)return;var S=L.map(function(e){var t=0,s=0;for(var k in e[4])t+=e[4][k];for(k in e[4])s+=Math.min(e[4][k]/t,(mine[k]||0)/tot);return[s-(e[2]=='Leveling'?.04:0),e]}).sort(function(a,b){return b[0]-a[0]});

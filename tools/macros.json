@@ -1186,9 +1186,9 @@
       "Chaos Strike",
       "Essence Break",
       "Eye Beam",
+      "Felblade",
       "Immolation Aura",
-      "The Hunt",
-      "Throw Glaive"
+      "The Hunt"
      ],
      "checked": true,
      "sim": [
@@ -2486,7 +2486,6 @@
       ]
      },
      "core": [
-      "Comet Storm",
       "Flurry",
       "Frostfire Bolt",
       "Frozen Orb",
@@ -2526,7 +2525,8 @@
       "Frostfire Bolt",
       "Frozen Orb",
       "Glacial Spike",
-      "Ice Lance"
+      "Ice Lance",
+      "Ray of Frost"
      ],
      "checked": true,
      "sim": [

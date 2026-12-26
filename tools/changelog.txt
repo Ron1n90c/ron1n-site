@@ -31,6 +31,9 @@ Checked from top to bottom and rebuilt almost from zero. Please press Update in 
 - NEW check before every release: every important spell of every Retail macro really has to come.
 - FIX, Retail Feral AoE in Raid: that build has no Primal Wrath, and the macro had nothing in its place. Now it uses Rip there. In our
   simulator about 25 % more damage for Druid of the Claw and 12 % for Wildstalker.
+- FIX, Retail Frost Mage, Frostfire AoE: the macro pressed Comet Storm, but that is no button of its own any more. Ray of Frost turns into
+  it, and the macro never pressed Ray of Frost. Now it does: 14 to 21 % more damage in our simulator.
+- FIX, Retail Havoc Fel-Scarred AoE: Felblade comes again, about four times a minute.
 - FIX, WoW: Forever, Marksmanship Hunter 40-60, thanks to a player: our simulator used a wrong cooldown for Sniper Shot (6 instead
   of 15 seconds), so too many presses waited for it and Arcane Shot never came. Now Arcane Shot fills the time. Sniper Shot is in the
   single target macro, stand still for its 4 second cast. It is not in the AoE macro, and in PvP you press it yourself.

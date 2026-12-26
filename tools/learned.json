@@ -25,6 +25,13 @@
    "version": "5.7.0",
    "date": "27 Dec 2026",
    "world": "Retail",
+   "what": "Frost Mage, Frostfire AoE: Ray of Frost never came",
+   "how": "The macro pressed Comet Storm, but that is no button of its own any more: Ray of Frost turns into it. Found by our own check, after we repaired a blind spot in it. 14 to 21 % more damage in our simulator."
+  },
+  {
+   "version": "5.7.0",
+   "date": "27 Dec 2026",
+   "world": "Retail",
    "what": "Some orders fitted only one press speed",
    "how": "Every macro is played at six speeds now, from slow to fast fingers. Demonology, Feral, Windwalker and Subtlety have a steady order."
   },
