@@ -63,7 +63,7 @@ export async function review(req, env, url) {
   const p = url.pathname;
   if (p === '/api/reviews' && req.method === 'GET') {
     if (!live(env)) return json({ live: false, reviews: [], score: {} });
-    const rows = (await env.DB.prepare("SELECT target, stars, text, reply, shown, updated FROM reviews WHERE status = 'ok' ORDER BY updated DESC LIMIT 200").all()).results;
+    const rows = (await env.DB.prepare("SELECT target, stars, text, plays, reply, shown, updated FROM reviews WHERE status = 'ok' ORDER BY updated DESC LIMIT 200").all()).results;
     const sc = (await env.DB.prepare("SELECT target, COUNT(*) n, AVG(stars) a FROM reviews WHERE status = 'ok' GROUP BY target").all()).results, score = {};
     for (const s of sc) score[s.target] = s.n >= 5 ? { n: s.n, a: Math.round(s.a * 10) / 10 } : { n: s.n };   // an average only from 5 reviews
     return json({ live: true, reviews: rows, score }, 200, { 'cache-control': 'public, max-age=60' });
@@ -71,12 +71,12 @@ export async function review(req, env, url) {
   const me = await who(req, env);
   if (p === '/api/me' && req.method === 'GET') {
     if (!me) return json({ in: false, live: live(env) });
-    const mine = (await env.DB.prepare('SELECT target, stars, text, status, reply, shown FROM reviews WHERE user = ?').bind(me.id).all()).results;
+    const mine = (await env.DB.prepare('SELECT target, stars, text, better, plays, answer, status, reply, shown FROM reviews WHERE user = ?').bind(me.id).all()).results;
     return json({ in: true, live: live(env), name: me.name, admin: !!me.admin, mine });
   }
   if (p === '/api/admin/reviews' && req.method === 'GET') {
     if (!me || !me.admin) return json({ error: 'Not found.' }, 404);
-    return json({ reviews: (await env.DB.prepare("SELECT r.id, r.target, r.stars, r.text, r.status, r.reply, r.updated, u.name FROM reviews r JOIN users u ON u.id = r.user ORDER BY r.status = 'new' DESC, r.updated DESC LIMIT 300").all()).results });
+    return json({ reviews: (await env.DB.prepare("SELECT r.id, r.target, r.stars, r.text, r.better, r.plays, r.answer, r.status, r.reply, r.updated, u.name FROM reviews r JOIN users u ON u.id = r.user ORDER BY r.status = 'new' DESC, r.updated DESC LIMIT 300").all()).results });
   }
   if (req.method !== 'POST' || !['/api/review', '/api/logout', '/api/delete-me', '/api/admin/review'].includes(p)) return null;
   // only our own page may send: same origin + our header
@@ -91,15 +91,16 @@ export async function review(req, env, url) {
   if (p === '/api/admin/review') {
     if (!me.admin) return json({ error: 'Not found.' }, 404);
     if (!Number.isInteger(b.id) || !['ok', 'no', 'new'].includes(b.status)) return json({ error: 'Unknown review.' }, 400);
-    await env.DB.prepare('UPDATE reviews SET status = ?, reply = ? WHERE id = ?').bind(b.status, clean(b.reply, 600) || null, b.id).run();
+    await env.DB.prepare('UPDATE reviews SET status = ?, reply = ?, answer = ? WHERE id = ?').bind(b.status, clean(b.reply, 600) || null, clean(b.answer, 600) || null, b.id).run();
     return json({ ok: 1 });
   }
   const target = String(b.target || ''), stars = b.stars, text = clean(b.text, 800);
+  const better = clean(b.better, 1200), plays = ['Retail', 'WoW: Forever', 'Retail and WoW: Forever'].includes(b.plays) ? b.plays : null;   // better = only for Ron1n, never in /api/reviews
   if (!TARGETS.test(target) || target.length > 80) return json({ error: 'Please use the page on ron1n.cc.' }, 400);
   if (!Number.isInteger(stars) || stars < 1 || stars > 5) return json({ error: 'Pick 1 to 5 stars.' }, 400);
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM reviews WHERE user = ? AND updated > datetime('now', '-1 day')").bind(me.id).first();
   if (n && n.n >= 20) return json({ error: 'That is a lot of reviews for one day. Please go on tomorrow.' }, 429);
-  await env.DB.prepare("INSERT INTO reviews (user, target, stars, text, shown, status, created, updated) VALUES (?, ?, ?, ?, ?, 'new', datetime('now'), datetime('now')) ON CONFLICT(user, target) DO UPDATE SET stars = excluded.stars, text = excluded.text, shown = excluded.shown, status = 'new', reply = NULL, updated = excluded.updated")
-    .bind(me.id, target, stars, text || null, b.showName ? me.name : null).run();
+  await env.DB.prepare("INSERT INTO reviews (user, target, stars, text, better, plays, shown, status, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, 'new', datetime('now'), datetime('now')) ON CONFLICT(user, target) DO UPDATE SET stars = excluded.stars, text = excluded.text, better = excluded.better, plays = excluded.plays, shown = excluded.shown, status = 'new', reply = NULL, answer = NULL, updated = excluded.updated")
+    .bind(me.id, target, stars, text || null, better || null, plays, b.showName ? me.name : null).run();
   return json({ ok: 1 });
 }
