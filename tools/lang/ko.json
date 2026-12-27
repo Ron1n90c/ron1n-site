@@ -385,7 +385,6 @@
 "Check the file (SHA-{0})": "파일 확인(SHA-{0})",
 "We repair the macro": "매크로를 고칩니다",
 "Version {0}. Free, no account.": "버전 {0}. 무료, 계정 불필요.",
-"{0} MB. The program is new and not signed yet, so Windows may show a blue window: press More info, then Run anyway.": "{0} MB. 새 프로그램이라 아직 서명이 없어서 Windows가 파란 창을 띄울 수 있습니다. '추가 정보'를 누른 다음 '실행'을 누르세요.",
 "The same three skins as in the add-on. The stars behind the window move slowly, and you can switch them off.": "애드온과 같은 세 가지 스킨. 창 뒤의 별이 천천히 움직이며 끌 수 있습니다.",
 "Names never <1>leave</1>": "이름은 절대 <1>나가지 않습니다</1>",
 "One click updates it. Every new file is checked before it is used": "클릭 한 번으로 업데이트. 새 파일은 사용 전에 모두 검사합니다",
@@ -977,5 +976,10 @@
 "Measured on Linux, {d}.": "Linux에서 측정, {d}.",
 "{0} KB": "{0} KB",
 "Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "중국어 클라이언트와 독일어 클라이언트를 쓰는 두 플레이어에게는 지난 버전에서도 나타났습니다. 그 뒤로 매크로를 새로 만들었습니다. 최신 Ronin에서도 보이면 Ronin Client로 전투를 보내 주세요.",
-"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "아직 해결되지 않았습니다. 중국어 클라이언트를 쓰는 한 플레이어에게 {0}에서도 나타납니다. 작업 중입니다. {=Avenging Wrath}을(를) 쓴 전투를 Ronin Client로 보내 주시면 가장 큰 도움이 됩니다."
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "아직 해결되지 않았습니다. 중국어 클라이언트를 쓰는 한 플레이어에게 {0}에서도 나타납니다. 작업 중입니다. {=Avenging Wrath}을(를) 쓴 전투를 Ronin Client로 보내 주시면 가장 큰 도움이 됩니다.",
+"Windows shows a blue warning? That is normal.": "Windows에 파란 경고가 뜨나요? 정상입니다.",
+"Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "Windows는 유료 인증서가 없는 새 프로그램에 경고를 표시합니다. Ronin은 무료이고 한 사람이 만들기 때문에 아직 인증서가 없습니다. 인증서가 없어도 클라이언트는 똑같이 작동합니다.",
+"Press More info, then Run anyway.": "'추가 정보'를 누른 다음 '실행'을 누르세요.",
+"Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "확인하고 싶으신가요? 아래의 SHA-{0} 값을 파일과 비교하세요. 백신이 구체적인 위협을 알리거나 설치가 중단되면 계속하지 말고 <1>내 보고서</1>에서 알려 주세요.",
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows에 파란 경고가 뜰 수 있습니다. 정상이며, 아래 설명을 보세요."
 }

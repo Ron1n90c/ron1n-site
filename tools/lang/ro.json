@@ -646,7 +646,6 @@
 "Windows {0} and {1}, {2} bit": "Windows {0} și {1}, {2} biți",
 "Version {0}": "Versiunea {0}",
 "One click updates it. Every new file is checked before it is used": "Se actualizează cu un clic. Fiecare fișier nou e verificat înainte să fie folosit",
-"{0} MB. The program is new and not signed yet, so Windows may show a blue window: press More info, then Run anyway.": "{0} MB. Programul e nou și încă nu e semnat, așa că Windows poate arăta o fereastră albastră: apasă More info, apoi Run anyway.",
 "to read a combat log of {0} MB": "ca să citească un combat log de {0} MB",
 "<1>Ronin</1> Night blue and gold": "<1>Ronin</1> Albastru de noapte și auriu",
 "Measured on Linux with version {0}.": "Măsurat pe Linux cu versiunea {0}.",
@@ -1098,5 +1097,10 @@
 "Measured on Linux, {d}.": "Măsurat pe Linux, {d}.",
 "{0} KB": "{0} KB",
 "Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Doi jucători, unul cu client chinezesc și unul cu client german, încă o vedeau în versiunea trecută. De atunci macro-ul este construit din nou. Dacă o vezi și cu cel mai nou Ronin, te rugăm să ne trimiți lupta cu Ronin Client.",
-"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Încă nerezolvată: un jucător cu client chinezesc o vede și în {0}. Lucrăm la ea. Cel mai mult ne ajută o luptă cu Avenging Wrath, trimisă cu Ronin Client."
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Încă nerezolvată: un jucător cu client chinezesc o vede și în {0}. Lucrăm la ea. Cel mai mult ne ajută o luptă cu Avenging Wrath, trimisă cu Ronin Client.",
+"Windows shows a blue warning? That is normal.": "Windows arată o avertizare albastră? Este normal.",
+"Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "Windows avertizează la programele noi care nu au un certificat plătit. Ronin este gratuit și făcut de un singur om, așa că încă nu avem unul. Clientul funcționează la fel și fără el.",
+"Press More info, then Run anyway.": "Apasă More info, apoi Run anyway.",
+"Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Vrei să fii sigur? Compară numărul SHA-{0} de mai jos cu fișierul tău. Dacă antivirusul numește o amenințare sau instalarea se oprește, te rugăm să nu continui și să ne spui la <1>Rapoartele tale</1>.",
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows poate arăta o avertizare albastră. Este normal, vezi mai jos."
 }

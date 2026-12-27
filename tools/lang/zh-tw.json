@@ -385,7 +385,6 @@
 "Check the file (SHA-{0})": "校驗檔案（SHA-{0}）",
 "We repair the macro": "我們修復巨集",
 "Version {0}. Free, no account.": "版本{0}。免費，無需帳號。",
-"{0} MB. The program is new and not signed yet, so Windows may show a blue window: press More info, then Run anyway.": "{0} MB。程式是新的，還沒有簽名，所以Windows可能顯示藍色視窗：點擊「更多資訊」，然後點擊「仍要執行」。",
 "The same three skins as in the add-on. The stars behind the window move slowly, and you can switch them off.": "和插件相同的三種外觀。視窗後面的星星緩緩移動，你可以關閉它們。",
 "Names never <1>leave</1>": "名字絕不<1>外傳</1>",
 "One click updates it. Every new file is checked before it is used": "點一下即可更新。每個新檔案在使用前都會校驗",
@@ -977,5 +976,10 @@
 "Measured on Linux, {d}.": "在Linux上測得，{d}。",
 "{0} KB": "{0} KB",
 "Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "兩位玩家（一位使用中文用戶端，一位使用德語用戶端）在上一個版本中仍然看到它。之後這個巨集已重新製作。如果你用最新的Ronin也看到它，請用Ronin Client把你的戰鬥傳給我們。",
-"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "尚未解決：一位使用中文用戶端的玩家在{0}中仍然看到它。我們正在處理。用Ronin Client傳送一場使用了{=Avenging Wrath}的戰鬥，對我們幫助最大。"
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "尚未解決：一位使用中文用戶端的玩家在{0}中仍然看到它。我們正在處理。用Ronin Client傳送一場使用了{=Avenging Wrath}的戰鬥，對我們幫助最大。",
+"Windows shows a blue warning? That is normal.": "Windows顯示藍色警告？這是正常的。",
+"Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "對於沒有付費憑證的新程式，Windows會發出警告。Ronin是免費的，由一個人製作，所以我們還沒有憑證。沒有憑證，用戶端也一樣正常運作。",
+"Press More info, then Run anyway.": "點擊「更多資訊」，然後點擊「仍要執行」。",
+"Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "想確認一下？請將下面的SHA-{0}數值與你的檔案比對。如果防毒軟體指出具體威脅，或者安裝中斷，請不要繼續，並在<1>你的報告</1>告訴我們。",
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB。Windows可能顯示藍色警告。這是正常的，請看下方說明。"
 }

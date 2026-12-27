@@ -385,7 +385,6 @@
 "Check the file (SHA-{0})": "Проверьте файл (SHA-{0})",
 "We repair the macro": "Мы исправляем макрос",
 "Version {0}. Free, no account.": "Версия {0}. Бесплатно, без учётной записи.",
-"{0} MB. The program is new and not signed yet, so Windows may show a blue window: press More info, then Run anyway.": "{0} МБ. Программа новая и ещё не подписана, поэтому Windows может показать синее окно: нажмите «Подробнее», затем «Выполнить в любом случае».",
 "The same three skins as in the add-on. The stars behind the window move slowly, and you can switch them off.": "Те же три оформления, что и в аддоне. Звёзды за окном медленно движутся, и их можно выключить.",
 "Names never <1>leave</1>": "Имена никуда <1>не уходят</1>",
 "One click updates it. Every new file is checked before it is used": "Обновление в один клик. Каждый новый файл проверяется перед использованием",
@@ -975,5 +974,10 @@
 "Measured on Linux, {d}.": "Измерено на Linux, {d}.",
 "{0} KB": "{0} КБ",
 "Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Два игрока, один с китайским и один с немецким клиентом, видели это и в прошлой версии. С тех пор макрос собран заново. Если вы видите это и с новейшим Ronin, пришлите нам свой бой через Ronin Client.",
-"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Пока не решено: игрок с китайским клиентом видит это и в {0}. Мы работаем над этим. Больше всего поможет бой с {=Avenging Wrath}, отправленный через Ronin Client."
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Пока не решено: игрок с китайским клиентом видит это и в {0}. Мы работаем над этим. Больше всего поможет бой с {=Avenging Wrath}, отправленный через Ronin Client.",
+"Windows shows a blue warning? That is normal.": "Windows показывает синее предупреждение? Это нормально.",
+"Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "Windows предупреждает о новых программах без платного сертификата. Ronin бесплатный, и его делает один человек, поэтому сертификата у нас пока нет. Без него клиент работает точно так же.",
+"Press More info, then Run anyway.": "Нажмите «Подробнее», затем «Выполнить в любом случае».",
+"Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Хотите проверить? Сравните число SHA-{0} ниже со своим файлом. Если антивирус называет угрозу или установка прерывается, не продолжайте и напишите нам в разделе <1>Ваши отчёты</1>.",
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} МБ. Windows может показать синее предупреждение. Это нормально, подробнее ниже."
 }

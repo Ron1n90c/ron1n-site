@@ -659,7 +659,6 @@
 "Windows {0} and {1}, {2} bit": "Windows {0} e {1}, {2} bits",
 "Version {0}": "Versão {0}",
 "One click updates it. Every new file is checked before it is used": "Um clique atualiza. Cada arquivo novo é verificado antes de ser usado",
-"{0} MB. The program is new and not signed yet, so Windows may show a blue window: press More info, then Run anyway.": "{0} MB. O programa é novo e ainda não é assinado, então o Windows pode mostrar uma janela azul: clique em Mais informações e depois em Executar assim mesmo.",
 "to read a combat log of {0} MB": "para ler um registro de combate de {0} MB",
 "<1>Ronin</1> Night blue and gold": "<1>Ronin</1> Azul noite e dourado",
 "Measured on Linux with version {0}.": "Medido no Linux com a versão {0}.",
@@ -1111,5 +1110,10 @@
 "Measured on Linux, {d}.": "Medido no Linux, {d}.",
 "{0} KB": "{0} KB",
 "Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Dois jogadores, um com cliente chinês e outro com cliente alemão, ainda viram isso na última versão. Desde então a macro foi refeita. Se você também vê com o Ronin mais novo, envie sua luta com o Ronin Client.",
-"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Ainda não resolvido: um jogador com cliente chinês ainda vê isso na {0}. Estamos trabalhando nisso. O que mais ajuda é uma luta com {=Avenging Wrath}, enviada com o Ronin Client."
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Ainda não resolvido: um jogador com cliente chinês ainda vê isso na {0}. Estamos trabalhando nisso. O que mais ajuda é uma luta com {=Avenging Wrath}, enviada com o Ronin Client.",
+"Windows shows a blue warning? That is normal.": "O Windows mostra um aviso azul? É normal.",
+"Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "O Windows avisa sobre programas novos sem um certificado pago. O Ronin é gratuito e feito por uma só pessoa, por isso ainda não temos um. O cliente funciona do mesmo jeito sem ele.",
+"Press More info, then Run anyway.": "Clique em Mais informações e depois em Executar assim mesmo.",
+"Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Quer ter certeza? Compare o número SHA-{0} abaixo com o seu arquivo. Se o seu antivírus indicar uma ameaça ou a instalação parar, não continue e conte para nós em <1>Seus relatórios</1>.",
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. O Windows pode mostrar um aviso azul. É normal, veja abaixo."
 }
