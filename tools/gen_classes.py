@@ -662,8 +662,7 @@ def guide():
   <div class="panel"><h3 class="gold">Release, every week (Wednesday)</h3><p class="mute">The fully tested version for everyone, checked against the week's class changes.</p></div>
   <div class="panel"><h3 class="teal">Beta, during the week</h3><p class="mute">New features and fixes arrive first as a Beta. Want them early? Set Ronin to Beta in the CurseForge app.</p></div>
 </div></div>
-<div><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and paste it on the <a href="/report.html">report page</a> (anonymous). I read every one.</p>
-<div class="cta"><a class="btn primary" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a></div>
+<div style="margin-top:24px"><div class="panel"><h2>Feedback</h2><p class="mute">Found a bug or have an idea? Type <kbd>/ronin report</kbd>, copy the box and paste it on the <a href="/report.html">report page</a> (anonymous). I read every one.</p>
 <h3 style="margin-top:18px">Share Ronin</h3>
 <div class="copybox" id="share-text"><button type="button" data-copy="share-text">Copy</button>Ronin - GSE SUITE: free Tank, DPS and Heal macros for GSE, for Retail and WoW: Forever. One add-on, easy installer (/ronin), tested every week.
 Download: https://ron1n.cc · CurseForge: {CF}</div></div></div>
@@ -694,7 +693,7 @@ def about():
   <p class="quote">Ronin takes care of the rotation. Mechanics and positioning stay yours, and that is where you grow.</p></div>
   <div class="panel"><h2>How Ronin is made</h2>
   <p>Every sequence is written from scratch for Ronin and built on the talent build it is meant for. Before each release every macro runs in a simulation, every version on its own, and every class page shows the day it was tested.</p>
-  <p>Every week (Wednesday morning, after the weekly maintenance) I check the latest class changes from Blizzard and Wowhead, for Retail and WoW: Forever, and update what changed. Your feedback from the CurseForge comments and the Ronin log goes straight into the next update.</p>
+  <p>Every week (Wednesday morning, after the weekly maintenance) I check the latest class changes from Blizzard and Wowhead, for Retail and WoW: Forever, and update what changed. Your reports and fights go straight into the next update.</p>
   <p>Ronin is and will stay free.</p></div>
 </div></section>
 <section id="story"><div class="panel"><span class="eyebrow">My story</span><h2>From one tank to everyone</h2>
@@ -767,7 +766,7 @@ def known_issues():
             f'<p class="lede">What is open or being checked right now. Updated with every release (last: {esc((KI or {}).get("date", UPDATED))}).</p></header>\n'
             f'<section style="padding-top:8px"><div class="panel">{lis}</div></section>\n'
             f'<section><div class="panel"><h2>Found something?</h2><p class="mute">Type <kbd>/ronin report</kbd> in game, press Copy and paste it on our <a href="/report.html">report page</a> with one line about what happened: anonymous, and you can follow what happens with it. <kbd>/ronin log</kbd> shows what the game refused while your macro ran.</p>\n'
-            f'<div class="cta"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="{CF}" target="_blank" rel="noopener">Comment on CurseForge</a><a class="btn" href="/guide.html#problems">Common problems</a></div></div></section>\n</main>')
+            f'<div class="cta"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/guide.html#problems">Common problems</a></div></div></section>\n</main>')
     return page('known-issues.html', 'Known issues · Ronin GSE macros', 'Open and checked issues of Ronin GSE macros, and how to report a problem with /ronin report.', body, '')
 
 
