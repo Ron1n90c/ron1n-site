@@ -46,7 +46,7 @@
       var l = S.labels.filter(function (x) { return x.g === g; })[0]; tg = l ? [l.p[0] * S.zoomTo, 0, l.p[2] * S.zoomTo] : [0, 0, 0]; dg = l ? S.zoom : 1;
       if (S.pick) S.pick(g); if (calm || !run) { tgt = tg.slice(); dist = dg; draw(0); }
     }
-    function size() { var r = box.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); cv.width = Math.round(W * dpr * Q); cv.height = Math.round(H * dpr * Q); }
+    function size() { W = Math.max(1, box.offsetWidth); H = Math.max(1, box.offsetHeight); cv.width = Math.round(W * dpr * Q); cv.height = Math.round(H * dpr * Q); }
     function matrix() {
       var asp = W / H, D = S.dist * dist * Math.max(1, 1.06 / asp), f = 1 / Math.tan(.42), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), n = .05, z = 30;
       // view = translate(0,0,-D) * rotX(pit) * rotY(yaw) * translate(-tgt)

@@ -778,5 +778,19 @@
 "Three versions, one key": "Três versões, uma tecla",
 "Press <1>Talents</1> next to a macro in <3>/ronin</3>: Mythic+, Raid and Delve strings for your hero tree, ready to copy and import. <5>/ronin check</5> tells you whether your talents fit.": "Clique em <1>Talents</1> ao lado de uma macro em <3>/ronin</3>: strings Mythic+, Raid e Delve para a sua árvore heroica, prontas para copiar e importar. <5>/ronin check</5> diz se seus talentos combinam.",
 "Delve: the same talents as Mythic+. The macro only has one more defensive.": "Delve: os mesmos talentos de Mythic+. A macro só tem uma defesa a mais.",
-"Mythic+, Raid, Delve": "Mythic+, Raid, Delve"
+"Mythic+, Raid, Delve": "Mythic+, Raid, Delve",
+"Copy the talents": "Copie os talentos",
+"Press \"Install my macros\"": "Aperte \"Install my macros\"",
+"Press \"Put on my bar\"": "Aperte \"Put on my bar\"",
+"Ctrl + C": "Ctrl + C",
+"Put on my bar": "Put on my bar",
+"Ronin knows your class and your talents, and shows the macros for you.": "O Ronin conhece sua classe e seus talentos e mostra as macros para você.",
+"Type <1>/ronin</1>": "Digite <1>/ronin</1>",
+"The gold button on the start page. Every other macro stands under All classes.": "O botão dourado na página inicial. Todas as outras macros ficam em All classes.",
+"GSE opens. Drag the macro onto your bar and play.": "O GSE abre. Arraste a macro para sua barra e jogue.",
+"Install my macros": "Install my macros",
+"The gold button on the start page. One click.": "O botão dourado na página inicial. Um clique.",
+"GSE opens. Drag the macro onto your bar.": "O GSE abre. Arraste a macro para sua barra.",
+"Ronin in {0} seconds: install GSE and Ronin, type /ronin, press Install my macros, copy the talents, put it on your bar and play": "Ronin em {0} segundos: instalar GSE e Ronin, digitar /ronin, apertar Install my macros, copiar os talentos, colocar na barra e jogar",
+"Install Ronin and GSE, type <1>/ronin</1>, press Install my macros.": "Instale Ronin e GSE, digite <1>/ronin</1>, aperte Install my macros."
 }

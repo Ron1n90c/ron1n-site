@@ -778,5 +778,19 @@
 "Three versions, one key": "Tre versioni, un solo tasto",
 "Press <1>Talents</1> next to a macro in <3>/ronin</3>: Mythic+, Raid and Delve strings for your hero tree, ready to copy and import. <5>/ronin check</5> tells you whether your talents fit.": "Premi <1>Talents</1> accanto a una macro in <3>/ronin</3>: stringhe Mythic+, Raid e Delve per il tuo albero eroico, pronte da copiare e importare. <5>/ronin check</5> ti dice se i tuoi talenti vanno bene.",
 "Delve: the same talents as Mythic+. The macro only has one more defensive.": "Delve: gli stessi talenti di Mythic+. La macro ha solo una difesa in più.",
-"Mythic+, Raid, Delve": "Mythic+, Raid, Delve"
+"Mythic+, Raid, Delve": "Mythic+, Raid, Delve",
+"Copy the talents": "Copia i talenti",
+"Press \"Install my macros\"": "Premi \"Install my macros\"",
+"Press \"Put on my bar\"": "Premi \"Put on my bar\"",
+"Ctrl + C": "Ctrl + C",
+"Put on my bar": "Put on my bar",
+"Ronin knows your class and your talents, and shows the macros for you.": "Ronin conosce la tua classe e i tuoi talenti e ti mostra le tue macro.",
+"Type <1>/ronin</1>": "Scrivi <1>/ronin</1>",
+"The gold button on the start page. Every other macro stands under All classes.": "Il pulsante dorato nella pagina iniziale. Tutte le altre macro sono in All classes.",
+"GSE opens. Drag the macro onto your bar and play.": "Si apre GSE. Trascina la macro sulla tua barra e gioca.",
+"Install my macros": "Install my macros",
+"The gold button on the start page. One click.": "Il pulsante dorato nella pagina iniziale. Un clic.",
+"GSE opens. Drag the macro onto your bar.": "Si apre GSE. Trascina la macro sulla tua barra.",
+"Ronin in {0} seconds: install GSE and Ronin, type /ronin, press Install my macros, copy the talents, put it on your bar and play": "Ronin in {0} secondi: installare GSE e Ronin, scrivere /ronin, premere Install my macros, copiare i talenti, metterla sulla barra e giocare",
+"Install Ronin and GSE, type <1>/ronin</1>, press Install my macros.": "Installa Ronin e GSE, scrivi <1>/ronin</1>, premi Install my macros."
 }

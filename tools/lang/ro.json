@@ -765,5 +765,19 @@
 "Three versions, one key": "Trei versiuni, o singură tastă",
 "Press <1>Talents</1> next to a macro in <3>/ronin</3>: Mythic+, Raid and Delve strings for your hero tree, ready to copy and import. <5>/ronin check</5> tells you whether your talents fit.": "Apasă <1>Talents</1> lângă un macro în <3>/ronin</3>: string-uri Mythic+, Raid și Delve pentru hero tree-ul tău, gata de copiat și importat. <5>/ronin check</5> îți spune dacă talentele tale se potrivesc.",
 "Delve: the same talents as Mythic+. The macro only has one more defensive.": "Delve: aceleași talente ca la Mythic+. Macro-ul are doar un defensive în plus.",
-"Mythic+, Raid, Delve": "Mythic+, Raid, Delve"
+"Mythic+, Raid, Delve": "Mythic+, Raid, Delve",
+"Copy the talents": "Copiază talentele",
+"Press \"Install my macros\"": "Apasă „Install my macros”",
+"Press \"Put on my bar\"": "Apasă „Put on my bar”",
+"Ctrl + C": "Ctrl + C",
+"Put on my bar": "Put on my bar",
+"Ronin knows your class and your talents, and shows the macros for you.": "Ronin îți știe clasa și talentele și îți arată macro-urile tale.",
+"Type <1>/ronin</1>": "Scrie <1>/ronin</1>",
+"The gold button on the start page. Every other macro stands under All classes.": "Butonul auriu de pe pagina de start. Toate celelalte macro-uri sunt la All classes.",
+"GSE opens. Drag the macro onto your bar and play.": "Se deschide GSE. Trage macro-ul pe bara ta și joacă.",
+"Install my macros": "Install my macros",
+"The gold button on the start page. One click.": "Butonul auriu de pe pagina de start. Un singur click.",
+"GSE opens. Drag the macro onto your bar.": "Se deschide GSE. Trage macro-ul pe bara ta.",
+"Ronin in {0} seconds: install GSE and Ronin, type /ronin, press Install my macros, copy the talents, put it on your bar and play": "Ronin în {0} de secunde: instalezi GSE și Ronin, scrii /ronin, apeși Install my macros, copiezi talentele, îl pui pe bară și joci",
+"Install Ronin and GSE, type <1>/ronin</1>, press Install my macros.": "Instalează Ronin și GSE, scrie <1>/ronin</1>, apasă Install my macros."
 }

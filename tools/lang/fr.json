@@ -779,5 +779,19 @@
 "Three versions, one key": "Trois versions, une seule touche",
 "Press <1>Talents</1> next to a macro in <3>/ronin</3>: Mythic+, Raid and Delve strings for your hero tree, ready to copy and import. <5>/ronin check</5> tells you whether your talents fit.": "Clique sur <1>Talents</1> à côté d'une macro dans <3>/ronin</3> : des chaînes Mythic+, Raid et Delve pour ton arbre héroïque, prêtes à copier et importer. <5>/ronin check</5> te dit si tes talents conviennent.",
 "Delve: the same talents as Mythic+. The macro only has one more defensive.": "Delve : les mêmes talents que Mythic+. La macro a seulement une défense de plus.",
-"Mythic+, Raid, Delve": "Mythic+, Raid, Delve"
+"Mythic+, Raid, Delve": "Mythic+, Raid, Delve",
+"Copy the talents": "Copie les talents",
+"Press \"Install my macros\"": "Appuie sur « Install my macros »",
+"Press \"Put on my bar\"": "Appuie sur « Put on my bar »",
+"Ctrl + C": "Ctrl + C",
+"Put on my bar": "Put on my bar",
+"Ronin knows your class and your talents, and shows the macros for you.": "Ronin connaît ta classe et tes talents, et te montre les macros pour toi.",
+"Type <1>/ronin</1>": "Tape <1>/ronin</1>",
+"The gold button on the start page. Every other macro stands under All classes.": "Le bouton doré de la page d'accueil. Toutes les autres macros sont dans All classes.",
+"GSE opens. Drag the macro onto your bar and play.": "GSE s'ouvre. Glisse la macro sur ta barre et joue.",
+"Install my macros": "Install my macros",
+"The gold button on the start page. One click.": "Le bouton doré de la page d'accueil. Un clic.",
+"GSE opens. Drag the macro onto your bar.": "GSE s'ouvre. Glisse la macro sur ta barre.",
+"Ronin in {0} seconds: install GSE and Ronin, type /ronin, press Install my macros, copy the talents, put it on your bar and play": "Ronin en {0} secondes : installer GSE et Ronin, taper /ronin, appuyer sur Install my macros, copier les talents, mettre la macro sur la barre et jouer",
+"Install Ronin and GSE, type <1>/ronin</1>, press Install my macros.": "Installe Ronin et GSE, tape <1>/ronin</1>, appuie sur Install my macros."
 }

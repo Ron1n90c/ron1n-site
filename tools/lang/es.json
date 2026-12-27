@@ -779,5 +779,19 @@
 "Three versions, one key": "Tres versiones, una sola tecla",
 "Press <1>Talents</1> next to a macro in <3>/ronin</3>: Mythic+, Raid and Delve strings for your hero tree, ready to copy and import. <5>/ronin check</5> tells you whether your talents fit.": "Pulsa <1>Talents</1> junto a una macro en <3>/ronin</3>: cadenas Mythic+, Raid y Delve para tu árbol de héroe, listas para copiar e importar. <5>/ronin check</5> te dice si tus talentos encajan.",
 "Delve: the same talents as Mythic+. The macro only has one more defensive.": "Delve: los mismos talentos que Mythic+. La macro solo tiene una defensa más.",
-"Mythic+, Raid, Delve": "Mythic+, Raid, Delve"
+"Mythic+, Raid, Delve": "Mythic+, Raid, Delve",
+"Copy the talents": "Copia los talentos",
+"Press \"Install my macros\"": "Pulsa «Install my macros»",
+"Press \"Put on my bar\"": "Pulsa «Put on my bar»",
+"Ctrl + C": "Ctrl + C",
+"Put on my bar": "Put on my bar",
+"Ronin knows your class and your talents, and shows the macros for you.": "Ronin conoce tu clase y tus talentos, y te muestra tus macros.",
+"Type <1>/ronin</1>": "Escribe <1>/ronin</1>",
+"The gold button on the start page. Every other macro stands under All classes.": "El botón dorado de la página de inicio. Las demás macros están en All classes.",
+"GSE opens. Drag the macro onto your bar and play.": "Se abre GSE. Arrastra la macro a tu barra y juega.",
+"Install my macros": "Install my macros",
+"The gold button on the start page. One click.": "El botón dorado de la página de inicio. Un clic.",
+"GSE opens. Drag the macro onto your bar.": "Se abre GSE. Arrastra la macro a tu barra.",
+"Ronin in {0} seconds: install GSE and Ronin, type /ronin, press Install my macros, copy the talents, put it on your bar and play": "Ronin en {0} segundos: instalar GSE y Ronin, escribir /ronin, pulsar Install my macros, copiar los talentos, ponerla en tu barra y jugar",
+"Install Ronin and GSE, type <1>/ronin</1>, press Install my macros.": "Instala Ronin y GSE, escribe <1>/ronin</1>, pulsa Install my macros."
 }
