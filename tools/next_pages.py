@@ -25,7 +25,7 @@ def page(p):
     s = re.sub(r'href="(?:index\.html)?(#[\w-]+)"', lambda m: 'href="' + (m.group(1) if p == 'index.html' or 'index.html' not in m.group() else '/' + m.group(1)) + '"', s); s = s.replace('href="index.html"', 'href="/"')
     s = re.sub(r'href="([a-z-]+\.html)', r'href="/\1', s); s = s.replace('https://ron1n.cc/class/', '/class/'); s = re.sub(r'href="https://ron1n\.cc/([a-z-]*\.?[a-z]*)', r'href="/\1', s)
     s = s.replace(f'<link rel="canonical" href="/{"" if p == "index.html" else p}"', f'<link rel="canonical" href="{u}"')
-    s = s.replace('<div class="rt">', '<div class="rt">' + NL.MU, 1).replace('</body>', '<script src="/assets/music.js?v=1" defer></script></body>', 1)      # music: one button and one script for every page (next_look.py)
+    s = s.replace('<div class="rt">', '<div class="rt">' + NL.MU, 1).replace('</body>', '<script src="/assets/music.js?v=2" defer></script></body>', 1)      # music: one button and one script for every page (next_look.py)
     s = s.replace('>What we fixed</a>', '>What we fixed</a><a href="/review.html">Reviews</a>', 1)
     return s
 def all_pages(): return {p: page(p) for p in HEAD}

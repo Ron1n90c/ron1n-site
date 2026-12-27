@@ -7,20 +7,32 @@ MU_CSS = '''.mu{display:inline-flex;align-items:center;justify-content:center;ga
 @media(max-width:1320px){.nr .nb:not(.go),.top .rt .line{display:none}}@media(max-width:520px){body:has(.lgb) .mu{margin-right:88px}}@media(max-width:380px){.nl,.top .lg{gap:8px!important;letter-spacing:.03em!important}.n1,.top{gap:8px!important}}'''
 MU = '<button class="mu" id="mu" type="button" aria-label="Music" title="Music" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 4.5 20 2.6v13.1a3.1 2.6 0 1 1-2-2.4V7.2L11 8.4v10.1a3.1 2.6 0 1 1-2-2.4z"/></svg><i></i><i></i><i></i><i></i></button>'
 MUSIC = r'''// (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
-// Music (27 Dec 2026, composed for Ronin): off until you press it. Nothing is loaded before that; off = everything is let go again. In this tab only: the next page goes on where the piece is.
-(function(){var b=document.getElementById('mu'),K='ron1n-music',L=57.6,P=.5,A=window.AudioContext||window.webkitAudioContext,c,g,wk,run=0;if(!b)return;if(!A){b.hidden=true;return}
-function get(k){try{return sessionStorage.getItem(k)}catch(e){}}function put(v){try{v?sessionStorage.setItem(K,v):sessionStorage.removeItem(K)}catch(e){}}
-function show(o){b.setAttribute('aria-pressed',o)}
-function load(x,f){return fetch('/assets/banners.'+f+'?v=1',{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(d){return new Promise(function(y,n){x.decodeAudioData(d,y,n)})})}
-function off(){run++;wk=null;show(false);put('');if(!c)return;var x=c,v=g;c=g=null;v.gain.setTargetAtTime(0,x.currentTime,.12);setTimeout(function(){x.close()},600)}
-function on(t0){var me=++run,x=c=new A({latencyHint:'playback'}),v=g=x.createGain();v.gain.value=0;v.connect(x.destination);show(true);t0=t0||Date.now();put(t0);
+// Music, composed for Ronin: off until you press it. Nothing is loaded before that; off = everything is let go again.
+// While it plays, this page keeps the music and the next pages open in a frame over it, so nothing is cut off (Ron1n, 27 Dec 2026). Without music every page opens as always.
+(function(){var b=document.getElementById('mu'),K='ron1n-music',L=57.6,P=.5,A=window.AudioContext||window.webkitAudioContext,M=null,c,g,wk,f,ui,run=0;if(!b)return;if(!A){b.hidden=true;return}
+try{M=parent!==self&&parent.RoninMusic}catch(e){}
+function link(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target&&a.target!=='_self'||a.hasAttribute('download'))return;var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.search===location.search&&u.origin===location.origin&&u.hash||!/^http/.test(u.protocol)||/^\/(downloads|assets)\//.test(u.pathname)&&u.origin===location.origin)return;return u}
+function ours(u){return u.origin===location.origin&&!/^\/api\//.test(u.pathname)}
+function mark(o){b.setAttribute('aria-pressed',!!o)}
+if(M){M.here(location.href,document.title,mark);b.onclick=function(){M.press()};addEventListener('hashchange',function(){M.here(location.href,document.title,mark)});
+document.addEventListener('click',function(e){var u=link(e);if(u&&(!M.on()||!ours(u))){e.preventDefault();top.location.href=u.href}});return}
+ui=mark;function get(k){try{return sessionStorage.getItem(k)}catch(e){}}function put(v){try{v?sessionStorage.setItem(K,v):sessionStorage.removeItem(K)}catch(e){}}
+function load(x,t){return fetch('/assets/banners.'+t+'?v=1',{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(d){return new Promise(function(y,n){x.decodeAudioData(d,y,n)})})}
+function off(){run++;wk=null;ui(false);put('');if(!c)return;var x=c,v=g;c=g=null;v.gain.setTargetAtTime(0,x.currentTime,.12);setTimeout(function(){x.close()},600)}
+function on(t0){var me=++run,x=c=new A({latencyHint:'playback'}),v=g=x.createGain();v.gain.value=0;v.connect(x.destination);ui(true);t0=t0||Date.now();put(t0);
 var ogg=document.createElement('audio').canPlayType('audio/ogg; codecs=opus');
 (ogg?load(x,'ogg').catch(function(){return load(x,'mp3')}):load(x,'mp3')).then(function(d){if(me!==run)return;
 function go(){if(me!==run)return;var s=x.createBufferSource();s.buffer=d;s.loop=true;s.loopStart=P;s.loopEnd=P+L;s.connect(v);s.start(0,P+(Date.now()-t0)/1000%L);v.gain.setTargetAtTime(.4,x.currentTime,.5);d=null}
 if(document.hidden)x.suspend();if(x.state==='running'||document.hidden)return go();
 var w=['pointerdown','keydown','touchend'];function wake(e){if(e&&b.contains(e.target))return;wk=null;x.resume().then(function(){w.forEach(function(q){removeEventListener(q,wake,true)});go()})}   // the browser wants one click on every new page first
-var done=0,g0=go;go=function(){if(!done){done=1;g0()}};x.resume().then(function(){go()});wk=wake;w.forEach(function(q){addEventListener(q,wake,true)})}).catch(function(){if(me===run)off()})}
-b.onclick=function(){wk?wk():c?off():on()};
+var done=0,g0=go;go=function(){if(!done){done=1;g0()}};x.resume().then(function(){wk=null;go()});wk=wake;w.forEach(function(q){addEventListener(q,wake,true)})}).catch(function(){if(me===run)off()})}
+function press(){wk?wk():c?off():on()}b.onclick=press;
+// the next page, over this one
+function strip(){if(!f||f.ok)return;f.ok=1;clearTimeout(f.t);f.style.visibility='visible';f.focus();window.requestAnimationFrame=function(){return 0};[].slice.call(document.body.children).forEach(function(e){if(e!==f)e.remove()});document.documentElement.style.overflow='hidden';scrollTo(0,0)}
+function open(u){if(f)return;f=document.createElement('iframe');f.title='Ronin';f.allow='fullscreen; clipboard-write';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#05070f;visibility:hidden';f.onload=strip;f.t=setTimeout(function(){if(!f.ok)location.reload()},7000);history.pushState(null,'',u);f.src=u;document.body.appendChild(f)}
+window.RoninMusic={on:function(){return !!c},press:press,here:function(u,t,m){if(!f)return;ui=m;m(!!c);document.title=t;if(location.href!==u)history.replaceState(null,'',u);strip()}};
+document.addEventListener('click',function(e){var u=c&&!wk&&c.state==='running'&&link(e);if(u&&ours(u)){e.preventDefault();open(u.href)}});
+addEventListener('popstate',function(){if(f)f.contentWindow.location.replace(location.href)});
 document.addEventListener('visibilitychange',function(){if(c)document.hidden?c.suspend():c.resume()});   // another tab: silence and no work
 var t=+get(K);if(t)addEventListener('load',function(){setTimeout(function(){if(!c)on(t)},300)})})();
 '''
@@ -81,4 +93,4 @@ def foot(kofi, patreon, gseu):
 <nav aria-label="Better together"><b>Better together</b><a href="/reports.html">Your reports</a><a href="/review.html">Reviews</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a><a href="/about.html">About Ron1n</a><a href="/about.html#support">Support Ronin</a></nav>
 <nav aria-label="Links"><b>Links</b><a href="{CF}" {o}>CurseForge</a><a href="{kofi}" {o}>Ko-fi</a><a href="{patreon}" {o}>Patreon</a><a href="{gseu}" {o}>GSE United</a></nav></div>
 <div class="nt"><p>World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is a fan project. It is not made, checked or supported by Blizzard Entertainment.</p><p>GSE is a separate add-on by its own authors. Ronin is made with the help of AI: <a href="/about.html#ai">how it is made</a>.</p></div>
-<div class="nz"><span>© 2026 Ron1n90c (Ron1n). All rights reserved.</span><nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a><a href="/copyright.html">Copyright</a></nav></div></div></footer><script src="/assets/sky.js?v=2" defer></script><script src="/assets/music.js?v=1" defer></script>'''
+<div class="nz"><span>© 2026 Ron1n90c (Ron1n). All rights reserved.</span><nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a><a href="/copyright.html">Copyright</a></nav></div></div></footer><script src="/assets/sky.js?v=2" defer></script><script src="/assets/music.js?v=2" defer></script>'''

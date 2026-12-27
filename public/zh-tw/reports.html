@@ -178,4 +178,4 @@ async function show(id,first){try{const j=await(await fetch('/api/report/'+id)).
 const state=()=>{$('no').hidden=L.length>0;$('yes').hidden=!L.length};state();(async()=>{for(const id of L.slice(0,20))await show(id)})();
 $('cf').onsubmit=async e=>{e.preventDefault();const v=$('ci').value.trim().toUpperCase();$('cm').textContent='';if(!OK.test(v)){$('cm').textContent=T.bad;return}if(await show(v,true)&&!L.includes(v)){L.unshift(v);put(L);state()}};
 $('fg').onclick=()=>{L=[];try{localStorage.removeItem(K)}catch(e){}$('tl').innerHTML='';state()};
-}</script><script src="/assets/music.js?v=1" defer></script></body></html>
+}</script><script src="/assets/music.js?v=2" defer></script></body></html>

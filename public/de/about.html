@@ -185,4 +185,4 @@ const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){io.unobs
 const menu=$('#menu'),mb=$('#mb'),mo=o=>{menu.classList.toggle('on',o);mb.setAttribute('aria-expanded',o)};mb.onclick=()=>mo(true);menu.addEventListener('click',()=>mo(false));addEventListener('keydown',e=>{if(e.key=='Escape')mo(false)});
 const t=$('#top'),s=()=>t.classList.toggle('solid',scrollY>30);addEventListener('scroll',s,{passive:true});s();
 const u=navigator.userAgent,k=/Android|iPhone|iPad|Mobile/i.test(u)?'':/Windows/i.test(u)?'windows':/Linux|X11/i.test(u)?'appimage':'',b=k&&$(`[data-file=${k}]`);if(b)b.closest('article').classList.add('my')}
-</script><script src="/assets/music.js?v=1" defer></script></body></html>
+</script><script src="/assets/music.js?v=2" defer></script></body></html>
