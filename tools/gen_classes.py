@@ -21,6 +21,7 @@ import next_look as NL
 import next_pages as NP
 import tools_page as TP
 import proof_block as PB
+import results_page as RSP
 import review_page as RP
 
 # ---- release facts (update on every full release) ----
@@ -920,10 +921,10 @@ def learned_page():
             '<p class="mute" style="margin-top:14px"><b>Every report and every log is read.</b> Often the macro plays as it should. Then there is nothing to repair, and that is good news too.</p>'
             '<p class="mute">A combat log shows us every cast of your fight. It helps the most.</p><div class="cta"><a class="btn" href="/report.html#log">Send a combat log</a></div>'
             '<p class="ver">Counted live from the reports and combat logs sent on this site (anonymous). Older ones came as comments and are listed below.</p></div></section>\n'
-            f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n<section>{PB.block()}</section>\n'
+            f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n<section>{RSP.LINK}</section>\n'
             '<section><div class="panel center"><h2>Help the next fix</h2><p class="mute">Play a few fights with the Ronin add-on, then <kbd>/ronin report</kbd>.</p>'
-            '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS + PB.JS)
-    return page('learned.html', 'What we learned from your reports · Ronin GSE macros', 'Every Ronin fix that started with a player report, and live numbers of the reports sent.', body, '', RCSS + PB.CSS)
+            '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS)
+    return page('learned.html', 'What we learned from your reports · Ronin GSE macros', 'Every Ronin fix that started with a player report, and live numbers of the reports sent.', body, '', RCSS)
 
 
 CHECK_JS = r'''<script>(function(){
@@ -1030,7 +1031,7 @@ def main():
         if os.path.exists(os.path.join(PUB, old)): os.remove(os.path.join(PUB, old))
     open(os.path.join(PUB, '_redirects'), 'w').write('/tested.html /classes.html 301\n/pick.html /classes.html 301\n/changes.html /learned.html 301\n/tested /classes.html 301\n/pick /classes.html 301\n/changes /learned.html 301\n')
     out['known-issues.html'] = known_issues()
-    out['report.html'] = report_page(); out['status.html'] = status_page(); out['learned.html'] = learned_page()
+    out['report.html'] = report_page(); out['status.html'] = status_page(); out['learned.html'] = learned_page(); out['results.html'] = RSP.page(globals())
     # 5.5: closed until Ron1n's yes: built, but not linked, not in the sitemap, not for search engines
     hidden = {'review.html': RP.review(globals()), 'privacy.html': RP.privacy(globals(), open(os.path.join(HERE, 'CONTACT.txt'), encoding='utf-8').read().strip() if os.path.exists(os.path.join(HERE, 'CONTACT.txt')) else 'Contact follows before the reviews open.')}
     if REVIEW_LIVE: out.update(hidden)

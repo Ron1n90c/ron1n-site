@@ -2,6 +2,7 @@
 """Ronin Tools (Ron1n, 24 Dec 2026): Analyzer, Press by press, Compare (Rust: ronin_analyzer in the private repo) and Combat log (JavaScript).
 Everything runs in the player's browser. Old address ron1n.cc/check opens the same page."""
 import proof_block as PB
+import results_page as RS
 import galaxy_block as GB
 import hashlib, os
 REFV = hashlib.sha1(open(os.path.dirname(os.path.abspath(__file__)) + '/../public/assets/ref.json', 'rb').read()).hexdigest()[:8]
@@ -188,8 +189,8 @@ def build(G, path):
 <div class="cta" style="justify-content:flex-start"><button class="btn primary" id="kb" type="submit">Compare</button><button class="btn" id="ke" type="button">Show me an example</button></div></form></div><div id="ko" aria-live="polite"></div>{vid('compare', 'Short film: Compare')}</div>
 <div class="tpan" id="t-log" role="tabpanel" hidden><h2>Combat log</h2><p class="lede">The game writes down every cast. Choose your log and see at once what happened: quiet moments, refused casts, cooldowns that waited.</p>
 <div class="panel"><label class="drop cform" id="gd"><input type="file" id="gf" accept=".txt,text/plain"><b>Choose WoWCombatLog.txt</b><span class="hint">or drop it here. It is read on your computer. Nothing is sent unless you press Send.</span></label><p id="gm" class="mute" role="status" style="margin:12px 0 0"></p></div><div id="go"></div>
-''' + PB.block(False) + f'''
+''' + RS.LINK + f'''
 <div class="panel" style="margin-top:22px"><h3>Where is my log?</h3><p>Type <kbd>/combatlog</kbd> in game before you play, and again when you are done. For a good picture fight at least 5 minutes with the same macro. The file is in your World of Warcraft folder, in <b>Logs</b> of the game you play (_retail_ for Retail).</p></div>{vid('log', 'Short film: Combat log')}</div>
-<section class="panel credit"><h2>Did Ronin help you build your dream macro?</h2><p>Then it was worth it. If you like, add this line where you share it. It helps the next creator find these tools too.</p><code id="crt">Made with help from Ronin Tools · ron1n.cc/tools</code><button class="btn cpy" id="crc" type="button">Copy</button></section></div></main>''' + PLAY + js + LOG.replace('@@GX@@', GB.FIGHT).replace('@@REFV@@', REFV) + PB.JS
-    h = G['page'](path, 'Ronin Tools · Check, play and compare your GSE macro', 'Free tools for GSE macro creators: Ronin Analyzer, Press by press, Compare and Combat log. Retail and WoW: Forever. Everything runs in your browser.', body, '', G['CHECK_CSS'] + '<style>' + side + '</style>' + CSS + PB.CSS + GB.CSS + TIPS)
+<section class="panel credit"><h2>Did Ronin help you build your dream macro?</h2><p>Then it was worth it. If you like, add this line where you share it. It helps the next creator find these tools too.</p><code id="crt">Made with help from Ronin Tools · ron1n.cc/tools</code><button class="btn cpy" id="crc" type="button">Copy</button></section></div></main>''' + PLAY + js + LOG.replace('@@GX@@', GB.FIGHT).replace('@@REFV@@', REFV) 
+    h = G['page'](path, 'Ronin Tools · Check, play and compare your GSE macro', 'Free tools for GSE macro creators: Ronin Analyzer, Press by press, Compare and Combat log. Retail and WoW: Forever. Everything runs in your browser.', body, '', G['CHECK_CSS'] + '<style>' + side + '</style>' + CSS + GB.CSS + TIPS)
     return h.replace('https://ron1n.cc/check.html', 'https://ron1n.cc/tools.html')

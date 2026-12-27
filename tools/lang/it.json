@@ -792,5 +792,9 @@
 "The gold button on the start page. One click.": "Il pulsante dorato nella pagina iniziale. Un clic.",
 "GSE opens. Drag the macro onto your bar.": "Si apre GSE. Trascina la macro sulla tua barra.",
 "Ronin in {0} seconds: install GSE and Ronin, type /ronin, press Install my macros, copy the talents, put it on your bar and play": "Ronin in {0} secondi: installare GSE e Ronin, scrivere /ronin, premere Install my macros, copiare i talenti, metterla sulla barra e giocare",
-"Install Ronin and GSE, type <1>/ronin</1>, press Install my macros.": "Installa Ronin e GSE, scrivi <1>/ronin</1>, premi Install my macros."
+"Install Ronin and GSE, type <1>/ronin</1>, press Install my macros.": "Installa Ronin e GSE, scrivi <1>/ronin</1>, premi Install my macros.",
+"Results": "Risultati",
+"Is our simulator right?": "Il nostro simulatore ha ragione?",
+"We play real fights again in our simulator and show both side by side.": "Rigiochiamo combattimenti veri nel nostro simulatore e mostriamo entrambi fianco a fianco.",
+"See the results": "Vedi i risultati"
 }

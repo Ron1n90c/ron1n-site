@@ -31,7 +31,7 @@ JS = '''<script>(function(){document.querySelectorAll('.prf').forEach(function(p
 function go(i,f){T.forEach(function(t,k){t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;P[k].hidden=k!=i});if(f)T[i].focus();p.classList.add('wait');void p.offsetWidth;p.classList.remove('wait')}
 T.forEach(function(t,i){t.addEventListener('click',function(){go(i)});t.addEventListener('keydown',function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){e.preventDefault();go((i+d+T.length)%T.length,1)}})});
 if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches){p.classList.add('wait');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){p.classList.remove('wait');o.disconnect()}},{threshold:.12});o.observe(p)}})})()</script>'''
-def block(home=True):
+def block(home=True):   # 'page' = the Results page
     e = html.escape; tabs = pans = ''; k = 'h' if home else 't'
     for i, f in enumerate(D):
         m = max(max(r[1:]) for r in f['rows'])
@@ -41,7 +41,8 @@ def block(home=True):
                  f'<div class="s"><b>{f["casts"][1]:.1f}</b><span>casts per minute<br>in Ronin Simulation</span></div></div><div class="pls">{rows}</div><p class="ver">{e(f["where"])}, {e(f["date"])}, Ronin {e(f["macro"])}. {e(f["note"])}</p></div>')
     n = len(D)
     head = '<span class="eyebrow">Not a promise, a measurement</span><h2>Ronin Simulation against the real game</h2>' if home else '<h3>This is how we check ourselves</h3>'
-    more = f'<div class="cta" style="margin-top:14px"><a class="btn primary" href="/report.html#log">Send your combat log</a><a class="btn" href="/tools.html#log">Read your own log here</a></div>' if home else ''
+    if home == 'page': head = '<h2>Real fights, played again</h2>'
+    more = '' if home == 'page' else f'<div class="cta" style="margin-top:14px"><a class="btn primary" href="/report.html#log">Send your combat log</a><a class="btn" href="/tools.html#log">Read your own log here</a></div>' if home else ''
     return (f'<div class="panel prf">{head}<p class="lede">The same macro twice: played by a real person in the game, and played by our simulator. Gold is the combat log, blue is the simulation.</p>'
             f'<div class="ptabs" role="tablist" aria-label="Combat logs">{tabs}</div>{pans}'
             f'<p>{n} combat logs so far. Every log we can compare joins this list, whether it makes us look good or not: a difference shows us what to fix next.</p>'
