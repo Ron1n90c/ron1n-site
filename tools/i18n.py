@@ -5,7 +5,11 @@ release does not break it. A unit without a translation stops the site build (py
 import json, os, re, sys, html
 H = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.join(H, '..', 'public')
 LANGS = [('en', 'English'), ('de', 'Deutsch'), ('fr', 'Français'), ('es', 'Español'), ('it', 'Italiano'), ('pt', 'Português'), ('ro', 'Română')]
-PAGES = ['index.html', 'guide.html', 'classes.html', 'retail.html', 'forever.html', 'tools.html', 'report.html', 'status.html', 'client.html', 'reports.html', 'about.html']
+PAGES = ['index.html', 'guide.html', 'classes.html', 'retail.html', 'forever.html', 'tools.html', 'report.html', 'status.html', 'client.html', 'reports.html', 'about.html',
+         'results.html', 'learned.html', 'known-issues.html', 'review.html', 'privacy.html', 'terms.html', 'cookies.html', 'copyright.html']   # 27 Dec 2026: every page in every language
+LEGAL = {'privacy.html', 'terms.html', 'cookies.html', 'copyright.html'}
+MSHORT = {'de': 'Dez.', 'fr': 'déc.', 'es': 'dic', 'it': 'dic', 'pt': 'dez', 'ro': 'dec'}   # the only month in short form so far
+REVIEW_JS = ['Please try again.', 'Login stopped. Nothing was saved.', 'The login did not finish. Please try again.', 'Thank you! Ron1n reads it before it appears.', 'Your review is online.', 'This one is not online. You can change it and send it again.', 'No reviews yet.', 'Pick your stars first.', 'The reviews could not load. Please try again in a minute.', 'Yes, delete my account and all my reviews']
 def pages(): return PAGES + sorted('class/' + f for f in os.listdir(PUB + '/class') if f.endswith('.html'))
 INL = {'b', 'i', 'em', 'strong', 'code', 'kbd', 'a', 'span', 'small', 'br', 'u', 'sup', 'time'}
 SKIP = {'script', 'style', 'svg', 'textarea', 'template', 'noscript'}
@@ -149,6 +153,15 @@ def tr(l, k, miss=None):
     if k in CLASS.get(l, {}): return CLASS[l][k]
     if k in KNOWN: return spell(l, k)
     if l == 'ro' and (k in _S or k in _C or k in ('Devourer',)): return None
+    # What we fixed and Known issues: "title<1>fixed in 5.7.0 · 27 Dec 2026</1>" and "WoW: Forever: text"
+    m = re.fullmatch(r'([^<]+)<1>(?:(fixed|better|changed) in ([^<]+)|(known|open|watching|one game option))</1>', k)
+    if m:
+        t = tr(l, m.group(1), miss); a = tr(l, (m.group(2) + ' in') if m.group(2) else m.group(4), miss); q = (m.group(3) or '').replace(' Dec ', ' ' + MSHORT[l] + ' ')
+        return None if a is None else (t or m.group(1)) + '<1>' + a + (' ' + q if q else '') + '</1>'
+    m = re.fullmatch(r'(Retail|WoW: Forever|Both|ron1n\.cc): (.+)', k)
+    if m and miss is not None:
+        t = tr(l, m.group(2), miss); a = m.group(1) if m.group(1) != 'Both' else tr(l, 'Both games', miss)
+        return (a or m.group(1)) + ': ' + (t or m.group(2))
     m = re.fullmatch(r'(.+), (%s)' % '|'.join(map(re.escape, SUF)), k)
     if m: return m.group(1) + ', ' + w[SUF.index(m.group(2))]
     m = re.fullmatch(r'([^<]+)<1>(.+)</1>', k)
@@ -170,6 +183,7 @@ def fill(l, t, D, N):
 CSS = '<style>html,body{overflow-x:clip}.lgb{position:fixed;z-index:31;right:18px;top:14px;font:600 .95rem Poppins,system-ui,sans-serif}.lgb>button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:13px;border:1px solid var(--line2);background:rgba(12,18,40,.95);color:#fff;font:inherit;cursor:pointer}.lgb>button:hover{border-color:var(--gold)}.lgb ul{position:absolute;right:0;top:52px;margin:0;padding:8px;list-style:none;min-width:190px;border-radius:15px;border:1px solid var(--line2);background:#0b1226;box-shadow:0 24px 60px -12px #000;display:none}.lgb.on ul{display:block}.lgb a{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;border-radius:10px;color:#dbe5ff;text-decoration:none}.lgb a:hover,.lgb a:focus-visible{background:rgba(69,177,255,.16);color:#fff}.lgb a[aria-current]{color:var(--gold)}.lgh{position:fixed;z-index:32;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:8px 8px 8px 18px;border-radius:16px;border:1px solid var(--gold);background:#0b1226;box-shadow:0 18px 60px -10px #000;font-family:Poppins,sans-serif}.lgh a{white-space:nowrap;color:var(--gold);font-weight:600;padding:9px 0}.lgh button{width:44px;height:44px;border:0;background:none;color:#c9d6f0;font-size:1.5rem;cursor:pointer}@media (max-width:1000px){.lgb{top:9px;right:70px}.lgb>button{min-height:44px;padding:0 11px}}</style>'
 GLOBE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c2.600 2.600 3.700 5.400 3.700 8.500s-1.100 5.900-3.700 8.500c-2.600-2.600-3.700-5.400-3.700-8.500S9.400 6.100 12 3.500z"/></svg>'
 MIST = {'de': 'Fehler in der Übersetzung gefunden? Sag es uns.', 'fr': 'Une erreur de traduction ? Dis-le-nous.', 'es': '¿Un error de traducción? Dínoslo.', 'it': 'Un errore di traduzione? Diccelo.', 'pt': 'Achou um erro na tradução? Conte pra gente.', 'ro': 'Ai găsit o greșeală de traducere? Spune-ne.'}
+COUNTS = {'de': 'Das ist eine Übersetzung. Im Zweifel gilt der englische Text.', 'fr': 'Ceci est une traduction. En cas de doute, le texte anglais fait foi.', 'es': 'Esto es una traducción. En caso de duda, vale el texto en inglés.', 'it': 'Questa è una traduzione. In caso di dubbio vale il testo inglese.', 'pt': 'Esta é uma tradução. Em caso de dúvida, vale o texto em inglês.', 'ro': 'Aceasta este o traducere. Dacă există îndoieli, contează textul în engleză.'}
 ASK = {'de': 'Auf Deutsch lesen?', 'fr': 'Lire en français ?', 'es': '¿Leer en español?', 'it': 'Leggere in italiano?', 'pt': 'Ler em português?', 'ro': 'Citești în română?'}
 def url(l, p): return ('' if l == 'en' else '/' + l) + '/' + ('' if p == 'index.html' else p)
 def button(l, p):
@@ -177,13 +191,13 @@ def button(l, p):
     js = """(function(){var b=document.getElementById('lgb'),k=b.firstElementChild,A=%s,L='%s';function st(v){try{if(v===undefined)return localStorage.getItem('ronin-lang');localStorage.setItem('ronin-lang',v)}catch(e){return null}}
 function o(x){b.classList.toggle('on',x);k.setAttribute('aria-expanded',x)}k.addEventListener('click',function(e){e.stopPropagation();o(!b.classList.contains('on'))});document.addEventListener('click',function(e){if(!b.contains(e.target))o(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('on')){o(false);k.focus()}});
 [].forEach.call(b.querySelectorAll('a'),function(a){a.addEventListener('click',function(){st(a.getAttribute('data-l'));if(location.search||location.hash)a.href=a.getAttribute('href')+location.search+location.hash})});
-var want=st(),here=function(l){return b.querySelector('a[data-l='+l+']')};if(L==='en'&&want&&want!=='en'&&here(want)&&!sessionStorage.getItem('ronin-l')){try{sessionStorage.setItem('ronin-l','1')}catch(e){}location.replace(here(want).getAttribute('href')+location.search+location.hash);return}
+var want=st(),here=function(l){return b.querySelector('a[data-l='+l+']')};if(L!=='en'&&want!==L)st(L);if(L==='en'&&want&&want!=='en'&&here(want)){location.replace(here(want).getAttribute('href')+location.search+location.hash);return}
 if(!want&&L==='en'){var g=(navigator.language||'en').slice(0,2).toLowerCase();if(A[g]){var h=document.createElement('div');h.className='lgh';var a=document.createElement('a');a.href=here(g).getAttribute('href')+location.search+location.hash;a.lang=g;a.textContent=A[g];a.addEventListener('click',function(){st(g)});var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close');x.innerHTML='&times;';x.addEventListener('click',function(){st('en');h.remove()});h.appendChild(a);h.appendChild(x);document.body.appendChild(h)}}})()""" % (json.dumps(ASK, ensure_ascii=False), l)
     return f'<div class="lgb" id="lgb"><button type="button" aria-expanded="false" aria-label="Language">{GLOBE}{l.upper()}</button><ul>{li}</ul></div><script>{js}</script>'
 def rt(l, p):
     """texts that scripts write into the page: the same dictionary, whole text nodes, numbers and names stay"""
-    if p not in ('tools.html', 'report.html', 'status.html', 'index.html') and not p.startswith('class/'): return ''
-    U = {k: tr(l, k) for k in (JSU if p in ('tools.html', 'report.html', 'status.html') else ['Copied', '{0} macros', '{0} macro'])}; U = {k: v for k, v in U.items() if v}
+    if p not in ('tools.html', 'report.html', 'status.html', 'index.html', 'review.html') and not p.startswith('class/'): return ''
+    U = {k: tr(l, k) for k in (JSU if p in ('tools.html', 'report.html', 'status.html') else REVIEW_JS if p == 'review.html' else ['Copied', '{0} macros', '{0} macro'])}; U = {k: v for k, v in U.items() if v}
     names = {k: v for k, v in list(SPEC.get(l, {}).items()) + list(CLASS.get(l, {}).items())} if l != 'ro' else {}
     return '<script>(function(){var U=' + json.dumps(U, ensure_ascii=False, separators=(',', ':')) + r""",P=[],N=/\d[\d.,:]*\d|\d/g;Object.keys(U).forEach(function(k){if(k.indexOf('{a}')>=0){P.push([new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace('{a}','(.+?)').replace('{b}','(.+?)').replace(/\{\d\}/g,'([\\d.,:]+)')+'$'),k])}});
 function T(s){var t=s.replace(/\s+/g,' ').trim();if(!t||t.length<3)return s;var n=[],k=t.replace(N,function(x){n.push(x);return'{'+(n.length-1)+'}'}),v=U[k];if(v)return s.replace(/^(\s*)[\s\S]*?(\s*)$/,function(_,a,b){return a+v.replace(/\{(\d)\}/g,function(_,i){return n[i]})+b});
@@ -216,7 +230,7 @@ def build():
             for q in S: h = h.replace("'/" + q, "'/" + l + '/' + q).replace('"/' + q + '?', '"/' + l + '/' + q + '?')
             h = h.replace("'/class/'+", "'/" + l + "/class/'+")
             assert '</footer>' in h or p == 'report.html', p
-            h = h.replace('</footer>', f'<p style="text-align:center;margin:0;padding:0 16px 22px"><a style="display:inline-block;padding:12px" href="/{l}/report.html">{MIST[l]}</a></p></footer>', 1)
+            h = h.replace('</footer>', f'<p style="text-align:center;margin:0;padding:0 16px 22px"><a style="display:inline-block;padding:12px" href="/{l}/report.html">{MIST[l]}</a>{"<br>" + COUNTS[l] if p in LEGAL else ""}</p></footer>', 1)
             h = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + rt(l, p), h, count=1); h = heads(h, l, p)
             d = os.path.join(PUB, l, p); os.makedirs(os.path.dirname(d), exist_ok=True); open(d, 'w', encoding='utf-8').write(h); n += 1
     if miss:
