@@ -697,7 +697,7 @@
 "Ready to <1>help?</1>": "¿Listo para <1>ayudar?</1>",
 "Linux .deb: ronin-client_amd64.deb": "Linux .deb: ronin-client_amd64.deb",
 "Leaves the game alone": "Deja el juego en paz",
-"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "Lo que envié: cada entrada con su código y su estado, y botones para verla en ron1n.cc, mirarla o borrarla",
+"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "Lo que he enviado: cada entrada con su código y su estado, y botones para verla en ron1n.cc, mirarla o borrarla",
 "Can I get banned for it?": "¿Me pueden banear por esto?",
 "Choose your system. The download starts at once.": "Elige tu sistema. La descarga empieza enseguida.",
 "under {0} MB": "menos de {0} MB",
@@ -714,7 +714,7 @@
 "Retail and WoW: Forever, on every drive. On Linux also inside Lutris, Steam, Bottles and Wine.": "Retail y WoW: Forever, en cualquier disco. En Linux también dentro de Lutris, Steam, Bottles y Wine.",
 "Do I need the Ronin Client?": "¿Necesito el Ronin Client?",
 "Skin Ronin: night blue and gold": "Skin Ronin: azul noche y dorado",
-"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Configuración, Aplicaciones, Ronin Client, Desinstalar. AppImage: abre Settings en el cliente, apaga primero Start with the computer, pulsa Quit Ronin completely y borra el archivo. Deb: elimina el paquete ronin-client.",
+"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Configuración, Aplicaciones, Ronin Client, Desinstalar. AppImage: abre Ajustes en el cliente, apaga primero Iniciar con el ordenador, pulsa Cerrar Ronin del todo y borra el archivo. Deb: elimina el paquete ronin-client.",
 "See how <1>you played</1>": "Mira cómo <1>has jugado</1>",
 "Setup .exe": "Setup .exe",
 "{0} seconds": "{0} segundos",
@@ -731,7 +731,7 @@
 "How your fights <1>come here</1>": "Cómo llegan tus combates <1>aquí</1>",
 "Everything your Ronin Client sent, and what became of it. No account, only your codes.": "Todo lo que envió tu Ronin Client y qué fue de ello. Sin cuenta, solo tus códigos.",
 "Send by hand": "Enviar a mano",
-"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "Aún no hay códigos en este navegador. En el Ronin Client pulsa My reports y aparecerán todos aquí. O escribe un código que recibiste al enviar un informe a mano.",
+"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "Aún no hay códigos en este navegador. En el Ronin Client pulsa Mis informes y aparecerán todos aquí. O escribe un código que recibiste al enviar un informe a mano.",
 "Your <1>reports</1>": "Tus <1>informes</1>",
 "See the Ronin Client": "Ver el Ronin Client",
 "No macro change was needed.": "No hizo falta cambiar la macro.",
@@ -1028,7 +1028,7 @@
 "When you log in with Discord": "Cuando inicias sesión con Discord",
 "When you send a report or a combat log": "Cuando envías un informe o un registro de combate",
 "Your browser or the Ronin Client replaces every player name before anything is sent. We read it to fix the macros. Logs and the text of reports are deleted after {0} days at the latest. To stop floods we count how much one sender sends in a day, with a scrambled code made from the IP address, deleted the next day. The address itself is not stored.": "Tu navegador o el Ronin Client sustituye cada nombre de jugador antes de enviar nada. Lo leemos para arreglar las macros. Los registros y el texto de los informes se borran como muy tarde a los {0} días. Contra abusos, contamos cuánto envía un remitente en un día, con un código cifrado hecho a partir de la dirección IP, que se borra al día siguiente. La dirección en sí no se guarda.",
-"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "No envía nada antes de que digas que sí. Después envía tus combates nuevos y tu /ronin report cuando has cerrado WoW. Unas pocas veces al día pregunta a ron1n.cc si hay una versión nueva y si tus informes tienen respuesta. En «What I sent» ves cada archivo y puedes borrarlo, también en ron1n.cc.",
+"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "No envía nada antes de que digas que sí. Después envía tus combates nuevos y tu /ronin report cuando has cerrado WoW. Unas pocas veces al día pregunta a ron1n.cc si hay una versión nueva y si tus informes tienen respuesta. En «Lo que he enviado» ves cada archivo y puedes borrarlo, también en ron1n.cc.",
 "Where a talent tree shows spell icons, your browser loads them from Blizzard Entertainment, which sees your IP address like any website you open.": "Donde un árbol de talentos muestra iconos de hechizos, tu navegador los carga de Blizzard Entertainment, que ve tu dirección IP como cualquier web que abres.",
 "Spell icons": "Iconos de hechizos",
 "Ron1n90c (Ron1n), the maker of Ronin. Write to <1>ron1n90c@proton.me</1> for every question about your data, or if you want something deleted.": "Ron1n90c (Ron1n), el creador de Ronin. Escribe a <1>ron1n90c@proton.me</1> para cualquier pregunta sobre tus datos, o si quieres que se borre algo.",
@@ -1101,5 +1101,6 @@
 "Yes, delete my account and all my reviews": "Sí, eliminar mi cuenta y todas mis reseñas",
 "ronin": "ronin",
 "Ronin speaks <1>your language</1>": "Ronin habla <1>tu idioma</1>",
-"Pick yours once. The site remembers it.": "Elígelo una vez. La web lo recuerda."
+"Pick yours once. The site remembers it.": "Elígelo una vez. La web lo recuerda.",
+"{0} languages": "{0} idiomas"
 }

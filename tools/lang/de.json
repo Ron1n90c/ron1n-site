@@ -713,7 +713,7 @@
 "Retail and WoW: Forever, on every drive. On Linux also inside Lutris, Steam, Bottles and Wine.": "Retail und WoW: Forever, auf jedem Laufwerk. Unter Linux auch in Lutris, Steam, Bottles und Wine.",
 "Do I need the Ronin Client?": "Brauche ich den Ronin Client?",
 "Skin Ronin: night blue and gold": "Skin Ronin: Nachtblau und Gold",
-"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Einstellungen, Apps, Ronin Client, Deinstallieren. AppImage: Öffne im Client Settings, schalte zuerst Start with the computer aus, drück Quit Ronin completely, dann lösche die Datei. Deb: Entferne das Paket ronin-client.",
+"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Einstellungen, Apps, Ronin Client, Deinstallieren. AppImage: Öffne im Client Einstellungen, schalte zuerst Mit dem Computer starten aus, drück Ronin ganz beenden, dann lösche die Datei. Deb: Entferne das Paket ronin-client.",
 "See how <1>you played</1>": "Sieh, wie <1>du gespielt hast</1>",
 "Setup .exe": "Setup .exe",
 "{0} seconds": "{0} Sekunden",
@@ -730,7 +730,7 @@
 "How your fights <1>come here</1>": "So kommen deine Kämpfe <1>hierher</1>",
 "Everything your Ronin Client sent, and what became of it. No account, only your codes.": "Alles, was dein Ronin Client gesendet hat, und was daraus geworden ist. Kein Konto, nur deine Codes.",
 "Send by hand": "Von Hand senden",
-"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "Noch keine Codes in diesem Browser. Drück im Ronin Client auf My reports, dann stehen alle hier. Oder gib einen Code ein, den du beim Senden von Hand bekommen hast.",
+"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "Noch keine Codes in diesem Browser. Drück im Ronin Client auf Meine Meldungen, dann stehen alle hier. Oder gib einen Code ein, den du beim Senden von Hand bekommen hast.",
 "Your <1>reports</1>": "Deine <1>Meldungen</1>",
 "See the Ronin Client": "Den Ronin Client ansehen",
 "No macro change was needed.": "Am Makro musste nichts geändert werden.",
@@ -1027,7 +1027,7 @@
 "When you log in with Discord": "Wenn du dich mit Discord anmeldest",
 "When you send a report or a combat log": "Wenn du eine Meldung oder ein Kampflog sendest",
 "Your browser or the Ronin Client replaces every player name before anything is sent. We read it to fix the macros. Logs and the text of reports are deleted after {0} days at the latest. To stop floods we count how much one sender sends in a day, with a scrambled code made from the IP address, deleted the next day. The address itself is not stored.": "Dein Browser oder der Ronin Client ersetzt jeden Spielernamen, bevor etwas gesendet wird. Wir lesen es, um die Makros zu reparieren. Logs und der Text von Meldungen werden spätestens nach {0} Tagen gelöscht. Gegen Missbrauch zählen wir, wie viel ein Absender an einem Tag sendet, mit einem verschlüsselten Code aus der IP-Adresse, der am nächsten Tag gelöscht wird. Die Adresse selbst wird nicht gespeichert.",
-"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "Er sendet nichts, bevor du ja sagst. Dann sendet er deine neuen Kämpfe und deinen /ronin report, nachdem du WoW geschlossen hast. Ein paar Mal am Tag fragt er ron1n.cc, ob es eine neue Version gibt und ob deine Meldungen eine Antwort haben. Unter „What I sent“ siehst du jede Datei und kannst sie löschen, auch auf ron1n.cc.",
+"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "Er sendet nichts, bevor du ja sagst. Dann sendet er deine neuen Kämpfe und deinen /ronin report, nachdem du WoW geschlossen hast. Ein paar Mal am Tag fragt er ron1n.cc, ob es eine neue Version gibt und ob deine Meldungen eine Antwort haben. Unter „Was ich gesendet habe“ siehst du jede Datei und kannst sie löschen, auch auf ron1n.cc.",
 "Where a talent tree shows spell icons, your browser loads them from Blizzard Entertainment, which sees your IP address like any website you open.": "Wo ein Talentbaum Zaubersymbole zeigt, lädt dein Browser sie von Blizzard Entertainment, das deine IP-Adresse sieht wie jede Webseite, die du öffnest.",
 "Spell icons": "Zaubersymbole",
 "Ron1n90c (Ron1n), the maker of Ronin. Write to <1>ron1n90c@proton.me</1> for every question about your data, or if you want something deleted.": "Ron1n90c (Ron1n), der Macher von Ronin. Schreib an <1>ron1n90c@proton.me</1> bei jeder Frage zu deinen Daten oder wenn du etwas löschen lassen willst.",
@@ -1100,5 +1100,6 @@
 "Yes, delete my account and all my reviews": "Ja, mein Konto und alle meine Bewertungen löschen",
 "ronin": "ronin",
 "Ronin speaks <1>your language</1>": "Ronin spricht <1>deine Sprache</1>",
-"Pick yours once. The site remembers it.": "Wähl sie einmal. Die Seite merkt sie sich."
+"Pick yours once. The site remembers it.": "Wähl sie einmal. Die Seite merkt sie sich.",
+"{0} languages": "{0} Sprachen"
 }

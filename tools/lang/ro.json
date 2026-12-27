@@ -700,7 +700,7 @@
 "Retail and WoW: Forever, on every drive. On Linux also inside Lutris, Steam, Bottles and Wine.": "Retail și WoW: Forever, pe orice disc. Pe Linux și în Lutris, Steam, Bottles și Wine.",
 "Do I need the Ronin Client?": "Am nevoie de Ronin Client?",
 "Skin Ronin: night blue and gold": "Skin Ronin: albastru de noapte și auriu",
-"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Setări, Aplicații, Ronin Client, Dezinstalare. AppImage: deschide Settings în client, oprește întâi Start with the computer, apasă Quit Ronin completely, apoi șterge fișierul. Deb: scoate pachetul ronin-client.",
+"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Setări, Aplicații, Ronin Client, Dezinstalare. AppImage: deschide Setări în client, oprește întâi Pornește cu calculatorul, apasă Închide Ronin complet, apoi șterge fișierul. Deb: scoate pachetul ronin-client.",
 "See how <1>you played</1>": "Vezi cum <1>ai jucat</1>",
 "Setup .exe": "Setup .exe",
 "{0} seconds": "{0} de secunde",
@@ -717,7 +717,7 @@
 "How your fights <1>come here</1>": "Cum ajung luptele tale <1>aici</1>",
 "Everything your Ronin Client sent, and what became of it. No account, only your codes.": "Tot ce a trimis Ronin Client al tău și ce s-a ales de ele. Fără cont, doar codurile tale.",
 "Send by hand": "Trimite de mână",
-"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "Încă nu sunt coduri în acest browser. În Ronin Client apasă My reports și le vezi pe toate aici. Sau scrie un cod primit când ai trimis un raport de mână.",
+"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "Încă nu sunt coduri în acest browser. În Ronin Client apasă Rapoartele mele și le vezi pe toate aici. Sau scrie un cod primit când ai trimis un raport de mână.",
 "Your <1>reports</1>": "Rapoartele <1>tale</1>",
 "See the Ronin Client": "Vezi Ronin Client",
 "No macro change was needed.": "Nu a fost nevoie de nicio schimbare la macro.",
@@ -1014,7 +1014,7 @@
 "When you log in with Discord": "Când te conectezi cu Discord",
 "When you send a report or a combat log": "Când trimiți un raport sau un combat log",
 "Your browser or the Ronin Client replaces every player name before anything is sent. We read it to fix the macros. Logs and the text of reports are deleted after {0} days at the latest. To stop floods we count how much one sender sends in a day, with a scrambled code made from the IP address, deleted the next day. The address itself is not stored.": "Browserul tău sau Ronin Client înlocuiește fiecare nume de jucător înainte să se trimită ceva. Le citim ca să reparăm macro-urile. Logurile și textul rapoartelor se șterg cel târziu după {0} de zile. Ca să oprim abuzurile, numărăm cât trimite un expeditor într-o zi, cu un cod amestecat făcut din adresa IP, șters a doua zi. Adresa în sine nu este păstrată.",
-"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "Nu trimite nimic înainte să spui da. Apoi trimite luptele noi și /ronin report după ce închizi WoW. De câteva ori pe zi întreabă ron1n.cc dacă există o versiune nouă și dacă rapoartele tale au un răspuns. La „What I sent” vezi fiecare fișier și îl poți șterge, și de pe ron1n.cc.",
+"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "Nu trimite nimic înainte să spui da. Apoi trimite luptele noi și /ronin report după ce închizi WoW. De câteva ori pe zi întreabă ron1n.cc dacă există o versiune nouă și dacă rapoartele tale au un răspuns. La „Ce am trimis” vezi fiecare fișier și îl poți șterge, și de pe ron1n.cc.",
 "Where a talent tree shows spell icons, your browser loads them from Blizzard Entertainment, which sees your IP address like any website you open.": "Unde un arbore de talente arată iconițe de spell-uri, browserul tău le încarcă de la Blizzard Entertainment, care îți vede adresa IP ca orice site pe care îl deschizi.",
 "Spell icons": "Iconițe de spell-uri",
 "Ron1n90c (Ron1n), the maker of Ronin. Write to <1>ron1n90c@proton.me</1> for every question about your data, or if you want something deleted.": "Ron1n90c (Ron1n), creatorul Ronin. Scrie la <1>ron1n90c@proton.me</1> pentru orice întrebare despre datele tale sau dacă vrei să fie șters ceva.",
@@ -1087,5 +1087,6 @@
 "Yes, delete my account and all my reviews": "Da, șterge contul meu și toate recenziile mele",
 "ronin": "ronin",
 "Ronin speaks <1>your language</1>": "Ronin vorbește <1>limba ta</1>",
-"Pick yours once. The site remembers it.": "Alege-o o dată. Site-ul o ține minte."
+"Pick yours once. The site remembers it.": "Alege-o o dată. Site-ul o ține minte.",
+"{0} languages": "{0} limbi"
 }

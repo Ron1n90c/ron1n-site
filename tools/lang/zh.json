@@ -338,7 +338,7 @@
 "Download Ronin Client": "下载Ronin Client",
 "No. The add-on works without it. The client only sends your fights, so you do not have to do it by hand.": "不需要。没有它插件也能用。客户端只是发送你的战斗，这样你就不用手动操作。",
 "One click shows what became of it on ron1n.cc": "点一下就能在ron1n.cc上看到结果",
-"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "What I sent：每条记录及其代码和状态，还有在ron1n.cc查看、浏览或删除的按钮",
+"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "我发送的内容：每条记录及其代码和状态，还有在ron1n.cc查看、浏览或删除的按钮",
 "Delete one, or everything, with one click. After {0} days it is gone anyway": "点一下即可删除一条或全部。反正{0}天后也会消失",
 "It reads the log file that WoW writes. It never touches the game, its memory or your keys.": "它读取WoW写下的记录文件。绝不接触游戏、游戏内存或你的按键。",
 "Can I get banned for it?": "会因此被封号吗？",
@@ -372,7 +372,7 @@
 "Leaves the game alone": "不碰游戏",
 "The Ronin Client: ready, Retail and WoW: Forever found, one report sent, and the last session with {0} percent active time": "Ronin Client：已就绪，找到正式服和WoW: Forever，已发送一份报告，上次游戏活跃时间为{0}%",
 "Free": "免费",
-"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows：设置、应用、Ronin Client、卸载。AppImage：打开客户端的Settings，先关闭Start with the computer，点击Quit Ronin completely，然后删除文件。Deb：移除软件包ronin-client。",
+"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows：设置、应用、Ronin Client、卸载。AppImage：打开客户端的设置，先关闭随电脑启动，点击完全退出Ronin，然后删除文件。Deb：移除软件包ronin-client。",
 "Retail and WoW: Forever, on every drive. On Linux also inside Lutris, Steam, Bottles and Wine.": "正式服和WoW: Forever，所有硬盘。Linux上也支持Lutris、Steam、Bottles和Wine。",
 "Later": "以后",
 "to read a combat log of {0} MB": "读取{0} MB战斗记录所需时间",
@@ -422,7 +422,7 @@
 "Not found": "未找到",
 "This code is wrong, or its time is over: fights are deleted after {0} days.": "代码有误，或已过期：战斗会在{0}天后删除。",
 "Everything your Ronin Client sent, and what became of it. No account, only your codes.": "你的Ronin Client发送的一切，以及后续结果。没有账号，只有你的代码。",
-"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "此浏览器中还没有代码。在Ronin Client中点击My reports，它们就都会出现在这里。或者输入你手动发送报告时得到的代码。",
+"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "此浏览器中还没有代码。在Ronin Client中点击我的报告，它们就都会出现在这里。或者输入你手动发送报告时得到的代码。",
 "Your fight is in the check right now. Nothing to do for you.": "你的战斗正在检查中。你无需做任何事。",
 "Forget them": "忘记它们",
 "Your reports · Ronin": "你的报告 · Ronin",
@@ -888,7 +888,7 @@
 "When you log in with Discord": "当你用Discord登录时",
 "When you send a report or a combat log": "当你发送报告或战斗记录时",
 "Your browser or the Ronin Client replaces every player name before anything is sent. We read it to fix the macros. Logs and the text of reports are deleted after {0} days at the latest. To stop floods we count how much one sender sends in a day, with a scrambled code made from the IP address, deleted the next day. The address itself is not stored.": "在发送任何内容之前，你的浏览器或Ronin Client会替换每个玩家的名字。我们阅读它来修复宏。记录和报告文字最迟在{0}天后删除。为防止滥用，我们会统计一个发送者一天发送的数量，使用由IP地址生成的加密代码，次日删除。地址本身不会保存。",
-"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "在你同意之前，它不发送任何内容。之后，它会在你关闭WoW后发送新的战斗和/ronin report。它每天会询问ron1n.cc几次，看是否有新版本以及你的报告是否有答复。在“What I sent”中你可以看到每个文件并删除它，ron1n.cc上的也可以。",
+"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "在你同意之前，它不发送任何内容。之后，它会在你关闭WoW后发送新的战斗和/ronin report。它每天会询问ron1n.cc几次，看是否有新版本以及你的报告是否有答复。在“我发送的内容”中你可以看到每个文件并删除它，ron1n.cc上的也可以。",
 "Where a talent tree shows spell icons, your browser loads them from Blizzard Entertainment, which sees your IP address like any website you open.": "在天赋树显示技能图标的地方，你的浏览器会从Blizzard Entertainment加载它们，对方会像你打开的任何网站一样看到你的IP地址。",
 "Spell icons": "技能图标",
 "Ron1n90c (Ron1n), the maker of Ronin. Write to <1>ron1n90c@proton.me</1> for every question about your data, or if you want something deleted.": "Ron1n90c (Ron1n)，Ronin的制作者。关于你的数据有任何问题，或想删除什么，请写信到<1>ron1n90c@proton.me</1>。",
@@ -966,5 +966,6 @@
 "Heal": "治疗",
 "Retail": "正式服",
 "Retail · Midnight": "正式服 · 至暗之夜",
-"Support": "支持"
+"Support": "支持",
+"{0} languages": "{0}种语言"
 }

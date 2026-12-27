@@ -338,7 +338,7 @@
 "Download Ronin Client": "Ronin Client 다운로드",
 "No. The add-on works without it. The client only sends your fights, so you do not have to do it by hand.": "아니요. 애드온은 없어도 작동합니다. 클라이언트는 전투를 보내 주기만 하므로 직접 보낼 필요가 없습니다.",
 "One click shows what became of it on ron1n.cc": "클릭 한 번으로 ron1n.cc에서 결과 확인",
-"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "What I sent: 코드와 상태가 있는 모든 항목, ron1n.cc에서 보기, 내용 보기, 삭제 버튼",
+"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "내가 보낸 것: 코드와 상태가 있는 모든 항목, ron1n.cc에서 보기, 내용 보기, 삭제 버튼",
 "Delete one, or everything, with one click. After {0} days it is gone anyway": "클릭 한 번으로 하나 또는 전부 삭제. 어차피 {0}일 뒤에는 사라집니다",
 "It reads the log file that WoW writes. It never touches the game, its memory or your keys.": "WoW가 쓰는 기록 파일을 읽습니다. 게임, 게임 메모리, 키 입력은 절대 건드리지 않습니다.",
 "Can I get banned for it?": "이것 때문에 정지당할 수 있나요?",
@@ -372,7 +372,7 @@
 "Leaves the game alone": "게임을 건드리지 않음",
 "The Ronin Client: ready, Retail and WoW: Forever found, one report sent, and the last session with {0} percent active time": "Ronin Client: 준비됨, 본서버와 WoW: Forever 발견, 보고서 하나 전송, 지난 플레이의 활동 시간 {0}퍼센트",
 "Free": "무료",
-"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: 설정, 앱, Ronin Client, 제거. AppImage: 클라이언트의 Settings를 열고, 먼저 Start with the computer를 끈 뒤 Quit Ronin completely를 누르고 파일을 삭제하세요. Deb: ronin-client 패키지를 제거하세요.",
+"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: 설정, 앱, Ronin Client, 제거. AppImage: 클라이언트의 설정을 열고, 먼저 컴퓨터와 함께 시작을 끈 뒤 Ronin 완전히 종료를 누르고 파일을 삭제하세요. Deb: ronin-client 패키지를 제거하세요.",
 "Retail and WoW: Forever, on every drive. On Linux also inside Lutris, Steam, Bottles and Wine.": "본서버와 WoW: Forever, 모든 드라이브에서. Linux에서는 Lutris, Steam, Bottles, Wine 안에서도.",
 "Later": "나중에",
 "to read a combat log of {0} MB": "{0} MB 전투 기록을 읽는 시간",
@@ -422,7 +422,7 @@
 "Not found": "찾을 수 없음",
 "This code is wrong, or its time is over: fights are deleted after {0} days.": "코드가 틀렸거나 기간이 지났습니다. 전투는 {0}일 뒤에 삭제됩니다.",
 "Everything your Ronin Client sent, and what became of it. No account, only your codes.": "Ronin Client가 보낸 모든 것과 그 결과. 계정 없이 코드만.",
-"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "이 브라우저에는 아직 코드가 없습니다. Ronin Client에서 My reports를 누르면 모두 여기에 나타납니다. 또는 직접 보고서를 보낼 때 받은 코드를 입력하세요.",
+"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "이 브라우저에는 아직 코드가 없습니다. Ronin Client에서 내 보고서를 누르면 모두 여기에 나타납니다. 또는 직접 보고서를 보낼 때 받은 코드를 입력하세요.",
 "Your fight is in the check right now. Nothing to do for you.": "지금 전투를 확인하고 있습니다. 따로 할 일은 없습니다.",
 "Forget them": "지우기",
 "Your reports · Ronin": "내 보고서 · Ronin",
@@ -888,7 +888,7 @@
 "When you log in with Discord": "Discord로 로그인할 때",
 "When you send a report or a combat log": "보고서나 전투 기록을 보낼 때",
 "Your browser or the Ronin Client replaces every player name before anything is sent. We read it to fix the macros. Logs and the text of reports are deleted after {0} days at the latest. To stop floods we count how much one sender sends in a day, with a scrambled code made from the IP address, deleted the next day. The address itself is not stored.": "보내기 전에 브라우저나 Ronin Client가 모든 플레이어 이름을 바꿉니다. 우리는 매크로를 고치기 위해 읽습니다. 기록과 보고서의 글은 늦어도 {0}일 뒤에 삭제됩니다. 악용을 막기 위해 보낸 사람이 하루에 얼마나 보내는지, IP 주소로 만든 암호화된 코드로 세며 다음 날 삭제합니다. 주소 자체는 보관하지 않습니다.",
-"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "동의하기 전에는 아무것도 보내지 않습니다. 그다음에는 WoW를 닫은 뒤 새 전투와 /ronin report를 보냅니다. 하루에 몇 번 ron1n.cc에 새 버전이 있는지, 보고서에 답변이 있는지 묻습니다. \"What I sent\"에서 모든 파일을 보고 삭제할 수 있으며, ron1n.cc에서도 삭제됩니다.",
+"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "동의하기 전에는 아무것도 보내지 않습니다. 그다음에는 WoW를 닫은 뒤 새 전투와 /ronin report를 보냅니다. 하루에 몇 번 ron1n.cc에 새 버전이 있는지, 보고서에 답변이 있는지 묻습니다. \"내가 보낸 것\"에서 모든 파일을 보고 삭제할 수 있으며, ron1n.cc에서도 삭제됩니다.",
 "Where a talent tree shows spell icons, your browser loads them from Blizzard Entertainment, which sees your IP address like any website you open.": "특성 창에 주문 아이콘이 나오는 곳에서는 브라우저가 Blizzard Entertainment에서 아이콘을 불러옵니다. 여느 사이트와 마찬가지로 그쪽에서 IP 주소를 볼 수 있습니다.",
 "Spell icons": "주문 아이콘",
 "Ron1n90c (Ron1n), the maker of Ronin. Write to <1>ron1n90c@proton.me</1> for every question about your data, or if you want something deleted.": "Ron1n90c (Ron1n), Ronin 제작자. 데이터에 대한 질문이나 삭제 요청은 <1>ron1n90c@proton.me</1>로 보내 주세요.",
@@ -966,5 +966,6 @@
 "Heal": "힐러",
 "Retail": "본서버",
 "Retail · Midnight": "본서버 · 한밤",
-"Support": "후원"
+"Support": "후원",
+"{0} languages": "{0}개 언어"
 }

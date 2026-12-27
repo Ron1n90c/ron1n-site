@@ -1,15 +1,27 @@
 {
- "version": "0.3.2",
- "news": "Tells you when your report has an answer and when an update is there",
+ "version": "0.3.3",
+ "news": "Speaks your language now: 11 to choose from",
+ "news_in": {
+  "de": "Spricht jetzt deine Sprache: 11 zur Auswahl",
+  "fr": "Parle maintenant ta langue : 11 au choix",
+  "es": "Ahora habla tu idioma: 11 a elegir",
+  "it": "Ora parla la tua lingua: 11 a scelta",
+  "pt": "Agora fala o seu idioma: 11 para escolher",
+  "ro": "Vorbește acum limba ta: 11 la alegere",
+  "ru": "Теперь говорит на вашем языке: 11 на выбор",
+  "zh": "现在会说你的语言：共11种可选",
+  "zh-tw": "現在會說你的語言：共11種可選",
+  "ko": "이제 11개 언어로 말합니다"
+ },
  "addon": "5.7.0",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
-  "sha256": "dee91bcda9ebedc16a99c4d828ea7a10901de116c8bec2af2c67f58483c697bb",
-  "size": 6679032
+  "sha256": "09e9f004d144a38b1f5b7fb8505d90fc4e342666938b1c88aac7f36e87759602",
+  "size": 6773240
  },
  "windows": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client_Setup.exe",
-  "sha256": "fbb849527198f5fe804cf0fac716c9105143e3769b9ece72362ae09254dafe02",
-  "size": 3394347
+  "sha256": "9ad658d923a807e1cb7fef60ed15d7beb613f9cb6acf4871d3980e1c79799c81",
+  "size": 3459235
  }
 }

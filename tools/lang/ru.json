@@ -338,7 +338,7 @@
 "Download Ronin Client": "Скачать Ronin Client",
 "No. The add-on works without it. The client only sends your fights, so you do not have to do it by hand.": "Нет. Аддон работает и без него. Клиент только отправляет ваши бои, чтобы вам не делать это вручную.",
 "One click shows what became of it on ron1n.cc": "Один клик покажет на ron1n.cc, что из этого вышло",
-"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "What I sent: каждая запись с кодом и статусом и кнопки, чтобы открыть её на ron1n.cc, посмотреть или удалить",
+"What I sent: every entry with its code and status, and buttons to see it on ron1n.cc, to look at it or to delete it": "Что отправлено: каждая запись с кодом и статусом и кнопки, чтобы открыть её на ron1n.cc, посмотреть или удалить",
 "Delete one, or everything, with one click. After {0} days it is gone anyway": "Удалите одну запись или всё одним кликом. Через {0} дней они всё равно исчезнут",
 "It reads the log file that WoW writes. It never touches the game, its memory or your keys.": "Он читает файл журнала, который пишет WoW. Он никогда не трогает игру, её память и ваши клавиши.",
 "Can I get banned for it?": "Могут ли меня за это заблокировать?",
@@ -372,7 +372,7 @@
 "Leaves the game alone": "Не трогает игру",
 "The Ronin Client: ready, Retail and WoW: Forever found, one report sent, and the last session with {0} percent active time": "Ronin Client: готов, Retail и WoW: Forever найдены, один отчёт отправлен, в последней игре {0} процентов активного времени",
 "Free": "Бесплатно",
-"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Параметры, Приложения, Ronin Client, Удалить. AppImage: откройте Settings в клиенте, сначала выключите Start with the computer, нажмите Quit Ronin completely, затем удалите файл. Deb: удалите пакет ronin-client.",
+"Windows: Settings, Apps, Ronin Client, Uninstall. AppImage: open Settings in the client, press Quit Ronin completely, turn off Start with the computer first, then delete the file. Deb: remove the package ronin-client.": "Windows: Параметры, Приложения, Ronin Client, Удалить. AppImage: откройте Настройки в клиенте, сначала выключите Запускать вместе с компьютером, нажмите Полностью закрыть Ronin, затем удалите файл. Deb: удалите пакет ronin-client.",
 "Retail and WoW: Forever, on every drive. On Linux also inside Lutris, Steam, Bottles and Wine.": "Retail и WoW: Forever, на всех дисках. В Linux также внутри Lutris, Steam, Bottles и Wine.",
 "Later": "Позже",
 "to read a combat log of {0} MB": "чтобы прочитать журнал боя на {0} МБ",
@@ -422,7 +422,7 @@
 "Not found": "Не найдено",
 "This code is wrong, or its time is over: fights are deleted after {0} days.": "Код неверен, или его срок истёк: бои удаляются через {0} дней.",
 "Everything your Ronin Client sent, and what became of it. No account, only your codes.": "Всё, что отправил ваш Ronin Client, и что из этого вышло. Без учётной записи, только ваши коды.",
-"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "В этом браузере пока нет кодов. Нажмите My reports в Ronin Client, и все они появятся здесь. Или введите код, полученный при ручной отправке.",
+"No codes in this browser yet. In the Ronin Client press My reports, and all of them stand here. Or type a code you got when you sent a report by hand.": "В этом браузере пока нет кодов. Нажмите Мои отчёты в Ronin Client, и все они появятся здесь. Или введите код, полученный при ручной отправке.",
 "Your fight is in the check right now. Nothing to do for you.": "Ваш бой сейчас проверяется. От вас ничего не нужно.",
 "Forget them": "Забыть их",
 "Your reports · Ronin": "Ваши отчёты · Ronin",
@@ -888,7 +888,7 @@
 "When you log in with Discord": "Когда вы входите через Discord",
 "When you send a report or a combat log": "Когда вы отправляете отчёт или журнал боя",
 "Your browser or the Ronin Client replaces every player name before anything is sent. We read it to fix the macros. Logs and the text of reports are deleted after {0} days at the latest. To stop floods we count how much one sender sends in a day, with a scrambled code made from the IP address, deleted the next day. The address itself is not stored.": "Ваш браузер или Ronin Client заменяет имя каждого игрока до отправки. Мы читаем это, чтобы исправлять макросы. Журналы и текст отчётов удаляются не позднее чем через {0} дней. Против злоупотреблений мы считаем, сколько отправитель присылает за день, с помощью зашифрованного кода из IP-адреса, который удаляется на следующий день. Сам адрес не сохраняется.",
-"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "Он ничего не отправляет, пока вы не скажете «да». Затем он отправляет новые бои и ваш /ronin report после закрытия WoW. Несколько раз в день он спрашивает у ron1n.cc, есть ли новая версия и есть ли ответ на ваши отчёты. В «What I sent» виден каждый файл, и его можно удалить, на ron1n.cc тоже.",
+"It sends nothing before you say yes. Then it sends your new fights and your /ronin report after you close WoW. It also asks ron1n.cc a few times a day if there is a new version and if your reports have an answer. In \"What I sent\" you see every file and can delete it, on ron1n.cc too.": "Он ничего не отправляет, пока вы не скажете «да». Затем он отправляет новые бои и ваш /ronin report после закрытия WoW. Несколько раз в день он спрашивает у ron1n.cc, есть ли новая версия и есть ли ответ на ваши отчёты. В «Что отправлено» виден каждый файл, и его можно удалить, на ron1n.cc тоже.",
 "Where a talent tree shows spell icons, your browser loads them from Blizzard Entertainment, which sees your IP address like any website you open.": "Там, где древо талантов показывает значки заклинаний, ваш браузер загружает их с Blizzard Entertainment, которая видит ваш IP-адрес, как и любой сайт, который вы открываете.",
 "Spell icons": "Значки заклинаний",
 "Ron1n90c (Ron1n), the maker of Ronin. Write to <1>ron1n90c@proton.me</1> for every question about your data, or if you want something deleted.": "Ron1n90c (Ron1n), создатель Ronin. Пишите на <1>ron1n90c@proton.me</1> по любым вопросам о ваших данных или если хотите что-то удалить.",
@@ -964,5 +964,6 @@
 "Tank": "Танк",
 "DPS": "Урон",
 "Heal": "Лечение",
-"Support": "Поддержка"
+"Support": "Поддержка",
+"{0} languages": "Языков: {0}"
 }
