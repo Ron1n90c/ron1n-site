@@ -975,5 +975,6 @@
 "written to your disk while it waits": "等待时写入硬盘的数据",
 "Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "你有Ronin Client吗？把这个代码填到其中的“我发送的内容”里，我们回复后会有消息提醒你。",
 "Measured on Linux, {d}.": "在Linux上测得，{d}。",
-"{0} KB": "{0} KB"
+"{0} KB": "{0} KB",
+"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "两位玩家（一位使用中文客户端，一位使用德语客户端）在上一个版本中仍然看到它。之后这个宏已重新制作。如果你用最新的Ronin也看到它，请用Ronin Client把你的战斗发给我们。"
 }

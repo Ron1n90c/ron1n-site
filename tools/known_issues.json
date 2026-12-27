@@ -9,7 +9,7 @@
   {
    "title": "Retribution Paladin: \"Judgment: spell not learned\"",
    "status": "watching",
-   "text": "One player with a Chinese client still sees it. In our own test Judgment works during Avenging Wrath. If you see it, please send your fight with the Ronin Client."
+   "text": "Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client."
   },
   {
    "title": "Windows shows a blue window for the Ronin Client",
@@ -45,11 +45,6 @@
    "title": "DoTs come only once per target (Retail)",
    "status": "fixed in 5.6.1",
    "text": "Moonfire, Sunfire, Rake, Agony, Garrote, Flame Shock, Lifebloom and others come back by themselves now. We are sorry, and thank you for the combat log that showed it. Press Update in /ronin."
-  },
-  {
-   "title": "Paladin: \"Judgment: spell not learned\"",
-   "status": "fixed in 5.6.1",
-   "text": "During Avenging Wrath, Judgment is Hammer of Wrath. The macro presses it by the right name now."
   },
   {
    "title": "Delve and Beginner: the defensive spell was missing",

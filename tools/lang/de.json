@@ -1109,5 +1109,6 @@
 "written to your disk while it waits": "auf deine Festplatte geschrieben, während er wartet",
 "Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "Hast du den Ronin Client? Trag diesen Code dort unter Was ich gesendet habe ein, und eine Nachricht sagt dir, wenn wir antworten.",
 "Measured on Linux, {d}.": "Gemessen unter Linux, {d}.",
-"{0} KB": "{0} KB"
+"{0} KB": "{0} KB",
+"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Zwei Spieler, einer mit chinesischem und einer mit deutschem Client, sahen es in der letzten Version noch. Seitdem ist das Makro neu gebaut. Wenn du es auch mit dem neuesten Ronin siehst, schick uns bitte deinen Kampf mit dem Ronin Client."
 }

@@ -1096,5 +1096,6 @@
 "written to your disk while it waits": "scriși pe disc cât timp așteaptă",
 "Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "Ai Ronin Client? Pune codul acesta acolo, la Ce am trimis, și un mesaj te anunță când răspundem.",
 "Measured on Linux, {d}.": "Măsurat pe Linux, {d}.",
-"{0} KB": "{0} KB"
+"{0} KB": "{0} KB",
+"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Doi jucători, unul cu client chinezesc și unul cu client german, încă o vedeau în versiunea trecută. De atunci macro-ul este construit din nou. Dacă o vezi și cu cel mai nou Ronin, te rugăm să ne trimiți lupta cu Ronin Client."
 }
