@@ -974,5 +974,6 @@
 "Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "У вас есть Ronin Client? Впишите этот код там в разделе «Что отправлено», и когда мы ответим, придёт сообщение.",
 "Measured on Linux, {d}.": "Измерено на Linux, {d}.",
 "{0} KB": "{0} КБ",
-"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Два игрока, один с китайским и один с немецким клиентом, видели это и в прошлой версии. С тех пор макрос собран заново. Если вы видите это и с новейшим Ronin, пришлите нам свой бой через Ronin Client."
+"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Два игрока, один с китайским и один с немецким клиентом, видели это и в прошлой версии. С тех пор макрос собран заново. Если вы видите это и с новейшим Ronin, пришлите нам свой бой через Ronin Client.",
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Пока не решено: игрок с китайским клиентом видит это и в {0}. Мы работаем над этим. Больше всего поможет бой с {=Avenging Wrath}, отправленный через Ronin Client."
 }

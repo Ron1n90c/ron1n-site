@@ -976,5 +976,6 @@
 "Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "Ronin Client가 있나요? 그곳의 내가 보낸 것에 이 코드를 넣으면, 답변할 때 알림이 옵니다.",
 "Measured on Linux, {d}.": "Linux에서 측정, {d}.",
 "{0} KB": "{0} KB",
-"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "중국어 클라이언트와 독일어 클라이언트를 쓰는 두 플레이어에게는 지난 버전에서도 나타났습니다. 그 뒤로 매크로를 새로 만들었습니다. 최신 Ronin에서도 보이면 Ronin Client로 전투를 보내 주세요."
+"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "중국어 클라이언트와 독일어 클라이언트를 쓰는 두 플레이어에게는 지난 버전에서도 나타났습니다. 그 뒤로 매크로를 새로 만들었습니다. 최신 Ronin에서도 보이면 Ronin Client로 전투를 보내 주세요.",
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "아직 해결되지 않았습니다. 중국어 클라이언트를 쓰는 한 플레이어에게 {0}에서도 나타납니다. 작업 중입니다. {=Avenging Wrath}을(를) 쓴 전투를 Ronin Client로 보내 주시면 가장 큰 도움이 됩니다."
 }

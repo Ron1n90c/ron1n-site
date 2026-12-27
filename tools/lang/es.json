@@ -1111,5 +1111,6 @@
 "Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "¿Tienes Ronin Client? Pon este código en Lo que he enviado, y un mensaje te avisa cuando respondamos.",
 "Measured on Linux, {d}.": "Medido en Linux, {d}.",
 "{0} KB": "{0} KB",
-"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Dos jugadores, uno con cliente chino y otro con cliente alemán, aún lo vieron en la última versión. Desde entonces el macro está hecho de nuevo. Si lo ves también con el Ronin más nuevo, envíanos tu combate con Ronin Client."
+"Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client.": "Dos jugadores, uno con cliente chino y otro con cliente alemán, aún lo vieron en la última versión. Desde entonces el macro está hecho de nuevo. Si lo ves también con el Ronin más nuevo, envíanos tu combate con Ronin Client.",
+"Not solved yet: a player with a Chinese client still sees it in {0}. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most.": "Aún sin resolver: un jugador con cliente chino lo sigue viendo en {0}. Estamos en ello. Lo que más nos ayuda es un combate con {=Avenging Wrath}, enviado con Ronin Client."
 }

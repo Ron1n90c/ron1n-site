@@ -8,8 +8,8 @@
   },
   {
    "title": "Retribution Paladin: \"Judgment: spell not learned\"",
-   "status": "watching",
-   "text": "Two players, one with a Chinese and one with a German client, still saw it in the last version. The macro is built new since then. If you see it with the newest Ronin too, please send your fight with the Ronin Client."
+   "status": "open",
+   "text": "Not solved yet: a player with a Chinese client still sees it in 5.7.0. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most."
   },
   {
    "title": "Windows shows a blue window for the Ronin Client",

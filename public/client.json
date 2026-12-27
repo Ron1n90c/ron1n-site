@@ -13,7 +13,7 @@
   "zh-tw": "每個回覆都有訊息提醒，等待時更輕巧",
   "ko": "모든 답변을 알림으로, 대기 중에는 훨씬 가볍게"
  },
- "addon": "5.7.0",
+ "addon": "5.7.1",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
   "sha256": "d10c3a71cb4de815d8c16b9af9dedbe913098a8b29e3f41b56d0da6cc5c55f54",
