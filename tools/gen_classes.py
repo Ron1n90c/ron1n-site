@@ -840,7 +840,9 @@ $('ls').addEventListener('click',function(){if(!file||!me)return;var btn=this;bt
 
 LEARN_JS = r"""<script>(function(){fetch('/api/stats').then(function(r){return r.json();}).then(function(j){
  var n=function(id,v){var e=document.getElementById(id);if(e)e.textContent=Number(v||0).toLocaleString('en');};
- n('lr',j.reports);n('lw',j.week);n('lf',j.fights);n('lp',j.presses);var fx=0;(j.status||[]).forEach(function(s){if(s.status==='fixed')fx=s.n;});n('lx',fx);n('cl',j.logs);n('cw',j.logweek);n('cn',j.loglines);n('cx',j.logfixed);
+ var c=function(l,k){var n=0;(l||[]).forEach(function(s){if(k.indexOf(s.status)>=0)n+=s.n;});return n;},R=j.status,L=j.logstatus,open=['received','checking'];
+ n('lr',j.reports);n('lf',j.fights);n('lp',j.presses);n('lx',c(R,['fixed']));n('la',c(R,['answered']));n('lo',c(R,open));
+ n('cl',j.logs);n('cn',j.loglines);n('cx',c(L,['fixed']));n('ca',c(L,['answered']));n('co',c(L,open));
 }).catch(function(){});})();</script>"""
 
 RCSS = '''<style>
@@ -911,10 +913,11 @@ def learned_page():
     body = ('<main class="wrap">\n<header class="phead"><span class="eyebrow">Open about how we work</span><h1>What we learned from your reports</h1>\n'
             '<p class="lede">Every fix below started with a player report or a combat log. This is how Ronin gets better: your fights, Ronin Simulation, a check spell by spell, then a release.</p></header>\n'
             '<section style="padding-top:6px"><div class="panel"><h2>Live numbers</h2><div class="nums">'
-            '<div><b id="lr">–</b><span>reports sent</span></div><div><b id="lw">–</b><span>this week</span></div><div><b id="lf">–</b><span>fights in them</span></div>'
-            '<div><b id="lp">–</b><span>key presses</span></div><div><b id="lx">–</b><span>reports fixed</span></div></div>'
-            '<h2 style="margin-top:28px">Combat logs</h2><div class="nums"><div><b id="cl">–</b><span>logs sent</span></div><div><b id="cw">–</b><span>this week</span></div>'
-            '<div><b id="cn">–</b><span>lines read</span></div><div><b id="cx">–</b><span>led to a fix</span></div></div>'
+            '<div><b id="lr">–</b><span>reports sent</span></div><div><b id="lf">–</b><span>fights in them</span></div><div><b id="lp">–</b><span>key presses</span></div>'
+            '<div><b id="lx">–</b><span>led to a fix</span></div><div><b id="la">–</b><span>read, nothing to repair</span></div><div><b id="lo">–</b><span>we look at them now</span></div></div>'
+            '<h2 style="margin-top:28px">Combat logs</h2><div class="nums"><div><b id="cl">–</b><span>logs sent</span></div><div><b id="cn">–</b><span>lines read</span></div>'
+            '<div><b id="cx">–</b><span>led to a fix</span></div><div><b id="ca">–</b><span>read, nothing to repair</span></div><div><b id="co">–</b><span>we look at them now</span></div></div>'
+            '<p class="mute" style="margin-top:14px"><b>Every report and every log is read.</b> Often the macro plays as it should. Then there is nothing to repair, and that is good news too.</p>'
             '<p class="mute">A combat log shows us every cast of your fight. It helps the most.</p><div class="cta"><a class="btn" href="/report.html#log">Send a combat log</a></div>'
             '<p class="ver">Counted live from the reports and combat logs sent on this site (anonymous). Older ones came as comments and are listed below.</p></div></section>\n'
             f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n<section>{PB.block()}</section>\n'
