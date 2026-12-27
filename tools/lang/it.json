@@ -1115,5 +1115,7 @@
 "Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "Windows avvisa per i programmi nuovi senza un certificato a pagamento. Ronin è gratuito e fatto da una sola persona, quindi non ne abbiamo ancora uno. Il client funziona allo stesso modo anche senza.",
 "Press More info, then Run anyway.": "Premi Ulteriori informazioni, poi Esegui comunque.",
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Vuoi essere sicuro? Confronta il numero SHA-{0} qui sotto con il tuo file. Se il tuo antivirus nomina una minaccia o l'installazione si ferma, non continuare e scrivicelo in <1>Le tue segnalazioni</1>.",
-"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows può mostrare un avviso blu. È normale, vedi sotto."
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows può mostrare un avviso blu. È normale, vedi sotto.",
+"Music": "Musica",
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Musica</1>: che l’hai accesa, così continua nella pagina successiva. Dimenticato quando chiudi la scheda."
 }

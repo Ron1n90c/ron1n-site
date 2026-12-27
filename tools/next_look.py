@@ -2,7 +2,29 @@
 """5.7: one look for the whole site (Ron1n, 26 Dec 2026: "every page like the new start page"). Top bar, menu, sky, footer and colours live only here."""
 CF = 'https://www.curseforge.com/wow/addons/ronin'
 LINKS = [('Classes', '/classes.html'), ('Guide', '/guide.html'), ('Ronin Tools', '/tools.html'), ('Results', '/results.html'), ('Your reports', '/reports.html')]
-CSS = '''
+MU_CSS = '''.mu{display:inline-flex;align-items:center;justify-content:center;gap:3px;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,187,92,.32);background:rgba(8,12,26,.7);cursor:pointer;padding:0;color:#b9c6e2}.mu[aria-pressed=true] svg,.mu[aria-pressed=false] i{display:none}.mu:hover{border-color:#f0bb5c}
+.mu i{width:3px;height:18px;border-radius:2px;background:#f0bb5c}.mu[aria-pressed=true]{border-color:#f0bb5c}.mu[aria-pressed=true] i:nth-of-type(1){transform:scaleY(.5)}.mu[aria-pressed=true] i:nth-of-type(2){transform:scaleY(1)}.mu[aria-pressed=true] i:nth-of-type(3){transform:scaleY(.65)}.mu[aria-pressed=true] i:nth-of-type(4){transform:scaleY(.85)}
+@media(max-width:1320px){.nr .nb:not(.go),.top .rt .line{display:none}}@media(max-width:520px){body:has(.lgb) .mu{margin-right:88px}}@media(max-width:380px){.nl,.top .lg{gap:8px!important;letter-spacing:.03em!important}.n1,.top{gap:8px!important}}'''
+MU = '<button class="mu" id="mu" type="button" aria-label="Music" title="Music" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 4.5 20 2.6v13.1a3.1 2.6 0 1 1-2-2.4V7.2L11 8.4v10.1a3.1 2.6 0 1 1-2-2.4z"/></svg><i></i><i></i><i></i><i></i></button>'
+MUSIC = r'''// (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
+// Music (27 Dec 2026, composed for Ronin): off until you press it. Nothing is loaded before that; off = everything is let go again. In this tab only: the next page goes on where the piece is.
+(function(){var b=document.getElementById('mu'),K='ron1n-music',L=57.6,P=.5,A=window.AudioContext||window.webkitAudioContext,c,g,wk,run=0;if(!b)return;if(!A){b.hidden=true;return}
+function get(k){try{return sessionStorage.getItem(k)}catch(e){}}function put(v){try{v?sessionStorage.setItem(K,v):sessionStorage.removeItem(K)}catch(e){}}
+function show(o){b.setAttribute('aria-pressed',o)}
+function load(x,f){return fetch('/assets/banners.'+f+'?v=1',{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(d){return new Promise(function(y,n){x.decodeAudioData(d,y,n)})})}
+function off(){run++;wk=null;show(false);put('');if(!c)return;var x=c,v=g;c=g=null;v.gain.setTargetAtTime(0,x.currentTime,.12);setTimeout(function(){x.close()},600)}
+function on(t0){var me=++run,x=c=new A({latencyHint:'playback'}),v=g=x.createGain();v.gain.value=0;v.connect(x.destination);show(true);t0=t0||Date.now();put(t0);
+var ogg=document.createElement('audio').canPlayType('audio/ogg; codecs=opus');
+(ogg?load(x,'ogg').catch(function(){return load(x,'mp3')}):load(x,'mp3')).then(function(d){if(me!==run)return;
+function go(){if(me!==run)return;var s=x.createBufferSource();s.buffer=d;s.loop=true;s.loopStart=P;s.loopEnd=P+L;s.connect(v);s.start(0,P+(Date.now()-t0)/1000%L);v.gain.setTargetAtTime(.4,x.currentTime,.5);d=null}
+if(document.hidden)x.suspend();if(x.state==='running'||document.hidden)return go();
+var w=['pointerdown','keydown','touchend'];function wake(e){if(e&&b.contains(e.target))return;wk=null;x.resume().then(function(){w.forEach(function(q){removeEventListener(q,wake,true)});go()})}   // the browser wants one click on every new page first
+var done=0,g0=go;go=function(){if(!done){done=1;g0()}};x.resume().then(function(){go()});wk=wake;w.forEach(function(q){addEventListener(q,wake,true)})}).catch(function(){if(me===run)off()})}
+b.onclick=function(){wk?wk():c?off():on()};
+document.addEventListener('visibilitychange',function(){if(c)document.hidden?c.suspend():c.resume()});   // another tab: silence and no work
+var t=+get(K);if(t)addEventListener('load',function(){setTimeout(function(){if(!c)on(t)},300)})})();
+'''
+CSS = MU_CSS + '''
 /* ---------- 5.7 one look ---------- */
 :root{--bg:#05070f;--fg:#edf2ff;--mute:#b0bedb;--panel:#0d1530;--panel2:#142046;--line:rgba(110,160,255,.17);--line2:#2a3c6c;--teal:#8fc4ff}
 body{background:#05070f;font-weight:500;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -22,7 +44,7 @@ html{scroll-padding-top:96px}
 .nm{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,187,92,.32);background:rgba(8,12,26,.7);color:#fff;font-size:1.2rem;cursor:pointer}
 .nx{position:fixed;inset:0;z-index:40;background:rgba(5,7,15,.97);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:70px 32px 30px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.nx.on{opacity:1;visibility:visible}.nx a{color:#fff;font-weight:700;font-size:clamp(1.5rem,7vw,2.1rem);padding:9px 0;text-decoration:none}.nx a.g{color:var(--gold)}.nx .nm{display:block;position:absolute;top:14px;right:16px}
 .lgb{top:15px!important;right:clamp(16px,4vw,48px)!important;z-index:21!important}.lgb>button{border-radius:999px!important;border-color:rgba(240,187,92,.32)!important;background:rgba(8,12,26,.7)!important}
-@media(max-width:1240px){.n1 nav{gap:20px}}@media(max-width:1180px){.n1 nav,.nr .nb:not(.go){display:none}.nm{display:block}.nr,body:has(.lgb) .nr{padding-right:0}body:has(.lgb) .nr .nb.go{margin-right:88px}.lgb{right:calc(clamp(16px,4vw,48px) + 56px)!important;top:15px!important}}@media(max-width:520px){.nr .nb.go{display:none}.nr{padding-left:88px}}
+@media(max-width:1240px){.n1 nav{gap:20px}}@media(max-width:1180px){.n1 nav,.nr .nb:not(.go){display:none}.nm{display:block}.nr,body:has(.lgb) .nr{padding-right:0}body:has(.lgb) .nr .nb.go{margin-right:88px}.lgb{right:calc(clamp(16px,4vw,48px) + 56px)!important;top:15px!important}}@media(max-width:520px){.nr .nb.go{display:none}.nr{padding-left:0}}
 .nf{margin-top:60px;padding:64px 0 34px;background:#070b19;border-top:1px solid rgba(240,187,92,.2);color:#8f9fc2;font-size:1rem}.nf a{color:#b9c6e2;text-decoration:none;display:inline-block;padding:7px 0}.nf a:hover{color:var(--gold)}.nw{width:min(1160px,calc(100% - 40px));margin:auto}
 .ng{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:36px 30px}.ng p{margin:14px 0 20px;max-width:19em;color:#b9c6e2}.ng nav{display:flex;flex-direction:column;align-items:flex-start}.ng nav b{color:#fff;margin-bottom:8px}.nf a.nl{color:#fff;display:inline-flex}.nf a.nb{display:inline-flex;padding:0 20px;color:#120c02}
 .nt{margin:44px 0 0;padding:24px 0;border-top:1px solid #1b2747;font-size:.84rem}.nt p{margin:0 0 8px;max-width:74em}.nt a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}.nz{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:center;border-top:1px solid #1b2747;padding-top:20px;font-size:.88rem}.nz nav{display:flex;flex-wrap:wrap;gap:2px 22px}
@@ -50,7 +72,7 @@ def _l(path, menu=False): return ''.join(f'<a href="{h}"{" aria-current=page" if
 def top(path):
     client = '<a class="{}" href="/client.html">Ronin Client</a>'
     return (f'<canvas id="sky" aria-hidden="true"></canvas><header class="n1" id="n1"><a class="nl" href="/"><img src="/assets/logo-256.png" alt="" width="40" height="40">RONIN</a><nav aria-label="Ronin">{_l(path)}</nav>'
-            f'<div class="nr">{client.format("nb")}<a class="nb go" href="{CF}" target="_blank" rel="noopener">Get Ronin</a><button class="nm" id="nm" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nx">☰</button></div></header>'
+            f'<div class="nr">{MU}{client.format("nb")}<a class="nb go" href="{CF}" target="_blank" rel="noopener">Get Ronin</a><button class="nm" id="nm" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nx">☰</button></div></header>'
             f'<div class="nx" id="nx"><button class="nm" type="button" aria-label="Close menu">×</button>{_l(path)}{client.format("")}<a href="/review.html">Reviews</a><a class="g" href="{CF}">Get Ronin</a></div>')
 def foot(kofi, patreon, gseu):
     o = 'target="_blank" rel="noopener"'
@@ -59,4 +81,4 @@ def foot(kofi, patreon, gseu):
 <nav aria-label="Better together"><b>Better together</b><a href="/reports.html">Your reports</a><a href="/review.html">Reviews</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a><a href="/about.html">About Ron1n</a><a href="/about.html#support">Support Ronin</a></nav>
 <nav aria-label="Links"><b>Links</b><a href="{CF}" {o}>CurseForge</a><a href="{kofi}" {o}>Ko-fi</a><a href="{patreon}" {o}>Patreon</a><a href="{gseu}" {o}>GSE United</a></nav></div>
 <div class="nt"><p>World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is a fan project. It is not made, checked or supported by Blizzard Entertainment.</p><p>GSE is a separate add-on by its own authors. Ronin is made with the help of AI: <a href="/about.html#ai">how it is made</a>.</p></div>
-<div class="nz"><span>© 2026 Ron1n90c (Ron1n). All rights reserved.</span><nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a><a href="/copyright.html">Copyright</a></nav></div></div></footer><script src="/assets/sky.js?v=2" defer></script>'''
+<div class="nz"><span>© 2026 Ron1n90c (Ron1n). All rights reserved.</span><nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a><a href="/copyright.html">Copyright</a></nav></div></div></footer><script src="/assets/sky.js?v=2" defer></script><script src="/assets/music.js?v=1" defer></script>'''

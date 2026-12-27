@@ -979,5 +979,7 @@
 "Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "Windows предупреждает о новых программах без платного сертификата. Ronin бесплатный, и его делает один человек, поэтому сертификата у нас пока нет. Без него клиент работает точно так же.",
 "Press More info, then Run anyway.": "Нажмите «Подробнее», затем «Выполнить в любом случае».",
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Хотите проверить? Сравните число SHA-{0} ниже со своим файлом. Если антивирус называет угрозу или установка прерывается, не продолжайте и напишите нам в разделе <1>Ваши отчёты</1>.",
-"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} МБ. Windows может показать синее предупреждение. Это нормально, подробнее ниже."
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} МБ. Windows может показать синее предупреждение. Это нормально, подробнее ниже.",
+"Music": "Музыка",
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Музыка</1>: что вы её включили, чтобы она продолжалась на следующей странице. Забывается, когда вы закрываете вкладку."
 }

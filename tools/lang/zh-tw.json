@@ -981,5 +981,7 @@
 "Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "對於沒有付費憑證的新程式，Windows會發出警告。Ronin是免費的，由一個人製作，所以我們還沒有憑證。沒有憑證，用戶端也一樣正常運作。",
 "Press More info, then Run anyway.": "點擊「更多資訊」，然後點擊「仍要執行」。",
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "想確認一下？請將下面的SHA-{0}數值與你的檔案比對。如果防毒軟體指出具體威脅，或者安裝中斷，請不要繼續，並在<1>你的報告</1>告訴我們。",
-"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB。Windows可能顯示藍色警告。這是正常的，請看下方說明。"
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB。Windows可能顯示藍色警告。這是正常的，請看下方說明。",
+"Music": "音樂",
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>音樂</1>：記住你已開啟音樂，以便在下一頁繼續播放。關閉分頁後即清除。"
 }

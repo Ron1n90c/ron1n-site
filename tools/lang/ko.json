@@ -981,5 +981,7 @@
 "Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "Windows는 유료 인증서가 없는 새 프로그램에 경고를 표시합니다. Ronin은 무료이고 한 사람이 만들기 때문에 아직 인증서가 없습니다. 인증서가 없어도 클라이언트는 똑같이 작동합니다.",
 "Press More info, then Run anyway.": "'추가 정보'를 누른 다음 '실행'을 누르세요.",
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "확인하고 싶으신가요? 아래의 SHA-{0} 값을 파일과 비교하세요. 백신이 구체적인 위협을 알리거나 설치가 중단되면 계속하지 말고 <1>내 보고서</1>에서 알려 주세요.",
-"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows에 파란 경고가 뜰 수 있습니다. 정상이며, 아래 설명을 보세요."
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows에 파란 경고가 뜰 수 있습니다. 정상이며, 아래 설명을 보세요.",
+"Music": "음악",
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>음악</1>: 음악을 켰다는 사실을 기억해 다음 페이지에서도 이어집니다. 탭을 닫으면 지워집니다."
 }

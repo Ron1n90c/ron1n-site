@@ -1102,5 +1102,7 @@
 "Windows warns about new programs without a paid certificate. Ronin is free and made by one person, so we do not have one yet. The client works the same without it.": "Windows avertizează la programele noi care nu au un certificat plătit. Ronin este gratuit și făcut de un singur om, așa că încă nu avem unul. Clientul funcționează la fel și fără el.",
 "Press More info, then Run anyway.": "Apasă More info, apoi Run anyway.",
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Vrei să fii sigur? Compară numărul SHA-{0} de mai jos cu fișierul tău. Dacă antivirusul numește o amenințare sau instalarea se oprește, te rugăm să nu continui și să ne spui la <1>Rapoartele tale</1>.",
-"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows poate arăta o avertizare albastră. Este normal, vezi mai jos."
+"{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows poate arăta o avertizare albastră. Este normal, vezi mai jos.",
+"Music": "Muzică",
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Muzică</1>: că ai pornit-o, ca să continue pe pagina următoare. Se uită când închizi fila."
 }

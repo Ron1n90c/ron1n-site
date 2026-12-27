@@ -1049,6 +1049,7 @@ def main():
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
     print('site built:', len(out), 'pages, version', VERSION)
     open(os.path.join(PUB, 'assets', 'sky.js'), 'w', encoding='utf-8').write(NL.SKY)
+    open(os.path.join(PUB, 'assets', 'music.js'), 'w', encoding='utf-8').write(NL.MUSIC)
     import i18n; i18n.build()
 
 
