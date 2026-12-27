@@ -1,5 +1,6 @@
 import { auth, review } from './auth.js';
 import { icon } from './icon.js';
+import { news } from './news.js';
 import { allowed, full, store, remove, stats, clock } from './logs.js';
 // Ronin site worker (18 Dec 2026): static site (public/) + anonymous /ronin report inbox.
 // POST /api/report  {text, website(honeypot)} -> {id}      GET /api/report/<id> -> status (never the text)
@@ -122,5 +123,5 @@ export default {
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
     return env.ASSETS.fetch(req);
   },
-  async scheduled(ev, env) { await clock(env); }
+  async scheduled(ev, env) { try { await news(env); } catch (e) { console.log('news', String(e)); } await clock(env); }
 };
