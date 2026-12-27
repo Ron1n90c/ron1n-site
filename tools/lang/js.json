@@ -88,5 +88,6 @@
 "Keeping only your fights and hiding every name…",
 "{0} macros",
 "{0} macro",
-"{a} ({0}): {1} % quiet. {b} ({2}): {3} % quiet."
+"{a} ({0}): {1} % quiet. {b} ({2}): {3} % quiet.",
+"Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer."
 ]

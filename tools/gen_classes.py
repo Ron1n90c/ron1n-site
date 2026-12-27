@@ -778,7 +778,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var t=document.getEle
  fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t,what:document.getElementById('rw').value,website:document.getElementById('rh').value})})
  .then(function(r){return r.json().then(function(j){return [r.ok,j];});}).then(function(x){b.disabled=false;b.textContent='Send report';
   if(!x[0]){o.innerHTML='<p class="err">'+(x[1].error||'Something went wrong, please try again.')+'</p>';return;}
-  var id=x[1].id;o.innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This report was already sent: same code.':'Your report is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Keep it to follow what happens: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p></div>';f.reset();})
+  var id=x[1].id;o.innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This report was already sent: same code.':'Your report is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Keep it to follow what happens: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p><p class="ver">Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.</p></div>';f.reset();})
  .catch(function(){b.disabled=false;b.textContent='Send report';o.innerHTML='<p class="err">No connection. Please try again.</p>';});});})();</script>"""
 
 STATUS_JS = r"""<script>(function(){if(/^#all=/.test(location.hash)){location.replace('/reports.html'+location.hash);return}var f=document.getElementById('sf'),i=document.getElementById('si'),o=document.getElementById('so');
@@ -834,7 +834,7 @@ $('ls').addEventListener('click',function(){if(!file||!me)return;var btn=this;bt
    fetch('/api/log',{method:'POST',body:gz,headers:{'content-type':'application/gzip','x-ronin-raw':String(raw),'x-ronin-lines':String(keep.length),'x-ronin-fights':String(fights),'x-ronin-world':world,'x-ronin-note':encodeURIComponent($('ln').value.slice(0,600))}})
    .then(function(r){return r.json().then(function(j){return[r.ok,j];});}).then(function(x){btn.disabled=false;$('lmsg').textContent='';
     if(!x[0]){$('lo').innerHTML='<p class="err">'+esc(x[1].error||'Something went wrong, please try again.')+'</p>';return;}
-    var id=x[1].id;$('lo').innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This log was already sent: same code.':'Your combat log is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Follow it: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p></div>';})
+    var id=x[1].id;$('lo').innerHTML='<div class="okbox"><p><b>Thank you!</b> '+(x[1].again?'This log was already sent: same code.':'Your combat log is in.')+'</p><p>Your code: <code class="big">'+id+'</code></p><p class="ver">Follow it: <a href="/status.html?id='+id+'">status of '+id+'</a>.</p><p class="ver">Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.</p></div>';})
    .catch(function(){btn.disabled=false;$('lo').innerHTML='<p class="err">No connection. Please try again.</p>';});});});});
 })();</script>
 """

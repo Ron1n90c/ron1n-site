@@ -1,27 +1,27 @@
 {
- "version": "0.3.3",
- "news": "Speaks your language now: 11 to choose from",
+ "version": "0.3.4",
+ "news": "A message for every answer, and much lighter while it waits",
  "news_in": {
-  "de": "Spricht jetzt deine Sprache: 11 zur Auswahl",
-  "fr": "Parle maintenant ta langue : 11 au choix",
-  "es": "Ahora habla tu idioma: 11 a elegir",
-  "it": "Ora parla la tua lingua: 11 a scelta",
-  "pt": "Agora fala o seu idioma: 11 para escolher",
-  "ro": "Vorbește acum limba ta: 11 la alegere",
-  "ru": "Теперь говорит на вашем языке: 11 на выбор",
-  "zh": "现在会说你的语言：共11种可选",
-  "zh-tw": "現在會說你的語言：共11種可選",
-  "ko": "이제 11개 언어로 말합니다"
+  "de": "Eine Nachricht für jede Antwort, und viel sparsamer beim Warten",
+  "fr": "Un message pour chaque réponse, et bien plus léger pendant qu'il attend",
+  "es": "Un mensaje por cada respuesta, y mucho más ligero mientras espera",
+  "it": "Un messaggio per ogni risposta, e molto più leggero mentre aspetta",
+  "pt": "Uma mensagem para cada resposta, e muito mais leve enquanto espera",
+  "ro": "Un mesaj pentru fiecare răspuns și mult mai ușor cât timp așteaptă",
+  "ru": "Сообщение о каждом ответе, и намного легче во время ожидания",
+  "zh": "每个回复都有消息提醒，等待时更轻巧",
+  "zh-tw": "每個回覆都有訊息提醒，等待時更輕巧",
+  "ko": "모든 답변을 알림으로, 대기 중에는 훨씬 가볍게"
  },
  "addon": "5.7.0",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
-  "sha256": "09e9f004d144a38b1f5b7fb8505d90fc4e342666938b1c88aac7f36e87759602",
-  "size": 6773240
+  "sha256": "d10c3a71cb4de815d8c16b9af9dedbe913098a8b29e3f41b56d0da6cc5c55f54",
+  "size": 6838776
  },
  "windows": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client_Setup.exe",
-  "sha256": "9ad658d923a807e1cb7fef60ed15d7beb613f9cb6acf4871d3980e1c79799c81",
-  "size": 3459235
+  "sha256": "0dabea4d95998917b9f4bf54228c638d668a388440e636559365d089205b7fa2",
+  "size": 3503193
  }
 }

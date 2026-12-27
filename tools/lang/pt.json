@@ -1101,5 +1101,13 @@
 "ronin": "ronin",
 "Ronin speaks <1>your language</1>": "O Ronin fala <1>o seu idioma</1>",
 "Pick yours once. The site remembers it.": "Escolha uma vez. O site lembra.",
-"{0} languages": "{0} idiomas"
+"{0} languages": "{0} idiomas",
+"When we answer your report, a small message tells you. Only you get it": "Quando respondemos ao seu relatório, uma pequena mensagem avisa. Só você a recebe",
+"Written in Rust: small, quick, and nothing else to install. You will not notice it.": "Escrito em Rust: pequeno, rápido e sem mais nada para instalar. Você nem vai notar.",
+"The same three skins as in the add-on. The stars behind the window move slowly and rest when you do nothing. You can switch them off.": "As mesmas três skins do add-on. As estrelas atrás da janela se movem devagar e descansam quando você não faz nada. Você pode desligá-las.",
+"of one processor core while it waits": "de um núcleo do processador enquanto espera",
+"written to your disk while it waits": "gravados no seu disco enquanto espera",
+"Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "Você tem o Ronin Client? Coloque este código em O que enviei, e uma mensagem avisa quando respondermos.",
+"Measured on Linux, {d}.": "Medido no Linux, {d}.",
+"{0} KB": "{0} KB"
 }

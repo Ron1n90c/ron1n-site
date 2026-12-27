@@ -967,5 +967,13 @@
 "Retail": "본서버",
 "Retail · Midnight": "본서버 · 한밤",
 "Support": "후원",
-"{0} languages": "{0}개 언어"
+"{0} languages": "{0}개 언어",
+"When we answer your report, a small message tells you. Only you get it": "보고서에 답변하면 작은 알림이 옵니다. 나에게만 옵니다",
+"Written in Rust: small, quick, and nothing else to install. You will not notice it.": "Rust로 작성되어 작고 빠르며, 다른 것은 설치할 필요가 없습니다. 있는지도 모를 정도입니다.",
+"The same three skins as in the add-on. The stars behind the window move slowly and rest when you do nothing. You can switch them off.": "애드온과 같은 세 가지 스킨. 창 뒤의 별이 천천히 움직이고, 아무것도 하지 않으면 쉽니다. 끌 수 있습니다.",
+"of one processor core while it waits": "대기 중 프로세서 코어 하나의 사용률",
+"written to your disk while it waits": "대기 중 디스크에 쓰는 양",
+"Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "Ronin Client가 있나요? 그곳의 내가 보낸 것에 이 코드를 넣으면, 답변할 때 알림이 옵니다.",
+"Measured on Linux, {d}.": "Linux에서 측정, {d}.",
+"{0} KB": "{0} KB"
 }

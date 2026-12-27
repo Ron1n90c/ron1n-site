@@ -967,5 +967,13 @@
 "Retail": "正式服",
 "Retail · Midnight": "正式服 · 至暗之夜",
 "Support": "支持",
-"{0} languages": "{0}种语言"
+"{0} languages": "{0}种语言",
+"When we answer your report, a small message tells you. Only you get it": "我们回复你的报告后，会有一条小消息提醒你。只有你会收到",
+"Written in Rust: small, quick, and nothing else to install. You will not notice it.": "用Rust编写：小巧、快速，无需安装其他东西。你不会察觉到它。",
+"The same three skins as in the add-on. The stars behind the window move slowly and rest when you do nothing. You can switch them off.": "和插件相同的三种外观。窗口后面的星星缓缓移动，你不操作时它们会静止。你可以关闭它们。",
+"of one processor core while it waits": "等待时占用的单个处理器核心",
+"written to your disk while it waits": "等待时写入硬盘的数据",
+"Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "你有Ronin Client吗？把这个代码填到其中的“我发送的内容”里，我们回复后会有消息提醒你。",
+"Measured on Linux, {d}.": "在Linux上测得，{d}。",
+"{0} KB": "{0} KB"
 }

@@ -965,5 +965,13 @@
 "DPS": "Урон",
 "Heal": "Лечение",
 "Support": "Поддержка",
-"{0} languages": "Языков: {0}"
+"{0} languages": "Языков: {0}",
+"When we answer your report, a small message tells you. Only you get it": "Когда мы ответим на ваш отчёт, придёт небольшое сообщение. Его получите только вы",
+"Written in Rust: small, quick, and nothing else to install. You will not notice it.": "Написан на Rust: маленький, быстрый, и больше ничего не нужно устанавливать. Вы его не заметите.",
+"The same three skins as in the add-on. The stars behind the window move slowly and rest when you do nothing. You can switch them off.": "Те же три оформления, что и в аддоне. Звёзды за окном медленно движутся и отдыхают, когда вы ничего не делаете. Их можно выключить.",
+"of one processor core while it waits": "одного ядра процессора во время ожидания",
+"written to your disk while it waits": "записано на диск во время ожидания",
+"Do you have Ronin Client? Put this code under What I sent there, and a message tells you when we answer.": "У вас есть Ronin Client? Впишите этот код там в разделе «Что отправлено», и когда мы ответим, придёт сообщение.",
+"Measured on Linux, {d}.": "Измерено на Linux, {d}.",
+"{0} KB": "{0} КБ"
 }
