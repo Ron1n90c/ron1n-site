@@ -423,7 +423,7 @@
 "Install Ronin and GSE, type <1>/ronin</1>, press Quick Start.": "Installiere Ronin und GSE, gib <1>/ronin</1> ein, drücke Quick Start.",
 "Specialization": "Spezialisierung",
 "Fast, fierce and always in the fight.": "Schnell, wild und immer im Kampf.",
-"Vengeance and Havoc / Devourer: one key for the rotation; the AoE macro for packs. Movement (Fel Rush, Infernal Strike) stays yours.": "Rachsucht und Verwüstung / Devourer: eine Taste für die Rotation, das AoE-Makro für Gruppen. Bewegung (Teufelsrausch, Infernoschlag) bleibt bei dir.",
+"Vengeance and Havoc / Devourer: one key for the rotation; the AoE macro for packs. Movement (Fel Rush, Infernal Strike) stays yours.": "Rachsucht und Verwüstung / Devourer: eine Taste für die Rotation, das AoE-Makro für Gruppen. Bewegung ({=Fel Rush}, {=Infernal Strike}) bleibt bei dir.",
 "Retail and WoW: Forever": "Retail und WoW: Forever",
 "Four forms. One key.": "Vier Gestalten. Eine Taste.",
 "Healer, Retail. Tested on {d}.": "Heiler, Retail. Getestet am {d}.",
@@ -930,10 +930,10 @@
 "Feral Druid: Cat and Bear on one button": "Wildheitsdruide: Katze und Bär auf einem Knopf",
 "What we learned from your reports": "Was wir aus euren Meldungen gelernt haben",
 "Every DPS macro now uses both trinkets together with the big cooldowns, only in combat.": "Jedes DPS-Makro nutzt jetzt beide Schmuckstücke zusammen mit den großen Cooldowns, nur im Kampf.",
-"This log showed more casts than our simulator. Some buttons turn into another spell for a moment, for example Hand of Gul'dan into Ruination. Our simulator thought the button is blocked then and learned a wrong order. It is repaired, and every Retail damage and tank macro was arranged again. Fury presses Recklessness, Havoc Metamorphosis and Brewmaster Keg Smash again.": "Dieses Log zeigte mehr Zauber als unser Simulator. Manche Knöpfe werden kurz zu einem anderen Zauber, zum Beispiel {=Hand of Gul'dan} zu Ruination. Unser Simulator hielt den Knopf dann für gesperrt und lernte eine falsche Reihenfolge. Das ist repariert, und jedes Schadens- und Tank-Makro für Retail wurde neu geordnet. Furor drückt wieder {=Recklessness}, Verwüstung {=Metamorphosis} und Braumeister {=Keg Smash}.",
+"This log showed more casts than our simulator. Some buttons turn into another spell for a moment, for example Hand of Gul'dan into Ruination. Our simulator thought the button is blocked then and learned a wrong order. It is repaired, and every Retail damage and tank macro was arranged again. Fury presses Recklessness, Havoc Metamorphosis and Brewmaster Keg Smash again.": "Dieses Log zeigte mehr Zauber als unser Simulator. Manche Knöpfe werden kurz zu einem anderen Zauber, zum Beispiel {=Hand of Gul'dan} zu {=Ruination}. Unser Simulator hielt den Knopf dann für gesperrt und lernte eine falsche Reihenfolge. Das ist repariert, und jedes Schadens- und Tank-Makro für Retail wurde neu geordnet. Furor drückt wieder {=Recklessness}, Verwüstung {=Metamorphosis} und Braumeister {=Keg Smash}.",
 "It comes right after Ghostly Strike now, in the seven seconds where it works without Stealth. In our simulator +{0} to +{1} % damage.": "Sie kommt jetzt direkt nach {=Ghostly Strike}, in den sieben Sekunden, in denen sie ohne Verstohlenheit geht. In unserem Simulator +{0} bis +{1} % Schaden.",
 "Enhancement Shaman stood still between shocks": "Verstärkungsschamane stand zwischen den Schocks still",
-"Our simulator treated Eclipse and Demolish as spells that are only sometimes on your bar. Fixed, a new check looks for this mistake before every release, and the touched macros were searched again.": "Unser Simulator behandelte Eclipse und Demolish wie Zauber, die nur manchmal auf der Leiste sind. Behoben, eine neue Prüfung sucht diesen Fehler vor jeder Version, und die betroffenen Makros wurden neu gesucht.",
+"Our simulator treated Eclipse and Demolish as spells that are only sometimes on your bar. Fixed, a new check looks for this mistake before every release, and the touched macros were searched again.": "Unser Simulator behandelte Eclipse und {=Demolish} wie Zauber, die nur manchmal auf der Leiste sind. Behoben, eine neue Prüfung sucht diesen Fehler vor jeder Version, und die betroffenen Makros wurden neu gesucht.",
 "Priest Damage {0}-{1}: Holy Fire never came": "Priester Schaden {0}-{1}: {=Holy Fire} kam nie",
 "Live numbers": "Live-Zahlen",
 "Trinkets were not used on WoW: Forever": "Schmuckstücke wurden in WoW: Forever nicht benutzt",
@@ -1098,5 +1098,7 @@
 "Pick your stars first.": "Wähle zuerst deine Sterne.",
 "The reviews could not load. Please try again in a minute.": "Die Bewertungen konnten nicht geladen werden. Bitte versuch es in einer Minute noch einmal.",
 "Yes, delete my account and all my reviews": "Ja, mein Konto und alle meine Bewertungen löschen",
-"ronin": "ronin"
+"ronin": "ronin",
+"Ronin speaks <1>your language</1>": "Ronin spricht <1>deine Sprache</1>",
+"Pick yours once. The site remembers it.": "Wähl sie einmal. Die Seite merkt sie sich."
 }

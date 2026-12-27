@@ -751,7 +751,7 @@
 "Hi, I'm <1>Ron1n</1>": "Salut, sunt <1>Ron1n</1>",
 "You play with your family, or alone. You have two hours a week, or every evening. Your health makes many keys hard, or you simply want to enjoy the game. It does not matter. I only try to help.": "Joci cu familia sau singur. Ai două ore pe săptămână sau fiecare seară. Sănătatea ta face grele multe taste, sau vrei pur și simplu să te bucuri de joc. Nu contează. Eu încerc doar să ajut.",
 "Who makes Ronin, why it is free, and how AI helps to build it.": "Cine face Ronin, de ce e gratuit și cum ajută AI la construirea lui.",
-"Made with AI, openly": "Făcut cu AI, pe față",
+"Made with AI, openly": "Făcut cu AI, spus deschis",
 "Tank, DPS, Heal": "Tank, DPS, Heal",
 "Today": "Astăzi",
 "Ronin is for everyone.": "Ronin e pentru toți.",
@@ -1085,5 +1085,7 @@
 "Pick your stars first.": "Alege întâi stelele.",
 "The reviews could not load. Please try again in a minute.": "Recenziile nu s-au putut încărca. Încearcă din nou într-un minut.",
 "Yes, delete my account and all my reviews": "Da, șterge contul meu și toate recenziile mele",
-"ronin": "ronin"
+"ronin": "ronin",
+"Ronin speaks <1>your language</1>": "Ronin vorbește <1>limba ta</1>",
+"Pick yours once. The site remembers it.": "Alege-o o dată. Site-ul o ține minte."
 }
