@@ -162,7 +162,7 @@ def opts(p, low=True):
             + (f'<label class="ck"><input type="checkbox" id="{p}l">Target below 20 % health</label>' if low else '') + '</div>')
 
 
-def vid(n, label): return f'<div class="tvid"><video controls playsinline preload="none" poster="/assets/tool-{n}.jpg" src="/assets/tool-{n}.mp4" aria-label="{label}"></video></div>'
+def vid(n, label): return f'<div class="tvid"><video controls playsinline preload="none" poster="/assets/tool-{n}.jpg?v=57" src="/assets/tool-{n}.mp4?v=57" aria-label="{label}"></video></div>'
 
 
 def build(G, path):

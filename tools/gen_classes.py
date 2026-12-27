@@ -1004,7 +1004,7 @@ def check_page():
 <div class="cta" style="justify-content:flex-start"><button class="btn primary" id="cb" type="submit">Check my macro</button><button class="btn" id="ce" type="button">Show me an example</button></div></form>
 <p class="ver">Your string stays with you: the Analyzer is written in Rust and runs inside your browser. Nothing is sent and nothing is saved.</p></div><div id="co" aria-live="polite"></div></section>
 <section><h2>Ronin learned this the hard way</h2><p class="lede" style="margin-bottom:22px">Much of what this check knows comes from our own mistakes and from reports players sent us. When we learn something new, it learns it too.</p>
-<div class="cvid"><video controls playsinline preload="none" poster="/assets/ronin-helps.jpg" src="/assets/ronin-helps.mp4" aria-label="Short film: Ronin wants to help"></video>
+<div class="cvid"><video controls playsinline preload="none" poster="/assets/ronin-helps.jpg?v=57" src="/assets/ronin-helps.mp4?v=57" aria-label="Short film: Ronin wants to help"></video>
 <ul><li><b>Too long in Italian</b>Our steps fit in English. In Italian some were too long, and a player told us. Now every step is measured in all client languages.</li>
 <li><b>Spells that never came</b>Some of our important spells stood behind another one in every step. They looked fine in the text and were never cast.</li>
 <li><b>Presses that did nothing</b>Execute, Exorcism or Hammer of Wrath at the start of a step: most of the time they cannot be used, and the press was gone.</li>
