@@ -4,12 +4,12 @@ var box=document.querySelector('.hero')||document.querySelector('.phead'),home=b
 var now=new Date(),end=new Date(2027,0,7),holiday=now<end,h=document.getElementById('hol');
 if(h&&holiday)h.hidden=false;
 // light that follows the mouse (or the finger) on cards and buttons
-var SEL='.panel,.stat,.btn,.card,.cls,details.faq,details.tcls,.dl',cur=null;
-document.addEventListener('pointermove',function(e){var g=e.target.closest&&e.target.closest(SEL);if(g!==cur){if(cur)cur.classList.remove('lit');cur=g;if(g)g.classList.add('lit')}
-if(g){var b=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-b.left)+'px');g.style.setProperty('--my',(e.clientY-b.top)+'px')}},{passive:true});
+var SEL='.panel,.stat,.btn,.card,.cls,details.faq,details.tcls,.dl',cur=null,ev=null;
+document.addEventListener('pointermove',function(p){if(ev){ev=p;return}ev=p;requestAnimationFrame(function(){var e=ev;ev=null;var g=e.target.closest&&e.target.closest(SEL);if(g!==cur){if(cur)cur.classList.remove('lit');cur=g;if(g)g.classList.add('lit')}
+if(g){var b=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-b.left)+'px');g.style.setProperty('--my',(e.clientY-b.top)+'px')}})},{passive:true});
 document.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest(SEL);if(g){var b=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-b.left)+'px');g.style.setProperty('--my',(e.clientY-b.top)+'px');g.classList.add('lit');if(e.pointerType!='mouse')setTimeout(function(){g.classList.remove('lit')},900)}},{passive:true});
 if(!box||!window.requestAnimationFrame)return;
-var c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;c.className='fx';c.setAttribute('aria-hidden','true');box.insertBefore(c,box.firstChild);
+var c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;c.className='fx';c.setAttribute('aria-hidden','true');box.insertBefore(c,box.firstChild);if(getComputedStyle(c).display=='none'){c.remove();return}
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches,W,H,D,ox,oy,L=[],S=[],seed=4,vis=true,t0=performance.now(),last=0;
 function r(){seed=(seed*9301+49297)%233280;return seed/233280}
 function g(){return (r()+r()+r()+r()-2)*.9}

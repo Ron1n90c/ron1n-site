@@ -384,7 +384,7 @@ def page(path, title, desc, body, active='', extra_head=''):
 <body>
 {NL.top(path)}
 {body}
-<script src="/assets/fx.js?v=2" defer></script>
+<script src="/assets/fx.js?v=3" defer></script>
 {NL.foot(KOFI, PATREON, GSEU)}
 {JS}
 </body></html>

@@ -10,8 +10,8 @@ CSS = '''<style>
 .big1,.sec h2,.sec h3{font-family:Poppins,system-ui,sans-serif;font-weight:400;letter-spacing:0}
 .scene{position:relative;overflow:hidden;isolation:isolate;min-height:620px;display:flex;align-items:flex-end}
 .scene .pic{position:absolute;inset:0 0 0 auto;width:min(1050px,74vw);z-index:-2;-webkit-mask:linear-gradient(90deg,transparent,#000 46%);mask:linear-gradient(90deg,transparent,#000 46%)}
-.scene .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;transform:scale(1.06) translate(var(--px,0),var(--py,0));transition:transform .5s cubic-bezier(.2,.7,.3,1);animation:sc 1.4s ease-out both}
-@keyframes sc{from{opacity:0;filter:brightness(2.2) blur(9px)}}
+.scene .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;transform:scale(1.06) translate(var(--px,0),var(--py,0));transition:transform .5s cubic-bezier(.2,.7,.3,1);animation:sc 1.2s ease-out backwards}
+@keyframes sc{from{opacity:0}}
 .scene::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg),transparent 34%),linear-gradient(180deg,rgba(7,11,24,.55),transparent 22%)}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .scene .in{padding:120px 0 54px;max-width:560px}

@@ -27,6 +27,8 @@ html{scroll-padding-top:96px}
 .ng{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:36px 30px}.ng p{margin:14px 0 20px;max-width:19em;color:#b9c6e2}.ng nav{display:flex;flex-direction:column;align-items:flex-start}.ng nav b{color:#fff;margin-bottom:8px}.nf a.nl{color:#fff;display:inline-flex}.nf a.nb{display:inline-flex;padding:0 20px;color:#120c02}
 .nt{margin:44px 0 0;padding:24px 0;border-top:1px solid #1b2747;font-size:.84rem}.nt p{margin:0 0 8px;max-width:74em}.nt a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}.nz{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:center;border-top:1px solid #1b2747;padding-top:20px;font-size:.88rem}.nz nav{display:flex;flex-wrap:wrap;gap:2px 22px}
 @media(max-width:860px){.ng{grid-template-columns:1fr 1fr}.ng>div{grid-column:1/-1}.nz{flex-direction:column;align-items:flex-start}}
+/* 27 Dec 2026: nothing moves for ever, nothing is blurred again and again */
+.btn.rep,.btn.dlg,.btn.rep .dot{animation:none!important}.quick li,.pvpb,.pvpb *{animation-iteration-count:2!important}.caret{animation-iteration-count:12!important}.lite *,.lite *::before{backdrop-filter:none!important}
 @media(prefers-reduced-motion:reduce){.btn,.nx,.n1::before{transition:none}}
 '''
 SKY = r'''// (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A  The sky of every page: gold threads and dust. Menu and top bar.
@@ -34,13 +36,14 @@ SKY = r'''// (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE
 b.onclick=function(){mo(true)};x.onclick=function(){mo(false)};addEventListener('keydown',function(e){if(e.key==='Escape'&&x.classList.contains('on')){mo(false);b.focus()}});
 function s(){n.classList.toggle('solid',scrollY>30)}addEventListener('scroll',s,{passive:true});s();
 var v=$('sky'),c=v.getContext('2d');if(!c)return;var still=matchMedia('(prefers-reduced-motion:reduce)').matches,W,H,R,S,w0;
-function size(){R=Math.min(1.5,devicePixelRatio||1);W=w0=innerWidth;H=innerHeight;v.width=W*R;v.height=H*R;S=[];for(var i=0;i<(W<700?26:60);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.pow(Math.random(),3)*3.2+.5,v:.1+Math.random()*.35,a:.15+Math.random()*.5,h:Math.random()*6.28,b:i%7==0})}size();
+function size(){R=Math.min(1,devicePixelRatio||1);W=w0=innerWidth;H=innerHeight;v.width=W*R;v.height=H*R;S=[];for(var i=0;i<(W<700?26:60);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.pow(Math.random(),3)*3.2+.5,v:.1+Math.random()*.35,a:.15+Math.random()*.5,h:Math.random()*6.28,b:i%7==0})}size();
 addEventListener('resize',function(){if(innerWidth!==w0){size();if(still)draw(1e6)}});
 var d=document.createElement('canvas');d.width=d.height=64;var k=d.getContext('2d'),g=k.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,232,180,1)');g.addColorStop(.25,'rgba(240,187,92,.55)');g.addColorStop(1,'rgba(240,187,92,0)');k.fillStyle=g;k.fillRect(0,0,64,64);
 function draw(now){var t=now/1000,q=scrollY;c.setTransform(R,0,0,R,0,0);c.clearRect(0,0,W,H);
 for(var k=0;k<3;k++){var y=H*(.5+.3*Math.sin(q/H*.9+k*2.1)),a=H*(.07+.035*k),f=.5+.5*Math.sin(q/H*1.6+k*2);c.beginPath();for(var i=0;i<=48;i++){var u=i/48,X=-20+(W+40)*u,Y=y+Math.sin(u*5+t*.35+k*1.7+q/900)*a+Math.sin(u*11-t*.22+k)*a*.3;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle='rgba(240,187,92,'+(.03+.04*f)+')';c.lineWidth=7;c.stroke();c.strokeStyle=k==1?'rgba(110,170,255,'+(.1+.16*f)+')':'rgba(255,214,140,'+(.12+.24*f)+')';c.lineWidth=1.2;c.stroke()}
 S.forEach(function(s){if(!still){s.y-=s.v;s.x+=Math.sin(t*.6+s.h)*.16;if(s.y<-12)s.y=H+10}var r=(s.b?5:2.4)*s.r;c.globalAlpha=s.a*(.5+.3*Math.sin(t*1.3+s.h));c.drawImage(d,s.x-r,s.y-r,r*2,r*2)});c.globalAlpha=1}
-var l=0;function loop(now){if(document.hidden)return;requestAnimationFrame(loop);if(now-l<30)return;l=now;draw(now)}   // 30 pictures a second are enough here
+var ls=0,av=16,n0=0,lv=0,gap=30;function pace(now){var d=now-ls;ls=now;if(d<250){av+=(d-av)*.05;if(++n0>100&&av>27){n0=0;av=16;lv++;gap=66;document.documentElement.classList.add('lite')}}}   // a slow device: fewer pictures, no mist; still slow: the sky stands still
+var l=0;function loop(now){if(document.hidden||lv>1)return;requestAnimationFrame(loop);pace(now);if(now-l<gap)return;l=now;draw(now)}   // 30 pictures a second are enough here
 if(still)draw(1e6);else{requestAnimationFrame(loop);document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(loop)})}})();
 '''
 def _l(path, menu=False): return ''.join(f'<a href="{h}"{" aria-current=page" if h == "/" + path or h == "/classes.html" and path.startswith("class/") else ""}>{n}</a>' for n, h in LINKS)
@@ -56,4 +59,4 @@ def foot(kofi, patreon, gseu):
 <nav aria-label="Better together"><b>Better together</b><a href="/reports.html">Your reports</a><a href="/review.html">Reviews</a><a href="/learned.html">What we fixed</a><a href="/known-issues.html">Known issues</a><a href="/about.html">About Ron1n</a><a href="/about.html#support">Support Ronin</a></nav>
 <nav aria-label="Links"><b>Links</b><a href="{CF}" {o}>CurseForge</a><a href="{kofi}" {o}>Ko-fi</a><a href="{patreon}" {o}>Patreon</a><a href="{gseu}" {o}>GSE United</a></nav></div>
 <div class="nt"><p>World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Ronin is a fan project. It is not made, checked or supported by Blizzard Entertainment.</p><p>GSE is a separate add-on by its own authors. Ronin is made with the help of AI: <a href="/about.html#ai">how it is made</a>.</p></div>
-<div class="nz"><span>© 2026 Ron1n90c (Ron1n). All rights reserved.</span><nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a><a href="/copyright.html">Copyright</a></nav></div></div></footer><script src="/assets/sky.js?v=1" defer></script>'''
+<div class="nz"><span>© 2026 Ron1n90c (Ron1n). All rights reserved.</span><nav aria-label="Legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a><a href="/copyright.html">Copyright</a></nav></div></div></footer><script src="/assets/sky.js?v=2" defer></script>'''

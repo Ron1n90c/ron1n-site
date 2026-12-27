@@ -8,11 +8,13 @@
     'float sw=(1.-f)*2.2;b.xz=mat2(cos(sw),sin(sw),-sin(sw),cos(sw))*b.xz;vec4 g=M*vec4(b,1.);gl_Position=g;' +
     'float age=play-s.w,on=step(0.,age),fl=s.w>0.?exp(-age*34.):0.,d=px*s.x*(1.+1.6*fl)/max(.2,g.w);gl_PointSize=clamp(d,1.5,mx);' +
     'float a=min(1.,d/1.5)*(.78+.22*sin(t*1.6+h*9.))*(1.+1.5*fl);if(foc>-.5)a*=abs(s.z-foc)<.5?1.5:s.z<-.5?.55:.16;v=vec4(c,a*on);w=s.x;}';
-  var FS = 'precision mediump float;varying vec4 v;varying float w;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;' +
-    'float soft=1.-d,g=w>.2?soft*soft*.085:exp(-d*d*7.)*.75+smoothstep(.32,.0,d)*.6;vec3 c=v.rgb+(w>.2?0.:smoothstep(.3,0.,d)*.45);gl_FragColor=vec4(c*g*v.a,0.);}';
+  // rz: size of the canvas, z = 1: the edges fade in the shader (no CSS mask over a moving canvas, that costs a whole extra picture each time)
+  var ED = 'uniform vec3 rz;float ed(){vec2 u=gl_FragCoord.xy/rz.xy;return mix(1.,smoothstep(0.,.13,u.y)*smoothstep(1.,.87,u.y)*smoothstep(0.,.1,u.x)*smoothstep(1.,.9,u.x),rz.z);}';
+  var FS = 'precision mediump float;varying vec4 v;varying float w;' + ED + 'void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;' +
+    'float soft=1.-d,g=w>.2?soft*soft*.085:exp(-d*d*7.)*.75+smoothstep(.32,.0,d)*.6;vec3 c=v.rgb+(w>.2?0.:smoothstep(.3,0.,d)*.45);gl_FragColor=vec4(c*g*v.a*ed(),0.);}';
   var LV = 'attribute vec3 p;attribute vec3 c;attribute vec4 s;uniform mat4 M;uniform float form,foc,play;varying vec4 v;void main(){gl_Position=M*vec4(p,1.);' +
     'float a=s.x*smoothstep(.75,1.,form)*step(0.,play-s.w);if(foc>-.5)a*=abs(s.z-foc)<.5?3.2:.12;v=vec4(c,a);}';
-  var LF = 'precision mediump float;varying vec4 v;void main(){gl_FragColor=vec4(v.rgb*v.a,0.);}';
+  var LF = 'precision mediump float;varying vec4 v;' + ED + 'void main(){gl_FragColor=vec4(v.rgb*v.a*ed(),0.);}';
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function hex(h) { h = parseInt(h.slice(1), 16); return [(h >> 16) / 255, (h >> 8 & 255) / 255, (h & 255) / 255]; }
@@ -23,7 +25,7 @@
     [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s); });
     ['p', 'c', 's'].forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-    var u = {}; ['M', 't', 'form', 'px', 'foc', 'play', 'mx'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); }); return { p: p, u: u };
+    var u = {}; ['M', 't', 'form', 'px', 'foc', 'play', 'mx', 'rz'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); }); return { p: p, u: u };
   }
   // S: {pts:[...10 numbers a point], lines:[...], labels:[{p:[x,y,z],text,color,g}], sparks:fn or null, replay:seconds or 0, pitch, dist, pick:fn}
   function scene(box, S) {
@@ -35,8 +37,8 @@
     var lay = document.createElement('div'); lay.className = 'gx-l'; box.appendChild(lay);
     function buf(a, dyn) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; }
     var np = S.pts.length / 10, nl = S.lines.length / 10, bp = buf(new Float32Array(S.pts)), bl = buf(new Float32Array(S.lines)), SP = new Float32Array(10 * 400), bs = buf(SP, 1);
-    var mxp = Math.min(260, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1]), W = 1, H = 1, dpr = Math.min(1.75, window.devicePixelRatio || 1), Q = 1;
-    var yaw = S.yaw || 0, pit = S.pitch || .6, goalP = pit, vy = 0, form = calm ? 1 : 0, T = 0, foc = -1, tgt = [0, 0, 0], tg = [0, 0, 0], dist = calm ? 1 : 1.45, dg = 1, play = S.replay && !calm ? 0 : 1, run = false, raf = 0, last = 0, slow = 0, seen = 0, dead = false, M = new Float32Array(16);
+    var mxp = Math.min(260, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1]), W = 1, H = 1, dpr = Math.min(1.5, window.devicePixelRatio || 1), Q = 1;
+    var yaw = S.yaw || 0, pit = S.pitch || .6, goalP = pit, vy = 0, form = calm ? 1 : 0, T = 0, foc = -1, tgt = [0, 0, 0], tg = [0, 0, 0], dist = calm ? 1 : 1.45, dg = 1, play = S.replay && !calm ? 0 : 1, run = false, raf = 0, last = 0, slow = 0, seen = 0, dead = false, pic = false, gap = 12, roll = -1e4, M = new Float32Array(16);
     var labs = S.labels.map(function (l) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = l.text; b.style.setProperty('--c', l.color); if (l.small) { var s = document.createElement('small'); s.textContent = l.small; b.appendChild(s); }
       b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { focus(foc === l.g ? -1 : l.g); }); lay.appendChild(b); return b;
@@ -46,7 +48,8 @@
       var l = S.labels.filter(function (x) { return x.g === g; })[0]; tg = l ? [l.p[0] * S.zoomTo, 0, l.p[2] * S.zoomTo] : [0, 0, 0]; dg = l ? S.zoom : 1;
       if (S.pick) S.pick(g); if (calm || !run) { tgt = tg.slice(); dist = dg; draw(0); }
     }
-    function size() { W = Math.max(1, box.offsetWidth); H = Math.max(1, box.offsetHeight); cv.width = Math.round(W * dpr * Q); cv.height = Math.round(H * dpr * Q); }
+    addEventListener('scroll', function () { roll = performance.now(); }, { passive: true });   // while the page moves, 30 pictures a second: the scrolling comes first
+    function size() { W = Math.max(1, box.offsetWidth); H = Math.max(1, box.offsetHeight); var z = dpr * Q * Math.min(1, Math.sqrt((few() ? 1.1e6 : 2.1e6) / (W * H * dpr * dpr))); cv.width = Math.round(W * z); cv.height = Math.round(H * z); }   // never more than about 2 million pixels
     function matrix() {
       var asp = W / H, D = S.dist * dist * Math.max(1, 1.06 / asp), f = 1 / Math.tan(.42), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), n = .05, z = 30;
       // view = translate(0,0,-D) * rotX(pit) * rotY(yaw) * translate(-tgt)
@@ -58,8 +61,8 @@
     function draw(dt) {
       if (dead) return; matrix(); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.enableVertexAttribArray(2);
-      if (nl) { gl.useProgram(L.p); gl.uniformMatrix4fv(L.u.M, false, M); gl.uniform1f(L.u.form, form); gl.uniform1f(L.u.foc, foc); gl.uniform1f(L.u.play, play); bind(bl); gl.drawArrays(gl.LINES, 0, nl); }
-      gl.useProgram(P.p); gl.uniformMatrix4fv(P.u.M, false, M); gl.uniform1f(P.u.t, T); gl.uniform1f(P.u.form, form); gl.uniform1f(P.u.px, cv.height * 1.1); gl.uniform1f(P.u.foc, foc); gl.uniform1f(P.u.play, play); gl.uniform1f(P.u.mx, mxp);
+      if (nl) { gl.useProgram(L.p); gl.uniformMatrix4fv(L.u.M, false, M); gl.uniform1f(L.u.form, form); gl.uniform1f(L.u.foc, foc); gl.uniform1f(L.u.play, play); gl.uniform3f(L.u.rz, cv.width, cv.height, S.edge && !pic ? 1 : 0); bind(bl); gl.drawArrays(gl.LINES, 0, nl); }
+      gl.useProgram(P.p); gl.uniformMatrix4fv(P.u.M, false, M); gl.uniform1f(P.u.t, T); gl.uniform1f(P.u.form, form); gl.uniform1f(P.u.px, cv.height * 1.1); gl.uniform1f(P.u.foc, foc); gl.uniform1f(P.u.play, play); gl.uniform1f(P.u.mx, mxp); gl.uniform3f(P.u.rz, cv.width, cv.height, S.edge && !pic ? 1 : 0);
       bind(bp); gl.drawArrays(gl.POINTS, 0, np);
       if (S.sparks && form > .95 && !calm) { var n = S.sparks(SP, dt, foc); if (n) { gl.uniform1f(P.u.form, 9); gl.bindBuffer(gl.ARRAY_BUFFER, bs); gl.bufferSubData(gl.ARRAY_BUFFER, 0, SP.subarray(0, n * 10)); bind(bs); gl.drawArrays(gl.POINTS, 0, n); } }
       labels();
@@ -70,15 +73,17 @@
         var p = S.labels[i].p, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15], x = (M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w, y = (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w;
         var hw = b._w || (b._w = b.offsetWidth / 2 + 4), X = (x + 1) * W / 2, Y = (1 - y) * H / 2, off = w <= 0 || (foc >= 0 && S.labels[i].g !== foc && S.solo);
         X = Math.max(hw, Math.min(W - hw, X)); Y = Math.max(20, Math.min(H - 22, Y)); b.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px) translate(-50%,-50%)';
-        b.style.opacity = off ? 0 : show * (foc < 0 ? 1 : S.labels[i].g === foc ? 1 : .45); b.style.visibility = off || !show ? 'hidden' : 'visible'; b.style.zIndex = Math.round(100 - w * 10);
+        var o = off ? 0 : show * (foc < 0 ? 1 : S.labels[i].g === foc ? 1 : .45), zi = Math.round(100 - w * 10); if (b._o !== o) { b._o = o; b.style.opacity = o; b.style.visibility = o ? 'visible' : 'hidden'; } if (b._z !== zi) { b._z = zi; b.style.zIndex = zi; }
       });
     }
     function step(now) {
-      if (!run) return; raf = requestAnimationFrame(step); var real = last ? (now - last) / 1000 : .016, dt = Math.min(.05, real); last = now; T += dt;
+      if (!run) return; raf = requestAnimationFrame(step); if (last && now - last < (now - roll < 160 ? Math.max(gap, 28) : gap)) return;   // fast screens (144 Hz and more): about 70 pictures a second are enough
+      var real = last ? (now - last) / 1000 : .016, dt = Math.min(.05, real); last = now; T += dt;
       form = Math.min(1, form + dt / 2.6); if (S.replay) play = Math.min(1, play + (form > .8 ? dt / S.replay : 0));
       yaw += (foc < 0 ? .055 : .025) * dt + vy; vy *= .93; pit += (goalP + Math.sin(T * .16) * .07 - pit) * Math.min(1, dt * 2);
       var k = Math.min(1, dt * 2.2); for (var i = 0; i < 3; i++) tgt[i] += (tg[i] - tgt[i]) * k; dist += (dg - dist) * k; draw(dt);
-      if (++seen > 20 && real < .5) { slow += real > .034 ? 1 : -1; if (slow < 0) slow = 0; if (slow > 40) { slow = 0; if (Q > .5) { Q -= .25; size(); draw(0); } else if (real > .09) { calm = true; api.stop(); play = form = 1; tgt = tg.slice(); dist = dg; draw(0); } } }
+      if (++seen > 20 && real < .5) { if (now - roll > 400) slow += real > .026 && gap < 20 || real > .06 ? 1 : -1; if (slow < 0) slow = 0; if (slow > 40) { slow = 0; if (Q > .5) { Q -= .25; size(); draw(0); } else if (gap < 20 && real < .09) gap = 28;   // a weak graphics card: a steady 30 pictures a second
+        else if (real > .09) { calm = true; api.stop(); play = form = 1; tgt = tg.slice(); dist = dg; draw(0); } } }
     }
     var api = {
       start: function () { if (run || dead || calm) return; run = true; last = 0; raf = requestAnimationFrame(step); }, stop: function () { run = false; cancelAnimationFrame(raf); }, focus: focus,
@@ -86,7 +91,7 @@
     };
     // the galaxy as a picture (w x h), names of the spells drawn on it: for "Make a picture to share"
     api.picture = function (w, h) {
-      var was = run, k = [form, play, foc]; api.stop(); form = play = 1; foc = -1; W = w; H = h; cv.width = w; cv.height = h; var od = dist, ot = tgt, oy = pit; dist = 1; pit = 1.02; tgt = [0, 0, 0]; draw(0);
+      var was = run, k = [form, play, foc]; pic = true; api.stop(); form = play = 1; foc = -1; W = w; H = h; cv.width = w; cv.height = h; var od = dist, ot = tgt, oy = pit; dist = 1; pit = 1.02; tgt = [0, 0, 0]; draw(0);
       var B = [], o = document.createElement('canvas'); o.width = w; o.height = h; var c = o.getContext('2d'); c.globalCompositeOperation = 'lighter'; c.drawImage(cv, 0, 0); c.globalAlpha = .75; c.drawImage(cv, 0, 0); c.filter = 'blur(7px)'; c.drawImage(cv, 0, 0); c.filter = 'none'; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.textAlign = 'left'; c.textBaseline = 'middle';
       S.labels.forEach(function (l) {
         var p = l.p, q = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15], x = (M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / q, y = (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / q, f = Math.round(w / 34);
@@ -94,7 +99,7 @@
         for (var n = 0; n < 9 && B.some(function (q) { return X < q[0] + q[1] + 12 && q[0] < X + z + 12 && Math.abs(Y - q[2]) < f * 1.25; }); n++) Y = Math.max(f, Y - f * 1.3); B.push([X, z, Y]);
         c.shadowColor = '#050915'; c.shadowBlur = 12; c.fillStyle = '#fff'; c.fillText(l.text, X, Y); c.fillText(l.text, X, Y); if (l.small) { c.fillStyle = l.color; c.fillText(l.small, X + a, Y); c.fillText(l.small, X + a, Y); }
       });
-      form = k[0]; play = k[1]; foc = k[2]; dist = od; tgt = ot; pit = oy; size(); if (was) api.start(); else draw(0); return o;
+      form = k[0]; play = k[1]; foc = k[2]; dist = od; tgt = ot; pit = oy; pic = false; size(); if (was) api.start(); else draw(0); return o;
     };
     var dx = 0, dy = 0, down = false, moved = 0;
     cv.addEventListener('pointerdown', function (e) { down = true; moved = 0; dx = e.clientX; dy = e.clientY; });
@@ -143,7 +148,7 @@
         for (var j = 0; j < TAIL && m < 398; j++) { var u = q.u - j * .014; if (u < .02) break; var r = .1 + (q.n.r - .1) * u, a = arm(q.n.k, r) + q.n.da * u, f = 1 - j / TAIL; o.set([Math.cos(a) * r, q.n.p[1] * u + .05 * Math.sin(u * 3.14), Math.sin(a) * r, C[0] * f, C[1] * f, C[2] * f, .034 * f + .006, .5, q.n.k, 0], 10 * m++); }
       }); return m;
     }
-    return scene(box, { pts: A, lines: B, labels: lab, sparks: sparks, pitch: F ? .95 : .62, dist: 2.6, zoom: F ? .62 : .5, zoomTo: F ? .42 : .62, shift: .27, solo: 1, pick: pick, yaw: .4 });
+    return scene(box, { pts: A, lines: B, labels: lab, sparks: sparks, pitch: F ? .95 : .62, dist: 2.6, zoom: F ? .62 : .5, zoomTo: F ? .42 : .62, shift: .27, solo: 1, edge: 1, pick: pick, yaw: .4 });
   }
 
   // one fight: it runs from the core to the edge, one turn a minute; every cast is a point of light at its second, every spell a star outside
