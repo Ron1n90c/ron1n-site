@@ -1,27 +1,27 @@
 {
- "version": "0.3.4",
- "news": "A message for every answer, and much lighter while it waits",
+ "version": "0.3.5",
+ "news": "Now also in the Microsoft Store. Your settings come along",
  "news_in": {
-  "de": "Eine Nachricht für jede Antwort, und viel sparsamer beim Warten",
-  "fr": "Un message pour chaque réponse, et bien plus léger pendant qu'il attend",
-  "es": "Un mensaje por cada respuesta, y mucho más ligero mientras espera",
-  "it": "Un messaggio per ogni risposta, e molto più leggero mentre aspetta",
-  "pt": "Uma mensagem para cada resposta, e muito mais leve enquanto espera",
-  "ro": "Un mesaj pentru fiecare răspuns și mult mai ușor cât timp așteaptă",
-  "ru": "Сообщение о каждом ответе, и намного легче во время ожидания",
-  "zh": "每个回复都有消息提醒，等待时更轻巧",
-  "zh-tw": "每個回覆都有訊息提醒，等待時更輕巧",
-  "ko": "모든 답변을 알림으로, 대기 중에는 훨씬 가볍게"
+  "de": "Jetzt auch im Microsoft Store. Deine Einstellungen kommen mit",
+  "fr": "Maintenant aussi dans le Microsoft Store. Tes réglages suivent",
+  "es": "Ahora también en Microsoft Store. Tus ajustes se conservan",
+  "it": "Ora anche nel Microsoft Store. Le tue impostazioni restano",
+  "pt": "Agora também na Microsoft Store. As tuas definições mantêm-se",
+  "ro": "Acum și în Microsoft Store. Setările tale rămân",
+  "ru": "Теперь и в Microsoft Store. Настройки сохраняются",
+  "zh": "现已登陆 Microsoft Store，您的设置会保留",
+  "zh-tw": "現已登上 Microsoft Store，您的設定會保留",
+  "ko": "이제 Microsoft Store에서도 만나보세요. 설정은 그대로 유지됩니다"
  },
  "addon": "5.7.1",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
-  "sha256": "d10c3a71cb4de815d8c16b9af9dedbe913098a8b29e3f41b56d0da6cc5c55f54",
+  "sha256": "25a7b9c32e0d6af546da2121b84d2d34f3642aad0fa50aa39d2cb17c82b6096c",
   "size": 6838776
  },
  "windows": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client_Setup.exe",
-  "sha256": "0dabea4d95998917b9f4bf54228c638d668a388440e636559365d089205b7fa2",
-  "size": 3503193
+  "sha256": "9ae768ab4cb441872557d30d73d53b0e3af4a16618c629ac67dc1b09e614b1d6",
+  "size": 3519260
  }
 }
