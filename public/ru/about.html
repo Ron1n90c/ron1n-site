@@ -139,10 +139,10 @@ if(!want&&L==='en'){var g=(navigator.language||'en').toLowerCase();g=/^zh/.test(
 <div class="menu" id="menu"><button class="mb" type="button" aria-label="Закрыть меню">×</button><a style="--i:0" href="/ru/#classes">Классы</a><a style="--i:1" href="/ru/guide.html">Руководство</a><a style="--i:2" href="/ru/tools.html">Ronin Tools</a><a style="--i:2" href="/ru/results.html">Результаты</a><a style="--i:3" href="/ru/reports.html">Ваши отчёты</a><a style="--i:4" href="/ru/client.html">Ronin Client</a><a style="--i:5" class="g" href="https://www.curseforge.com/wow/addons/ronin">Скачать Ronin</a></div>
 <style>.ab{padding-top:clamp(120px,18svh,180px)}.ab .me1{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1000px;margin:0 auto}.ab .me1 img{width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}.ab h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.05}.ab .me1 p{color:var(--soft);font-size:clamp(1.05rem,1.6vw,1.24rem);margin:1em 0 0;max-width:32em}
 .let{max-width:720px;margin:0 auto}.let p{color:var(--soft);font-size:clamp(1.06rem,1.5vw,1.2rem);line-height:1.75;margin:0 0 1.25em}.let p.big{color:var(--fg,#edf2ff);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.4;margin:1.5em 0}.let .sg{color:var(--gold);font-weight:700;font-size:1.35rem;margin:0}
-.way{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1080px}.way li{border-top:2px solid #2a3c6c;padding-top:18px}.way li:last-child{border-color:var(--gold)}.way b{display:block;color:var(--gold);font-size:1.15rem}.way p{color:var(--soft);margin:.5em 0 0;font-size:1rem}
+.stv{display:block;width:min(1000px,100%);height:auto;aspect-ratio:16/9;margin:0 auto 56px;border-radius:16px;border:1px solid var(--line);background:#05070f;box-shadow:0 60px 130px -60px rgba(44,107,255,.7)}.way{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 22px;max-width:1180px}.way p.dt{color:var(--soft);font-size:.88rem;margin:0 0 .3em}.way li{border-top:2px solid #2a3c6c;padding-top:18px}.way li:last-child{border-color:var(--gold)}.way b{display:block;color:var(--gold);font-size:1.15rem}.way p{color:var(--soft);margin:.5em 0 0;font-size:1rem}
 .sup{max-width:760px;margin:0 auto;text-align:center}.sup p{color:var(--soft);font-size:1.12rem;line-height:1.7;margin:1em auto 0;max-width:36em}.sup .two{margin-top:30px}.ab p,.let p,.sup p,.way p,.ai p{text-wrap:pretty}
 .ai{max-width:720px;margin:0 auto}.ai h2{font-size:clamp(1.5rem,3vw,2.1rem)}.ai p{color:var(--soft);line-height:1.7;margin:.9em 0 0}
-@media(max-width:820px){.way{grid-template-columns:1fr 1fr}}@media(max-width:640px){.ab .me1{grid-template-columns:1fr;text-align:center}.ab .me1 img{max-width:220px;margin:auto}.ab .me1 p{margin-inline:auto}}@media(max-width:460px){.way{grid-template-columns:1fr}}</style>
+@media(max-width:980px){.way{grid-template-columns:1fr 1fr}}@media(max-width:640px){.ab .me1{grid-template-columns:1fr;text-align:center}.ab .me1 img{max-width:220px;margin:auto}.ab .me1 p{margin-inline:auto}}@media(max-width:460px){.way{grid-template-columns:1fr}}</style>
 <main class="cp">
 <section class="ab"><div class="wr"><div class="me1"><img class="up" data-now src="/assets/ron1n.webp" alt="Рисунок: Ron1n, создатель Ronin" width="640" height="640"><div><h1 class="mist" data-now>Привет, я <span class="g">Ron1n</span></h1><p class="up" data-now style="--d:400ms">Отец, медбрат в операционной и игрок World of Warcraft. Ronin — мой способ помогать в мире, в котором я люблю играть.</p></div></div></div></section>
 
@@ -153,11 +153,17 @@ if(!want&&L==='en'){var g=(navigator.language||'en').toLowerCase();g=/^zh/.test(
 <p class="up">С самого начала я знал, что Ronin должен быть больше, чем несколько хороших последовательностей. Поэтому я создал симулятор. Каждый макрос сначала играет там, и я работаю над ним, пока он не станет настолько близок к идеалу, насколько я могу. Для любого контента в Азероте.</p>
 </div></section>
 
-<section class="cs"><div class="wr"><h2 class="mist" style="text-align:center;margin-bottom:44px">От одного танка до <span class="g">двух миров</span></h2><ol class="way">
-<li class="up"><b>Один танк</b><p>Макрос для Retail, сделанный для себя.</p></li>
-<li class="up" style="--d:120ms"><b>Танк, урон, лечение</b><p>Я поделился им, вы попросили ещё, и он рос шаг за шагом.</p></li>
-<li class="up" style="--d:240ms"><b>Сегодня</b><p>Почти каждый класс, в Retail и в WoW: Forever. Первый GSE-аддон с собственным симулятором, написанным на Rust, и инструменты, которые помогают всем.</p></li>
-<li class="up" style="--d:360ms"><b>2027</b><p>Ещё лучше — с вашими боями, отчётами и честными словами.</p></li></ol></div></section>
+<section class="cs" id="way"><div class="wr"><h2 class="mist" style="text-align:center;margin-bottom:34px">От одного танка до <span class="g">двух миров</span></h2><video class="up stv" controls playsinline preload="none" poster="/assets/ronin-story.jpg" src="/assets/ronin-story.mp4" width="1280" height="720" aria-label="Видео: история Ronin, от нескольких макросов до сегодняшнего дня, две минуты"></video><ol class="way">
+<li class="up" style="--d:0ms"><p class="dt">Ноябрь 2026</p><b>Несколько макросов</b><p>Сделаны вручную, только для танков, ведь я сам был танком.</p></li>
+<li class="up" style="--d:100ms"><p class="dt">18 ноября 2026 г.</p><b>Аддон</b><p>Сначала небольшой сайт, потом Ronin на CurseForge. Бесплатно с первого дня.</p></li>
+<li class="up" style="--d:200ms"><p class="dt">24 ноября 2026 г.</p><b>Не только танки</b><p>Урон и исцеление, на Retail и в WoW: Forever. Макросов: 133.</p></li>
+<li class="up" style="--d:300ms"><p class="dt">10 декабря 2026 г.</p><b>Собственный симулятор</b><p>Он играет каждый макрос раньше вас.</p></li>
+<li class="up" style="--d:400ms"><p class="dt">15 декабря 2026 г.</p><b>Ошибки</b><p>Шесть версий за один день. Я извинился и всё исправил.</p></li>
+<li class="up" style="--d:0ms"><p class="dt">22 декабря 2026 г.</p><b>Мы слушаем</b><p>Для ваших отчётов есть место на ron1n.cc. Симулятор новый, написан на Rust.</p></li>
+<li class="up" style="--d:100ms"><p class="dt">24 декабря 2026 г.</p><b>Ronin Tools</b><p>Проверьте свой макрос, бесплатно для всех авторов. И PvP для WoW: Forever.</p></li>
+<li class="up" style="--d:200ms"><p class="dt">27 декабря 2026 г.</p><b>Ronin Client</b><p>Вы играете, закрываете WoW, и ваши бои показывают нам, что исправить.</p></li>
+<li class="up" style="--d:300ms"><p class="dt">28 декабря 2026 г.</p><b>Теперь можно общаться</b><p>Вы пишете рядом со своим боем, и ответ приходит к вам.</p></li>
+<li class="up" style="--d:400ms"><p class="dt">2027</p><b>И растёт дальше</b><p>Благодаря вам.</p></li></ol></div></section>
 
 <section class="cs" id="thanks"><div class="wr let">
 <p class="big up">Всем, кто был здесь с самого начала: спасибо.</p>

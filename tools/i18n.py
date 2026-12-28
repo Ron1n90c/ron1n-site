@@ -196,6 +196,7 @@ def tr(l, k, miss=None):
     if m: return w[8].replace('{c}', CLASS.get(l, {}).get(m.group(1), m.group(1))).replace('{w}', m.group(2))
     a = re.split(r'(, | or )', k)
     if len(a) > 1 and all(x in KNOWN for x in a[::2]): return ''.join((' ' + w[5] + ' ' if x == ' or ' else x) if i % 2 else spell(l, x) for i, x in enumerate(a))
+    if k == '{d}': return k      # 28 Dec 2026: a text that is only a date
     if not LET.search(re.sub(r'<[^>]*>|\{\w+\}', '', k)): return None
     if miss is not None: miss.add(k)
     return None

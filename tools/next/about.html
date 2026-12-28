@@ -128,10 +128,10 @@ footer.ft{text-align:left;padding:64px 0 34px;background:#070b19;border-top:1px 
 <div class="menu" id="menu"><button class="mb" type="button" aria-label="Close menu">×</button><a style="--i:0" href="index.html#classes">Classes</a><a style="--i:1" href="https://ron1n.cc/guide.html">Guide</a><a style="--i:2" href="https://ron1n.cc/tools.html">Ronin Tools</a><a style="--i:2" href="https://ron1n.cc/results.html">Results</a><a style="--i:3" href="reports.html">Your reports</a><a style="--i:4" href="client.html">Ronin Client</a><a style="--i:5" class="g" href="https://www.curseforge.com/wow/addons/ronin">Get Ronin</a></div>
 <style>.ab{padding-top:clamp(120px,18svh,180px)}.ab .me1{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1000px;margin:0 auto}.ab .me1 img{width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}.ab h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.05}.ab .me1 p{color:var(--soft);font-size:clamp(1.05rem,1.6vw,1.24rem);margin:1em 0 0;max-width:32em}
 .let{max-width:720px;margin:0 auto}.let p{color:var(--soft);font-size:clamp(1.06rem,1.5vw,1.2rem);line-height:1.75;margin:0 0 1.25em}.let p.big{color:var(--fg,#edf2ff);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.4;margin:1.5em 0}.let .sg{color:var(--gold);font-weight:700;font-size:1.35rem;margin:0}
-.way{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1080px}.way li{border-top:2px solid #2a3c6c;padding-top:18px}.way li:last-child{border-color:var(--gold)}.way b{display:block;color:var(--gold);font-size:1.15rem}.way p{color:var(--soft);margin:.5em 0 0;font-size:1rem}
+.stv{display:block;width:min(1000px,100%);height:auto;aspect-ratio:16/9;margin:0 auto 56px;border-radius:16px;border:1px solid var(--line);background:#05070f;box-shadow:0 60px 130px -60px rgba(44,107,255,.7)}.way{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 22px;max-width:1180px}.way p.dt{color:var(--soft);font-size:.88rem;margin:0 0 .3em}.way li{border-top:2px solid #2a3c6c;padding-top:18px}.way li:last-child{border-color:var(--gold)}.way b{display:block;color:var(--gold);font-size:1.15rem}.way p{color:var(--soft);margin:.5em 0 0;font-size:1rem}
 .sup{max-width:760px;margin:0 auto;text-align:center}.sup p{color:var(--soft);font-size:1.12rem;line-height:1.7;margin:1em auto 0;max-width:36em}.sup .two{margin-top:30px}.ab p,.let p,.sup p,.way p,.ai p{text-wrap:pretty}
 .ai{max-width:720px;margin:0 auto}.ai h2{font-size:clamp(1.5rem,3vw,2.1rem)}.ai p{color:var(--soft);line-height:1.7;margin:.9em 0 0}
-@media(max-width:820px){.way{grid-template-columns:1fr 1fr}}@media(max-width:640px){.ab .me1{grid-template-columns:1fr;text-align:center}.ab .me1 img{max-width:220px;margin:auto}.ab .me1 p{margin-inline:auto}}@media(max-width:460px){.way{grid-template-columns:1fr}}</style>
+@media(max-width:980px){.way{grid-template-columns:1fr 1fr}}@media(max-width:640px){.ab .me1{grid-template-columns:1fr;text-align:center}.ab .me1 img{max-width:220px;margin:auto}.ab .me1 p{margin-inline:auto}}@media(max-width:460px){.way{grid-template-columns:1fr}}</style>
 <main class="cp">
 <section class="ab"><div class="wr"><div class="me1"><img class="up" data-now src="assets/ron1n.webp" alt="Drawing of Ron1n, the creator of Ronin" width="640" height="640"><div><h1 class="mist" data-now>Hi, I'm <span class="g">Ron1n</span></h1><p class="up" data-now style="--d:400ms">A father, a nurse in an operating room, and a World of Warcraft player. Ronin is my way to help, in the world I love to play in.</p></div></div></div></section>
 
@@ -142,11 +142,17 @@ footer.ft{text-align:left;padding:64px 0 34px;background:#070b19;border-top:1px 
 <p class="up">From the beginning I knew that Ronin should be more than a few good sequences. So I built a simulator. Every macro plays there first, and I keep working on it until it is as close to perfect as I can get it. For every kind of content in Azeroth.</p>
 </div></section>
 
-<section class="cs"><div class="wr"><h2 class="mist" style="text-align:center;margin-bottom:44px">From one tank to <span class="g">two worlds</span></h2><ol class="way">
-<li class="up"><b>One tank</b><p>A macro on Retail, made for myself.</p></li>
-<li class="up" style="--d:120ms"><b>Tank, DPS, Heal</b><p>I shared it, you asked for more, and it grew step by step.</p></li>
-<li class="up" style="--d:240ms"><b>Today</b><p>Almost every class, on Retail and in WoW: Forever. The first GSE add-on with its own simulator, written in Rust, and tools that help everyone.</p></li>
-<li class="up" style="--d:360ms"><b>2027</b><p>Even better, with your fights, your reports and your honest words.</p></li></ol></div></section>
+<section class="cs" id="way"><div class="wr"><h2 class="mist" style="text-align:center;margin-bottom:34px">From one tank to <span class="g">two worlds</span></h2><video class="up stv" controls playsinline preload="none" poster="assets/ronin-story.jpg" src="assets/ronin-story.mp4" width="1280" height="720" aria-label="Film: the story of Ronin, from a few macros to today, two minutes"></video><ol class="way">
+<li class="up" style="--d:0ms"><p class="dt">November 2026</p><b>A few macros</b><p>Made by hand, only for tanks, because I was one.</p></li>
+<li class="up" style="--d:100ms"><p class="dt">18 November 2026</p><b>An add-on</b><p>First a small website, then Ronin on CurseForge. Free from the first day.</p></li>
+<li class="up" style="--d:200ms"><p class="dt">24 November 2026</p><b>Not only tanks</b><p>Damage and healing, on Retail and in WoW: Forever. 133 macros.</p></li>
+<li class="up" style="--d:300ms"><p class="dt">10 December 2026</p><b>Our own simulator</b><p>It plays every macro before you do.</p></li>
+<li class="up" style="--d:400ms"><p class="dt">15 December 2026</p><b>Mistakes</b><p>Six releases in one day. I said sorry, and I repaired it.</p></li>
+<li class="up" style="--d:0ms"><p class="dt">22 December 2026</p><b>We listen</b><p>Your reports have a place on ron1n.cc. The simulator is new, written in Rust.</p></li>
+<li class="up" style="--d:100ms"><p class="dt">24 December 2026</p><b>Ronin Tools</b><p>Check your own macro, free for every creator. And PvP for WoW: Forever.</p></li>
+<li class="up" style="--d:200ms"><p class="dt">27 December 2026</p><b>Ronin Client</b><p>You play, you close WoW, and your fights show us what to repair.</p></li>
+<li class="up" style="--d:300ms"><p class="dt">28 December 2026</p><b>Now we can talk</b><p>You write next to your fight, and the answer comes to you.</p></li>
+<li class="up" style="--d:400ms"><p class="dt">2027</p><b>Still growing</b><p>Thanks to you.</p></li></ol></div></section>
 
 <section class="cs" id="thanks"><div class="wr let">
 <p class="big up">To everyone who was here from the beginning: thank you.</p>
