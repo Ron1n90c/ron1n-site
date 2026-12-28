@@ -1104,5 +1104,11 @@
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Vrei să fii sigur? Compară numărul SHA-{0} de mai jos cu fișierul tău. Dacă antivirusul numește o amenințare sau instalarea se oprește, te rugăm să nu continui și să ne spui la <1>Rapoartele tale</1>.",
 "{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows poate arăta o avertizare albastră. Este normal, vezi mai jos.",
 "Music": "Muzică",
-"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Muzică</1>: că ai pornit-o, ca să continue pe pagina următoare. Se uită când închizi fila."
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Muzică</1>: că ai pornit-o, ca să continue pe pagina următoare. Se uită când închizi fila.",
+"From the Microsoft Store. Signed by Microsoft.": "Din Microsoft Store. Semnat de Microsoft.",
+"Choose your system.": "Alege-ți sistemul.",
+"The gold one is for this computer.": "Cel auriu este pentru acest calculator.",
+"From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Din Microsoft Store. Semnat de Microsoft. Actualizările vin singure. Nu ai Store pe calculator? <1>Setup .exe</1>, nesemnat.",
+"Open this page on your computer to install it.": "Deschide pagina asta pe calculator ca să îl instalezi.",
+"Microsoft Store": "Microsoft Store"
 }

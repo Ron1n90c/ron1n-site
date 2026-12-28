@@ -12,11 +12,6 @@
    "text": "Not solved yet: a player with a Chinese client still sees it in 5.7.0. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most."
   },
   {
-   "title": "Windows shows a blue window for the Ronin Client",
-   "status": "known",
-   "text": "The program is new and not signed yet. Press More info, then Run anyway."
-  },
-  {
    "title": "Ronin Client on macOS",
    "status": "open",
    "text": "Not ready yet. We want to test it on a real Mac first. Until then you can send a combat log by hand."

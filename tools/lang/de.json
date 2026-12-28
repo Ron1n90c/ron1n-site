@@ -1117,5 +1117,11 @@
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Willst du sichergehen? Vergleiche die SHA-{0}-Zahl unten mit deiner Datei. Wenn dein Virenschutz eine Bedrohung nennt oder die Installation abbricht, mach bitte nicht weiter und sag es uns unter <1>Deine Meldungen</1>.",
 "{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows zeigt vielleicht eine blaue Warnung. Das ist normal, siehe unten.",
 "Music": "Musik",
-"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Musik</1>: dass du sie eingeschaltet hast, damit sie auf der nächsten Seite weiterläuft. Vergessen, wenn du den Tab schließt."
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Musik</1>: dass du sie eingeschaltet hast, damit sie auf der nächsten Seite weiterläuft. Vergessen, wenn du den Tab schließt.",
+"From the Microsoft Store. Signed by Microsoft.": "Aus dem Microsoft Store. Von Microsoft signiert.",
+"Choose your system.": "Wähle dein System.",
+"The gold one is for this computer.": "Das goldene ist für diesen Computer.",
+"From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Aus dem Microsoft Store. Von Microsoft signiert. Updates kommen von selbst. Kein Store auf deinem Computer? <1>Setup .exe</1>, nicht signiert.",
+"Open this page on your computer to install it.": "Öffne diese Seite auf deinem Computer, um ihn zu installieren.",
+"Microsoft Store": "Microsoft Store"
 }

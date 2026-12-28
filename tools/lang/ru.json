@@ -981,5 +981,11 @@
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "Хотите проверить? Сравните число SHA-{0} ниже со своим файлом. Если антивирус называет угрозу или установка прерывается, не продолжайте и напишите нам в разделе <1>Ваши отчёты</1>.",
 "{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} МБ. Windows может показать синее предупреждение. Это нормально, подробнее ниже.",
 "Music": "Музыка",
-"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Музыка</1>: что вы её включили, чтобы она продолжалась на следующей странице. Забывается, когда вы закрываете вкладку."
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>Музыка</1>: что вы её включили, чтобы она продолжалась на следующей странице. Забывается, когда вы закрываете вкладку.",
+"From the Microsoft Store. Signed by Microsoft.": "Из Microsoft Store. Подписано Microsoft.",
+"Choose your system.": "Выберите свою систему.",
+"The gold one is for this computer.": "Золотая кнопка — для этого компьютера.",
+"From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Из Microsoft Store. Подписано Microsoft. Обновления приходят сами. Нет Store на компьютере? <1>Setup .exe</1>, без подписи.",
+"Open this page on your computer to install it.": "Откройте эту страницу на компьютере, чтобы установить клиент.",
+"Microsoft Store": "Microsoft Store"
 }

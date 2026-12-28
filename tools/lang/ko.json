@@ -983,5 +983,11 @@
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "확인하고 싶으신가요? 아래의 SHA-{0} 값을 파일과 비교하세요. 백신이 구체적인 위협을 알리거나 설치가 중단되면 계속하지 말고 <1>내 보고서</1>에서 알려 주세요.",
 "{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB. Windows에 파란 경고가 뜰 수 있습니다. 정상이며, 아래 설명을 보세요.",
 "Music": "음악",
-"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>음악</1>: 음악을 켰다는 사실을 기억해 다음 페이지에서도 이어집니다. 탭을 닫으면 지워집니다."
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>음악</1>: 음악을 켰다는 사실을 기억해 다음 페이지에서도 이어집니다. 탭을 닫으면 지워집니다.",
+"From the Microsoft Store. Signed by Microsoft.": "Microsoft Store에서 제공. Microsoft가 서명.",
+"Choose your system.": "시스템을 선택하세요.",
+"The gold one is for this computer.": "금색 버튼이 이 컴퓨터용입니다.",
+"From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Microsoft Store에서 제공. Microsoft가 서명. 업데이트는 자동으로 됩니다. 컴퓨터에 스토어가 없나요? <1>Setup .exe</1> (서명 없음).",
+"Open this page on your computer to install it.": "컴퓨터에서 이 페이지를 열어 설치하세요.",
+"Microsoft Store": "Microsoft Store"
 }

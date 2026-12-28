@@ -983,5 +983,11 @@
 "Want to be sure? Compare the SHA-{0} number below with your file. If your antivirus names a threat or the setup stops, please do not continue and tell us on <1>Your reports</1>.": "想確認一下？請將下面的SHA-{0}數值與你的檔案比對。如果防毒軟體指出具體威脅，或者安裝中斷，請不要繼續，並在<1>你的報告</1>告訴我們。",
 "{0} MB. Windows may show a blue warning. That is normal, see below.": "{0} MB。Windows可能顯示藍色警告。這是正常的，請看下方說明。",
 "Music": "音樂",
-"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>音樂</1>：記住你已開啟音樂，以便在下一頁繼續播放。關閉分頁後即清除。"
+"<1>Music</1>: that you switched it on, so it goes on when you open the next page. Forgotten when you close the tab.": "<1>音樂</1>：記住你已開啟音樂，以便在下一頁繼續播放。關閉分頁後即清除。",
+"From the Microsoft Store. Signed by Microsoft.": "來自 Microsoft Store，由 Microsoft 簽署。",
+"Choose your system.": "選擇你的系統。",
+"The gold one is for this computer.": "金色的適用於這台電腦。",
+"From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "來自 Microsoft Store，由 Microsoft 簽署。更新會自動進行。電腦上沒有市集？<1>Setup .exe</1>，未簽署。",
+"Open this page on your computer to install it.": "請在電腦上開啟此頁面進行安裝。",
+"Microsoft Store": "Microsoft Store"
 }
