@@ -1,27 +1,27 @@
 {
- "version": "0.3.5",
- "news": "Now also in the Microsoft Store. Your settings come along",
+ "version": "0.3.6",
+ "news": "Now we can talk: write a message next to your report, our answer comes to you",
  "news_in": {
-  "de": "Jetzt auch im Microsoft Store. Deine Einstellungen kommen mit",
-  "fr": "Maintenant aussi dans le Microsoft Store. Tes réglages suivent",
-  "es": "Ahora también en Microsoft Store. Tus ajustes se conservan",
-  "it": "Ora anche nel Microsoft Store. Le tue impostazioni restano",
-  "pt": "Agora também na Microsoft Store. As tuas definições mantêm-se",
-  "ro": "Acum și în Microsoft Store. Setările tale rămân",
-  "ru": "Теперь и в Microsoft Store. Настройки сохраняются",
-  "zh": "现已登陆 Microsoft Store，您的设置会保留",
-  "zh-tw": "現已登上 Microsoft Store，您的設定會保留",
-  "ko": "이제 Microsoft Store에서도 만나보세요. 설정은 그대로 유지됩니다"
+  "de": "Jetzt können wir reden: Schreib eine Nachricht zu deiner Meldung, unsere Antwort kommt zu dir",
+  "fr": "On peut se parler : écris un message à côté de ton rapport, notre réponse vient à toi",
+  "es": "Ahora podemos hablar: escribe un mensaje junto a tu informe y nuestra respuesta te llega",
+  "it": "Ora possiamo parlare: scrivi un messaggio accanto alla segnalazione, la nostra risposta arriva da te",
+  "pt": "Agora podemos conversar: escreva uma mensagem no seu relatório e a resposta chega até você",
+  "ro": "Acum putem vorbi: scrie un mesaj lângă raportul tău, iar răspunsul vine la tine",
+  "ru": "Теперь можно общаться: напишите сообщение к отчёту, и ответ придёт к вам",
+  "zh": "现在可以交流了：在报告旁留言，我们的回复会送到你面前",
+  "zh-tw": "現在可以交流了：在報告旁留言，我們的回覆會送到你面前",
+  "ko": "이제 대화할 수 있습니다: 보고서에 메시지를 쓰면 답변이 도착합니다"
  },
  "addon": "5.7.1",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
-  "sha256": "25a7b9c32e0d6af546da2121b84d2d34f3642aad0fa50aa39d2cb17c82b6096c",
-  "size": 6838776
+  "sha256": "8fe863cfb70925626f52d9055d03d0f875d7712fee29bc80577825e020bcd5c6",
+  "size": 6859256
  },
  "windows": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client_Setup.exe",
-  "sha256": "9ae768ab4cb441872557d30d73d53b0e3af4a16618c629ac67dc1b09e614b1d6",
-  "size": 3519260
+  "sha256": "8d70e26de0269c3c10b3cd38880df29a612107272ea1c357c207946ccf4a4b65",
+  "size": 3541698
  }
 }

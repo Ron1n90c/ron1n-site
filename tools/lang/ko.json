@@ -989,5 +989,22 @@
 "The gold one is for this computer.": "금색 버튼이 이 컴퓨터용입니다.",
 "From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Microsoft Store에서 제공. Microsoft가 서명. 업데이트는 자동으로 됩니다. 컴퓨터에 스토어가 없나요? <1>Setup .exe</1> (서명 없음).",
 "Open this page on your computer to install it.": "컴퓨터에서 이 페이지를 열어 설치하세요.",
-"Microsoft Store": "Microsoft Store"
+"Microsoft Store": "Microsoft Store",
+"Film: you play, you close WoW, you write a message to your report, and our answer comes to you": "영상: 게임을 하고, WoW를 닫고, 보고서에 메시지를 쓰면 답변이 도착합니다",
+"New: now we can <1>talk</1>": "새 기능: 이제 <1>대화</1>할 수 있습니다",
+"Open What I sent, choose a report or a fight, press Add a message": "\"내가 보낸 것\"을 열고 보고서나 전투를 고른 뒤 \"메시지 추가\"를 누르세요",
+"Our answer appears under your words, by itself": "답변은 당신의 글 아래에 자동으로 나타납니다",
+"A small notification tells you, also when the window is closed": "창이 닫혀 있어도 작은 알림이 알려 줍니다",
+"Nothing disturbs you while you play: it waits until WoW is closed": "게임 중에는 방해하지 않습니다: WoW를 닫을 때까지 기다립니다",
+"A conversation in the Ronin Client: the words of a player and the answer of Ronin under them": "Ronin Client의 대화: 플레이어의 글과 그 아래 Ronin의 답변",
+"No names, nothing from the game chat, no account": "이름 없음, 게임 채팅 내용 없음, 계정 없음",
+"Do I always get an answer?": "항상 답변을 받나요?",
+"A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "보고서는 무슨 일이 있었는지 보여 줍니다. 어떤 느낌이었는지는 당신만 압니다. 이제 보고서 바로 옆에서 알려 줄 수 있습니다.",
+"Your message is not public. Only we read it": "메시지는 공개되지 않습니다. 저희만 읽습니다",
+"We read every message. We cannot answer all of them, and not always on the same day.": "모든 메시지를 읽습니다. 모두 답변할 수는 없으며, 항상 당일에 답하지도 못합니다.",
+"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "{0} 버전부터. Linux에서는 지금 바로, Microsoft Store에서는 Microsoft가 업데이트를 확인하는 대로 제공됩니다.",
+"We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "모든 메시지를 읽지만 모두 답변할 수는 없습니다. 무언가를 찾으면 답변이 클라이언트에 자동으로 나타납니다.",
+"A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "보고서 옆에 쓴 메시지는 보내기를 눌러야만 저희에게 전달됩니다. 공개되지 않으며, 보고서와 함께 또는 {0}일 후에 삭제됩니다.",
+"{0} to {1} MB": "{0}~{1} MB",
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "WoW가 실행되는 동안에는 더 적습니다: {0} %. 메시지를 쓴 뒤 처음 몇 분 동안은 매분 답변을 확인합니다: {1} %.<1/>Linux에서 {2} 버전으로 측정했습니다."
 }

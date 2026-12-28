@@ -1123,5 +1123,22 @@
 "The gold one is for this computer.": "O dourado é para este computador.",
 "From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Da Microsoft Store. Assinado pela Microsoft. As atualizações chegam sozinhas. Não tem a Store no computador? <1>Setup .exe</1>, sem assinatura.",
 "Open this page on your computer to install it.": "Abra esta página no seu computador para instalar.",
-"Microsoft Store": "Microsoft Store"
+"Microsoft Store": "Microsoft Store",
+"Film: you play, you close WoW, you write a message to your report, and our answer comes to you": "Vídeo: você joga, fecha o WoW, escreve uma mensagem no seu relatório e a nossa resposta chega até você",
+"New: now we can <1>talk</1>": "Novo: agora podemos <1>conversar</1>",
+"Open What I sent, choose a report or a fight, press Add a message": "Abra “O que enviei”, escolha um relatório ou uma luta e clique em “Adicionar mensagem”",
+"Our answer appears under your words, by itself": "Nossa resposta aparece sozinha embaixo das suas palavras",
+"A small notification tells you, also when the window is closed": "Uma pequena notificação avisa, mesmo com a janela fechada",
+"Nothing disturbs you while you play: it waits until WoW is closed": "Nada incomoda enquanto você joga: tudo espera o WoW fechar",
+"A conversation in the Ronin Client: the words of a player and the answer of Ronin under them": "Uma conversa no Ronin Client: as palavras de um jogador e a resposta do Ronin embaixo",
+"No names, nothing from the game chat, no account": "Sem nomes, nada do chat do jogo, sem conta",
+"Do I always get an answer?": "Sempre recebo uma resposta?",
+"A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "Um relatório mostra o que aconteceu. Só você sabe como foi jogar. Agora você pode nos contar, bem ao lado do seu relatório.",
+"Your message is not public. Only we read it": "Sua mensagem não é pública. Só nós lemos",
+"We read every message. We cannot answer all of them, and not always on the same day.": "Lemos todas as mensagens. Não conseguimos responder a todas, e nem sempre no mesmo dia.",
+"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "Desde a versão {0}. No Linux já está, na Microsoft Store assim que a Microsoft verificar a atualização.",
+"We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "Lemos todas as mensagens, mas não conseguimos responder a todas. Quando encontramos algo, a resposta aparece sozinha no cliente.",
+"A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "Uma mensagem que você escreve ao lado de um relatório só chega a nós quando você clica em Enviar. Ela não é pública e é apagada junto com o relatório ou depois de {0} dias.",
+"{0} to {1} MB": "{0} a {1} MB",
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Com o WoW aberto é ainda menos: {0} %. Nos primeiros minutos depois da sua mensagem, ele procura nossa resposta a cada minuto: {1} %.<1/>Medido no Linux com a versão {2}."
 }

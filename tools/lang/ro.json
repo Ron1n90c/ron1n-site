@@ -1110,5 +1110,22 @@
 "The gold one is for this computer.": "Cel auriu este pentru acest calculator.",
 "From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Din Microsoft Store. Semnat de Microsoft. Actualizările vin singure. Nu ai Store pe calculator? <1>Setup .exe</1>, nesemnat.",
 "Open this page on your computer to install it.": "Deschide pagina asta pe calculator ca să îl instalezi.",
-"Microsoft Store": "Microsoft Store"
+"Microsoft Store": "Microsoft Store",
+"Film: you play, you close WoW, you write a message to your report, and our answer comes to you": "Film: joci, închizi WoW, scrii un mesaj lângă raportul tău, iar răspunsul nostru vine la tine",
+"New: now we can <1>talk</1>": "Nou: acum putem <1>vorbi</1>",
+"Open What I sent, choose a report or a fight, press Add a message": "Deschide „Ce am trimis”, alege un raport sau o luptă și apasă „Adaugă un mesaj”",
+"Our answer appears under your words, by itself": "Răspunsul nostru apare singur sub cuvintele tale",
+"A small notification tells you, also when the window is closed": "O notificare mică te anunță, și când fereastra este închisă",
+"Nothing disturbs you while you play: it waits until WoW is closed": "Nimic nu te deranjează cât joci: așteaptă până închizi WoW",
+"A conversation in the Ronin Client: the words of a player and the answer of Ronin under them": "O conversație în Ronin Client: cuvintele unui jucător și sub ele răspunsul Ronin",
+"No names, nothing from the game chat, no account": "Fără nume, nimic din chatul jocului, fără cont",
+"Do I always get an answer?": "Primesc mereu un răspuns?",
+"A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "Un raport arată ce s-a întâmplat. Doar tu știi cum s-a simțit. Acum ne poți spune, chiar lângă raportul tău.",
+"Your message is not public. Only we read it": "Mesajul tău nu este public. Îl citim doar noi",
+"We read every message. We cannot answer all of them, and not always on the same day.": "Citim fiecare mesaj. Nu putem răspunde la toate și nici mereu în aceeași zi.",
+"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "Din versiunea {0}. Pe Linux de acum, în Microsoft Store imediat ce Microsoft verifică actualizarea.",
+"We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "Citim fiecare mesaj, dar nu putem răspunde la toate. Când găsim ceva, răspunsul apare singur în client.",
+"A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "Un mesaj scris lângă un raport ajunge la noi doar când apeși Trimite. Nu este public și se șterge odată cu raportul sau după {0} de zile.",
+"{0} to {1} MB": "{0}–{1} MB",
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Cât rulează WoW este și mai puțin: {0} %. În primele minute după ce scrii un mesaj caută răspunsul nostru în fiecare minut: {1} %.<1/>Măsurat pe Linux cu versiunea {2}."
 }

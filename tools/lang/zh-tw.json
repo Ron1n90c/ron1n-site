@@ -989,5 +989,22 @@
 "The gold one is for this computer.": "金色的適用於這台電腦。",
 "From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "來自 Microsoft Store，由 Microsoft 簽署。更新會自動進行。電腦上沒有市集？<1>Setup .exe</1>，未簽署。",
 "Open this page on your computer to install it.": "請在電腦上開啟此頁面進行安裝。",
-"Microsoft Store": "Microsoft Store"
+"Microsoft Store": "Microsoft Store",
+"Film: you play, you close WoW, you write a message to your report, and our answer comes to you": "影片：你玩遊戲，關閉WoW，在報告旁寫下留言，我們的回覆會送到你面前",
+"New: now we can <1>talk</1>": "新功能：現在我們可以<1>交流</1>了",
+"Open What I sent, choose a report or a fight, press Add a message": "開啟「我傳送的內容」，選擇一份報告或一場戰鬥，點擊「新增留言」",
+"Our answer appears under your words, by itself": "我們的回覆會自動出現在你的留言下方",
+"A small notification tells you, also when the window is closed": "會有小通知提醒你，視窗關閉時也一樣",
+"Nothing disturbs you while you play: it waits until WoW is closed": "遊戲時不會打擾你：它會等到WoW關閉",
+"A conversation in the Ronin Client: the words of a player and the answer of Ronin under them": "Ronin Client中的對話：玩家的留言和下方Ronin的回覆",
+"No names, nothing from the game chat, no account": "沒有名字，沒有遊戲聊天內容，不需要帳號",
+"Do I always get an answer?": "我一定會收到回覆嗎？",
+"A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "報告顯示發生了什麼。只有你知道手感如何。現在你可以直接在報告旁邊告訴我們。",
+"Your message is not public. Only we read it": "你的留言不會公開。只有我們會看",
+"We read every message. We cannot answer all of them, and not always on the same day.": "每則留言我們都會看。我們無法全部回覆，也不一定當天回覆。",
+"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "從{0}版本開始。Linux現已可用，Microsoft Store在微軟審核更新後即可使用。",
+"We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "每則留言我們都會看，但無法全部回覆。當我們有所發現時，回覆會自動出現在用戶端裡。",
+"A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "你在報告旁寫的留言，只有在你點擊「傳送」後才會送到我們這裡。它不會公開，並會隨報告一起刪除，或在{0}天後刪除。",
+"{0} to {1} MB": "{0}至{1} MB",
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "WoW執行時更少：{0} %。在你留言後的最初幾分鐘，它每分鐘查看一次我們的回覆：{1} %。<1/>在Linux上使用{2}版本測得。"
 }

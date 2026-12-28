@@ -987,5 +987,22 @@
 "The gold one is for this computer.": "Золотая кнопка — для этого компьютера.",
 "From the Microsoft Store. Signed by Microsoft. Updates come by themselves. No Store on your computer? <1>Setup .exe</1>, not signed.": "Из Microsoft Store. Подписано Microsoft. Обновления приходят сами. Нет Store на компьютере? <1>Setup .exe</1>, без подписи.",
 "Open this page on your computer to install it.": "Откройте эту страницу на компьютере, чтобы установить клиент.",
-"Microsoft Store": "Microsoft Store"
+"Microsoft Store": "Microsoft Store",
+"Film: you play, you close WoW, you write a message to your report, and our answer comes to you": "Видео: вы играете, закрываете WoW, пишете сообщение к своему отчёту, и наш ответ приходит к вам",
+"New: now we can <1>talk</1>": "Новое: теперь мы можем <1>общаться</1>",
+"Open What I sent, choose a report or a fight, press Add a message": "Откройте «Что отправлено», выберите отчёт или бой и нажмите «Добавить сообщение»",
+"Our answer appears under your words, by itself": "Наш ответ сам появляется под вашими словами",
+"A small notification tells you, also when the window is closed": "Небольшое уведомление сообщит об этом, даже если окно закрыто",
+"Nothing disturbs you while you play: it waits until WoW is closed": "Во время игры ничто не мешает: всё ждёт, пока вы закроете WoW",
+"A conversation in the Ronin Client: the words of a player and the answer of Ronin under them": "Переписка в Ronin Client: слова игрока и под ними ответ Ronin",
+"No names, nothing from the game chat, no account": "Без имён, ничего из игрового чата, без учётной записи",
+"Do I always get an answer?": "Я всегда получу ответ?",
+"A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "Отчёт показывает, что произошло. Только вы знаете, как это ощущалось. Теперь вы можете рассказать нам об этом прямо рядом с отчётом.",
+"Your message is not public. Only we read it": "Ваше сообщение не публикуется. Его читаем только мы",
+"We read every message. We cannot answer all of them, and not always on the same day.": "Мы читаем каждое сообщение. Мы не можем ответить на все и не всегда отвечаем в тот же день.",
+"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "Начиная с версии {0}. В Linux уже сейчас, в Microsoft Store — как только Microsoft проверит обновление.",
+"We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "Мы читаем каждое сообщение, но не можем ответить на все. Когда мы что-то находим, ответ сам появляется в клиенте.",
+"A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "Сообщение, написанное рядом с отчётом, приходит к нам, только когда вы нажмёте «Отправить». Оно не публикуется и удаляется вместе с отчётом или через {0} дней.",
+"{0} to {1} MB": "от {0} до {1} МБ",
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Пока работает WoW, ещё меньше: {0} %. В первые минуты после вашего сообщения он каждую минуту проверяет, есть ли ответ: {1} %.<1/>Измерено в Linux с версией {2}."
 }
