@@ -1,7 +1,7 @@
 import { auth, review } from './auth.js';
 import { icon } from './icon.js';
 import { news } from './news.js';
-import { allowed, full, store, remove, stats, clock } from './logs.js';
+import { allowed, full, store, remove, stats, clock, message } from './logs.js';
 // Ronin site worker (18 Dec 2026): static site (public/) + anonymous /ronin report inbox.
 // POST /api/report  {text, website(honeypot)} -> {id}      GET /api/report/<id> -> status (never the text)
 // GET  /api/stats   -> public numbers for /learned.html
@@ -90,6 +90,13 @@ export default {
       await store(env, id, buf, { raw: num('x-ronin-raw'), lines: num('x-ronin-lines'), fights: num('x-ronin-fights'), world: meta('x-ronin-world'), note, hash: h });
       return json({ id });
     }
+    // 28 Dec 2026 (Ronin Client 0.3.6): the player writes a few words about his own report. Only Ron1n reads them; no address gives them out.
+    if (url.pathname === '/api/message' && req.method === 'POST') {
+      if (+(req.headers.get('content-length') || 0) > 9000) return json({ error: 'This message is too long.' }, 413);
+      let b; try { b = await req.json(); } catch { return json({ error: 'Send JSON.' }, 400); }
+      const [s, o] = await message(req, env, String(b?.id || ''), String(b?.hash || ''), String(b?.text || ''));
+      return json(s === 429 ? { error: ENOUGH } : o, s);
+    }
     const lm = url.pathname.match(/^\/api\/report\/(L-[A-Z0-9]{8})$/);
     if (lm && req.method === 'GET') {
       const r = await env.DB.prepare('SELECT id, created, world, status, fixed_in, reply AS note FROM logs WHERE id = ?').bind(lm[1]).first();
@@ -101,6 +108,7 @@ export default {
       const h = req.headers.get('x-ronin-hash') || '';
       if (!/^[0-9a-f]{64}$/.test(h)) return json({ error: 'The proof is missing.' }, 400);
       const r = await env.DB.prepare('DELETE FROM reports WHERE id = ? AND hash = ?').bind(rm[1], h).run();
+      if (r.meta.changes) await env.DB.prepare('DELETE FROM messages WHERE report = ?').bind(rm[1]).run();
       return r.meta.changes ? json({ deleted: true }) : json({ error: 'No report with this code.' }, 404);
     }
     const dm = url.pathname.match(/^\/api\/log\/(L-[A-Z0-9]{8})$/);

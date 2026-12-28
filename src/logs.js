@@ -5,7 +5,7 @@
 // - no new logs above FULL bytes, so the free 10 GB of R2 are never passed
 // - Ron1n reads a log: UPDATE logs SET want = 1 WHERE id = '...' ; within 5 minutes it lies in log_chunks (want = 2), then tools/get_logs.py
 export const DAYS = 30, FULL = 9e9, CHUNK = 900 * 1024;
-export const LIMIT = { log: { n: 40, bytes: 40 * 1024 * 1024 }, report: { n: 40, bytes: 1e6 } };
+export const LIMIT = { log: { n: 40, bytes: 40 * 1024 * 1024 }, report: { n: 40, bytes: 1e6 }, message: { n: 30, bytes: 1e5 } };
 const key = (id) => id + '.gz';
 export const get = async (env, k) => { const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?').bind(k).first(); return r ? r.v : null; };
 const set = (env, k, v) => env.DB.prepare('INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(k, String(v)).run();
@@ -44,10 +44,25 @@ export async function remove(env, id, hash) {
   const r = await env.DB.prepare('SELECT bytes, stored FROM logs WHERE id = ? AND hash = ?').bind(id, hash).first();
   if (!r) return false;
   if (r.stored) await env.LOGS.delete(key(id));
-  const q = [env.DB.prepare('DELETE FROM log_chunks WHERE id = ?').bind(id), env.DB.prepare('DELETE FROM logs WHERE id = ?').bind(id)];
+  const q = [env.DB.prepare('DELETE FROM messages WHERE report = ?').bind(id), env.DB.prepare('DELETE FROM log_chunks WHERE id = ?').bind(id), env.DB.prepare('DELETE FROM logs WHERE id = ?').bind(id)];
   if (r.stored) q.push(add(env, 'stored', -r.bytes));
   await env.DB.batch(q);
   return true;
+}
+// A message for a report or a log (table messages: id, report, created, text, own, seen). own = 1: the sender has the SHA-256 of what he sent.
+// Without it (a code he only follows) the code itself counts. Ron1n reads: SELECT * FROM messages WHERE seen = 0
+export async function message(req, env, id, hash, text) {
+  text = text.replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim();
+  if (!/^[RL]-[A-Z0-9]{8}$/.test(id)) return [400, { error: 'ron1n.cc does not know this code.' }];
+  const n = [...text].length;
+  if (n < 3) return [400, { error: 'Write a few words first.' }];
+  if (n > 1000) return [413, { error: 'This message is too long.' }];
+  const r = await env.DB.prepare(`SELECT hash FROM ${id[0] === 'R' ? 'reports' : 'logs'} WHERE id = ?`).bind(id).first();
+  if (!r || (hash && hash !== r.hash)) return [404, { error: 'ron1n.cc does not know this code.' }];
+  if (!await allowed(req, env, 'message', text.length)) return [429, null];
+  if (await env.DB.prepare("SELECT 1 FROM messages WHERE report = ? AND text = ? AND created > datetime('now','-1 day')").bind(id, text).first()) return [200, { ok: true, again: true }];
+  await env.DB.prepare("INSERT INTO messages (report, created, text, own) VALUES (?, datetime('now'), ?, ?)").bind(id, text, hash ? 1 : 0).run();
+  return [200, { ok: true }];
 }
 // The public numbers, counted by the clock and not by every visitor (D1 counts every row it reads).
 export async function stats(env, force) {
@@ -87,6 +102,7 @@ export async function clock(env) {
     env.DB.prepare(`DELETE FROM log_chunks WHERE id IN (SELECT id FROM logs WHERE chunks > 0 AND created < ${cut})`),       // logs from before R2
     env.DB.prepare(`UPDATE logs SET chunks = 0, note = '' WHERE chunks > 0 AND created < ${cut}`),
     env.DB.prepare(`UPDATE reports SET text = '' WHERE text <> '' AND created < ${cut}`),
+    env.DB.prepare(`DELETE FROM messages WHERE created < ${cut}`),
     env.DB.prepare("DELETE FROM quota WHERE day < date('now')"),
     env.DB.prepare("DELETE FROM kv WHERE k LIKE 'salt:%' AND k < 'salt:' || date('now')")]);
   await stats(env);
