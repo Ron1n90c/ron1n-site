@@ -142,16 +142,31 @@ if(!want&&L==='en'){var g=(navigator.language||'en').toLowerCase();g=/^zh/.test(
 .stv{display:block;width:min(1000px,100%);height:auto;aspect-ratio:16/9;margin:0 auto 56px;border-radius:16px;border:1px solid var(--line);background:#05070f;box-shadow:0 60px 130px -60px rgba(44,107,255,.7)}.way{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 22px;max-width:1180px}.way p.dt{color:var(--soft);font-size:.88rem;margin:0 0 .3em}.way li{border-top:2px solid #2a3c6c;padding-top:18px}.way li:last-child{border-color:var(--gold)}.way b{display:block;color:var(--gold);font-size:1.15rem}.way p{color:var(--soft);margin:.5em 0 0;font-size:1rem}
 .sup{max-width:760px;margin:0 auto;text-align:center}.sup p{color:var(--soft);font-size:1.12rem;line-height:1.7;margin:1em auto 0;max-width:36em}.sup .two{margin-top:30px}.ab p,.let p,.sup p,.way p,.ai p{text-wrap:pretty}
 .ai{max-width:720px;margin:0 auto}.ai h2{font-size:clamp(1.5rem,3vw,2.1rem)}.ai p{color:var(--soft);line-height:1.7;margin:.9em 0 0}
-@media(max-width:980px){.way{grid-template-columns:1fr 1fr}}@media(max-width:640px){.ab .me1{grid-template-columns:1fr;text-align:center}.ab .me1 img{max-width:220px;margin:auto}.ab .me1 p{margin-inline:auto}}@media(max-width:460px){.way{grid-template-columns:1fr}}</style>
+@media(max-width:980px){.way{grid-template-columns:1fr 1fr}}@media(max-width:640px){.ab .me1{grid-template-columns:1fr;text-align:center}.ab .me1 img{max-width:220px;margin:auto}.ab .me1 p{margin-inline:auto}}@media(max-width:460px){.way{grid-template-columns:1fr}}
+.ab .me1{grid-template-columns:minmax(0,400px) minmax(0,1fr);max-width:1080px;gap:clamp(28px,6vw,84px)}.ab .ph{position:relative;margin:0}.ab .ph::before{content:"";position:absolute;inset:-14% -18%;z-index:-1;background:radial-gradient(38% 40% at 38% 40%,rgba(44,107,255,.42),transparent 100%),radial-gradient(34% 26% at 64% 72%,rgba(240,187,92,.34),transparent 100%)}
+.ab .me1 .ph img{border-radius:28px;border:1px solid rgba(240,187,92,.42);display:block}.ab .me1 p.kk{color:var(--gold);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.9rem;margin:0 0 16px}
+.fact{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}.fact li{border:1px solid var(--line);border-radius:99px;padding:8px 16px;color:var(--soft);font-size:.96rem;background:rgba(15,23,48,.55)}
+.let h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.12;margin:0 0 .7em}#story{padding-top:clamp(70px,10vw,120px)}#story h2{text-align:left}
+.who{list-style:none;margin:34px auto 0;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.who li{border:1px solid var(--line);border-radius:22px;padding:26px 24px;background:linear-gradient(160deg,rgba(24,38,84,.55),rgba(8,12,26,.6))}.who b{display:block;font-size:1.16rem;color:var(--fg,#edf2ff)}.who p{color:var(--soft);margin:.5em 0 0;line-height:1.6}
+.cir{list-style:none;counter-reset:c;margin:40px auto 0;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}.cir::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:2px;background:linear-gradient(90deg,#2c6bff,#8fb8ff,#f0bb5c)}.cir li{counter-increment:c;text-align:center;position:relative}.cir li::before{content:counter(c);display:grid;place-items:center;width:54px;height:54px;margin:0 auto 16px;border-radius:50%;background:#0b1230;border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:1.2rem;position:relative}.cir b{display:block;font-size:1.1rem}.cir p{color:var(--soft);margin:.4em 0 0;font-size:1rem;line-height:1.55}
+@media(max-width:820px){.ab .me1{grid-template-columns:1fr;text-align:center}.ab .me1 .ph{max-width:320px;margin:0 auto}.ab .me1 .ph img{max-width:none}.ab .me1 p{margin-inline:auto}.fact{justify-content:center}.who{grid-template-columns:1fr}.cir{grid-template-columns:1fr;gap:26px;max-width:420px}.cir::before{left:50%;right:auto;top:20px;bottom:40px;width:2px;height:auto;opacity:.35}.cir li{background:#04060f;padding:6px 0}}
+</style>
 <main class="cp">
-<section class="ab"><div class="wr"><div class="me1"><img class="up" data-now src="/assets/ron1n.webp" alt="Ronin創作者Ron1n的畫像" width="640" height="640"><div><h1 class="mist" data-now>你好，我是<span class="g">Ron1n</span></h1><p class="up" data-now style="--d:400ms">一位父親、一名手術室護士，也是一名魔獸世界玩家。Ronin是我在自己熱愛的世界裡幫助別人的方式。</p></div></div></div></section>
+<section class="ab"><div class="wr"><div class="me1"><figure class="ph up" data-now><img src="/assets/ron1n-portrait.webp" alt="Ronin的創作者Ron1n，站在玫瑰花牆前" width="950" height="1165"></figure><div><p class="kk up" data-now>Ronin背後的人</p><h1 class="mist" data-now>你好，我是<span class="g">Ron1n</span></h1><p class="up" data-now style="--d:400ms">一位父親、一名手術室護士，也是魔獸世界裡的一名坦克。Ronin是我在自己熱愛的世界裡幫助別人的方式。</p></div></div></div></section>
 
 <section class="cs" id="story"><div class="wr let">
-<p class="up">Ronin最初是個人專案。我在正式服玩坦克，想在每場戰鬥中做到最好。漸漸地我明白，對我有用的東西也能幫到別人。</p>
-<p class="big up">Ronin屬於每個人。</p>
-<p class="up">你和家人一起玩，或獨自一人。你每週有兩小時，或每晚都有空。你的健康狀況讓多按鍵變得困難，或者你只是想享受遊戲。這都沒關係。我只是想幫忙。</p>
-<p class="up">從一開始我就知道，Ronin不應只是幾個好用的序列。所以我做了一個模擬器。每個巨集都先在那裡執行，我會不斷打磨，直到它儘可能接近完美。適用於艾澤拉斯的各種內容。</p>
+<h2 class="mist">我的<span class="g">故事</span></h2>
+<p class="up">我一直玩坦克。後來生活變得充實，以最美好的方式：家庭、工作、需要我的人。在艾澤拉斯的夜晚變短了。</p>
+<p class="up">但我仍然想在每場戰鬥中做到最好。於是我坐下來做了幾個巨集。只為我自己，只為坦克。</p>
+<p class="up">慢慢地我明白了一件簡單的事：能幫到我的，也能幫到別人。</p>
 </div></section>
+
+<section class="cs" id="why"><div class="wr"><div class="let" style="text-align:center"><h2 class="mist">我為什麼做<span class="g">Ronin</span></h2><p class="up">因為每個人都應該享受艾澤拉斯，而不只是那些有時間學會三十個按鍵的人。</p></div>
+<ul class="who"><li class="up"><b>你的時間很少</b><p>每週兩小時，下班之後，孩子睡著的時候。這些時間應該用來玩，而不是用來學習。</p></li><li class="up" style="--d:100ms"><b>很多按鍵對你來說很難</b><p>你的雙手或健康說不行。遊戲仍然應該說可以。</p></li><li class="up" style="--d:200ms"><b>你只是想享受遊戲</b><p>和家人、和朋友，或獨自一人。這個理由就足夠了。</p></li></ul></div></section>
+
+<section class="cs" id="next"><div class="wr"><div class="let" style="text-align:center"><h2 class="mist">我相信這是<span class="g">下一步</span></h2><p class="up">我最初的巨集是憑感覺做的：寫一個，在假人上試一試，然後希望它好用。但我想要知道，而不是希望。所以Ronin有了自己的模擬器，它從真實的戰鬥中學習。</p></div>
+<ol class="cir"><li class="up"><b>你玩遊戲</b><p>真實的戰鬥，不是假人。</p></li><li class="up" style="--d:100ms"><b>你的戰鬥傳到我們這裡</b><p>不含名字，只有你同意才會傳送。</p></li><li class="up" style="--d:200ms"><b>模擬器在學習</b><p>它看到自己哪裡錯了。</p></li><li class="up" style="--d:300ms"><b>巨集變得更好</b><p>而你的下一場戰鬥會證明是不是真的。</p></li></ol>
+<div class="let" style="margin-top:46px;text-align:center"><p class="up">巨集永遠看不到優秀玩家所看到的一切，哪裡是這樣，我都會告訴你。我們遵守暴雪的規則：按一次，走一步。只要他們允許，我就會繼續下去，讓每個序列都盡可能地好。</p><p class="big up">Ronin屬於每個人。</p></div></div></section>
 
 <section class="cs" id="way"><div class="wr"><h2 class="mist" style="text-align:center;margin-bottom:34px">從一個坦克到<span class="g">兩個世界</span></h2><video class="up stv" controls playsinline preload="none" poster="/assets/ronin-story.jpg" src="/assets/ronin-story.mp4?v=2" width="1280" height="720" aria-label="影片：Ronin的故事，從幾個巨集到今天，兩分鐘"></video><ol class="way">
 <li class="up" style="--d:0ms"><p class="dt">2026年11月</p><b>幾個巨集</b><p>手工製作，只為坦克，因為我自己就是坦克。</p></li>

@@ -677,7 +677,7 @@ Download: https://ron1n.cc · CurseForge: {CF}</div></div></div>
 
 def about():
     ld = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Ron1n",
-          "url": "https://ron1n.cc/about.html", "image": "https://ron1n.cc/assets/ron1n.webp", "description": "Creator of Ronin - GSE SUITE, free World of Warcraft GSE macros.",
+          "url": "https://ron1n.cc/about.html", "image": "https://ron1n.cc/assets/ron1n-portrait.webp", "description": "Creator of Ronin - GSE SUITE, free World of Warcraft GSE macros.",
           "sameAs": [CF, KOFI, PATREON, GSEU]}}
     body = f'''<main class="wrap">
 <section style="padding-top:44px"><div class="about-grid">
