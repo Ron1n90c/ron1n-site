@@ -1137,9 +1137,9 @@
 "A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "Un rapport montre ce qui s'est passé. Toi seul sais ce que tu as ressenti. Tu peux maintenant nous le dire, juste à côté de ton rapport.",
 "Your message is not public. Only we read it": "Ton message n'est pas public. Nous sommes les seuls à le lire",
 "We read every message. We cannot answer all of them, and not always on the same day.": "Nous lisons chaque message. Nous ne pouvons pas répondre à tous, et pas toujours le jour même.",
-"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "Depuis la version {0}. Sur Linux dès maintenant, dans le Microsoft Store dès que Microsoft aura vérifié la mise à jour.",
 "We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "Nous lisons chaque message, mais nous ne pouvons pas répondre à tous. Quand nous trouvons quelque chose, la réponse apparaît toute seule dans le client.",
 "A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "Un message que tu écris à côté d'un rapport ne nous parvient que lorsque tu cliques sur Envoyer. Il n'est pas public, et il est supprimé avec le rapport ou après {0} jours.",
 "{0} to {1} MB": "{0} à {1} Mo",
-"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Pendant que WoW tourne, c'est encore moins : {0} %. Dans les premières minutes après ton message, il cherche notre réponse chaque minute : {1} %.<1/>Mesuré sous Linux avec la version {2}."
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Pendant que WoW tourne, c'est encore moins : {0} %. Dans les premières minutes après ton message, il cherche notre réponse chaque minute : {1} %.<1/>Mesuré sous Linux avec la version {2}.",
+"Since version {0}, on Windows and Linux.": "Depuis la version {0}, sous Windows et Linux."
 }

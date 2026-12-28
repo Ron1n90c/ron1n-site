@@ -1136,9 +1136,9 @@
 "A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "Eine Meldung zeigt, was passiert ist. Nur du weißt, wie es sich angefühlt hat. Jetzt kannst du es uns sagen, direkt neben deiner Meldung.",
 "Your message is not public. Only we read it": "Deine Nachricht ist nicht öffentlich. Nur wir lesen sie",
 "We read every message. We cannot answer all of them, and not always on the same day.": "Wir lesen jede Nachricht. Wir können nicht alle beantworten, und nicht immer am selben Tag.",
-"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "Seit Version {0}. Unter Linux jetzt, im Microsoft Store, sobald Microsoft das Update geprüft hat.",
 "We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "Wir lesen jede Nachricht, können aber nicht alle beantworten. Wenn wir etwas finden, erscheint die Antwort von selbst im Client.",
 "A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "Eine Nachricht, die du zu einer Meldung schreibst, geht erst an uns, wenn du auf Senden drückst. Sie ist nicht öffentlich und wird mit der Meldung oder nach {0} Tagen gelöscht.",
 "{0} to {1} MB": "{0} bis {1} MB",
-"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Während WoW läuft, ist es noch weniger: {0} %. In den ersten Minuten nach deiner Nachricht sieht es jede Minute nach unserer Antwort: {1} %.<1/>Gemessen unter Linux mit Version {2}."
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Während WoW läuft, ist es noch weniger: {0} %. In den ersten Minuten nach deiner Nachricht sieht es jede Minute nach unserer Antwort: {1} %.<1/>Gemessen unter Linux mit Version {2}.",
+"Since version {0}, on Windows and Linux.": "Seit Version {0}, unter Windows und Linux."
 }

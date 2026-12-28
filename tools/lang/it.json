@@ -1136,9 +1136,9 @@
 "A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "Una segnalazione mostra che cosa è successo. Solo tu sai che sensazione ti ha dato. Ora puoi dircelo, proprio accanto alla tua segnalazione.",
 "Your message is not public. Only we read it": "Il tuo messaggio non è pubblico. Lo leggiamo solo noi",
 "We read every message. We cannot answer all of them, and not always on the same day.": "Leggiamo ogni messaggio. Non possiamo rispondere a tutti, e non sempre lo stesso giorno.",
-"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "Dalla versione {0}. Su Linux da subito, nel Microsoft Store appena Microsoft avrà controllato l'aggiornamento.",
 "We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "Leggiamo ogni messaggio, ma non possiamo rispondere a tutti. Quando troviamo qualcosa, la risposta appare da sola nel client.",
 "A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "Un messaggio che scrivi accanto a una segnalazione ci arriva solo quando premi Invia. Non è pubblico e viene cancellato con la segnalazione o dopo {0} giorni.",
 "{0} to {1} MB": "da {0} a {1} MB",
-"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Mentre WoW è aperto è ancora meno: {0} %. Nei primi minuti dopo il tuo messaggio cerca la nostra risposta ogni minuto: {1} %.<1/>Misurato su Linux con la versione {2}."
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Mentre WoW è aperto è ancora meno: {0} %. Nei primi minuti dopo il tuo messaggio cerca la nostra risposta ogni minuto: {1} %.<1/>Misurato su Linux con la versione {2}.",
+"Since version {0}, on Windows and Linux.": "Dalla versione {0}, su Windows e Linux."
 }

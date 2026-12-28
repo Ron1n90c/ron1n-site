@@ -1136,9 +1136,9 @@
 "A report shows what happened. Only you know how it felt. Now you can tell us, right next to your report.": "Um relatório mostra o que aconteceu. Só você sabe como foi jogar. Agora você pode nos contar, bem ao lado do seu relatório.",
 "Your message is not public. Only we read it": "Sua mensagem não é pública. Só nós lemos",
 "We read every message. We cannot answer all of them, and not always on the same day.": "Lemos todas as mensagens. Não conseguimos responder a todas, e nem sempre no mesmo dia.",
-"Since version {0}. On Linux now, in the Microsoft Store as soon as Microsoft has checked the update.": "Desde a versão {0}. No Linux já está, na Microsoft Store assim que a Microsoft verificar a atualização.",
 "We read every message, but we cannot answer all of them. When we find something, the answer appears in the client by itself.": "Lemos todas as mensagens, mas não conseguimos responder a todas. Quando encontramos algo, a resposta aparece sozinha no cliente.",
 "A message you write next to a report goes to us only when you press Send. It is not public, and it is deleted with the report or after {0} days.": "Uma mensagem que você escreve ao lado de um relatório só chega a nós quando você clica em Enviar. Ela não é pública e é apagada junto com o relatório ou depois de {0} dias.",
 "{0} to {1} MB": "{0} a {1} MB",
-"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Com o WoW aberto é ainda menos: {0} %. Nos primeiros minutos depois da sua mensagem, ele procura nossa resposta a cada minuto: {1} %.<1/>Medido no Linux com a versão {2}."
+"While WoW runs it is even less: {0} %. In the first minutes after you write a message it looks for our answer every minute: {1} %.<1/>Measured on Linux with version {2}.": "Com o WoW aberto é ainda menos: {0} %. Nos primeiros minutos depois da sua mensagem, ele procura nossa resposta a cada minuto: {1} %.<1/>Medido no Linux com a versão {2}.",
+"Since version {0}, on Windows and Linux.": "Desde a versão {0}, no Windows e no Linux."
 }
