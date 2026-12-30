@@ -1,27 +1,27 @@
 {
- "version": "0.3.6",
- "news": "Now we can talk: write a message next to your report, our answer comes to you",
+ "version": "0.4.0",
+ "news": "It wears the skin you chose in Ronin, and it is ready for Ronin 1.0",
  "news_in": {
-  "de": "Jetzt können wir reden: Schreib eine Nachricht zu deiner Meldung, unsere Antwort kommt zu dir",
-  "fr": "On peut se parler : écris un message à côté de ton rapport, notre réponse vient à toi",
-  "es": "Ahora podemos hablar: escribe un mensaje junto a tu informe y nuestra respuesta te llega",
-  "it": "Ora possiamo parlare: scrivi un messaggio accanto alla segnalazione, la nostra risposta arriva da te",
-  "pt": "Agora podemos conversar: escreva uma mensagem no seu relatório e a resposta chega até você",
-  "ro": "Acum putem vorbi: scrie un mesaj lângă raportul tău, iar răspunsul vine la tine",
-  "ru": "Теперь можно общаться: напишите сообщение к отчёту, и ответ придёт к вам",
-  "zh": "现在可以交流了：在报告旁留言，我们的回复会送到你面前",
-  "zh-tw": "現在可以交流了：在報告旁留言，我們的回覆會送到你面前",
-  "ko": "이제 대화할 수 있습니다: 보고서에 메시지를 쓰면 답변이 도착합니다"
+  "de": "Er trägt den Skin, den du in Ronin gewählt hast, und ist bereit für Ronin 1.0",
+  "fr": "Il porte le skin que tu as choisi dans Ronin, et il est prêt pour Ronin 1.0",
+  "es": "Lleva la apariencia que elegiste en Ronin y está listo para Ronin 1.0",
+  "it": "Indossa la skin che hai scelto in Ronin ed è pronto per Ronin 1.0",
+  "pt": "Ele usa o visual que você escolheu no Ronin e está pronto para o Ronin 1.0",
+  "ro": "Poartă skinul ales de tine în Ronin și este gata pentru Ronin 1.0",
+  "ru": "Он носит облик, который вы выбрали в Ronin, и готов к Ronin 1.0",
+  "zh": "它会使用你在Ronin中选择的皮肤，并已为Ronin 1.0做好准备",
+  "zh-tw": "它會使用你在Ronin中選擇的外觀，並已為Ronin 1.0做好準備",
+  "ko": "Ronin에서 고른 스킨을 그대로 입고, Ronin 1.0을 맞을 준비가 되었습니다"
  },
- "addon": "5.7.2",
+ "addon": "1.0.0",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
-  "sha256": "8fe863cfb70925626f52d9055d03d0f875d7712fee29bc80577825e020bcd5c6",
-  "size": 6859256
+  "sha256": "ec4a2aea1dc0ccf52b3f6f0b941f726a3bccc78459a7e8e28f0e9aaf455b30e0",
+  "size": 6949368
  },
  "windows": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client_Setup.exe",
-  "sha256": "8d70e26de0269c3c10b3cd38880df29a612107272ea1c357c207946ccf4a4b65",
-  "size": 3541698
+  "sha256": "e73261f6a519e28397cbaf4df717d475c573f03d6c911c70c3ad555dd1425743",
+  "size": 3575044
  }
 }
