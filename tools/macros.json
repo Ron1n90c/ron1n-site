@@ -1,6 +1,6 @@
 {
- "version": "5.7.1",
- "date": "27 December 2026",
+ "version": "5.7.2",
+ "date": "30 December 2026",
  "groups": [
   {
    "world": "retail",
@@ -115,8 +115,6 @@
       "Blessed Hammer",
       "Consecration",
       "Divine Toll",
-      "Hammer of Wrath",
-      "Holy Bulwark",
       "Judgment",
       "Sacred Weapon"
      ],
@@ -153,7 +151,6 @@
       "Consecration",
       "Divine Toll",
       "Hammer of Light",
-      "Hammer of Wrath",
       "Judgment"
      ],
      "checked": true,
@@ -1420,6 +1417,7 @@
       ]
      },
      "core": [
+      "Feral Frenzy",
       "Ferocious Bite",
       "Primal Wrath",
       "Rake",
@@ -1487,6 +1485,7 @@
       ]
      },
      "core": [
+      "Feral Frenzy",
       "Ferocious Bite",
       "Primal Wrath",
       "Rake",
@@ -1940,6 +1939,7 @@
      "core": [
       "Aimed Shot",
       "Explosive Shot",
+      "Kill Shot",
       "Moonlight Chakram",
       "Multi-Shot",
       "Rapid Fire",
@@ -2345,7 +2345,8 @@
      "core": [
       "Fireball",
       "Meteor",
-      "Pyroblast"
+      "Pyroblast",
+      "Scorch"
      ],
      "checked": true,
      "sim": [
@@ -2719,7 +2720,6 @@
       "Divine Toll",
       "Execution Sentence",
       "Final Verdict",
-      "Hammer of Wrath",
       "Judgment",
       "Wake of Ashes"
      ],
@@ -2755,7 +2755,7 @@
       "Divine Storm",
       "Divine Toll",
       "Execution Sentence",
-      "Hammer of Wrath",
+      "Final Verdict",
       "Judgment",
       "Wake of Ashes"
      ],
@@ -2788,11 +2788,11 @@
      },
      "core": [
       "Blade of Justice",
+      "Divine Storm",
       "Divine Toll",
       "Execution Sentence",
       "Final Verdict",
       "Hammer of Light",
-      "Hammer of Wrath",
       "Judgment",
       "Wake of Ashes"
      ],
@@ -2828,8 +2828,8 @@
       "Divine Storm",
       "Divine Toll",
       "Execution Sentence",
+      "Final Verdict",
       "Hammer of Light",
-      "Hammer of Wrath",
       "Judgment",
       "Wake of Ashes"
      ],
@@ -3134,6 +3134,7 @@
      },
      "core": [
       "Black Powder",
+      "Eviscerate",
       "Goremaw's Bite",
       "Secret Technique",
       "Shadowstrike",
@@ -3141,8 +3142,8 @@
      ],
      "checked": true,
      "sim": [
-      84,
-      74
+      83,
+      73
      ],
      "aoe": true,
      "damage": false,
@@ -3484,6 +3485,7 @@
      },
      "core": [
       "Agony",
+      "Dark Harvest",
       "Haunt",
       "Malefic Grasp",
       "Shadow Bolt",
@@ -3519,10 +3521,13 @@
      },
      "core": [
       "Agony",
+      "Dark Harvest",
       "Haunt",
+      "Malefic Grasp",
       "Seed of Corruption",
       "Shadow Bolt",
-      "Summon Darkglare"
+      "Summon Darkglare",
+      "Unstable Affliction"
      ],
      "checked": true,
      "sim": [
@@ -3633,6 +3638,7 @@
       "Call Dreadstalkers",
       "Demonbolt",
       "Hand of Gul'dan",
+      "Implosion",
       "Shadow Bolt",
       "Summon Demonic Tyrant"
      ],
@@ -3702,6 +3708,7 @@
       "Call Dreadstalkers",
       "Demonbolt",
       "Hand of Gul'dan",
+      "Implosion",
       "Power Siphon",
       "Shadow Bolt",
       "Summon Demonic Tyrant"
@@ -3738,6 +3745,7 @@
       "Demonbolt",
       "Hand of Gul'dan",
       "Implosion",
+      "Power Siphon",
       "Shadow Bolt",
       "Summon Demonic Tyrant"
      ],
@@ -4084,6 +4092,7 @@
      },
      "core": [
       "Bladestorm",
+      "Cleave",
       "Colossus Smash",
       "Execute",
       "Mortal Strike",
@@ -4200,8 +4209,7 @@
       "Overpower",
       "Rend",
       "Slam",
-      "Sweeping Strikes",
-      "Whirlwind"
+      "Sweeping Strikes"
      ],
      "checked": true,
      "sim": [
@@ -4219,44 +4227,10 @@
    "role": "Heal",
    "class": "Druid",
    "name": "Restoration Druid",
-   "sub": "Keeper of the Grove | Wildstalker (+ AoE, + Damage)",
+   "sub": "Keeper of the Grove | Wildstalker (+ Damage)",
    "seqs": [
     {
      "key": "RoninHeal_Resto_Keeper",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Regrowth"
-      ],
-      "Ctrl": [
-       "Nature's Cure"
-      ],
-      "Alt": [
-       "Ursol's Vortex"
-      ]
-     },
-     "core": [
-      "Lifebloom",
-      "Regrowth",
-      "Rejuvenation",
-      "Swiftmend",
-      "Wild Growth"
-     ],
-     "checked": true,
-     "sim": [
-      93,
-      92
-     ],
-     "aoe": false,
-     "damage": false,
-     "wand": false
-    },
-    {
-     "key": "RoninHeal_Resto_Keeper_AoE",
      "versions": [
       "Mythic+",
       "Raid",
@@ -4283,10 +4257,10 @@
      ],
      "checked": true,
      "sim": [
-      93,
-      92
+      94,
+      93
      ],
-     "aoe": true,
+     "aoe": false,
      "damage": false,
      "wand": false
     },
@@ -4309,59 +4283,19 @@
       ]
      },
      "core": [
-      "Lifebloom",
-      "Moonfire",
-      "Regrowth",
-      "Rejuvenation",
-      "Sunfire",
-      "Swiftmend",
-      "Wild Growth",
-      "Wrath"
-     ],
-     "checked": true,
-     "sim": [
-      93,
-      92
-     ],
-     "aoe": false,
-     "damage": false,
-     "wand": false
-    },
-    {
-     "key": "RoninHeal_Resto_Wild_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Regrowth"
-      ],
-      "Ctrl": [
-       "Nature's Cure"
-      ],
-      "Alt": [
-       "Ursol's Vortex"
-      ]
-     },
-     "core": [
       "Efflorescence",
       "Lifebloom",
-      "Moonfire",
       "Regrowth",
       "Rejuvenation",
-      "Sunfire",
       "Swiftmend",
-      "Wild Growth",
-      "Wrath"
+      "Wild Growth"
      ],
      "checked": true,
      "sim": [
-      93,
-      92
+      94,
+      93
      ],
-     "aoe": true,
+     "aoe": false,
      "damage": false,
      "wand": false
     },
@@ -4403,7 +4337,7 @@
    "role": "Heal",
    "class": "Monk",
    "name": "Mistweaver Monk",
-   "sub": "Conduit | Harmony (+ AoE, + Damage)",
+   "sub": "Conduit | Harmony (+ Damage)",
    "seqs": [
     {
      "key": "RoninHeal_Mist_Conduit",
@@ -4434,34 +4368,6 @@
      "wand": false
     },
     {
-     "key": "RoninHeal_Mist_Cond_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Vivify"
-      ],
-      "Ctrl": [
-       "Detox"
-      ],
-      "Alt": [
-       "Leg Sweep"
-      ]
-     },
-     "core": [],
-     "checked": true,
-     "sim": [
-      96,
-      96
-     ],
-     "aoe": true,
-     "damage": false,
-     "wand": false
-    },
-    {
      "key": "RoninHeal_Mist_Harmony",
      "versions": [
       "Mythic+",
@@ -4486,34 +4392,6 @@
       96
      ],
      "aoe": false,
-     "damage": false,
-     "wand": false
-    },
-    {
-     "key": "RoninHeal_Mist_Harm_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Vivify"
-      ],
-      "Ctrl": [
-       "Detox"
-      ],
-      "Alt": [
-       "Leg Sweep"
-      ]
-     },
-     "core": [],
-     "checked": true,
-     "sim": [
-      96,
-      96
-     ],
-     "aoe": true,
      "damage": false,
      "wand": false
     },
@@ -4552,7 +4430,7 @@
    "role": "Heal",
    "class": "Paladin",
    "name": "Holy Paladin",
-   "sub": "Herald of the Sun | Lightsmith (+ AoE, + Damage)",
+   "sub": "Herald of the Sun | Lightsmith (+ Damage)",
    "seqs": [
     {
      "key": "RoninHeal_Holy_Herald",
@@ -4583,34 +4461,6 @@
      "wand": false
     },
     {
-     "key": "RoninHeal_Holy_Herald_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Flash of Light"
-      ],
-      "Ctrl": [
-       "Cleanse"
-      ],
-      "Alt": [
-       "Hammer of Justice"
-      ]
-     },
-     "core": [],
-     "checked": true,
-     "sim": [
-      96,
-      96
-     ],
-     "aoe": true,
-     "damage": false,
-     "wand": false
-    },
-    {
      "key": "RoninHeal_Holy_Lightsmith",
      "versions": [
       "Mythic+",
@@ -4635,34 +4485,6 @@
       96
      ],
      "aoe": false,
-     "damage": false,
-     "wand": false
-    },
-    {
-     "key": "RoninHeal_Holy_Light_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Flash of Light"
-      ],
-      "Ctrl": [
-       "Cleanse"
-      ],
-      "Alt": [
-       "Hammer of Justice"
-      ]
-     },
-     "core": [],
-     "checked": true,
-     "sim": [
-      96,
-      96
-     ],
-     "aoe": true,
      "damage": false,
      "wand": false
     },
@@ -4701,7 +4523,7 @@
    "role": "Heal",
    "class": "Shaman",
    "name": "Restoration Shaman",
-   "sub": "Farseer | Totemic (+ AoE, + Damage)",
+   "sub": "Farseer | Totemic (+ Damage)",
    "seqs": [
     {
      "key": "RoninHeal_RShaman_Farseer",
@@ -4723,7 +4545,9 @@
       ]
      },
      "core": [
-      "Flame Shock",
+      "Chain Heal",
+      "Healing Rain",
+      "Healing Stream Totem",
       "Healing Wave",
       "Riptide",
       "Unleash Life"
@@ -4734,41 +4558,6 @@
       96
      ],
      "aoe": false,
-     "damage": false,
-     "wand": false
-    },
-    {
-     "key": "RoninHeal_RSham_Far_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Healing Wave"
-      ],
-      "Ctrl": [
-       "Wind Shear"
-      ],
-      "Alt": [
-       "Capacitor Totem",
-       "Earthbind Totem"
-      ]
-     },
-     "core": [
-      "Chain Heal",
-      "Healing Rain",
-      "Healing Stream Totem",
-      "Riptide",
-      "Unleash Life"
-     ],
-     "checked": true,
-     "sim": [
-      96,
-      96
-     ],
-     "aoe": true,
      "damage": false,
      "wand": false
     },
@@ -4791,10 +4580,9 @@
       ]
      },
      "core": [
-      "Flame Shock",
+      "Chain Heal",
       "Healing Stream Totem",
       "Healing Wave",
-      "Lava Burst",
       "Riptide",
       "Surging Totem"
      ],
@@ -4804,41 +4592,6 @@
       96
      ],
      "aoe": false,
-     "damage": false,
-     "wand": false
-    },
-    {
-     "key": "RoninHeal_RSham_Tot_AoE",
-     "versions": [
-      "Mythic+",
-      "Raid",
-      "Delve"
-     ],
-     "mods": {
-      "Shift": [
-       "Healing Wave"
-      ],
-      "Ctrl": [
-       "Wind Shear"
-      ],
-      "Alt": [
-       "Capacitor Totem",
-       "Earthbind Totem"
-      ]
-     },
-     "core": [
-      "Chain Heal",
-      "Healing Rain",
-      "Healing Stream Totem",
-      "Riptide",
-      "Surging Totem"
-     ],
-     "checked": true,
-     "sim": [
-      96,
-      96
-     ],
-     "aoe": true,
      "damage": false,
      "wand": false
     },
@@ -4941,7 +4694,8 @@
       ]
      },
      "core": [
-      "Faerie Fire"
+      "Faerie Fire",
+      "Swipe"
      ],
      "checked": true,
      "sim": [

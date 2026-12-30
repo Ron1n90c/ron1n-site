@@ -1,0 +1,545 @@
+{
+ "retail": {
+  "Protection Warrior": {
+   "how": "Shield Slam and Thunder Clap make rage, Shield Block and Ignore Pain keep you alive. All of it on one key.",
+   "tips": [
+    "Taunt stays your own press: put it on its own key for tank swaps.",
+    "Charge and Heroic Leap are yours, so the macro never moves you."
+   ],
+   "note": ""
+  },
+  "Protection Paladin": {
+   "how": "Builds Holy Power and keeps Shield of the Righteous and Consecration going.",
+   "tips": [
+    "Stand in your Consecration: it is a big part of your protection.",
+    "Hand of Reckoning stays your own press."
+   ],
+   "note": ""
+  },
+  "Guardian Druid": {
+   "how": "Mangle and Thrash make rage, Ironfur spends it. The macro shifts you into Bear Form by itself.",
+   "tips": [
+    "Growl stays your own press.",
+    "Big hit coming? Shift is Frenzied Regeneration."
+   ],
+   "note": ""
+  },
+  "Brewmaster Monk": {
+   "how": "Keg Smash comes as often as it can, and the brews take care of your Stagger.",
+   "tips": [
+    "Provoke and Roll stay yours.",
+    "Red Stagger bar? One extra press of Purifying Brew by hand never hurts."
+   ],
+   "note": ""
+  },
+  "Vengeance Demon Hunter": {
+   "how": "Fracture makes souls, Spirit Bomb and Soul Cleave spend them. Demon Spikes comes by itself.",
+   "tips": [
+    "Infernal Strike and Torment stay yours."
+   ],
+   "note": ""
+  },
+  "Blood Death Knight": {
+   "how": "Marrowrend keeps Bone Shield up, Death Strike turns runic power into healing.",
+   "tips": [
+    "Took a big hit? Shift is an extra Death Strike.",
+    "Dark Command stays your own press."
+   ],
+   "note": ""
+  },
+  "Unholy Death Knight": {
+   "how": "Festering Strike opens wounds, Scourge Strike bursts them, Death Coil spends runic power.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Your ghoul comes by itself."
+   ],
+   "note": ""
+  },
+  "Frost Death Knight": {
+   "how": "Obliterate spends runes, Frost Strike spends runic power, and Pillar of Frost comes on time.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more."
+   ],
+   "note": ""
+  },
+  "Havoc Demon Hunter": {
+   "how": "Eye Beam, Blade Dance and Chaos Strike in order, with Metamorphosis for the big moments.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Fel Rush and Vengeful Retreat stay yours. The Hunt flies to your target: look where you land."
+   ],
+   "note": ""
+  },
+  "Devourer Demon Hunter": {
+   "how": "Consume collects souls, Reap and Void Ray spend them, Void Metamorphosis is your strong time.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Void Ray is a channel: stand still while it runs."
+   ],
+   "note": "Hard for one button: Blizzard lets no macro see how many souls you have collected. Ronin plays your core spells, but in big packs a good player by hand does clearly more damage. We keep working on it."
+  },
+  "Feral Druid": {
+   "how": "Keeps Rake and Rip on the target and bites with what is left. It shifts you into Cat Form.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Prowl stays yours."
+   ],
+   "note": ""
+  },
+  "Balance Druid": {
+   "how": "Keeps Moonfire and Sunfire up, builds Astral Power and spends it on Starsurge or Starfall.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "New target? Your DoTs start again with it."
+   ],
+   "note": ""
+  },
+  "Beast Mastery Hunter": {
+   "how": "Everything can be played while you run. Your pet does most of the work.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Your pet is called and revived by itself (out of combat for a new one)."
+   ],
+   "note": ""
+  },
+  "Marksmanship Hunter": {
+   "how": "Aimed Shot and Rapid Fire do the damage, Steady Shot fills your Focus between them.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Stand still for Aimed Shot. Moving is what costs this spec the most."
+   ],
+   "note": "Hard for one button: Blizzard lets no macro see when Precise Shots is active and how much Focus you have. Ronin plays your core spells, but in big packs a good player by hand does clearly more damage. We keep working on it."
+  },
+  "Survival Hunter": {
+   "how": "A melee spec: Kill Command builds, Raptor Strike spends, Wildfire Bomb comes on time.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Stay close to your target. Harpoon and Disengage stay yours."
+   ],
+   "note": ""
+  },
+  "Arcane Mage": {
+   "how": "Builds Arcane Charges and lets them go with Arcane Barrage. Surge and Touch come together.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Stand still for the big burst with Arcane Surge."
+   ],
+   "note": ""
+  },
+  "Fire Mage": {
+   "how": "Fire Blast is pressed while Fireball is cast, and Pyroblast follows with Hot Streak.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Flamestrike is placed under your cursor."
+   ],
+   "note": "Hard for one button: Blizzard lets no macro see when Heating Up and Hot Streak are active. Ronin plays your core spells, but a good player by hand does clearly more damage. We keep working on it."
+  },
+  "Frost Mage": {
+   "how": "Frostbolt builds, Flurry and Ice Lance use it, Glacial Spike is the big hit.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Blizzard is placed under your cursor."
+   ],
+   "note": ""
+  },
+  "Windwalker Monk": {
+   "how": "Never the same spell twice in a row: this is what the spec wants, and the macro does it for you.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Fists of Fury is a channel: do not run out of range while it hits."
+   ],
+   "note": "Hard for one button: Blizzard lets no macro see how much Chi you have. Ronin plays your core spells, but in big packs a good player by hand does clearly more damage. We keep working on it."
+  },
+  "Retribution Paladin": {
+   "how": "Builds Holy Power and spends it at once. In Avenging Wrath the game turns Judgment into Hammer of Wrath.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Shift is Word of Glory: it costs Holy Power, so use it when you need it."
+   ],
+   "note": ""
+  },
+  "Assassination Rogue": {
+   "how": "Keeps Garrote and Rupture on the target, Mutilate builds, Envenom spends.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Poisons and Stealth stay yours.",
+    "\"Not enough energy\" is normal: the macro waits and goes on."
+   ],
+   "note": "Hard for one button: Blizzard lets no macro see your combo points and your energy. Ronin plays your core spells, but in big packs a good player by hand does clearly more damage. We keep working on it."
+  },
+  "Outlaw Rogue": {
+   "how": "Sinister Strike and Pistol Shot build, Dispatch and Between the Eyes spend.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Poisons and Stealth stay yours.",
+    "\"Not enough energy\" is normal: the macro waits and goes on."
+   ],
+   "note": "Hard for one button: Blizzard lets no macro see which Roll the Bones buffs you got and when Opportunity is active. Ronin plays your core spells, but a good player by hand does clearly more damage. We keep working on it."
+  },
+  "Subtlety Rogue": {
+   "how": "Shadow Dance opens the strong time, Shadowstrike and Eviscerate use it.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Poisons and Stealth stay yours. Backstab hits harder from behind.",
+    "\"Not enough energy\" is normal: the macro waits and goes on."
+   ],
+   "note": ""
+  },
+  "Elemental Shaman": {
+   "how": "Keeps Flame Shock up, builds Maelstrom and spends it on Elemental Blast or Earthquake.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Earthquake is placed under your cursor."
+   ],
+   "note": ""
+  },
+  "Enhancement Shaman": {
+   "how": "Melee hits build Maelstrom Weapon, Lightning Bolt spends it.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Weapon buffs stay yours: put them on before the pull."
+   ],
+   "note": "Hard for one button: Blizzard lets no macro see how many stacks of Maelstrom Weapon you have. Ronin plays your core spells, but in big packs a good player by hand does clearly more damage. We keep working on it."
+  },
+  "Affliction Warlock": {
+   "how": "Keeps your DoTs on the target and spends Soul Shards on Unstable Affliction.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Your Felhunter is called by itself before the pull.",
+    "Ctrl is Command Demon: it interrupts with the Felhunter."
+   ],
+   "note": ""
+  },
+  "Demonology Warlock": {
+   "how": "Shadow Bolt makes shards, Hand of Gul'dan turns them into imps, the Tyrant makes them stronger.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Your Felguard is called by itself.",
+    "Stand still as much as you can: most of your spells are cast.",
+    "The Single-Button Assistant does not have to be on your bar."
+   ],
+   "note": "Blizzard lets no macro see your procs and your shards. Its own Single-Button Assistant can, so it now plays between our steps. That is all Blizzard allows, and the best version we can make right now. A good player by hand still does more damage."
+  },
+  "Destruction Warlock": {
+   "how": "Incinerate and Conflagrate build shards, Chaos Bolt spends them.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Your Imp is called by itself.",
+    "Rain of Fire is placed under your cursor."
+   ],
+   "note": ""
+  },
+  "Fury Warrior": {
+   "how": "Bloodthirst and Raging Blow build rage, Rampage spends it and keeps you enraged.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Charge and Heroic Leap are yours, so the macro never moves you."
+   ],
+   "note": ""
+  },
+  "Arms Warrior": {
+   "how": "Colossus Smash opens the strong time, Mortal Strike and Execute fill it.",
+   "tips": [
+    "Two macros: the normal one for one or two targets, the AoE macro for three or more.",
+    "Charge and Heroic Leap are yours, so the macro never moves you."
+   ],
+   "note": ""
+  },
+  "Restoration Druid": {
+   "how": "Puts heals over time on your friends early, so that big hits hurt less.",
+   "tips": [
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Tranquility and Ironbark stay yours: keep them for the big moments.",
+    "Nobody hurt? Use the Damage macro."
+   ],
+   "note": ""
+  },
+  "Mistweaver Monk": {
+   "how": "Heals and fights at the same time: Renewing Mist moves around, Vivify reaches everyone who has it.",
+   "tips": [
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Revival and Life Cocoon stay yours: keep them for the big moments.",
+    "Nobody hurt? Use the Damage macro."
+   ],
+   "note": ""
+  },
+  "Holy Paladin": {
+   "how": "Holy Shock comes as often as it can, and Holy Power goes into Word of Glory or Light of Dawn.",
+   "tips": [
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Lay on Hands, Aura Mastery and the Blessings stay yours.",
+    "Nobody hurt? Use the Damage macro."
+   ],
+   "note": ""
+  },
+  "Restoration Shaman": {
+   "how": "Riptide first, then Healing Wave for one friend or Chain Heal for many.",
+   "tips": [
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Spirit Link and Healing Tide Totem stay yours: keep them for the big moments.",
+    "Nobody hurt? Use the Damage macro."
+   ],
+   "note": ""
+  }
+ },
+ "forever": {
+  "Protection Warrior": {
+   "how": "Sunder Armor, Revenge and Shield Slam hold the target, Shield Block takes the hits.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It keeps you in Defensive Stance. Taunt stays your own press."
+   ],
+   "note": ""
+  },
+  "Protection Paladin": {
+   "how": "Keeps your seal up, uses Judgement and Holy Strike, and Holy Shield when you have it.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It starts your melee swing by itself.",
+    "Consecration costs much mana: in the normal macro it is on Alt."
+   ],
+   "note": ""
+  },
+  "Feral Druid (Bear)": {
+   "how": "Maul and Primal Bite hold the target, Lacerate bleeds it. It shifts you into Bear Form and never cancels it.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Before you learn Bear Form (level 10) it casts Wrath.",
+    "Playing Cat too? Put both macros on two buttons."
+   ],
+   "note": ""
+  },
+  "Feral Druid (Cat)": {
+   "how": "Keeps Rake and Rip up, Claw builds, Ferocious Bite spends. It shifts you into Cat Form.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Before level 20 it casts Moonfire and Wrath.",
+    "Many mobs or too much damage? Press the Bear macro.",
+    "\"Not enough energy\" is normal: the macro waits and goes on."
+   ],
+   "note": ""
+  },
+  "Balance Druid": {
+   "how": "Keeps Moonfire and Insect Swarm up and fills with Wrath and Starfire.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Drink between pulls: mana is what decides here."
+   ],
+   "note": ""
+  },
+  "Beast Mastery Hunter": {
+   "how": "Hunter's Mark and Serpent Sting first, then your shots, with your pet in front.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Your pet is called and revived by itself.",
+    "Stay out of melee range for your shots."
+   ],
+   "note": ""
+  },
+  "Marksmanship Hunter": {
+   "how": "Hunter's Mark and Serpent Sting first, then Aimed Shot and Sniper Shot.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Your pet is called and revived by itself.",
+    "Stand still for Aimed Shot, and stay out of melee range."
+   ],
+   "note": ""
+  },
+  "Survival Hunter": {
+   "how": "A melee spec: Raptor Strike, Mongoose Bite and Strider Kick, shots only on the way in.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Your pet is called and revived by itself.",
+    "Stay close to your target."
+   ],
+   "note": ""
+  },
+  "Arcane Mage": {
+   "how": "Frostbolt while you level, then Arcane Blast and Arcane Missiles.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Drink between pulls. Shift is Evocation when your mana is low."
+   ],
+   "note": ""
+  },
+  "Fire Mage": {
+   "how": "Fireball is your main spell, Fire Blast comes where it does not block it.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Fire Blast reaches only 20 yards.",
+    "Drink between pulls. Shift is Evocation when your mana is low."
+   ],
+   "note": ""
+  },
+  "Frost Mage": {
+   "how": "Frostbolt slows and hits, Ice Barrier protects you. A safe way to level.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Alt is Frost Nova: root them, walk away, go on.",
+    "Drink between pulls. Shift is Evocation when your mana is low."
+   ],
+   "note": ""
+  },
+  "Mage Wand (any tree)": {
+   "how": "A few spells first, then your wand finishes the target. It saves much mana while you level.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "You need a wand. Buy the best one you can use."
+   ],
+   "note": ""
+  },
+  "Retribution Paladin": {
+   "how": "Keeps your seal up and uses Judgement and Holy Strike as soon as they are ready.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It starts your melee swing by itself.",
+    "Consecration costs much mana: in the normal macro it is on Alt."
+   ],
+   "note": ""
+  },
+  "Shockadin Paladin": {
+   "how": "Holy damage in melee: Holy Shock with Divine Favor, Judgement and Holy Strike.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It starts your melee swing by itself.",
+    "It costs more mana than Retribution. Drink between pulls."
+   ],
+   "note": ""
+  },
+  "Priest (Damage)": {
+   "how": "Shadow Word: Pain first, then Mind Blast and Mind Flay. Before that, Smite.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Mind Flay reaches 20 yards: fight inside 20 yards.",
+    "Alt is Power Word: Shield. Put it on before the pull."
+   ],
+   "note": ""
+  },
+  "Assassination Rogue": {
+   "how": "Builds combo points, keeps Slice and Dice up and finishes with Eviscerate.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Shift is your opener from Stealth. Poisons and Stealth stay yours.",
+    "\"Not enough energy\" is normal: the macro waits and goes on."
+   ],
+   "note": ""
+  },
+  "Combat Rogue": {
+   "how": "Sinister Strike builds, Slice and Dice stays up, Eviscerate finishes.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Shift is your opener from Stealth. Poisons and Stealth stay yours.",
+    "\"Not enough energy\" is normal: the macro waits and goes on."
+   ],
+   "note": ""
+  },
+  "Subtlety Rogue": {
+   "how": "Hemorrhage builds, Rupture and Eviscerate finish, Ghostly Strike helps you dodge.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Shift is your opener from Stealth. Poisons and Stealth stay yours.",
+    "\"Not enough energy\" is normal: the macro waits and goes on."
+   ],
+   "note": ""
+  },
+  "Enhancement Shaman": {
+   "how": "Melee with Stormstrike and shocks. Lightning Bolt is there for the pull.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It starts your melee swing by itself.",
+    "Alt puts down your totems. Weapon buffs stay yours."
+   ],
+   "note": ""
+  },
+  "Elemental Shaman": {
+   "how": "Flame Shock first, then Lightning Bolt, with Chain Lightning when it is ready.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Flame Shock reaches only 20 yards.",
+    "Drink between pulls: mana is what decides here."
+   ],
+   "note": ""
+  },
+  "Affliction Warlock": {
+   "how": "Puts your DoTs on the target and fills with Shadow Bolt.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Your demon is called by itself. Life Tap stays yours, a macro cannot see your mana.",
+    "Leveling alone? The Wand macro saves much mana."
+   ],
+   "note": ""
+  },
+  "Demonology Warlock": {
+   "how": "Two DoTs and Shadow Bolt, with your demon in front.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Your demon is called by itself. Life Tap stays yours, a macro cannot see your mana.",
+    "Leveling alone? The Wand macro saves much mana."
+   ],
+   "note": ""
+  },
+  "Destruction Warlock": {
+   "how": "Immolate first, then Conflagrate and your big fire and shadow spells.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "Your demon is called by itself. Life Tap stays yours, a macro cannot see your mana.",
+    "Shadowburn costs a Soul Shard: use it by hand to finish a target."
+   ],
+   "note": ""
+  },
+  "Arms Warrior": {
+   "how": "Mortal Strike as often as it is ready, Overpower after a dodge, Rend stays up.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It starts your melee swing by itself.",
+    "Battle Shout comes by itself. \"Not enough rage\" is normal: the macro waits and goes on."
+   ],
+   "note": ""
+  },
+  "Fury Warrior": {
+   "how": "Bloodthirst and Whirlwind first, Heroic Strike with the rage that is left.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It starts your melee swing by itself.",
+    "Battle Shout comes by itself. \"Not enough rage\" is normal: the macro waits and goes on."
+   ],
+   "note": ""
+  },
+  "Restoration Druid": {
+   "how": "Rejuvenation early, Regrowth and Healing Touch for the big holes.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Alone? Use the Damage macro and drink between pulls."
+   ],
+   "note": ""
+  },
+  "Holy Paladin": {
+   "how": "Flash of Light saves mana, Holy Light and Holy Shock are for the big holes.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Alone? Use the Damage macro and drink between pulls."
+   ],
+   "note": ""
+  },
+  "Holy / Discipline Priest": {
+   "how": "Renew early, then the heal that fits your level.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Alone? Use the Damage macro and drink between pulls."
+   ],
+   "note": ""
+  },
+  "Restoration Shaman": {
+   "how": "Riptide first, Healing Wave for one friend, Chain Heal for many.",
+   "tips": [
+    "The macro grows with you: new spells join in as you learn them.",
+    "It heals the friend under your mouse, then your friendly target, then you.",
+    "Alone? Use the Damage macro and drink between pulls."
+   ],
+   "note": ""
+  }
+ }
+}

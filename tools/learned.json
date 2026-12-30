@@ -1,5 +1,43 @@
 {
+ "lessons": [
+  [
+   "The first spell decides",
+   "A press goes to the first spell you know, ready or not. So every step starts with a spell that can be cast."
+  ],
+  [
+   "One button, two spells",
+   "In Avenging Wrath the game turns Judgment into Hammer of Wrath. The macro asks for one, the game does the rest."
+  ],
+  [
+   "DoTs must come back",
+   "Once per target is not enough. Now they return for the whole fight."
+  ],
+  [
+   "Every hand is different",
+   "Some press slowly, some fast. Every macro is played at several speeds."
+  ],
+  [
+   "Ask what is missing",
+   "We checked the spells we had, not the ones we forgot. Now the class guides are the list."
+  ]
+ ],
+ "now": [
+  "Paladin: Judgment works in Avenging Wrath",
+  "Frost Mage: Flurry works in every language",
+  "Healers: one Heal macro for one friend and the whole group",
+  "Demonology Warlock: the Single-Button Assistant plays between our steps",
+  "WoW: Forever, leveling: steps wait until you learn their spell",
+  "Warrior tank, WoW: Forever: Bloodrage comes at the start of the fight",
+  "Assassination Rogue, WoW: Forever: Mutilate comes at level 60"
+ ],
  "fixed": [
+  {
+   "version": "5.7.2",
+   "date": "30 Dec 2026",
+   "world": "Retail",
+   "what": "Paladin: Judgment in Avenging Wrath",
+   "how": "The game turns Judgment into Hammer of Wrath. The macro asks only for Judgment now."
+  },
   {
    "version": "5.7.0",
    "date": "27 Dec 2026",

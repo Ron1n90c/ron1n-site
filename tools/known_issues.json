@@ -1,5 +1,5 @@
 {
- "date": "27 December 2026",
+ "date": "30 December 2026",
  "items": [
   {
    "title": "Alt (or Ctrl) does nothing",
@@ -8,8 +8,18 @@
   },
   {
    "title": "Retribution Paladin: \"Judgment: spell not learned\"",
-   "status": "open",
-   "text": "Not solved yet: a player with a Chinese client still sees it in 5.7.0. We are working on it. A fight with Avenging Wrath, sent with the Ronin Client, helps us most."
+   "status": "repaired in 5.7.2",
+   "text": "Every Paladin macro asks only for Judgment now, and the game turns it into Hammer of Wrath during Avenging Wrath. In our own test it came in every Avenging Wrath. Do you play in another language? One fight with Avenging Wrath, sent with the Ronin Client, helps us most."
+  },
+  {
+   "title": "Frost Mage: Flurry never came in German, Chinese and Korean",
+   "status": "repaired in 5.7.2",
+   "text": "The macro asked for another word in these languages. Press Update in /ronin and please tell us if it works."
+  },
+  {
+   "title": "\"Not learned yet\" for a spell you have (WoW: Forever)",
+   "status": "repaired in 5.7.2",
+   "text": "In some languages the higher ranks of a spell have another name, and /ronin check did not know that. The macro was fine. Now the check asks for every rank by its number."
   },
   {
    "title": "Ronin Client on macOS",

@@ -21,7 +21,7 @@ def data(classes):
         m = []
         for g in d['groups']:
             for s in g['seqs']:
-                if g['class'] == name and s['key'] not in seen: seen.add(s['key']); m.append(len(s.get('core') or []))
+                if g['class'] == name and s['key'] not in seen and not (g['role'] == 'Heal' and s.get('aoe')): seen.add(s['key']); m.append(len(s.get('core') or []))
         out.append({'n': name, 'c': col, 's': slug, 'm': m})
     return out
 

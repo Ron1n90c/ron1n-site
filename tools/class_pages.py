@@ -4,6 +4,7 @@ Used by gen_classes.py (G = its globals)."""
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAL = json.load(open(os.path.join(HERE, 'talents.json'))) if os.path.exists(os.path.join(HERE, 'talents.json')) else {}
+GUIDE = json.load(open(os.path.join(HERE, 'class_guide.json')))   # how it plays: the same words as the Class Guide in /ronin (knowledge/class_guide.py, brought here by site_sync)
 ORDER = {'Tank': 0, 'DPS': 1, 'Heal': 2, 'PvP': 3}
 CSS = '''<style>
 @font-face{font-family:Marcellus;src:url(/assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}
@@ -43,7 +44,7 @@ CSS = '''<style>
 .nd:hover,.nd:focus-visible,.nd.cur{transform:translate(-50%,-50%) scale(1.28);z-index:4;filter:none!important;box-shadow:0 0 0 2px #fff,0 0 12px 3px var(--c),0 0 34px 10px color-mix(in srgb,var(--c) 60%,transparent)}
 .nd em{position:absolute;right:-9px;bottom:-7px;font-style:normal;font-size:.72rem;line-height:1.3;color:#ffd98a;background:#070b18;border-radius:6px;padding:0 4px}
 .nd i{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) scale(.8);white-space:nowrap;background:#0f1730;border:1px solid var(--c);border-radius:8px;padding:5px 11px;font-style:normal;font-size:.9rem;font-weight:600;color:#fff;visibility:hidden;pointer-events:none}@media (hover:hover){.nd:hover i{visibility:visible}}
-.tips{display:grid;gap:18px;max-width:760px;margin:0 0 30px}.tips p{margin:0;padding-left:22px;position:relative;color:#dbe4f7}.tips p::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;rotate:45deg;background:var(--c);box-shadow:0 0 12px var(--c)}
+.how{max-width:760px;margin:0 0 26px;color:#dbe4f7}.tips{display:grid;gap:18px;max-width:760px;margin:0 0 44px}.tips p{margin:0;padding-left:22px;position:relative;color:#dbe4f7}.tips p::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;rotate:45deg;background:var(--c);box-shadow:0 0 12px var(--c)}
 .goes{position:relative;border-radius:22px;padding:34px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 26%,#0f1730),#0f1730 62%);display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:space-between}.goes h3{margin:0 0 4px}.goes p{margin:0;color:#dbe4f7}
 @media (max-width:800px){.scene{min-height:0}.scene .pic{position:absolute;inset:0 0 auto;width:100%;height:430px;-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}.scene::after{background:linear-gradient(180deg,rgba(7,11,24,.5),transparent 90px)}.scene .in{padding:318px 0 18px}.tsay{top:146px}}
 .lay{display:grid;grid-template-columns:232px minmax(0,1fr);gap:54px;align-items:start;max-width:1200px}.stabs{position:sticky;top:26px;display:grid;gap:8px;padding:30px 0}
@@ -114,15 +115,17 @@ def spec_html(G, g, cls, cid):
         tal = '<div class="tal"><h3>Talents</h3><p class="lede">Every tree works: the macro skips what you have not learned. <kbd>/ronin check</kbd> shows the spells you still miss.</p></div>'
     n = short(g['name'], cls); role = {'Tank': 'Tank', 'DPS': 'Damage', 'Heal': 'Healer', 'PvP': 'PvP, first version'}[g['role']]
     i = ('retail-' if g['world'] == 'retail' else 'forever-') + slug(n) + ('-pvp' if g['role'] == 'PvP' else '')
+    cg = None if g['role'] == 'PvP' else GUIDE[g['world']].get(g['name'])
+    assert cg or g['role'] == 'PvP', 'no guide text for ' + g['name']
     return i, n, role, (f'<section class="sec" id="{i}" data-w="{g["world"]}"><div class="top"><h2>{esc(n)}</h2><span class="chk">{role}, {"Retail" if g["world"] == "retail" else "WoW: Forever"}. Tested on {G["UPDATED"]}.</span></div>'
-        f'<div class="two"><div><h3>Your keys</h3>{keys}</div><div><h3>Your macros</h3>{macs}</div></div>'
-        + (f'<h3>What it plays</h3><ul class="plays">{"".join("<li>" + esc(c) + "</li>" for c in plays)}</ul>' if plays else '') + tal + '</section>')
+        + (f'<p class="lede how">{esc(cg["how"])}</p>' if cg else '')
+        + f'<div class="two"><div><h3>Your keys</h3>{keys}</div><div><h3>Your macros</h3>{macs}</div></div>'
+        + (f'<h3>What it plays</h3><ul class="plays">{"".join("<li>" + esc(c) + "</li>" for c in plays)}</ul>' if plays else '') + (f'<h3>Good to know</h3><div class="tips">{"".join("<p>" + esc(x) + "</p>" for x in cg["tips"] + ([cg["note"]] if cg["note"] else []))}</div>' if cg else '') + tal + '</section>')
 
 def class_page(G, c):
     cid, name, colour, tag, ret, fov = c; esc = G['esc']
     S = [(g, *spec_html(G, g, name, cid)) for g in groups(G, name)]
     worlds = [w for w in ('retail', 'forever') if any(s[0]['world'] == w for s in S)]
-    tips = [(w, t) for w, t in G['CLASS_TIPS'].get(cid, []) if (w != 'Retail' or ret) and (w != 'WoW: Forever' or fov)]
     wb = ''.join(f'<button type="button" data-w="{w}" aria-pressed="{"true" if w == worlds[0] else "false"}">{"Retail" if w == "retail" else "WoW: Forever"}</button>' for w in worlds) if len(worlds) > 1 else ''
     sb = ''.join(f'<button type="button" data-s="{i}" data-w="{g["world"]}" aria-pressed="false"><i></i><span>{esc(n)}<small>{role}</small></span></button>' for g, i, n, role, _ in S)
     where = ' and '.join('Retail' if w == 'retail' else 'WoW: Forever' for w in worlds)
@@ -131,7 +134,6 @@ def class_page(G, c):
 <div class="wrap" style="width:100%"><div class="in"><p class="kick">{where}</p><h1 class="big1">{name}</h1><p class="lede">{tag}</p>
 {'<div class="seg" id="wsel" role="group" aria-label="Game">' + wb + '</div>' if wb else ''}</div></div></header>
 <main class="wrap lay"><aside class="stabs" id="ssel" role="group" aria-label="Specialization">{sb}</aside><div class="cont0">{"".join(h for *_, h in S)}
-{'<section class="sec"><h3>Good to know</h3><div class="tips">' + "".join(f'<p data-w="{dict(Retail="retail").get(w, "forever" if w != "Both" else "")}">{esc(t)}</p>' for w, t in tips) + '</div></section>' if tips else ''}
 <section style="padding:0 0 40px"><div class="goes"><div><h3 style="font:400 1.7rem Poppins,system-ui,sans-serif;color:#fff">Play it tonight</h3><p>Install Ronin and GSE, type <kbd>/ronin</kbd>, press Install my macros.</p></div><div class="cta" style="margin:0"><a class="btn big dlg" href="/downloads/Ronin.zip" download>Download V{G["VERSION"]}</a><a class="btn big rep" href="/report.html"><span class="dot"></span>Send a report</a></div></div></section>
 </div></main></div><script src="/assets/class.js?v=2" defer></script>'''
     w2 = ' + '.join('Retail' if w == 'retail' else 'WoW: Forever' for w in worlds)

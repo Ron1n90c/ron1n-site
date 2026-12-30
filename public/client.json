@@ -13,7 +13,7 @@
   "zh-tw": "現在可以交流了：在報告旁留言，我們的回覆會送到你面前",
   "ko": "이제 대화할 수 있습니다: 보고서에 메시지를 쓰면 답변이 도착합니다"
  },
- "addon": "5.7.1",
+ "addon": "5.7.2",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
   "sha256": "8fe863cfb70925626f52d9055d03d0f875d7712fee29bc80577825e020bcd5c6",

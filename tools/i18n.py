@@ -8,7 +8,7 @@ LANGS = [('en', 'English'), ('de', 'Deutsch'), ('fr', 'Français'), ('es', 'Espa
          ('ru', 'Русский'), ('zh', '简体中文'), ('zh-tw', '繁體中文'), ('ko', '한국어')]   # 27 Dec 2026: friends with everybody (Ron1n)
 BCP = {'zh': 'zh-Hans', 'zh-tw': 'zh-Hant'}   # what the browser and the search engines call them
 CODE = {'zh-tw': '繁', 'zh': '简'}
-PAGES = ['index.html', 'guide.html', 'classes.html', 'retail.html', 'forever.html', 'tools.html', 'report.html', 'status.html', 'client.html', 'reports.html', 'about.html',
+PAGES = ['index.html', 'guide.html', 'classes.html', 'retail.html', 'forever.html', 'tools.html', 'report.html', 'status.html', 'client.html', 'reports.html', 'about.html', 'support.html',
          'results.html', 'learned.html', 'known-issues.html', 'review.html', 'privacy.html', 'terms.html', 'cookies.html', 'copyright.html']   # 27 Dec 2026: every page in every language
 LEGAL = {'privacy.html', 'terms.html', 'cookies.html', 'copyright.html'}
 MSHORT = {'de': 'Dez.', 'fr': 'déc.', 'es': 'dic', 'it': 'dic', 'pt': 'dez', 'ro': 'dec', 'ru': 'дек.'}   # the only month in short form so far

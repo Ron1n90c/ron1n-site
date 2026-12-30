@@ -67,15 +67,15 @@ export async function message(req, env, id, hash, text) {
 // The public numbers, counted by the clock and not by every visitor (D1 counts every row it reads).
 export async function stats(env, force) {
   const old = await get(env, 'stats');
-  if (old && !force) { const o = JSON.parse(old); if (o.d.logstatus && Date.now() - o.t < (o.d.logs + o.d.reports > 20000 ? 12 : 1) * 36e5) return o.d; }
+  if (old && !force) { const o = JSON.parse(old); if (o.d.replied !== undefined && Date.now() - o.t < (o.d.logs + o.d.reports > 20000 ? 12 : 1) * 36e5) return o.d; }
   const q = (s) => env.DB.prepare(s);
-  const t = await q("SELECT COUNT(*) n, COALESCE(SUM(fights),0) f, COALESCE(SUM(presses),0) p, SUM(created > datetime('now','-7 day')) w FROM reports").first();
+  const t = await q("SELECT COUNT(*) n, COALESCE(SUM(fights),0) f, COALESCE(SUM(presses),0) p, SUM(created > datetime('now','-7 day')) w, COALESCE(SUM(note <> ''),0) a FROM reports").first();
   const st = (await q('SELECT status, COUNT(*) n FROM reports GROUP BY status').all()).results;
   const ls = (await q('SELECT status, COUNT(*) n FROM logs GROUP BY status').all()).results;
   const wd = (await q('SELECT world, COUNT(*) n FROM reports GROUP BY world').all()).results;
   const lg = await q("SELECT COUNT(*) n, COALESCE(SUM(lines),0) l, SUM(created > datetime('now','-7 day')) w, SUM(status = 'fixed') x, COALESCE(SUM(CASE WHEN stored = 1 THEN bytes END),0) b FROM logs").first();
   const fx = (await q("SELECT world, class, spec, fixed_in, note, created FROM reports WHERE status = 'fixed' ORDER BY created DESC LIMIT 20").all()).results;
-  const d = { logs: lg.n, loglines: lg.l, logweek: lg.w || 0, logfixed: lg.x || 0, logstatus: ls, reports: t.n, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx };
+  const d = { logs: lg.n, loglines: lg.l, logweek: lg.w || 0, logfixed: lg.x || 0, logstatus: ls, reports: t.n, replied: t.a, week: t.w || 0, fights: t.f, presses: t.p, status: st, worlds: wd, fixed: fx };
   await set(env, 'stats', JSON.stringify({ t: Date.now(), d })); await set(env, 'stored', lg.b);
   return d;
 }

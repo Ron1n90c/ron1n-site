@@ -29,6 +29,8 @@ VERSION = T_DATA['addon'] if T_DATA else '4.4.2'
 RET = T_DATA['ret'] if T_DATA else '7.3.8'
 FORE = T_DATA['fore'] if T_DATA else '4.2.1'
 UPDATED = T_DATA['date'] if T_DATA else '1 December 2026'
+HEAL2 = re.compile(r'RoninHeal_\w+_AoE$')   # 5.7.2: healers have two macros, Heal and Damage; the old AoE name plays the same macro for who still has it on the bar
+if T_DATA: T_DATA['rows'] = [r for r in T_DATA['rows'] if not HEAL2.match(r['n'])]
 N_SEQ = len(T_DATA['rows']) if T_DATA else 163
 N_VER = sum(len(r['v']) for r in T_DATA['rows']) if T_DATA else 717
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # labels, modifier keys, Class Book core spells that lead a step), class changes (tools/changelog.txt = the package
 # CHANGELOG), known issues (tools/known_issues.json). Never macro text or talent strings.
 MAC = json.load(open(os.path.join(HERE, 'macros.json'))) if os.path.exists(os.path.join(HERE, 'macros.json')) else None
+for _g in (MAC or {'groups': []})['groups']: _g['seqs'] = [s for s in _g['seqs'] if not HEAL2.match(s['key'])]
 CHG = open(os.path.join(HERE, 'changelog.txt'), encoding='utf-8').read() if os.path.exists(os.path.join(HERE, 'changelog.txt')) else ''
 PD = json.load(open(os.path.join(HERE, 'post_dates.json'))) if os.path.exists(os.path.join(HERE, 'post_dates.json')) else {}
 LEARN = json.load(open(os.path.join(HERE, 'learned.json'))) if os.path.exists(os.path.join(HERE, 'learned.json')) else {'fixed': []}
@@ -552,7 +555,7 @@ def retail():
 <section><div class="grid3">
   <div class="panel"><h3 style="color:var(--retail)">Tank</h3><p class="mute">Blood Death Knight, Vengeance Demon Hunter, Guardian Druid, Brewmaster Monk, Protection Paladin, Protection Warrior.</p></div>
   <div class="panel"><h3 style="color:var(--violet)">DPS</h3><p class="mute">Death Knight, Demon Hunter (incl. Devourer), Druid, Hunter, Mage, Monk, Paladin, Rogue, Shaman, Warlock, Warrior. Single target + a separate AoE macro.</p></div>
-  <div class="panel"><h3 style="color:var(--heal)">Heal</h3><p class="mute">Mistweaver, Holy Paladin, Restoration Druid, Restoration Shaman: Heal single target, Heal AoE and a Damage macro for solo and Delves.</p></div>
+  <div class="panel"><h3 style="color:var(--heal)">Heal</h3><p class="mute">Mistweaver, Holy Paladin, Restoration Druid, Restoration Shaman: a Heal macro for one friend and the group, plus a Damage macro for solo and Delves.</p></div>
 </div></section>
 <section><h2>Three versions, one key</h2><div class="panel"><table class="kv">
   <tr><td><b class="gold">Mythic+</b></td><td class="mute">Cooldowns from the second step, made for keys.</td></tr>
@@ -606,6 +609,7 @@ FAQ = [
     ('Which talents should I use?', 'Press Talents next to your macro in /ronin and copy the string for your content (Mythic+, Raid or Delve). /ronin check tells you if your talents fit the macro.'),
     ('My macro does nothing. Why?', 'Type /ronin log after a fight: it shows what the game refused, for example "Not enough rage", "Out of range" or "You can\'t do that yet" (a talent or level is missing). /ronin check shows which spells you still miss.'),
     ('WoW: Forever Feral Druid: how do I switch between Bear and Cat?', 'Put the Bear macro (RoninForever_Druid) and the Cat macro (RoninFDPS_Druid_Cat) on two buttons. You need no extra shapeshift key: press the button of the role you want and the macro puts you in that form by itself, Cat for damage, Bear for tanking or many mobs. Pressing the same button again never cancels your form.'),
+    ('Why does the Demonology macro use the Single-Button Assistant?', 'Because Blizzard lets no macro see your procs and your shards. Its own Single-Button Assistant can. So our steps call your demons, and the Assistant plays between them. It is the best version we can make right now, and in our simulator clearly better than before. A good player by hand still does more damage. You do not need the Assistant on your bar.'),
     ('Will Update overwrite my own changes?', 'No. Update replaces only Ronin macros that changed. Your keybinds stay, and macros you edited yourself are marked "Edited by you" and left alone.'),
     ('Is Ronin free?', 'Always. On CurseForge and here on ron1n.cc. Support on Ko-fi or Patreon is welcome but never required.'),
 ]
@@ -624,7 +628,7 @@ def guide():
   <li><b>Check after a few fights</b><span><kbd>/ronin log</kbd> shows whether the game refused anything.</span></li>
 </ol></div>
 <div id="quick"><h2 style="margin-top:56px">30-second install</h2><p class="mute">Six steps, the same for Retail and WoW: Forever.</p>
-<video class="intro" src="/assets/ronin-install-57.mp4" poster="/assets/ronin-install-57.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Ronin in 30 seconds: install GSE and Ronin, type /ronin, press Install my macros, copy the talents, put it on your bar and play"></video>
+<video class="intro" src="/assets/ronin-start.mp4" poster="/assets/ronin-start.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Ronin in 42 seconds: install GSE and Ronin, type /ronin, press Install, copy the talents, put it on your bar, open your Class Guide, and the Ronin Client"></video>
 <ol class="quick">
   <li><span class="n">1</span><b>Install GSE + Ronin</b><p>CurseForge app or the zip, then log in.</p><div class="mock"><div class="row">GSE <span style="margin-left:auto" class="green">✓ enabled</span></div><div class="row">Ronin - GSE SUITE <span style="margin-left:auto" class="green">✓ enabled</span></div></div></li>
   <li><span class="n">2</span><b>Type /ronin</b><p>In the chat box.</p><div class="mock"><div class="chat"><i>[Say]:</i> /ronin<span class="caret"></span></div><span class="mbar" style="width:70%"></span><span class="mbar" style="width:45%"></span></div></li>
@@ -723,29 +727,6 @@ def about():
                 body, 'About', f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
 
 
-# 5.3.0 (Ron1n, 21 Dec 2026: "when I open a class I want its guide and what changed"): short class tips, per world
-CLASS_TIPS = {
-    'death-knight': [('Retail', 'Blood: the tank macro keeps Bone Shield up and spends runic power on Death Strike. Use the AoE macro of your DPS spec for 3 or more targets.')],
-    'demon-hunter': [('Retail', 'Vengeance and Havoc / Devourer: one key for the rotation; the AoE macro for packs. Movement (Fel Rush, Infernal Strike) stays yours.')],
-    'druid': [('WoW: Forever', 'Feral: put the Bear macro (RoninForever_Druid) and the Cat macro (RoninFDPS_Druid_Cat) on two buttons. Each one shifts you into its form by itself and never cancels it: Cat for damage, Bear when you take the hits or pull many mobs.'),
-              ('WoW: Forever', 'Before level 20 the Cat macro casts Moonfire and Wrath; before the Bear Form quest (level 10) the Bear macro casts Wrath. "Not enough energy" or "Not enough rage" in the Ronin log is normal: the macro waits and goes on.'),
-              ('Both', 'Restoration: the heal macro heals the friend under your mouse, then your friendly target, then you (game option Auto Self Cast).')],
-    'hunter': [('WoW: Forever', 'Call your pet by hand before the pull. Shift Mend Pet, Ctrl Concussive Shot, Alt Freezing Trap. Melee shots (Raptor Strike, Mongoose Bite) are tried every few presses, so a press is never lost at range.'),
-               ('WoW: Forever', 'Survival is a melee spec: stay close to your target.')],
-    'mage': [('WoW: Forever', 'Fire Blast reaches only 20 yards. Ronin plays it where it does not block your Frostbolt or Fireball. Drink between pulls: Ronin Simulation now checks your mana at every level.')],
-    'monk': [('Retail', 'Brewmaster keeps Keg Smash and the brews rolling; Windwalker has its own AoE macro. Mistweaver: heal the friend under your mouse.')],
-    'paladin': [('WoW: Forever', 'Seals come by themselves: on the first press of a fight and again after every third Holy Strike. Judgement is in every step. Consecration stays on Alt.'),
-                ('WoW: Forever', 'From level 1 the macro starts your melee swing by itself.'),
-                ('Retail', 'Holy: heal the friend under your mouse, then your target, then you.')],
-    'priest': [('WoW: Forever', 'Shadow: Mind Flay reaches 20 yards, so fight within 20 yards. Holy: the Heal macro heals the friend under your mouse; the Damage macro is for solo play.')],
-    'rogue': [('Both', 'Shift = opener from Stealth. Poisons and Stealth stay yours. "Not enough energy" in the Ronin log is normal: the macro waits for energy.')],
-    'shaman': [('WoW: Forever', 'Enhancement fights in melee and starts the swing by itself. Elemental: Flame Shock reaches 20 yards. Restoration: heal the friend under your mouse.')],
-    'warlock': [('WoW: Forever', 'Summon your pet by hand. Life Tap stays yours (a macro cannot see your mana). Long fights: the Wand macros save mana.')],
-    'warrior': [('WoW: Forever', 'Battle Shout comes by itself and again in long fights. Execute and Overpower are tried every few presses, so a press never waits on them. From level 1 the macro starts your melee swing.'),
-                ('WoW: Forever', 'Protection keeps you in Defensive Stance.')],
-}
-
-
 def class_page(c):
     return CP.class_page(globals(), c)
 
@@ -759,7 +740,9 @@ def esc(x):
 
 
 def known_issues():
-    items = (KI or {}).get('items', [])
+    # 29 Dec 2026: only what is open or new. A repair of an older release is no issue any more (known_issues.json keeps it)
+    new = lambda st: not re.match(r'(fixed|better|changed|repaired) in ', st) or st.endswith(' ' + LEARN['fixed'][0]['version'])
+    items = [i for i in (KI or {}).get('items', []) if new(i.get('status', ''))]
     lis = ''.join(f'<div class="issue"><h3>{esc(i["title"])}<span class="st">{esc(i.get("status", "being checked"))}</span></h3><p>{esc(i["text"])}</p></div>' for i in items)
     if not lis: lis = '<p class="mute">Nothing open right now.</p>'
     body = (f'<main class="wrap">\n<header class="phead"><span class="eyebrow">Honest list</span><h1>Known issues</h1>\n'
@@ -839,10 +822,9 @@ $('ls').addEventListener('click',function(){if(!file||!me)return;var btn=this;bt
 """
 
 LEARN_JS = r"""<script>(function(){fetch('/api/stats').then(function(r){return r.json();}).then(function(j){
- var n=function(id,v){var e=document.getElementById(id);if(e)e.textContent=Number(v||0).toLocaleString('en');};
- var c=function(l,k){var n=0;(l||[]).forEach(function(s){if(k.indexOf(s.status)>=0)n+=s.n;});return n;},R=j.status,L=j.logstatus,open=['received','checking'];
- n('lr',j.reports);n('lf',j.fights);n('lp',j.presses);n('lx',c(R,['fixed']));n('la',c(R,['answered']));n('lo',c(R,open));
- n('cl',j.logs);n('cn',j.loglines);n('cx',c(L,['fixed']));n('ca',c(L,['answered']));n('co',c(L,open));
+ var n=function(id,v){var e=document.getElementById(id);if(e&&v>0)e.textContent=Number(v).toLocaleString(document.documentElement.lang||'en');};
+ var c=function(l){var n=0;(l||[]).forEach(function(s){if(s.status=='fixed')n+=s.n;});return n;};
+ n('lr',j.replied);n('cl',j.logs);n('lx',c(j.status)+c(j.logstatus));
 }).catch(function(){});})();</script>"""
 
 RCSS = '''<style>
@@ -909,21 +891,19 @@ def status_page():
 
 
 def learned_page():
-    fx = ''.join(f'<div class="issue"><h3>{esc(f["what"])}<span class="st">fixed in {esc(f["version"])} · {esc(f["date"])}</span></h3><p>{esc(f["world"])}: {esc(f["how"])}</p></div>' for f in LEARN.get('fixed', []))
-    body = ('<main class="wrap">\n<header class="phead"><span class="eyebrow">Open about how we work</span><h1>What we learned from your reports</h1>\n'
-            '<p class="lede">Every fix below started with a player report or a combat log. This is how Ronin gets better: your fights, Ronin Simulation, a check spell by spell, then a release.</p></header>\n'
-            '<section style="padding-top:6px"><div class="panel"><h2>Live numbers</h2><div class="nums">'
-            '<div><b id="lr">–</b><span>reports sent</span></div><div><b id="lf">–</b><span>fights in them</span></div><div><b id="lp">–</b><span>key presses</span></div>'
-            '<div><b id="lx">–</b><span>led to a fix</span></div><div><b id="la">–</b><span>read, nothing to repair</span></div><div><b id="lo">–</b><span>we look at them now</span></div></div>'
-            '<h2 style="margin-top:28px">Combat logs</h2><div class="nums"><div><b id="cl">–</b><span>logs sent</span></div><div><b id="cn">–</b><span>lines read</span></div>'
-            '<div><b id="cx">–</b><span>led to a fix</span></div><div><b id="ca">–</b><span>read, nothing to repair</span></div><div><b id="co">–</b><span>we look at them now</span></div></div>'
-            '<p class="mute" style="margin-top:14px"><b>Every report and every log is read.</b> Often the macro plays as it should. Then there is nothing to repair, and that is good news too.</p>'
-            '<p class="mute">A combat log shows us every cast of your fight. It helps the most.</p><div class="cta"><a class="btn" href="/report.html#log">Send a combat log</a></div>'
-            '<p class="ver">Counted live from the reports and combat logs sent on this site (anonymous). Older ones came as comments and are listed below.</p></div></section>\n'
-            f'<section><div class="panel"><h2>Fixed thanks to you</h2>{fx}</div></section>\n<section>{RSP.LINK}</section>\n'
-            '<section><div class="panel center"><h2>Help the next fix</h2><p class="mute">Play a few fights with the Ronin add-on, then <kbd>/ronin report</kbd>.</p>'
-            '<div class="cta" style="justify-content:center"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a></div></div></section>\n</main>' + LEARN_JS)
-    return page('learned.html', 'What we learned from your reports · Ronin GSE macros', 'Every Ronin fix that started with a player report, and live numbers of the reports sent.', body, '', RCSS)
+    """29 Dec 2026 (Ron1n: far too much on this page, clean and less): three live numbers, the big lessons, and only the repairs of the newest release.
+    learned.json keeps the whole history ("fixed"), the page shows "lessons" and "now"."""
+    le = ''.join(f'<li><b>{esc(a)}</b><p>{esc(b)}</p></li>' for a, b in LEARN.get('lessons', []))
+    fx = ''.join(f'<li>{esc(x)}</li>' for x in LEARN.get('now', []))
+    body = ('<style>.lrn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 34px}.lrn b{display:block;font-size:1.12rem;color:var(--gold);margin-bottom:4px}.lrn p{margin:0;color:var(--mute);line-height:1.6}'
+            '.now{list-style:none;margin:0;padding:0;max-width:760px}.now li{padding:13px 0;border-top:1px solid var(--line2);line-height:1.5}.now li:first-child{border-top:0}@media(max-width:600px){.nums.l3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nums.l3 div{padding:12px 4px}.nums.l3 b{font-size:1.35rem}}</style>'
+            '<main class="wrap">\n<header class="phead"><span class="eyebrow">Open about how we work</span><h1>What players taught us</h1>\n'
+            '<p class="lede">Your fights show us what a test never will.</p></header>\n'
+            '<section style="padding-top:6px"><div class="nums l3"><div><b id="lr">–</b><span>reports answered</span></div><div><b id="cl">–</b><span>combat logs sent</span></div><div><b id="lx">–</b><span>led to a fix</span></div></div></section>\n'
+            f'<section><h2>The big lessons</h2><ul class="lrn">{le}</ul></section>\n'
+            f'<section><h2>New in this release</h2><ul class="now">{fx}</ul><p class="mute" style="margin-top:16px">Please tell us how it feels. Only a real fight proves it.</p>'
+            '<div class="cta" style="justify-content:flex-start"><a class="btn primary" href="/report.html">Send a report</a><a class="btn" href="/known-issues.html">Known issues</a><a class="btn" href="/results.html">See the results</a></div></section>\n</main>' + LEARN_JS)
+    return page('learned.html', 'What players taught us · Ronin GSE macros', 'The lessons behind Ronin, and what your reports repaired in the newest release.', body, '', RCSS)
 
 
 CHECK_JS = r'''<script>(function(){

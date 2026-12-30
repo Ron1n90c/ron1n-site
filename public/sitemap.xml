@@ -1,37 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ron1n.cc/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ron1n.cc/tools.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/check.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/copyright.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/retail.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/forever.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/classes.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/guide.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/about.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/known-issues.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/report.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/status.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/learned.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/results.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/review.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/privacy.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/death-knight.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/demon-hunter.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/druid.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/hunter.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/mage.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/monk.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/paladin.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/priest.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/rogue.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/shaman.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/warlock.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/class/warrior.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/client.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/reports.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/terms.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ron1n.cc/cookies.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ron1n.cc/tools.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/check.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/copyright.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/retail.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/forever.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/classes.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/guide.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/about.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/known-issues.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/report.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/status.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/learned.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/results.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/review.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/privacy.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/death-knight.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/demon-hunter.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/druid.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/hunter.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/mage.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/monk.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/paladin.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/priest.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/rogue.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/shaman.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/warlock.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/class/warrior.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/client.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/reports.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/support.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/terms.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ron1n.cc/cookies.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://ron1n.cc/de/</loc></url>
 <url><loc>https://ron1n.cc/de/guide.html</loc></url>
 <url><loc>https://ron1n.cc/de/classes.html</loc></url>
@@ -43,6 +44,7 @@
 <url><loc>https://ron1n.cc/de/client.html</loc></url>
 <url><loc>https://ron1n.cc/de/reports.html</loc></url>
 <url><loc>https://ron1n.cc/de/about.html</loc></url>
+<url><loc>https://ron1n.cc/de/support.html</loc></url>
 <url><loc>https://ron1n.cc/de/results.html</loc></url>
 <url><loc>https://ron1n.cc/de/learned.html</loc></url>
 <url><loc>https://ron1n.cc/de/known-issues.html</loc></url>
@@ -74,6 +76,7 @@
 <url><loc>https://ron1n.cc/fr/client.html</loc></url>
 <url><loc>https://ron1n.cc/fr/reports.html</loc></url>
 <url><loc>https://ron1n.cc/fr/about.html</loc></url>
+<url><loc>https://ron1n.cc/fr/support.html</loc></url>
 <url><loc>https://ron1n.cc/fr/results.html</loc></url>
 <url><loc>https://ron1n.cc/fr/learned.html</loc></url>
 <url><loc>https://ron1n.cc/fr/known-issues.html</loc></url>
@@ -105,6 +108,7 @@
 <url><loc>https://ron1n.cc/es/client.html</loc></url>
 <url><loc>https://ron1n.cc/es/reports.html</loc></url>
 <url><loc>https://ron1n.cc/es/about.html</loc></url>
+<url><loc>https://ron1n.cc/es/support.html</loc></url>
 <url><loc>https://ron1n.cc/es/results.html</loc></url>
 <url><loc>https://ron1n.cc/es/learned.html</loc></url>
 <url><loc>https://ron1n.cc/es/known-issues.html</loc></url>
@@ -136,6 +140,7 @@
 <url><loc>https://ron1n.cc/it/client.html</loc></url>
 <url><loc>https://ron1n.cc/it/reports.html</loc></url>
 <url><loc>https://ron1n.cc/it/about.html</loc></url>
+<url><loc>https://ron1n.cc/it/support.html</loc></url>
 <url><loc>https://ron1n.cc/it/results.html</loc></url>
 <url><loc>https://ron1n.cc/it/learned.html</loc></url>
 <url><loc>https://ron1n.cc/it/known-issues.html</loc></url>
@@ -167,6 +172,7 @@
 <url><loc>https://ron1n.cc/pt/client.html</loc></url>
 <url><loc>https://ron1n.cc/pt/reports.html</loc></url>
 <url><loc>https://ron1n.cc/pt/about.html</loc></url>
+<url><loc>https://ron1n.cc/pt/support.html</loc></url>
 <url><loc>https://ron1n.cc/pt/results.html</loc></url>
 <url><loc>https://ron1n.cc/pt/learned.html</loc></url>
 <url><loc>https://ron1n.cc/pt/known-issues.html</loc></url>
@@ -198,6 +204,7 @@
 <url><loc>https://ron1n.cc/ro/client.html</loc></url>
 <url><loc>https://ron1n.cc/ro/reports.html</loc></url>
 <url><loc>https://ron1n.cc/ro/about.html</loc></url>
+<url><loc>https://ron1n.cc/ro/support.html</loc></url>
 <url><loc>https://ron1n.cc/ro/results.html</loc></url>
 <url><loc>https://ron1n.cc/ro/learned.html</loc></url>
 <url><loc>https://ron1n.cc/ro/known-issues.html</loc></url>
@@ -229,6 +236,7 @@
 <url><loc>https://ron1n.cc/ru/client.html</loc></url>
 <url><loc>https://ron1n.cc/ru/reports.html</loc></url>
 <url><loc>https://ron1n.cc/ru/about.html</loc></url>
+<url><loc>https://ron1n.cc/ru/support.html</loc></url>
 <url><loc>https://ron1n.cc/ru/results.html</loc></url>
 <url><loc>https://ron1n.cc/ru/learned.html</loc></url>
 <url><loc>https://ron1n.cc/ru/known-issues.html</loc></url>
@@ -260,6 +268,7 @@
 <url><loc>https://ron1n.cc/zh/client.html</loc></url>
 <url><loc>https://ron1n.cc/zh/reports.html</loc></url>
 <url><loc>https://ron1n.cc/zh/about.html</loc></url>
+<url><loc>https://ron1n.cc/zh/support.html</loc></url>
 <url><loc>https://ron1n.cc/zh/results.html</loc></url>
 <url><loc>https://ron1n.cc/zh/learned.html</loc></url>
 <url><loc>https://ron1n.cc/zh/known-issues.html</loc></url>
@@ -291,6 +300,7 @@
 <url><loc>https://ron1n.cc/zh-tw/client.html</loc></url>
 <url><loc>https://ron1n.cc/zh-tw/reports.html</loc></url>
 <url><loc>https://ron1n.cc/zh-tw/about.html</loc></url>
+<url><loc>https://ron1n.cc/zh-tw/support.html</loc></url>
 <url><loc>https://ron1n.cc/zh-tw/results.html</loc></url>
 <url><loc>https://ron1n.cc/zh-tw/learned.html</loc></url>
 <url><loc>https://ron1n.cc/zh-tw/known-issues.html</loc></url>
@@ -322,6 +332,7 @@
 <url><loc>https://ron1n.cc/ko/client.html</loc></url>
 <url><loc>https://ron1n.cc/ko/reports.html</loc></url>
 <url><loc>https://ron1n.cc/ko/about.html</loc></url>
+<url><loc>https://ron1n.cc/ko/support.html</loc></url>
 <url><loc>https://ron1n.cc/ko/results.html</loc></url>
 <url><loc>https://ron1n.cc/ko/learned.html</loc></url>
 <url><loc>https://ron1n.cc/ko/known-issues.html</loc></url>
