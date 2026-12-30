@@ -21,7 +21,7 @@ export async function news(env) {
       [['Level', +r.level || ''], ['Fights', num(r.fights)], ['Ronin', clean(r.version)], ['Code', '`' + r.id + '`']])),
     ...L.map(l => card('log', 0xe0a63c, 'New combat log', '/status.html', `**${w(l.world)}**`, [['Fights', num(l.fights)], ['Lines', num(l.lines)], ['Code', '`' + l.id + '`']])),
     ...V.map(v => card('review', 0xffd369, 'New review', '/review.html', '★'.repeat(Math.max(0, Math.min(5, +v.stars || 0))) + '☆'.repeat(5 - Math.max(0, Math.min(5, +v.stars || 0))) + '\nIt waits for your yes.', []))];
-  const E = T.slice(0, MAX); E[0].author = { name: 'Ronin - GSE SUITE', url: S, icon_url: S + '/assets/logo-256.png' };
+  const E = T.slice(0, MAX); E[0].author = { name: 'Ronin Ultimate Class Macros', url: S, icon_url: S + '/assets/logo-256.png' };
   E[E.length - 1].footer = { text: n > MAX ? `and ${n - MAX} more · ron1n.cc` : 'ron1n.cc', icon_url: S + '/assets/logo-256.png' };
   E[E.length - 1].timestamp = new Date(now.replace(' ', 'T') + 'Z').toISOString();
   const body = { username: 'Ronin', avatar_url: S + '/assets/logo-256.png', allowed_mentions: { parse: [] }, embeds: E };

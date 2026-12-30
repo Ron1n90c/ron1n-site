@@ -29,7 +29,7 @@ async function shaBytes(b) {
 function parse(t) {
   const m = (re) => { const x = t.match(re); return x ? x[1] : null; };
   const world = /^Forever talents:/m.test(t) ? 'forever' : 'retail';   // the add-on writes this line only on a WoW: Forever client
-  const ch = t.match(/Character:\s*([A-Za-z ]+?)\s+([A-Za-z ]*?)\s*(\(|\|)/) || t.match(/Character:\s*(\S+)\s+([^(|\n]*?)\s*(\(|\|)/);   // second: Chinese, Russian, Korean clients
+  const ch = t.match(/Character:\s*(Death Knight|Demon Hunter)\s+([A-Za-z ]*?)\s*(\(|\|)/) || t.match(/Character:\s*([A-Za-z ]+?)\s+([A-Za-z ]*?)\s*(\(|\|)/) || t.match(/Character:\s*(\S+)\s+([^(|\n]*?)\s*(\(|\|)/);   // second: Chinese, Russian, Korean clients
   let fights = 0, presses = 0;
   for (const x of t.matchAll(/(\d+) presses in (\d+) fights/g)) { presses += +x[1]; fights += +x[2]; }
   return { version: m(/Ronin (\d+(?:\.\d+){1,3})/), world, cls: ch ? ch[1].trim() : null, spec: ch ? ch[2].trim() : null,
