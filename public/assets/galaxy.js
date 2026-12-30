@@ -32,21 +32,31 @@
   function hex(h) { h = parseInt(h.slice(1), 16); return [(h >> 16) / 255, (h >> 8 & 255) / 255, (h & 255) / 255]; }
   function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
   var GOLD = hex('#f0bb5c'), BLUE = hex('#2c6bff'), SKY = hex('#8cc8ff'), NAVY = hex('#1b3fae');
-  function prog(gl, a, b) {
+  var ATT = { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' }, WARM = null;
+  function begin(gl, a, b) {
     var p = gl.createProgram();
     [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s); });
-    ['p', 'c', 's'].forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p);
+    ['p', 'c', 's'].forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p); return p;
+  }
+  // the driver builds the five programs beside the page, and only then the scene is made: nothing stands still
+  function warm(done) {
+    var cv = document.createElement('canvas'), gl = cv.getContext('webgl', ATT), k = gl && gl.getExtension('KHR_parallel_shader_compile'); if (!k) return done();
+    var L = [[VS, FS], [LV, LF], [NV, NF], [FV, FF], [CV, CF]], m = L.map(function (x) { return begin(gl, x[0], x[1]); }), n = 0; WARM = { cv: cv, gl: gl, get: function (b) { for (var i = 0; i < 5; i++) if (L[i][1] === b) return m[i]; } };
+    (function ask() { if (n++ > 120 || m.every(function (p) { return gl.getProgramParameter(p, k.COMPLETION_STATUS_KHR); })) return done(); setTimeout(ask, 40); })();
+  }
+  function prog(gl, a, b) {
+    var p = WARM && WARM.gl === gl && WARM.get(b) || begin(gl, a, b);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
     var u = {}; ['M', 't', 'form', 'px', 'foc', 'play', 'mx', 'rz', 'C', 'tw', 'ar', 'o', 'dm'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); }); return { p: p, u: u };
   }
   // S: {pts:[...10 numbers a point], lines:[...], labels:[{p:[x,y,z],text,color,g}], sparks:fn or null, replay:seconds or 0, pitch, dist, pick:fn}
   function scene(box, S) {
     var calm = still;      // reduced motion, or a device too slow for it: one picture that still turns by hand
-    var cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+    var cv = WARM ? WARM.cv : document.createElement('canvas'), gl = WARM ? WARM.gl : cv.getContext('webgl', ATT);
     if (!gl) return null;
     var P, L; try { P = prog(gl, VS, FS); L = prog(gl, LV, LF); } catch (e) { return null; }
     var NB = null, FL = null, CP = null, gt = null, gf = null, gw = 0, gh = 0, nq = null, ntx = null, fe = S.fly && !still ? 0 : 1; if (S.gas) try { NB = prog(gl, NV, NF); FL = prog(gl, FV, FF); CP = prog(gl, CV, CF); gt = gl.createTexture(); gf = gl.createFramebuffer(); ntx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, ntx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 128, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, S.gas); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); } catch (e) { NB = null; }
-    cv.setAttribute('aria-hidden', 'true'); box.insertBefore(cv, box.firstChild);
+    WARM = null; cv.setAttribute('aria-hidden', 'true'); box.insertBefore(cv, box.firstChild);
     var lay = document.createElement('div'); lay.className = 'gx-l'; box.appendChild(lay);
     function buf(a, dyn) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; }
     var big = [], sml = []; if (NB) for (var z = 0; z < S.pts.length; z += 10) { var to = S.pts[z + 6] > .15 ? big : sml; for (var y = 0; y < 10; y++) to.push(S.pts[z + y]); } else sml = S.pts;
@@ -64,7 +74,7 @@
       if (S.pick) S.pick(g); if (calm || !run) { tgt = tg.slice(); dist = dg; draw(0); }
     }
     addEventListener('scroll', function () { roll = performance.now(); }, { passive: true });
-    function size() { W = Math.max(1, box.offsetWidth); H = Math.max(1, box.offsetHeight); var z = dpr * Q * Math.min(1, Math.sqrt((few() ? .8e6 : 1.5e6) / (W * H * dpr * dpr))); cv.width = Math.round(W * z); cv.height = Math.round(H * z); }   // never more than about 1.5 million pixels
+    function size() { W = Math.max(1, box.offsetWidth); H = Math.max(1, box.offsetHeight); var z = dpr * Q * Math.min(1, Math.sqrt((few() ? .6e6 : 1e6) / (W * H * dpr * dpr))); cv.width = Math.round(W * z); cv.height = Math.round(H * z); }   // never more than about one million points: the gas is soft, nobody sees the difference
     function matrix() {
       var fq = fe * fe * (3 - 2 * fe), asp = W / H, D = S.dist * dist * Math.max(1, 1.06 / asp) * (.17 + .83 * fq), f = 1 / Math.tan(.42 + .16 * (1 - fq)), yw = yaw - 1.5 * (1 - fq), pt = .10 + (pit - .10) * fq, cy = Math.cos(yw), sy = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt), n = .05, z = 30;
       // view = translate(0,0,-D) * rotX(pit) * rotY(yaw) * translate(-tgt)
@@ -193,5 +203,5 @@
     casts.forEach(function (c, i) { var p = at(c[0]), s = star[c[1]], C = s ? s[2] : [.75, .82, 1], b = Math.max(.0001, Math.min(1, c[0] / len)); pt(p[0], .012, p[2], C, s ? .07 : .04, s ? s[1] : 8, .95, b); if (s && i % thin === 0) B.push(p[0], .012, p[2], C[0], C[1], C[2], .09, 0, s[1], b, s[0][0], s[0][1], s[0][2], C[0], C[1], C[2], .05, 0, s[1], b); });
     return scene(box, { pts: A, lines: B, labels: lab, sparks: null, replay: Math.max(8, Math.min(20, len / 12)), pitch: F ? 1.0 : .78, dist: 3.15, zoom: 1, zoomTo: 0, pick: pick, yaw: .2 });
   }
-  window.RoninGalaxy = { macros: macros, fight: fight };
+  window.RoninGalaxy = { macros: macros, fight: fight, warm: warm };
 })();

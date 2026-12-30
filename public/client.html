@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}h1,h2{font-weight:700;letter-spacing:-.025e
 @keyframes sweep{0%{transform:translateX(0) skewX(-20deg)}22%,100%{transform:translateX(486%) skewX(-20deg)}}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 /* letters out of the mist */
-.js .ltr{display:inline-block;white-space:nowrap}.js .ltr i{display:inline-block;font-style:normal;opacity:0;filter:blur(9px);transform:translateY(.45em) rotate(7deg) scale(1.15);transition:opacity .8s,filter .9s,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*34ms + var(--d,0ms))}
+.js .ltr{display:inline-block;white-space:nowrap}.js .ltr i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.45em) rotate(7deg) scale(1.15);transition:opacity .8s,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*34ms + var(--d,0ms))}
 .js .in .ltr i,.js .in.mist .ltr i{opacity:1;filter:none;transform:none}
 .js .up{opacity:0;transform:translateY(26px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}.js .up.in{opacity:1;transform:none;filter:none}
 /* top */
@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}h1,h2{font-weight:700;letter-spacing:-.025e
 .hin{display:grid;justify-items:center;text-align:center;gap:clamp(18px,3.4svh,34px);padding:76px 18px 40px;transform:translateY(calc(var(--p,0)*-9vh)) scale(calc(1 - var(--p,0)*.12));opacity:calc(1 - var(--p,0)*1.35)}
 .orb{position:relative;width:min(46vw,34svh,340px);aspect-ratio:1;perspective:900px}.orb img{width:100%;height:auto;display:block;transform:rotateX(calc(var(--y,0)*-14deg)) rotateY(calc(var(--x,0)*18deg));will-change:transform}
 .orb::before{content:"";position:absolute;inset:-42%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(240,187,92,.42) 48%,rgba(240,187,92,.2) 62%,rgba(44,107,255,.13) 76%,transparent);z-index:-1}
-.js .orb{animation:orb 1.7s cubic-bezier(.16,1,.3,1) both}@keyframes orb{from{opacity:0;transform:scale(.55);filter:blur(24px)}}
+.js .orb{animation:orb 1.7s cubic-bezier(.16,1,.3,1) both}@keyframes orb{from{opacity:0;transform:scale(.7)}}
 h1{font-size:clamp(2.55rem,9.6vw,6.2rem)}h1 .g,.g{color:var(--gold)}
 .two{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.hint1{position:absolute;bottom:18px;left:50%;width:1px;height:52px;background:linear-gradient(transparent,var(--gold));transform-origin:top;animation:drop 2.4s 6 forwards;opacity:calc(1 - var(--p,0)*4)}@keyframes drop{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 /* 2 */
