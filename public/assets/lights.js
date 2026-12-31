@@ -57,7 +57,7 @@ if (hero) calm(() => {
   if (W && !still) {
     setTimeout(() => { W.flash(1); for (let i = 0; i < 5; i++) setTimeout(() => W.see() && W.drop(W.w() * (.12 + i * .19), W.hz() + (W.h() - W.hz()) * (.16 + .1 * (i % 2)), .5), i * 55) }, 420);
     $('#orb').addEventListener('pointerdown', () => { W.flash(.9); W.drop(W.w() / 2, W.hz() + (W.h() - W.hz()) * .2, .9) }, { passive: true });
-    const d = D.createElement('i'); d.className = 'drop'; W.pin.append(d); setInterval(() => { if (!W.see() || D.hidden || !d.animate) return; const b = W.hz(), y = b + (W.h() - b) * .24; d.animate([{ transform: `translateY(${b * .86}px)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translateY(${y - 14}px)`, opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = () => W.drop(W.w() / 2, y, .8) }, 5200)
+    const d = D.createElement('i'); d.className = 'rdrop'; W.pin.append(d); setInterval(() => { if (!W.see() || D.hidden || !d.animate) return; const b = W.hz(), y = b + (W.h() - b) * .24; d.animate([{ transform: `translateY(${b * .86}px)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translateY(${y - 14}px)`, opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = () => W.drop(W.w() / 2, y, .8) }, 5200)
   }
 }, still ? 0 : 1500);
 // the water at the end wakes up when you come near it
@@ -70,7 +70,7 @@ const key = $('.kc');
 if (key) {
   const box = key.closest('.keyw'), nm = $('.kn', box), N = [['Death Knight', '#e0405c'], ['Demon Hunter', '#b85be0'], ['Druid', '#FF7C0A'], ['Hunter', '#AAD372'], ['Mage', '#3FC7EB'], ['Monk', '#00FF98'], ['Paladin', '#F48CBA'], ['Priest', '#e6e6f2'], ['Rogue', '#FFF468'], ['Shaman', '#3d95f0'], ['Warlock', '#9a9bf2'], ['Warrior', '#d0a878']]; let i = -1, see = false, tm;
   const hit = () => { i = (i + 1) % 12; const [n, c] = N[i]; box.style.setProperty('--c', c); box.style.setProperty('--h', 1); nm.textContent = n; key.classList.add('dn'); clearTimeout(tm); tm = setTimeout(() => { key.classList.remove('dn'); box.style.setProperty('--h', 0) }, 110);
-    if (still) return; const r = D.createElement('i'); r.className = 'kr'; r.style.setProperty('--k', c); key.append(r); r.onanimationend = () => r.remove(); for (let j = 0; j < 9; j++) { const s = D.createElement('i'), a = -Math.PI * (.08 + .84 * Math.random()), l = 70 + Math.random() * 120; s.className = 'ks'; s.style.cssText = `--k:${c};--x:${Math.cos(a) * l}px;--y:${Math.sin(a) * l}px`; key.append(s); s.onanimationend = () => s.remove() } };
+    if (still) return; const r = D.createElement('i'); r.className = 'kring'; r.style.setProperty('--k', c); key.append(r); r.onanimationend = () => r.remove(); for (let j = 0; j < 9; j++) { const s = D.createElement('i'), a = -Math.PI * (.08 + .84 * Math.random()), l = 70 + Math.random() * 120; s.className = 'kspark'; s.style.cssText = `--k:${c};--x:${Math.cos(a) * l}px;--y:${Math.sin(a) * l}px`; key.append(s); s.onanimationend = () => s.remove() } };
   key.addEventListener('pointerdown', e => { e.preventDefault(); hit() }); key.addEventListener('keydown', e => { if ((e.key == ' ' || e.key == 'Enter') && !e.repeat) { e.preventDefault(); hit() } }); new IntersectionObserver(l => see = l[0].isIntersecting, { threshold: .6 }).observe(key);
   addEventListener('keydown', e => { if (see && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && /^[a-z0-9]$/i.test(e.key) && !/input|textarea|select/i.test(D.activeElement.tagName)) hit() })
 }
