@@ -13,7 +13,7 @@
   "zh-tw": "它會使用你在Ronin中選擇的外觀，並已為Ronin 1.0做好準備",
   "ko": "Ronin에서 고른 스킨을 그대로 입고, Ronin 1.0을 맞을 준비가 되었습니다"
  },
- "addon": "1.0.2",
+ "addon": "1.0.3",
  "linux": {
   "url": "https://github.com/Ron1n90c/Ronin-Client/raw/main/download/Ronin_Client-x86_64.AppImage",
   "sha256": "ec4a2aea1dc0ccf52b3f6f0b941f726a3bccc78459a7e8e28f0e9aaf455b30e0",
